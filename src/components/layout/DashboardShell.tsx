@@ -18,12 +18,16 @@ interface DashboardShellProps {
 
 export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem('edvonest_sidebar_collapsed');
-      if (saved) setIsSidebarCollapsed(JSON.parse(saved));
+      if (saved !== null) {
+        setIsSidebarCollapsed(JSON.parse(saved));
+      } else {
+        setIsSidebarCollapsed(true);
+      }
     } catch (e) {
       // ignore
     }
@@ -34,7 +38,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
       const next = !prev;
       try {
         localStorage.setItem('edvonest_sidebar_collapsed', JSON.stringify(next));
-      } catch (e) {}
+      } catch (e) { }
       return next;
     });
   };
@@ -59,9 +63,8 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
 
       {/* Main Content Area */}
       <div
-        className={`flex-1 ml-0 transition-all duration-300 flex flex-col min-h-screen ${
-          isSidebarCollapsed ? 'md:ml-18' : 'md:ml-64'
-        }`}
+        className={`flex-1 ml-0 transition-all duration-300 flex flex-col min-h-screen ${isSidebarCollapsed ? 'md:ml-[68px]' : 'md:ml-64'
+          }`}
       >
         <Header user={user} onOpenDrawer={() => setIsDrawerOpen(true)} />
 

@@ -35,6 +35,7 @@ import { Modal } from '@/components/ui/Modal';
 import { StepForm } from '@/components/ui/StepForm';
 import { Avatar } from '@/components/ui/Avatar';
 import { StatCard } from '@/components/ui/StatCard';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { parseCSV, exportToCSV } from '@/lib/export';
 
@@ -540,8 +541,11 @@ export const StudentsClient: React.FC<{
 
   return (
     <div className="space-y-6">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="students" userRole={userRole} />
+
       {/* 1. TOP HEADER & MAIN CONTROLS */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#EAEAEA] rounded-xl p-5 shadow-2xs">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">

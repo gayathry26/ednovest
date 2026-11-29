@@ -21,6 +21,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 
 interface HostelClientProps {
   initialBuildings: any[];
@@ -279,6 +280,9 @@ export const HostelClient: React.FC<HostelClientProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="hostel" userRole={userRole} />
+
       {/* Toast Notice */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#171717] text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-white/15 animate-in slide-in-from-bottom-3 duration-200">

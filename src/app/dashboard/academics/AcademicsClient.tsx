@@ -17,6 +17,7 @@ import { Tabs, TabItem } from '@/components/ui/Tabs';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { formatDate } from '@/lib/formatters';
 import { ClassSectionManagementStudio } from '@/components/academics/ClassSectionManagementStudio';
 
@@ -39,6 +40,9 @@ export const AcademicsClient: React.FC<{
 
   return (
     <div className="space-y-6">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="academics" userRole={userRole} />
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>

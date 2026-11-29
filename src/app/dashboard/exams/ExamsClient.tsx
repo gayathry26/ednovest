@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Drawer } from '@/components/ui/Drawer';
 import { Modal } from '@/components/ui/Modal';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { formatDate, calculateGrade } from '@/lib/formatters';
 
@@ -244,8 +245,11 @@ export const ExamsClient: React.FC<{
 
   return (
     <div className="space-y-5">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="exams" userRole={userRole} />
+
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#E5E5E5] rounded-xl p-5 shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#EAEAEA] rounded-xl p-5 shadow-2xs">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
             <FileCheck2 className="w-5 h-5 text-[#990000]" />

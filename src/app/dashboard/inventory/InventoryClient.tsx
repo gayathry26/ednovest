@@ -39,6 +39,7 @@ import { Button } from '@/components/ui/Button';
 import { Tabs, TabItem } from '@/components/ui/Tabs';
 import { Modal } from '@/components/ui/Modal';
 import { StatCard } from '@/components/ui/StatCard';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { DataTable, Column } from '@/components/ui/DataTable';
 import { formatDate, formatCurrency } from '@/lib/formatters';
 
@@ -1022,8 +1023,11 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="inventory" userRole={userRole} />
+
       {/* HEADER BANNER */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 bg-white border border-[#E5E5E5] p-6 rounded-2xl shadow-2xs">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 bg-white border border-[#EAEAEA] p-6 rounded-xl shadow-2xs">
         <div>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#FEF2F2] text-[#990000] flex items-center justify-center font-bold">

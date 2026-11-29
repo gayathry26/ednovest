@@ -38,16 +38,16 @@ export const StatCard: React.FC<StatCardProps> = ({
         ? change
         : null;
   const iconVariants: Record<string, string> = {
-    red: 'bg-[#FEF2F2] text-[#990000]',
-    'dark-red': 'bg-[#FEF2F2] text-[#800000]',
-    blue: 'bg-[#FEF2F2] text-[#990000]',
-    teal: 'bg-[#FEF2F2] text-[#C00000]',
-    green: 'bg-[#FEF2F2] text-[#990000]',
-    emerald: 'bg-[#FEF2F2] text-[#990000]',
-    indigo: 'bg-[#FEF2F2] text-[#990000]',
+    red: 'bg-[#FFF1F1] text-[#990000]',
+    'dark-red': 'bg-[#FFF1F1] text-[#800000]',
+    blue: 'bg-[#FFF1F1] text-[#990000]',
+    teal: 'bg-[#FFF1F1] text-[#C00000]',
+    green: 'bg-[#FFF1F1] text-[#990000]',
+    emerald: 'bg-[#FFF1F1] text-[#990000]',
+    indigo: 'bg-[#FFF1F1] text-[#990000]',
     amber: 'bg-[#FEF3C7] text-[#D97706]',
-    rose: 'bg-[#FEE2E2] text-[#DC2626]',
-    slate: 'bg-[#F1F5F7] text-[#737373]',
+    rose: 'bg-[#FFF1F1] text-[#DC2626]',
+    slate: 'bg-[#F5F5F5] text-[#737373]',
   };
 
   return (
@@ -64,7 +64,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       {trendObj && (
-        <div className="mt-3 pt-2.5 border-t border-[#E5E5E5] flex items-center gap-1.5 text-xs font-medium">
+        <div className="mt-3 pt-2.5 border-t border-[#EAEAEA] flex items-center gap-1.5 text-xs font-medium">
           {trendObj.isPositive ? (
             <span className="flex items-center text-[#990000] font-bold">
               <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />

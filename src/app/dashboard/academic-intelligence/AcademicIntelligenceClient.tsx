@@ -21,6 +21,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Tabs, TabItem } from '@/components/ui/Tabs';
 import { StatCard } from '@/components/ui/StatCard';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { DataTable, Column } from '@/components/ui/DataTable';
 import { formatDate } from '@/lib/formatters';
 
@@ -155,8 +156,11 @@ export const AcademicIntelligenceClient: React.FC<{
 
   return (
     <div className="space-y-6">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="academic-intelligence" userRole={userRole} />
+
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-[#E5E5E5] p-5 rounded-2xl shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-[#EAEAEA] p-5 rounded-xl shadow-2xs">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">

@@ -116,28 +116,49 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
         </form>
       </div>
 
-      {/* 3 Core Student Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {/* 6 Core Student Metric Stat Cards as specified in ERP Directive */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+        <StatCard
+          title="My Timetable"
+          value="4 Periods"
+          subtitle="Next: Algebra (08:30 AM)"
+          icon={<Clock className="w-5 h-5" />}
+          variant="red"
+        />
         <StatCard
           title="Attendance"
           value="94.2%"
           subtitle="2 Absences this term"
           icon={<CalendarCheck className="w-5 h-5" />}
-          variant="green"
+          variant="red"
         />
         <StatCard
-          title="Homework Due"
-          value="3 Assignments"
-          subtitle="Next due: Tomorrow, 5:00 PM"
+          title="Homework"
+          value="3 Tasks"
+          subtitle="Next due: Tomorrow"
           icon={<ClipboardList className="w-5 h-5" />}
           variant="amber"
         />
         <StatCard
-          title="Upcoming Exam"
-          value="Mathematics"
-          subtitle="This Friday • Mid-Term"
+          title="Exam Schedule"
+          value="2 Exams"
+          subtitle="Mathematics this Friday"
           icon={<FileCheck2 className="w-5 h-5" />}
-          variant="blue"
+          variant="red"
+        />
+        <StatCard
+          title="Results"
+          value="91.8% (A1)"
+          subtitle="Term 1 Board Score"
+          icon={<Award className="w-5 h-5" />}
+          variant="red"
+        />
+        <StatCard
+          title="Study Materials"
+          value="14 Chapters"
+          subtitle="NCERT Notes &amp; Video Labs"
+          icon={<BookOpen className="w-5 h-5" />}
+          variant="red"
         />
       </div>
 

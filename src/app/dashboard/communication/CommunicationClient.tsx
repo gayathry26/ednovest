@@ -18,6 +18,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { formatDate } from '@/lib/formatters';
 
@@ -119,11 +120,14 @@ export const CommunicationClient: React.FC<{
 
   return (
     <div className="space-y-6">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="communication" userRole={user.role} />
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <MessageSquareText className="w-6 h-6 text-emerald-600" />
+            <MessageSquareText className="w-6 h-6 text-[#990000]" />
             <span>Centralized Communication &amp; PTM Messaging</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">

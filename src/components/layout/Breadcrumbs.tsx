@@ -283,9 +283,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => triggerQuickAction('LAUNCHER')}
-            className="flex items-center gap-1.5 px-2.5 py-1 bg-[#FEF2F2] hover:bg-[#990000] text-[#990000] hover:text-white rounded-lg text-xs font-bold transition-all shadow-2xs border border-[#FECACA] cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1 bg-[#FFF1F1] hover:bg-[#990000] text-[#990000] hover:text-white rounded-lg text-xs font-bold transition-all shadow-2xs border border-[#FECACA] cursor-pointer"
           >
-            <Zap className="w-3.5 h-3.5 text-[#35B84A]" />
+            <Zap className="w-3.5 h-3.5 text-[#990000]" />
             <span>Quick Actions</span>
           </button>
         </div>
@@ -354,7 +354,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
           className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
             isPinned
               ? 'bg-amber-50 text-amber-800 border-amber-200'
-              : 'bg-white text-[#737373] border-[#E5E5E5] hover:text-[#990000]'
+              : 'bg-white text-[#525252] border-[#EAEAEA] hover:text-[#990000]'
           }`}
           title={isPinned ? 'Remove from Pinned Modules' : 'Pin module to navigation sidebar'}
         >

@@ -19,6 +19,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import {
   isOnline,
@@ -227,8 +228,11 @@ export const AttendanceClient: React.FC<{
 
   return (
     <div className="space-y-4">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="attendance" userRole={userRole} />
+
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#E5E5E5] rounded-xl p-4 sm:p-5 shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#EAEAEA] rounded-xl p-4 sm:p-5 shadow-2xs">
         <div>
           <h2 className="text-base sm:text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
             <CalendarCheck className="w-5 h-5 text-[#990000]" />

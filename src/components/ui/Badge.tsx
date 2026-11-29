@@ -17,17 +17,17 @@ export const Badge: React.FC<BadgeProps> = ({
   const baseStyles = 'inline-flex items-center font-semibold rounded-full border leading-none';
 
   const variants = {
-    slate: 'bg-[#F5F5F5] text-[#171717] border-[#E5E5E5]',
-    red: 'bg-red-50 text-[#990000] border-red-200',
+    slate: 'bg-[#F5F5F5] text-[#171717] border-[#EAEAEA]',
+    red: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
     'dark-red': 'bg-[#990000] text-white border-[#800000]',
-    green: 'bg-red-50 text-[#990000] border-red-200',
-    emerald: 'bg-red-50 text-[#990000] border-red-200',
-    teal: 'bg-red-50 text-[#990000] border-red-200', // Redirected from teal to brand red
-    blue: 'bg-red-50 text-[#990000] border-red-200', // Redirected from blue to brand red
+    green: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
+    emerald: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
+    teal: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected from teal to brand red
+    blue: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected from blue to brand red
     amber: 'bg-amber-50 text-amber-800 border-amber-200',
-    rose: 'bg-red-50 text-[#990000] border-red-200',
-    indigo: 'bg-red-50 text-[#990000] border-red-200', // Redirected to brand red
-    purple: 'bg-red-50 text-[#990000] border-red-200', // Redirected to brand red
+    rose: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
+    indigo: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected to brand red
+    purple: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected to brand red
   };
 
   const sizes = {

@@ -76,79 +76,107 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* 4 Core Vital Stat KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 8 Core Vital Stat KPI Cards as specified in ERP Directive */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         <StatCard
           title="Total Students"
           value={totalStudents.toLocaleString()}
-          subtitle="45 active classrooms • CBSE"
+          subtitle="LKG to Class 12 • CBSE & ICSE"
           icon={<GraduationCap className="w-5 h-5" />}
-          variant="blue"
+          variant="red"
         />
         <StatCard
-          title="Teaching Staff"
+          title="Total Teachers"
           value={totalTeachers.toLocaleString()}
           subtitle={`${totalStaff} total campus staff`}
           icon={<Users className="w-5 h-5" />}
-          variant="teal"
+          variant="red"
         />
         <StatCard
           title="Today's Attendance"
           value={`${attendanceRate}%`}
           subtitle={`${presentCount} Present • ${absentCount} Absent`}
           icon={<CalendarCheck className="w-5 h-5" />}
-          variant="green"
+          variant="red"
         />
         <StatCard
-          title="Fee Collection (YTD)"
+          title="Fee Collection"
           value={formatCurrency(totalCollected)}
-          subtitle={`${formatCurrency(totalPending)} outstanding`}
+          subtitle="Realized institutional revenue"
           icon={<DollarSign className="w-5 h-5" />}
+          variant="red"
+        />
+        <StatCard
+          title="Pending Fees"
+          value={formatCurrency(totalPending)}
+          subtitle="Outstanding term balances"
+          icon={<Receipt className="w-5 h-5" />}
           variant="amber"
+        />
+        <StatCard
+          title="Upcoming Examinations"
+          value={recentExams.length.toString()}
+          subtitle="Active term assessments"
+          icon={<FileCheck2 className="w-5 h-5" />}
+          variant="red"
+        />
+        <StatCard
+          title="Recent Admissions"
+          value="18"
+          subtitle="New student enrollments"
+          icon={<UserPlus className="w-5 h-5" />}
+          variant="red"
+        />
+        <StatCard
+          title="Academic Performance"
+          value="84.2%"
+          subtitle="School Index (A1 Exemplary)"
+          icon={<TrendingUp className="w-5 h-5" />}
+          variant="red"
         />
       </div>
 
       {/* Quick Action Shortcuts */}
-      <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 shadow-2xs">
+      <div className="bg-white border border-[#EAEAEA] rounded-xl p-4 shadow-2xs">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-xs font-bold text-[#171717] uppercase tracking-wider">
             Administrative Fast-Actions
           </h3>
-          <span className="text-[11px] text-[#737373]">1-Tap Operations</span>
+          <span className="text-[11px] text-[#525252]">1-Tap Operations</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           <Link href="/dashboard/students">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
               <UserPlus className="w-4 h-4 text-[#990000]" />
               <span>+ Add Student</span>
             </button>
           </Link>
           <Link href="/dashboard/attendance">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
               <CalendarCheck className="w-4 h-4 text-[#990000]" />
               <span>Mark Attendance</span>
             </button>
           </Link>
           <Link href="/dashboard/fees">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#FEF3C7] hover:border-[#FDE68A] text-xs font-semibold text-[#B45309] transition-all cursor-pointer">
-              <DollarSign className="w-4 h-4 text-[#D97706]" />
+            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+              <DollarSign className="w-4 h-4 text-[#990000]" />
               <span>Collect Fee</span>
             </button>
           </Link>
           <Link href="/dashboard/communication">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
               <MessageSquare className="w-4 h-4 text-[#990000]" />
               <span>Announcement</span>
             </button>
           </Link>
           <Link href="/dashboard/exams">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#FEF2F2] hover:border-[#b6e8ea] text-xs font-semibold text-[#C00000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#C00000] transition-all cursor-pointer">
               <FileCheck2 className="w-4 h-4 text-[#C00000]" />
               <span>Create Exam</span>
             </button>
           </Link>
           <Link href="/dashboard/homework">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
               <BookMarked className="w-4 h-4 text-[#990000]" />
               <span>Add Homework</span>
             </button>

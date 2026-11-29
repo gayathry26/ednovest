@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -17,6 +18,7 @@ import {
   PlusCircle,
   MessageSquare,
   GraduationCap,
+  TrendingUp,
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -72,38 +74,59 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
       {/* Class Advisor Cockpit: Displays personalized student roster, attendance rate, pending homework, and exams */}
       <ClassAdvisorCockpit />
 
-      {/* 3 Teacher Daily Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {/* 6 Teacher Core Metric KPI Cards as specified in ERP Directive */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         <StatCard
-          title="Today's Teaching Periods"
+          title="My Classes"
+          value="4 Classes"
+          subtitle="10-A, 9-B, 10-B, 11-A"
+          icon={<BookOpen className="w-5 h-5" />}
+          variant="red"
+        />
+        <StatCard
+          title="Today's Timetable"
           value="4 Periods"
-          subtitle="Class 10-A • 9-B • 10-B • 11-A"
+          subtitle="Next: 10:45 AM (Lab)"
           icon={<Clock className="w-5 h-5" />}
-          variant="blue"
+          variant="red"
         />
         <StatCard
-          title="Class 10-A Attendance"
+          title="Attendance"
           value="42 / 45"
-          subtitle="93.3% Present • Form Tutor"
+          subtitle="93.3% Present Today"
           icon={<CalendarCheck className="w-5 h-5" />}
-          variant="green"
+          variant="red"
         />
         <StatCard
-          title="Homework To Grade"
-          value="18 Pending"
-          subtitle="Quadratic Equations &amp; Vectors"
+          title="Homework"
+          value="8 Tasks"
+          subtitle="3 Active Assignments"
+          icon={<BookMarked className="w-5 h-5" />}
+          variant="red"
+        />
+        <StatCard
+          title="Pending Evaluations"
+          value="18"
+          subtitle="Assignments to grade"
           icon={<ClipboardList className="w-5 h-5" />}
           variant="amber"
+        />
+        <StatCard
+          title="Student Performance"
+          value="82.4%"
+          subtitle="Class 10-A Term Avg"
+          icon={<TrendingUp className="w-5 h-5" />}
+          variant="red"
         />
       </div>
 
       {/* Teacher Quick Action Bar */}
-      <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 shadow-2xs">
+      <div className="bg-white border border-[#EAEAEA] rounded-xl p-4 shadow-2xs">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-xs font-bold text-[#171717] uppercase tracking-wider">
             Teacher Everyday Workflows
           </h3>
-          <span className="text-[11px] text-[#737373]">Fast Action Bar</span>
+          <span className="text-[11px] text-[#525252]">Fast Action Bar</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Link href="/dashboard/attendance">

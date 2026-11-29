@@ -36,6 +36,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { StatCard } from '@/components/ui/StatCard';
+import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
 import { showToast } from '@/components/ui/Toast';
 import { formatCurrency, formatDate } from '@/lib/formatters';
@@ -660,8 +661,11 @@ export const FeesClient: React.FC<FeesClientProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
+      <ModuleHubBanner moduleId="fees" userRole={userRole} />
+
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#EAEAEA] pb-5">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">Institutional Financial Hub</h1>

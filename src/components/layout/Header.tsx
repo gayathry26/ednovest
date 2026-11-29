@@ -45,13 +45,13 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
   };
 
   return (
-    <header className="h-16 bg-white border-b border-[#E5E5E5] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
+    <header className="h-16 bg-white border-b border-[#EAEAEA] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
       {/* Left items: Mobile Hamburger Drawer Button + Academic Session + Quick Search */}
       <div className="flex items-center gap-2 sm:gap-3">
         {/* Mobile Hamburger Drawer Trigger */}
         <button
           onClick={onOpenDrawer}
-          className="md:hidden p-2 rounded-lg text-[#171717] hover:text-[#990000] hover:bg-red-50 transition-colors cursor-pointer"
+          className="md:hidden p-2 rounded-lg text-[#171717] hover:text-[#990000] hover:bg-[#FFF1F1] transition-colors cursor-pointer"
           title="Open Menu Drawer"
         >
           <Menu className="w-5 h-5" />
@@ -63,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         </div>
 
         {/* Session Indicator */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-xs font-semibold text-[#171717]">
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[#F5F5F5] border border-[#EAEAEA] rounded-lg text-xs font-semibold text-[#171717]">
           <Calendar className="w-3.5 h-3.5 text-[#990000]" />
           <span className="text-[#525252]">Session:</span>
           <span className="font-bold text-[#990000]">2026–2027 (CBSE)</span>
@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
 
         <button
           onClick={() => triggerQuickAction('LAUNCHER')}
-          className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-red-50 hover:bg-[#990000] text-[#990000] hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-red-200"
+          className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#FFF1F1] hover:bg-[#990000] text-[#990000] hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-[#FECACA]"
           title="Open Quick Action Launcher"
         >
           <Zap className="w-3.5 h-3.5 text-[#990000]" />
@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         {/* Role Walkthrough Trigger */}
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('start-walkthrough'))}
-          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#525252] hover:text-[#990000] hover:bg-red-50 rounded-lg transition-colors border border-[#E5E5E5] hover:border-red-200 cursor-pointer"
+          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] rounded-lg transition-colors border border-[#EAEAEA] hover:border-[#FECACA] cursor-pointer"
           title="Restart guided tour for your role"
         >
           <Compass className="w-3.5 h-3.5 text-[#990000]" />
@@ -96,7 +96,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
 
         {/* Real-time Network Indicator */}
         <div
-          className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${online ? 'bg-[#F5F5F5] text-[#171717] border border-[#E5E5E5]' : 'bg-red-50 text-[#990000] border border-red-200'
+          className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${online ? 'bg-[#F5F5F5] text-[#171717] border border-[#EAEAEA]' : 'bg-[#FFF1F1] text-[#990000] border border-[#FECACA]'
             }`}
           title={online ? 'Connected to Institutional Cloud OS' : 'Offline mode active (Local Queue)'}
         >
@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         <NotificationCenter userRole={user.role} />
 
         {/* User Mini Profile Avatar */}
-        <div className="flex items-center gap-2 pl-2 border-l border-[#E5E5E5]">
+        <div className="flex items-center gap-2 pl-2 border-l border-[#EAEAEA]">
           <div className="w-8 h-8 rounded-full bg-[#990000] text-white flex items-center justify-center text-xs font-bold shadow-2xs">
             {user.firstName[0]}
             {user.lastName[0]}
@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
 
           <button
             onClick={handleLogout}
-            className="p-1.5 rounded-lg text-[#525252] hover:text-[#990000] hover:bg-red-50 transition-colors ml-1 cursor-pointer"
+            className="p-1.5 rounded-lg text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] transition-colors ml-1 cursor-pointer"
             title="Sign Out"
             aria-label="Sign Out"
           >

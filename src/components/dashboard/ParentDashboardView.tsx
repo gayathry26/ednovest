@@ -96,35 +96,42 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
         </div>
       </div>
 
-      {/* 4 Core Parent Vital Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Core Parent Vital Stat Cards as specified in ERP Directive */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
         <StatCard
-          title="Attendance Rate"
+          title="Attendance"
           value={`${currentChild.attendance}%`}
           subtitle="Present today in school"
           icon={<CalendarCheck className="w-5 h-5" />}
-          variant="green"
+          variant="red"
         />
         <StatCard
-          title="Pending Fees"
+          title="Fee Status"
           value={formatCurrency(currentChild.feeDue)}
-          subtitle="Q3 Tuition &amp; Transport"
+          subtitle="Q3 Due This Week"
           icon={<DollarSign className="w-5 h-5" />}
           variant="amber"
         />
         <StatCard
-          title="Homework Assigned"
+          title="Homework"
           value="3 Tasks"
           subtitle="Math, Science, English"
           icon={<ClipboardList className="w-5 h-5" />}
-          variant="blue"
+          variant="red"
         />
         <StatCard
-          title="Live Bus Status"
-          value="On Route"
-          subtitle="ETA: 10 Mins to Campus"
-          icon={<Bus className="w-5 h-5" />}
-          variant="teal"
+          title="Exam Results"
+          value="A1 (92.4%)"
+          subtitle="Term 1 Board Mock"
+          icon={<Award className="w-5 h-5" />}
+          variant="red"
+        />
+        <StatCard
+          title="Circulars"
+          value={`${announcements.length} New`}
+          subtitle="School circulars & consents"
+          icon={<BellRing className="w-5 h-5" />}
+          variant="red"
         />
       </div>
 
