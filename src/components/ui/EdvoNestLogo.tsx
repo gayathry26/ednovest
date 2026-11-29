@@ -28,8 +28,8 @@ export const EdvoNestLogo: React.FC<EdvoNestLogoProps> = ({
   };
 
   const tagSizes = {
-    sm: 'text-[9.5px] tracking-[0.16em]',
-    md: 'text-[11px] tracking-[0.18em]',
+    sm: 'text-xs tracking-[0.16em]',
+    md: 'text-xs tracking-[0.18em]',
     lg: 'text-xs tracking-[0.2em]',
     xl: 'text-sm tracking-[0.22em]',
   };

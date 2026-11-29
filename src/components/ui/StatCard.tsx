@@ -51,28 +51,28 @@ export const StatCard: React.FC<StatCardProps> = ({
   };
 
   return (
-    <Card hoverEffect className="relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between">
+    <Card hoverEffect className="relative overflow-hidden p-5 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <p className="text-xs sm:text-sm font-semibold text-[#737373] tracking-wide">{title}</p>
-          <p className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">{value}</p>
-          {displaySubtitle && <p className="text-xs text-[#737373] leading-snug">{displaySubtitle}</p>}
+          <p className="text-sm sm:text-[14.5px] font-semibold text-[#525252] tracking-normal">{title}</p>
+          <p className="text-[28px] sm:text-3xl font-black text-[#171717] tracking-tight leading-none my-1.5">{value}</p>
+          {displaySubtitle && <p className="text-[13px] text-[#737373] leading-normal">{displaySubtitle}</p>}
         </div>
-        <div className={clsx('p-2.5 rounded-xl shrink-0 flex items-center justify-center', iconVariants[variant] || iconVariants.blue)}>
+        <div className={clsx('w-12 h-12 rounded-xl shrink-0 flex items-center justify-center [&_svg]:w-6 [&_svg]:h-6', iconVariants[variant] || iconVariants.blue)}>
           {icon}
         </div>
       </div>
 
       {trendObj && (
-        <div className="mt-3 pt-2.5 border-t border-[#EAEAEA] flex items-center gap-1.5 text-xs font-medium">
+        <div className="mt-3.5 pt-3 border-t border-[#EAEAEA] flex items-center gap-1.5 text-[13px] font-medium">
           {trendObj.isPositive ? (
             <span className="flex items-center text-[#990000] font-bold">
-              <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />
+              <ArrowUpRight className="w-4 h-4 mr-0.5" />
               {trendObj.value}
             </span>
           ) : (
             <span className="flex items-center text-[#DC2626] font-bold">
-              <ArrowDownRight className="w-3.5 h-3.5 mr-0.5" />
+              <ArrowDownRight className="w-4 h-4 mr-0.5" />
               {trendObj.value}
             </span>
           )}

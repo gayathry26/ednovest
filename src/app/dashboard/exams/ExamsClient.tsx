@@ -294,7 +294,7 @@ export const ExamsClient: React.FC<{
                   }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-[#990000] uppercase bg-[#FEF2F2] px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold text-[#990000] uppercase bg-[#FEF2F2] px-2 py-0.5 rounded">
                     {ex.term || 'TERM 1'}
                   </span>
                   <Badge variant={ex.isLocked ? 'rose' : 'green'} size="xs">
@@ -429,7 +429,7 @@ export const ExamsClient: React.FC<{
                     </td>
                     <td className="p-3 font-mono font-bold text-[#171717]">{sched.passingMarks}</td>
                     <td className="p-3">
-                      <span className="text-[10.5px] bg-[#EAF8EC] text-[#16A34A] px-2 py-0.5 rounded font-bold border border-[#bbf0c5]">
+                      <span className="text-xs bg-[#EAF8EC] text-[#16A34A] px-2 py-0.5 rounded font-bold border border-[#bbf0c5]">
                         {sched.markEntries?.length || 0} Recorded
                       </span>
                     </td>
@@ -467,7 +467,7 @@ export const ExamsClient: React.FC<{
             <div className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between">
               <div>
                 <p className="font-bold text-[#171717]">{activeSchedule.subject?.name}</p>
-                <p className="text-[11px] text-[#737373]">
+                <p className="text-xs text-[#737373]">
                   Passing: {activeSchedule.passingMarks} / {activeSchedule.maxTheoryMarks + activeSchedule.maxPracticalMarks}
                 </p>
               </div>

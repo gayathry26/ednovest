@@ -147,16 +147,16 @@ export const CampusArchitectureWidget: React.FC = () => {
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5]">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 flex-wrap">
             <span className="w-2.5 h-2.5 rounded-full bg-[#35B84A] animate-pulse" />
-            <h3 className="text-sm font-black text-[#171717] uppercase tracking-wider">
+            <h3 className="text-base font-bold text-[#171717] uppercase tracking-wider">
               EdvoNest Smart Operating Ecosystem
             </h3>
-            <span className="text-[10px] bg-[#EAF8EC] text-[#16A34A] font-bold px-2 py-0.5 rounded-full border border-[#bbf0c5]">
+            <span className="text-xs bg-[#EAF8EC] text-[#16A34A] font-bold px-2.5 py-0.5 rounded-full border border-[#bbf0c5]">
               16 Modules Active
             </span>
           </div>
-          <p className="text-xs text-[#737373] mt-0.5">
+          <p className="text-sm text-[#525252] mt-1">
             Instant bird&apos;s-eye access to your connected campus modules and operational health.
           </p>
         </div>
@@ -167,10 +167,10 @@ export const CampusArchitectureWidget: React.FC = () => {
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer capitalize ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer capitalize ${
                 filter === cat
                   ? 'bg-white shadow-2xs text-[#990000] border border-[#FECACA]'
-                  : 'text-[#737373] hover:text-[#171717]'
+                  : 'text-[#525252] hover:text-[#171717]'
               }`}
             >
               {cat === 'all' ? 'All Hubs' : cat}
@@ -180,44 +180,44 @@ export const CampusArchitectureWidget: React.FC = () => {
       </div>
 
       {/* Grid of Interactive Hub Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {filteredNodes.map((node) => {
           const Icon = node.icon;
           return (
             <Link
               key={node.title}
               href={node.link}
-              className={`p-3.5 rounded-xl border bg-white hover:bg-[#F5F5F5] transition-all duration-200 group flex flex-col justify-between hover:shadow-xs hover:-translate-y-0.5 ${node.borderColor}`}
+              className={`p-4 rounded-xl border bg-white hover:bg-[#F5F5F5] transition-all duration-200 group flex flex-col justify-between hover:shadow-xs hover:-translate-y-0.5 ${node.borderColor}`}
             >
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${node.accentBg}`}
+                    className={`w-9 h-9 rounded-lg flex items-center justify-center ${node.accentBg}`}
                     style={{ color: node.color }}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[9.5px] font-bold text-[#737373] bg-[#F5F5F5] px-1.5 py-0.5 rounded border border-[#E5E5E5]">
+                  <span className="text-xs font-semibold text-[#525252] bg-[#F5F5F5] px-2 py-0.5 rounded border border-[#E5E5E5]">
                     {node.status}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold text-[#171717] group-hover:text-[#990000] transition-colors leading-tight">
+                  <h4 className="text-sm font-bold text-[#171717] group-hover:text-[#990000] transition-colors leading-snug">
                     {node.title}
                   </h4>
-                  <p className="text-[10px] text-[#737373] mt-0.5 line-clamp-2 leading-relaxed">
+                  <p className="text-[13px] text-[#525252] mt-1 line-clamp-2 leading-relaxed">
                     {node.description}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-[#F1F5F7] flex items-center justify-between">
-                <span className="text-[11px] font-extrabold text-[#171717]" style={{ color: node.color }}>
+              <div className="mt-3.5 pt-2.5 border-t border-[#F1F5F7] flex items-center justify-between">
+                <span className="text-xs font-bold text-[#171717]" style={{ color: node.color }}>
                   {node.metric}
                 </span>
-                <span className="text-[11px] font-bold text-[#990000] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                  Open <ArrowRight className="w-3 h-3" />
+                <span className="text-xs font-semibold text-[#990000] group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                  Open <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </Link>

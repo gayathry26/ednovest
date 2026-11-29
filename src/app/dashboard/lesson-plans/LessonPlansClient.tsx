@@ -245,7 +245,7 @@ export const LessonPlansClient: React.FC<{
                 <p className="text-slate-600 mt-0.5">{plan.teachingMethod}</p>
               </div>
               {plan.materialsNeeded && (
-                <div className="text-[11px] text-slate-500 font-mono">
+                <div className="text-xs text-slate-500 font-mono">
                   Materials: {plan.materialsNeeded}
                 </div>
               )}
@@ -258,7 +258,7 @@ export const LessonPlansClient: React.FC<{
             )}
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 Teacher: {plan.teacher?.user?.firstName} {plan.teacher?.user?.lastName}
               </span>
               <div className="flex items-center gap-2">

@@ -146,7 +146,7 @@ export default function LoginPage() {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold text-white tracking-tight">EdvoNest</span>
-              <span className="bg-[#262626] text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider border border-[#333333]">
+              <span className="bg-[#262626] text-white text-xs font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider border border-[#333333]">
                 HUB
               </span>
             </div>
@@ -213,7 +213,7 @@ export default function LoginPage() {
 
           {/* Role Experience Switcher */}
           <div>
-            <label className="block text-[11px] font-bold text-[#737373] uppercase tracking-wider mb-2.5">
+            <label className="block text-xs font-bold text-[#737373] uppercase tracking-wider mb-2.5">
               PORTAL EXPERIENCE
             </label>
 
@@ -267,7 +267,7 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-4 pt-1">
             {/* Email Field */}
             <div>
-              <label className="block text-[11px] font-bold text-[#525252] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-[#525252] uppercase tracking-wider mb-2">
                 EMAIL OR USERNAME
               </label>
               <div className="relative">
@@ -285,7 +285,7 @@ export default function LoginPage() {
 
             {/* Password Field */}
             <div>
-              <label className="block text-[11px] font-bold text-[#525252] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-[#525252] uppercase tracking-wider mb-2">
                 PASSWORD
               </label>
               <div className="relative">

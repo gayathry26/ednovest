@@ -130,7 +130,7 @@ export const VisualFilters: React.FC<VisualFiltersProps> = ({
                 <span>{chip.label}</span>
                 {chip.count !== undefined && (
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                    className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                       isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'
                     }`}
                   >

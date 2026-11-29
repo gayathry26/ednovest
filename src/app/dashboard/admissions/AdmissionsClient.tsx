@@ -195,7 +195,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
           <Avatar name={row.studentName} size="sm" />
           <div>
             <span className="font-bold text-slate-900 block">{row.studentName}</span>
-            <span className="block text-[11px] text-slate-400 font-medium">
+            <span className="block text-xs text-slate-400 font-medium">
               Gender: {row.gender} • DOB: {formatDate(row.dob)}
             </span>
           </div>
@@ -213,7 +213,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
       render: (row) => (
         <div>
           <span className="font-medium text-slate-800 text-xs">{row.parentName}</span>
-          <span className="block text-[11px] text-slate-500 font-mono">{row.parentPhone}</span>
+          <span className="block text-xs text-slate-500 font-mono">{row.parentPhone}</span>
         </div>
       ),
     },
@@ -244,7 +244,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
           REJECTED: 'bg-rose-50 text-rose-700',
         };
         return (
-          <span className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${colors[row.status] || 'bg-slate-100'}`}>
+          <span className={`px-2.5 py-0.5 rounded-full font-bold text-xs ${colors[row.status] || 'bg-slate-100'}`}>
             {row.status}
           </span>
         );
@@ -303,19 +303,19 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
 
         <div className="flex items-center gap-6 text-xs">
           <div>
-            <span className="text-slate-500 block text-[11px]">Total Leads</span>
+            <span className="text-slate-500 block text-xs">Total Leads</span>
             <strong className="text-slate-900 text-sm">{totalEnquiries}</strong>
           </div>
           <ArrowRight className="w-4 h-4 text-slate-400" />
           <div>
-            <span className="text-slate-500 block text-[11px]">Assessment</span>
+            <span className="text-slate-500 block text-xs">Assessment</span>
             <strong className="text-slate-900 text-sm">
               {applications.filter((a) => ['INTERVIEW_SCHEDULED', 'APPROVED', 'ADMITTED'].includes(a.status)).length}
             </strong>
           </div>
           <ArrowRight className="w-4 h-4 text-slate-400" />
           <div>
-            <span className="text-slate-500 block text-[11px]">Enrolled</span>
+            <span className="text-slate-500 block text-xs">Enrolled</span>
             <strong className="text-[#990000] text-sm">{admittedCount}</strong>
           </div>
         </div>
@@ -529,7 +529,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
                   <div key={doc.id} className="flex items-center justify-between p-2 bg-slate-50 rounded-lg border border-slate-100">
                     <div>
                       <span className="font-semibold text-slate-800">{doc.documentType.replace('_', ' ')}</span>
-                      <span className="block text-[10px] text-slate-400">PDF • Uploaded via Online Portal</span>
+                      <span className="block text-xs text-slate-400">PDF • Uploaded via Online Portal</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Badge variant={doc.status === 'VERIFIED' ? 'red' : 'amber'}>
@@ -559,7 +559,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Entrance Test Score (%)</label>
+                  <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Entrance Test Score (%)</label>
                   <input
                     type="number"
                     value={interviewForm.score}
@@ -568,7 +568,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Interview Panel</label>
+                  <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Interview Panel</label>
                   <input
                     type="text"
                     value={interviewForm.interviewerName}
@@ -586,11 +586,11 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
             <div className="border border-[#E5E5E5] rounded-xl p-3.5 space-y-3 bg-[#F5F5F5]">
               <div className="flex items-center justify-between">
                 <h4 className="font-bold text-[#171717]">Section Allocation (Admin Action)</h4>
-                <span className="text-[10px] font-bold text-[#990000] bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-[#990000] bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
                   Admin Only
                 </span>
               </div>
-              <p className="text-[#737373] text-[11px]">
+              <p className="text-[#737373] text-xs">
                 Section allocation is performed exclusively by the School Administrator upon student enrollment.
               </p>
 

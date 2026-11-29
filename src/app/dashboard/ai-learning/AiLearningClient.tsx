@@ -205,7 +205,7 @@ export const AiLearningClient: React.FC<{
                     </div>
 
                     <div className="space-y-2 pt-2 border-t border-slate-100">
-                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
                         AI Recommended Focus Areas
                       </span>
                       <div className="space-y-1.5">
@@ -287,7 +287,7 @@ export const AiLearningClient: React.FC<{
                           onClick={() => handleSelectOption(q.id, opt.optionKey)}
                           className={`p-3 text-left rounded-xl border text-xs transition-all flex items-center gap-2.5 cursor-pointer ${btnStyle}`}
                         >
-                          <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center font-bold text-[10px] shrink-0">
+                          <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center font-bold text-xs shrink-0">
                             {opt.optionKey}
                           </span>
                           <span>{opt.optionText}</span>
@@ -300,7 +300,7 @@ export const AiLearningClient: React.FC<{
                 {/* Explanation Dropdown */}
                 {isRevealed && q.explanation && (
                   <div className="p-3 bg-blue-50/70 border border-blue-100 rounded-xl text-xs text-blue-950 mt-2 space-y-1">
-                    <span className="font-bold text-blue-900 uppercase text-[10px] block">
+                    <span className="font-bold text-blue-900 uppercase text-xs block">
                       Step-by-Step AI Explanation
                     </span>
                     <p>{q.explanation}</p>
@@ -349,7 +349,7 @@ export const AiLearningClient: React.FC<{
                         <span className={`text-xs font-bold ${rev.isCompleted ? 'line-through text-slate-400' : 'text-slate-900'}`}>
                           {rev.topicName}
                         </span>
-                        <span className="block text-[11px] text-slate-500">
+                        <span className="block text-xs text-slate-500">
                           {rev.subject?.name} • Due: {formatDate(rev.revisionDate, 'dd MMMM yyyy')}
                         </span>
                       </div>
@@ -384,7 +384,7 @@ export const AiLearningClient: React.FC<{
                 className="w-full h-28 p-3 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-[#990000] focus:ring-1 focus:ring-[#990000] placeholder:text-slate-400"
               />
               <div className="flex justify-between items-center">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Strictly aligned to CBSE &amp; ICSE syllabi.
                 </span>
                 <Button

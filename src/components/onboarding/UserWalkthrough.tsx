@@ -278,15 +278,15 @@ export const UserWalkthrough: React.FC<{ userRole: string }> = ({ userRole }) =>
           <div className="flex items-center gap-2">
             <Compass className="w-5 h-5 text-cyan-300 animate-spin-slow" />
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-200 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-cyan-200 block">
                 Guided Walkthrough
               </span>
-              <h4 className="text-xs font-bold leading-tight text-white">{walkthroughData.roleTitle}</h4>
+              <h4 className="text-sm font-bold leading-tight text-white">{walkthroughData.roleTitle}</h4>
             </div>
           </div>
 
           <div className="flex items-center gap-1">
-            <span className="text-[11px] font-semibold text-white/80 px-2 py-0.5 rounded-full bg-white/10">
+            <span className="text-xs font-semibold text-white/90 px-2.5 py-0.5 rounded-full bg-white/10">
               {currentStepIndex + 1} of {walkthroughData.steps.length}
             </span>
             <button
@@ -321,13 +321,13 @@ export const UserWalkthrough: React.FC<{ userRole: string }> = ({ userRole }) =>
 
             <div className="space-y-1">
               <h5 className="text-sm font-bold text-slate-900 leading-snug">{currentStep.title}</h5>
-              <p className="text-xs text-slate-600 leading-relaxed">{currentStep.description}</p>
+              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">{currentStep.description}</p>
             </div>
           </div>
 
           {/* Contextual Tip */}
           {currentStep.tip && (
-            <div className="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200/70 text-[11px] text-[#990000] flex items-start gap-2">
+            <div className="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200/70 text-xs text-[#990000] flex items-start gap-2">
               <HelpCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#990000]" />
               <span className="leading-snug">{currentStep.tip}</span>
             </div>

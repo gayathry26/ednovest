@@ -42,10 +42,10 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const sizes = {
-    xs: 'px-2.5 py-1 text-xs gap-1',
-    sm: 'px-3 py-1.5 text-xs sm:text-sm font-medium gap-1.5',
-    md: 'px-4 py-2 text-sm font-semibold gap-2',
-    lg: 'px-6 py-3 text-base font-bold gap-2.5',
+    xs: 'px-2.5 py-1 text-xs font-semibold gap-1',
+    sm: 'px-3 py-1.5 text-[13.5px] sm:text-sm font-semibold gap-1.5',
+    md: 'px-4 py-2.5 text-sm font-semibold gap-2',
+    lg: 'px-5 py-3 text-[15px] font-semibold gap-2.5',
   };
 
   return (

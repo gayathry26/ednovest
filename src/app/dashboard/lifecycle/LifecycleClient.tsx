@@ -603,17 +603,17 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                       <CardTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
                         {yr.name}
                         {isCurr && (
-                          <Badge variant="emerald" className="text-[10px] px-2 py-0.5">
+                          <Badge variant="emerald" className="text-xs px-2 py-0.5">
                             Active Session
                           </Badge>
                         )}
                         {isClosed && (
-                          <Badge variant="slate" className="text-[10px] px-2 py-0.5 bg-slate-200 text-slate-700">
+                          <Badge variant="slate" className="text-xs px-2 py-0.5 bg-slate-200 text-slate-700">
                             Archived 🔒
                           </Badge>
                         )}
                       </CardTitle>
-                      <p className="text-[11px] text-slate-500 mt-0.5 font-medium">
+                      <p className="text-xs text-slate-500 mt-0.5 font-medium">
                         {new Date(yr.startDate).toLocaleDateString()} — {new Date(yr.endDate).toLocaleDateString()}
                       </p>
                     </div>
@@ -639,12 +639,12 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                       </div>
                       <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                         <span className="text-xs text-slate-500 block">Status</span>
-                        <span className="text-[11px] font-bold text-slate-800 uppercase">{yr.status}</span>
+                        <span className="text-xs font-bold text-slate-800 uppercase">{yr.status}</span>
                       </div>
                     </div>
 
                     {isClosed ? (
-                      <div className="p-3 bg-amber-50 rounded-xl border border-amber-100 text-[11px] text-amber-800 flex items-center gap-2">
+                      <div className="p-3 bg-amber-50 rounded-xl border border-amber-100 text-xs text-amber-800 flex items-center gap-2">
                         <Shield className="w-4 h-4 text-amber-600 shrink-0" />
                         <span>Sealed historical session. All marks, fees, and attendance are in read-only audit mode.</span>
                       </div>
@@ -701,7 +701,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-sm">
                   <tr>
                     <th className="py-3.5 px-4">Student &amp; Admission</th>
                     <th className="py-3.5 px-4">Class &amp; Section</th>
@@ -724,13 +724,13 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                           <div className="font-bold text-slate-900">
                             {student.user.firstName} {student.user.lastName}
                           </div>
-                          <div className="text-[11px] text-slate-400 font-mono">
+                          <div className="text-xs text-slate-400 font-mono">
                             {student.admissionNumber} &bull; Roll: {enr.rollNumber || student.rollNumber || '-'}
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-bold text-slate-800">{enr.class.name}</span>
-                          <span className="ml-1 px-1.5 py-0.5 text-[10px] rounded-md bg-slate-100 font-bold">
+                          <span className="ml-1 px-1.5 py-0.5 text-xs rounded-md bg-slate-100 font-bold">
                             Sec {enr.section.name}
                           </span>
                         </td>
@@ -745,7 +745,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                                 ? 'teal'
                                 : 'blue'
                             }
-                            className="text-[10px] uppercase font-bold"
+                            className="text-xs uppercase font-bold"
                           >
                             {stage.replace('_', ' ')}
                           </Badge>
@@ -765,15 +765,15 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-bold text-slate-900">{metrics.marksPct}%</span>
-                          <span className="text-[10px] text-slate-400 block">Avg Term Score</span>
+                          <span className="text-xs text-slate-400 block">Avg Term Score</span>
                         </td>
                         <td className="py-3.5 px-4">
                           {metrics.hasDue ? (
-                            <Badge variant="amber" className="text-[10px]">
+                            <Badge variant="amber" className="text-xs">
                               Dues Pending
                             </Badge>
                           ) : (
-                            <Badge variant="emerald" className="text-[10px]">
+                            <Badge variant="emerald" className="text-xs">
                               Cleared
                             </Badge>
                           )}
@@ -790,7 +790,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                                   reason: 'Class section rebalance request',
                                 });
                               }}
-                              className="text-[10px] h-7 px-2 font-semibold"
+                              className="text-xs h-7 px-2 font-semibold"
                             >
                               <Shuffle className="w-3 h-3 mr-1" /> Transfer Sec
                             </Button>
@@ -798,7 +798,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                               size="xs"
                               variant="outline"
                               onClick={() => setShowTcModal(enr)}
-                              className="text-[10px] h-7 px-2 font-semibold text-amber-700 hover:bg-amber-50"
+                              className="text-xs h-7 px-2 font-semibold text-amber-700 hover:bg-amber-50"
                             >
                               <FileText className="w-3 h-3 mr-1" /> Issue TC
                             </Button>
@@ -806,7 +806,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                               size="xs"
                               variant="outline"
                               onClick={() => setShowAlumniModal(enr)}
-                              className="text-[10px] h-7 px-2 font-semibold text-emerald-700 hover:bg-emerald-50"
+                              className="text-xs h-7 px-2 font-semibold text-emerald-700 hover:bg-emerald-50"
                             >
                               <Award className="w-3 h-3 mr-1" /> Alumni
                             </Button>
@@ -839,14 +839,14 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200 mb-6">
               <div>
-                <label className="text-[11px] font-bold text-slate-700 block mb-1">From Academic Session</label>
+                <label className="text-xs font-semibold font-bold text-slate-700 block mb-1">From Academic Session</label>
                 <div className="text-xs font-bold text-slate-900 py-2 px-3 bg-white border border-slate-200 rounded-lg">
                   {selectedYear?.name}
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-slate-700 block mb-1">Source Class</label>
+                <label className="text-xs font-semibold font-bold text-slate-700 block mb-1">Source Class</label>
                 <select
                   value={promoFromClassId}
                   onChange={(e) => setPromoFromClassId(e.target.value)}
@@ -861,7 +861,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-slate-700 block mb-1">Target Academic Session</label>
+                <label className="text-xs font-semibold font-bold text-slate-700 block mb-1">Target Academic Session</label>
                 <select
                   value={promoToYearId}
                   onChange={(e) => setPromoToYearId(e.target.value)}
@@ -876,7 +876,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-slate-700 block mb-1">Promote To Target Class &amp; Section</label>
+                <label className="text-xs font-semibold font-bold text-slate-700 block mb-1">Promote To Target Class &amp; Section</label>
                 <div className="flex gap-2">
                   <select
                     value={promoToClassId}
@@ -974,7 +974,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-[10px]">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-sm">
                   <tr>
                     <th className="py-3 px-4 w-10">
                       <input
@@ -1035,7 +1035,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                           </td>
                           <td className="py-3.5 px-4 font-bold text-slate-900">
                             {student.user.firstName} {student.user.lastName}
-                            <span className="block text-[10px] text-slate-400 font-mono">
+                            <span className="block text-xs text-slate-400 font-mono">
                               Adm: {student.admissionNumber}
                             </span>
                           </td>
@@ -1052,22 +1052,22 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                           </td>
                           <td className="py-3.5 px-4">
                             {m.hasDue ? (
-                              <Badge variant="amber" className="text-[10px]">
+                              <Badge variant="amber" className="text-xs">
                                 Fee Due
                               </Badge>
                             ) : (
-                              <Badge variant="emerald" className="text-[10px]">
+                              <Badge variant="emerald" className="text-xs">
                                 Cleared
                               </Badge>
                             )}
                           </td>
                           <td className="py-3.5 px-4">
                             {m.isEligible ? (
-                              <Badge variant="emerald" className="text-[10px]">
+                              <Badge variant="emerald" className="text-xs">
                                 Eligible for Promotion
                               </Badge>
                             ) : (
-                              <Badge variant="rose" className="text-[10px]">
+                              <Badge variant="rose" className="text-xs">
                                 At Academic Risk / Review
                               </Badge>
                             )}
@@ -1110,7 +1110,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-[10px]">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-sm">
                   <tr>
                     <th className="py-3.5 px-4">Faculty Member</th>
                     <th className="py-3.5 px-4">Class &amp; Section</th>
@@ -1134,13 +1134,13 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                           <div className="font-bold text-slate-900">
                             {alloc.teacher.user.firstName} {alloc.teacher.user.lastName}
                           </div>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-xs text-slate-400">
                             Code: {alloc.teacher.employeeCode} &bull; {alloc.teacher.specialization}
                           </span>
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-bold text-slate-800">{alloc.class.name}</span>
-                          <span className="ml-1 px-1.5 py-0.5 text-[10px] rounded-md bg-slate-100 font-bold">
+                          <span className="ml-1 px-1.5 py-0.5 text-xs rounded-md bg-slate-100 font-bold">
                             Sec {alloc.section.name}
                           </span>
                         </td>
@@ -1150,7 +1150,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                         <td className="py-3.5 px-4">
                           <Badge
                             variant={alloc.role === 'CLASS_TEACHER' ? 'blue' : 'slate'}
-                            className="text-[10px] uppercase font-bold"
+                            className="text-xs uppercase font-bold"
                           >
                             {alloc.role.replace('_', ' ')}
                           </Badge>
@@ -1162,7 +1162,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                               size="xs"
                               variant="danger"
                               onClick={() => handleRemoveAllocation(alloc.id)}
-                              className="text-[10px] h-7 px-2"
+                              className="text-xs h-7 px-2"
                             >
                               Remove
                             </Button>
@@ -1216,7 +1216,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                         <h4 className="text-xs font-bold text-slate-900">Fee Ledger &amp; Dues Verification</h4>
                         <span className="text-xs font-bold text-amber-700">{unpaidInvoices.length} Pending Invoices</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 mt-1">
                         Verify all fee collections for term invoices. Unpaid balance summary will be logged into the annual report.
                       </p>
                     </div>
@@ -1231,7 +1231,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                         <h4 className="text-xs font-bold text-slate-900">Examinations &amp; Final Grade Lock</h4>
                         <span className="text-xs font-bold text-emerald-700">{examSchedules.length} Exam Schedules</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 mt-1">
                         Ensure all term results, marksheets, and report cards are verified by class teachers and sealed.
                       </p>
                     </div>
@@ -1246,7 +1246,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                         <h4 className="text-xs font-bold text-slate-900">Student Promotion &amp; TC Issuance</h4>
                         <span className="text-xs font-bold text-blue-700">{enrollments.length} Students Tracked</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 mt-1">
                         Execute promotions to next grade or graduate students to alumni before permanently sealing the session.
                       </p>
                     </div>
@@ -1296,7 +1296,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-[10px]">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-sm">
                   <tr>
                     <th className="py-3.5 px-4">Alumni Name</th>
                     <th className="py-3.5 px-4">Graduation Year</th>
@@ -1318,19 +1318,19 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                       <tr key={al.id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-slate-900">
                           {al.student?.user?.firstName} {al.student?.user?.lastName}
-                          <span className="block text-[10px] text-slate-400 font-mono">
+                          <span className="block text-xs text-slate-400 font-mono">
                             Adm: {al.student?.admissionNumber}
                           </span>
                         </td>
                         <td className="py-3.5 px-4 font-bold text-slate-800">{al.graduationYear}</td>
                         <td className="py-3.5 px-4">{al.finalClass}</td>
                         <td className="py-3.5 px-4">
-                          <Badge variant="emerald" className="text-[10px]">
+                          <Badge variant="emerald" className="text-xs">
                             {al.conduct}
                           </Badge>
                         </td>
                         <td className="py-3.5 px-4 font-semibold text-slate-800">{al.currentPursuit || 'N/A'}</td>
-                        <td className="py-3.5 px-4 text-slate-500 text-[11px]">
+                        <td className="py-3.5 px-4 text-slate-500 text-sm">
                           {al.contactEmail || al.student?.user?.email || 'On file'}
                         </td>
                       </tr>
@@ -1682,7 +1682,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                 />
               </div>
 
-              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-800 text-[11px]">
+              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-800 text-xs">
                 Upon issuing, the student profile will be safely archived and removed from active class registers.
               </div>
 

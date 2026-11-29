@@ -854,7 +854,7 @@ export const HrClient: React.FC<HrClientProps> = ({
       render: (row) => (
         <div>
           <span className="font-mono font-bold text-slate-900 block text-xs">{row.code}</span>
-          <span className="text-[10px] text-slate-400 font-sans">Single Profile</span>
+          <span className="text-xs text-slate-400 font-sans">Single Profile</span>
         </div>
       ),
     },
@@ -868,12 +868,12 @@ export const HrClient: React.FC<HrClientProps> = ({
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-slate-900 text-xs block">{row.name}</span>
               {row.profileType === 'TEACHER' && (
-                <span className="text-[9px] px-1 py-0.2 bg-[#FEF2F2] text-[#990000] font-semibold rounded">
+                <span className="text-xs px-1 py-0.2 bg-[#FEF2F2] text-[#990000] font-semibold rounded">
                   Faculty
                 </span>
               )}
             </div>
-            <span className="block text-[11px] text-slate-400">{row.email}</span>
+            <span className="block text-xs text-slate-400">{row.email}</span>
           </div>
         </div>
       ),
@@ -884,7 +884,7 @@ export const HrClient: React.FC<HrClientProps> = ({
       render: (row) => (
         <div>
           <span className="font-semibold text-slate-800 text-xs block">{row.role}</span>
-          <span className="text-[11px] text-slate-500">{row.dept}</span>
+          <span className="text-xs text-slate-500">{row.dept}</span>
         </div>
       ),
     },
@@ -925,7 +925,7 @@ export const HrClient: React.FC<HrClientProps> = ({
           <Avatar name={getUserFullName(row.teacher?.user)} size="sm" shape="circle" />
           <div>
             <span className="font-bold text-slate-900 text-xs block">{getUserFullName(row.teacher?.user)}</span>
-            <span className="text-[10px] text-slate-400 font-mono">{row.teacher?.employeeCode}</span>
+            <span className="text-xs text-slate-400 font-mono">{row.teacher?.employeeCode}</span>
           </div>
         </div>
       ),
@@ -948,7 +948,7 @@ export const HrClient: React.FC<HrClientProps> = ({
             {row.class?.name} - {row.section?.name}
           </span>
           {row.role === 'CLASS_TEACHER' && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 mt-0.5">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 mt-0.5">
               <Check className="w-3 h-3" /> Class In-Charge
             </span>
           )}
@@ -1015,7 +1015,7 @@ export const HrClient: React.FC<HrClientProps> = ({
       render: (row) => (
         <div>
           <span className="font-bold text-slate-900 text-xs">{formatDate(row.date)}</span>
-          <span className="block text-[11px] text-[#990000] font-mono font-bold">Period {row.periodIndex}</span>
+          <span className="block text-xs text-[#990000] font-mono font-bold">Period {row.periodIndex}</span>
         </div>
       ),
     },
@@ -1059,7 +1059,7 @@ export const HrClient: React.FC<HrClientProps> = ({
           <Avatar name={getUserFullName(row.teacher?.user, 'Faculty')} size="sm" shape="circle" />
           <div>
             <span className="font-bold text-slate-900">{getUserFullName(row.teacher?.user, 'Faculty')}</span>
-            <span className="block text-[11px] text-slate-400 font-mono">Session {row.appraisalYear}</span>
+            <span className="block text-xs text-slate-400 font-mono">Session {row.appraisalYear}</span>
           </div>
         </div>
       ),
@@ -1429,11 +1429,11 @@ export const HrClient: React.FC<HrClientProps> = ({
 
                 <div className="flex items-center gap-6">
                   <div>
-                    <span className="text-[11px] text-slate-400 block">Check In</span>
+                    <span className="text-xs text-slate-400 block">Check In</span>
                     <strong className="text-slate-800">{rec.checkInTime || '08:05 AM'}</strong>
                   </div>
                   <div>
-                    <span className="text-[11px] text-slate-400 block">Check Out</span>
+                    <span className="text-xs text-slate-400 block">Check Out</span>
                     <strong className="text-slate-800">{rec.checkOutTime || '03:30 PM'}</strong>
                   </div>
                   <Badge variant="emerald">{rec.status}</Badge>
@@ -1500,7 +1500,7 @@ export const HrClient: React.FC<HrClientProps> = ({
                     </Badge>
                   </div>
                   <p className="text-slate-600 mt-1">{l.reason}</p>
-                  <span className="text-[11px] text-slate-400 font-mono block mt-1">
+                  <span className="text-xs text-slate-400 font-mono block mt-1">
                     {formatDate(l.startDate)} to {formatDate(l.endDate)} • {l.leaveType}
                   </span>
                 </div>
@@ -1585,14 +1585,14 @@ export const HrClient: React.FC<HrClientProps> = ({
                   <div className="flex items-center gap-2">
                     <h3 className="text-base font-bold text-slate-900">{selectedStaffProfile.name}</h3>
                     {getStatusBadge(selectedStaffProfile.status)}
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">
                       {selectedStaffProfile.code}
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">
                     {selectedStaffProfile.role} • {selectedStaffProfile.dept} • {selectedStaffProfile.email}
                   </p>
-                  <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1">
+                  <div className="flex items-center gap-3 text-xs text-slate-400 mt-1">
                     <span>Joined: {formatDate(selectedStaffProfile.joiningDate || new Date())}</span>
                     {selectedStaffProfile.rejoiningDate && (
                       <span className="text-emerald-700 font-semibold">
@@ -1790,7 +1790,7 @@ export const HrClient: React.FC<HrClientProps> = ({
                     <span className="text-slate-500">Official Email:</span>
                     <span className="font-mono">{selectedStaffProfile.email}</span>
                   </div>
-                  <div className="pt-2 text-[11px] text-slate-400">
+                  <div className="pt-2 text-xs text-slate-400">
                     Staff records comply with single-identity retention. Historical allocations, payroll slips, and audit logs are permanently linked.
                   </div>
                 </div>
@@ -1850,7 +1850,7 @@ export const HrClient: React.FC<HrClientProps> = ({
                               </Badge>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             Subject:{' '}
                             <strong className="text-slate-700">
                               {alloc.subject?.name || 'General / All Subjects'}
@@ -1881,7 +1881,7 @@ export const HrClient: React.FC<HrClientProps> = ({
                   <h4 className="font-bold text-slate-900 text-xs">
                     Permanent Compensation &amp; Increment History
                   </h4>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     Current: {formatCurrency(selectedStaffProfile.salary)}
                   </span>
                 </div>
@@ -1906,13 +1906,13 @@ export const HrClient: React.FC<HrClientProps> = ({
                               +{formatCurrency(sh.newSalary - sh.previousSalary)}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-500 mt-0.5">{sh.reason}</p>
+                          <p className="text-xs text-slate-500 mt-0.5">{sh.reason}</p>
                         </div>
                         <div className="text-right">
-                          <span className="text-[11px] text-slate-400 block font-mono">
+                          <span className="text-xs text-slate-400 block font-mono">
                             Effective: {formatDate(sh.effectiveDate)}
                           </span>
-                          <span className="text-[10px] text-slate-500">By: {sh.revisedBy || 'Admin'}</span>
+                          <span className="text-xs text-slate-500">By: {sh.revisedBy || 'Admin'}</span>
                         </div>
                       </div>
                     ))
@@ -1948,13 +1948,13 @@ export const HrClient: React.FC<HrClientProps> = ({
                               {log.previousValue} → {log.newValue}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-500">{log.remarks}</p>
+                          <p className="text-xs text-slate-500">{log.remarks}</p>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-[11px] text-slate-400 font-mono block">
+                          <span className="text-xs text-slate-400 font-mono block">
                             {formatDate(log.effectiveDate || log.createdAt)}
                           </span>
-                          <span className="text-[10px] text-slate-400">Recorded: {log.recordedBy}</span>
+                          <span className="text-xs text-slate-400">Recorded: {log.recordedBy}</span>
                         </div>
                       </div>
                     ))
@@ -2109,7 +2109,7 @@ export const HrClient: React.FC<HrClientProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] text-slate-500 mb-0.5">Day of Week</label>
+                <label className="block text-xs font-semibold text-slate-500 mb-0.5">Day of Week</label>
                 <select
                   value={clashCheckState.dayOfWeek}
                   onChange={(e) => setClashCheckState({ ...clashCheckState, dayOfWeek: e.target.value })}
@@ -2123,7 +2123,7 @@ export const HrClient: React.FC<HrClientProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 mb-0.5">Period #</label>
+                <label className="block text-xs font-semibold text-slate-500 mb-0.5">Period #</label>
                 <select
                   value={clashCheckState.periodIndex}
                   onChange={(e) =>
@@ -2194,7 +2194,7 @@ export const HrClient: React.FC<HrClientProps> = ({
             <div className="font-bold flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5 text-[#990000]" /> Historical Record Protection Guarantee
             </div>
-            <p className="text-[11px] text-blue-800">
+            <p className="text-xs text-blue-800">
               This process creates fresh records for the selected target session. Past academic year assignments remain permanently archived and untouched.
             </p>
           </div>
@@ -2327,7 +2327,7 @@ export const HrClient: React.FC<HrClientProps> = ({
             <div className="font-bold flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> Permanent Identity Reactivation
             </div>
-            <p className="text-[11px] text-emerald-800">
+            <p className="text-xs text-emerald-800">
               The employee will be reactivated with their original employee code {selectedStaffProfile?.code}. No duplicate record will be created. All previous teaching assignments and salary slips remain intact.
             </p>
           </div>

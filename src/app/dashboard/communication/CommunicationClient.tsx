@@ -158,7 +158,7 @@ export const CommunicationClient: React.FC<{
             <Card key={ann.id} hoverEffect className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] bg-slate-900 text-white font-bold px-2 py-0.5 rounded">
+                  <span className="text-xs bg-slate-900 text-white font-bold px-2 py-0.5 rounded">
                     Audience: {ann.targetAudience}
                   </span>
                   <Badge variant={ann.priority === 'URGENT' ? 'rose' : 'slate'}>
@@ -175,7 +175,7 @@ export const CommunicationClient: React.FC<{
                 {ann.content}
               </p>
 
-              <div className="flex justify-between items-center text-[11px] text-slate-400 pt-1 border-t border-slate-100">
+              <div className="flex justify-between items-center text-xs text-slate-400 pt-1 border-t border-slate-100">
                 <span>Issued by: <strong>{ann.authorName}</strong></span>
                 <span>EDVONEST Official Bulletin</span>
               </div>
@@ -215,7 +215,7 @@ export const CommunicationClient: React.FC<{
                       <p className="text-xs font-bold truncate">
                         {contact.user?.firstName} {contact.user?.lastName}
                       </p>
-                      <p className={`text-[10px] truncate ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
+                      <p className={`text-xs truncate ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
                         {contact.specialization || contact.relation || 'Parent'}
                       </p>
                     </div>
@@ -234,7 +234,7 @@ export const CommunicationClient: React.FC<{
                   Direct Parent-Teacher Message Thread
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 font-medium">Privacy Protected</span>
+              <span className="text-xs text-slate-400 font-medium">Privacy Protected</span>
             </div>
 
             {/* Messages Stream */}
@@ -260,7 +260,7 @@ export const CommunicationClient: React.FC<{
                       >
                         {m.message}
                       </div>
-                      <span className="text-[10px] text-slate-400 mt-0.5 px-1 font-mono">
+                      <span className="text-xs text-slate-400 mt-0.5 px-1 font-mono">
                         {formatDate(m.sentAt, 'hh:mm a')}
                       </span>
                     </div>

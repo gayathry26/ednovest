@@ -229,10 +229,10 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
               <Upload className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#171717]">Click to upload or drag photo here</p>
-              <p className="text-[11px] text-[#737373] mt-0.5">JPEG, PNG, or WebP up to {maxSizeMb}MB</p>
+              <p className="text-sm font-bold text-[#171717]">Click to upload or drag photo here</p>
+              <p className="text-xs text-[#737373] mt-0.5">JPEG, PNG, or WebP up to {maxSizeMb}MB</p>
             </div>
-            <Button variant="outline" size="xs" type="button">
+            <Button variant="outline" size="sm" type="button">
               Browse Local Files
             </Button>
           </div>
@@ -354,7 +354,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
         {/* Upload Progress Bar (when saving) */}
         {isUploading && (
           <div className="space-y-1.5">
-            <div className="flex justify-between text-[11px] font-semibold text-[#990000]">
+            <div className="flex justify-between text-xs font-semibold text-[#990000]">
               <span>Uploading &amp; Securing Photo...</span>
               <span>{uploadProgress}%</span>
             </div>

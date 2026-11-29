@@ -75,31 +75,31 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
       </div>
 
       {/* Accountant Fast Operations Bar */}
-      <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 shadow-2xs">
+      <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-5 shadow-2xs">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xs font-bold text-[#171717] uppercase tracking-wider">
+          <h3 className="text-sm font-bold text-[#171717]">
             Finance &amp; Counter Operations
           </h3>
-          <span className="text-[11px] text-[#737373]">Accounting Fast Bar</span>
+          <span className="text-xs text-[#737373]">Accounting Fast Bar</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Link href="/dashboard/fees">
-            <Button variant="primary" size="sm" className="w-full" leftIcon={<DollarSign className="w-3.5 h-3.5" />}>
+            <Button variant="primary" size="md" className="w-full text-sm font-semibold" leftIcon={<DollarSign className="w-4 h-4" />}>
               Collect Student Fee
             </Button>
           </Link>
           <Link href="/dashboard/finance">
-            <Button variant="outline" size="sm" className="w-full" leftIcon={<Receipt className="w-3.5 h-3.5" />}>
+            <Button variant="outline" size="md" className="w-full text-sm font-semibold" leftIcon={<Receipt className="w-4 h-4" />}>
               Record Expense Voucher
             </Button>
           </Link>
           <Link href="/dashboard/fees">
-            <Button variant="outline" size="sm" className="w-full" leftIcon={<PlusCircle className="w-3.5 h-3.5" />}>
+            <Button variant="outline" size="md" className="w-full text-sm font-semibold" leftIcon={<PlusCircle className="w-4 h-4" />}>
               Create Fee Invoice
             </Button>
           </Link>
           <Link href="/dashboard/reports">
-            <Button variant="outline" size="sm" className="w-full" leftIcon={<Download className="w-3.5 h-3.5" />}>
+            <Button variant="outline" size="md" className="w-full text-sm font-semibold" leftIcon={<Download className="w-4 h-4" />}>
               Financial Statement
             </Button>
           </Link>
@@ -116,17 +116,17 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
                 <CreditCard className="w-4 h-4 text-[#990000]" />
                 <span>Payment Mode Breakdown</span>
               </CardTitle>
-              <Badge variant="blue" size="xs">This Month</Badge>
+              <Badge variant="blue" size="sm">This Month</Badge>
             </CardHeader>
-            <div className="space-y-3 text-xs">
+            <div className="space-y-3 text-sm">
               {[
                 { mode: 'UPI & QR Terminal', amount: 285000, share: 51, color: 'bg-[#990000]' },
                 { mode: 'Net Banking / NEFT / IMPS', amount: 142000, share: 25, color: 'bg-[#990000]' },
                 { mode: 'Credit / Debit Cards', amount: 80000, share: 14, color: 'bg-[#C00000]' },
                 { mode: 'Cash Counter Deposits', amount: 53000, share: 10, color: 'bg-amber-500' },
               ].map((item, idx) => (
-                <div key={idx} className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl space-y-1.5">
-                  <div className="flex items-center justify-between">
+                <div key={idx} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl space-y-1.5">
+                  <div className="flex items-center justify-between text-sm">
                     <span className="font-bold text-[#171717]">{item.mode}</span>
                     <span className="font-bold text-[#171717]">{formatCurrency(item.amount)} ({item.share}%)</span>
                   </div>
@@ -148,25 +148,25 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
                 <span>High-Value Pending Fee Dues</span>
               </CardTitle>
               <Link href="/dashboard/fees">
-                <Button variant="ghost" size="xs">Send Reminders</Button>
+                <Button variant="ghost" size="sm">Send Reminders</Button>
               </Link>
             </CardHeader>
-            <div className="space-y-2.5 text-xs">
+            <div className="space-y-3 text-sm">
               {[
                 { student: 'Vivaan Saxena', class: 'Class 10-A', amount: 24500, days: '25 Days Overdue' },
                 { student: 'Tanvi Joshi', class: 'Class 12-Science', amount: 28000, days: '18 Days Overdue' },
                 { student: 'Kabir Malhotra', class: 'Class 8-B', amount: 16500, days: '12 Days Overdue' },
                 { student: 'Ananya Sharma', class: 'Class 9-A', amount: 18500, days: '8 Days Overdue' },
               ].map((item, idx) => (
-                <div key={idx} className="p-3 bg-amber-50/40 border border-amber-100 rounded-xl flex items-center justify-between">
+                <div key={idx} className="p-3.5 bg-amber-50/40 border border-amber-100 rounded-xl flex items-center justify-between">
                   <div>
-                    <p className="font-bold text-[#171717]">{item.student}</p>
-                    <p className="text-[10px] text-[#737373]">{item.class} • <span className="text-amber-800 font-semibold">{item.days}</span></p>
+                    <p className="font-bold text-[#171717] text-sm">{item.student}</p>
+                    <p className="text-xs text-[#737373] mt-0.5">{item.class} • <span className="text-amber-800 font-semibold">{item.days}</span></p>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-[#171717]">{formatCurrency(item.amount)}</p>
+                    <p className="font-bold text-[#171717] text-base">{formatCurrency(item.amount)}</p>
                     <Link href="/dashboard/fees">
-                      <Button variant="outline" size="xs">Collect</Button>
+                      <Button variant="outline" size="sm">Collect</Button>
                     </Link>
                   </div>
                 </div>
@@ -184,30 +184,30 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
             <span>Recent Invoices &amp; Receipts Ledger</span>
           </CardTitle>
           <Link href="/dashboard/fees">
-            <Button variant="ghost" size="xs">Complete Ledger</Button>
+            <Button variant="ghost" size="sm">Complete Ledger</Button>
           </Link>
         </CardHeader>
         <div className="divide-y divide-[#E5E5E5]">
           {recentInvoices.length === 0 ? (
-            <p className="text-xs text-[#737373] py-4 text-center">No fee invoices recorded yet.</p>
+            <p className="text-sm text-[#737373] py-6 text-center">No fee invoices recorded yet.</p>
           ) : (
             recentInvoices.map((inv) => (
-              <div key={inv.id} className="py-3 flex items-center justify-between text-xs">
+              <div key={inv.id} className="py-3.5 flex items-center justify-between text-sm">
                 <div>
                   <div className="flex items-center gap-2">
-                    <p className="font-bold text-[#171717]">
+                    <p className="font-bold text-[#171717] text-sm">
                       {inv.student.user.firstName} {inv.student.user.lastName}
                     </p>
-                    <span className="text-[10px] text-[#737373]">#{inv.invoiceNumber}</span>
+                    <span className="text-xs text-[#737373]">#{inv.invoiceNumber}</span>
                   </div>
-                  <p className="text-[10px] text-[#737373]">
+                  <p className="text-xs text-[#737373] mt-0.5">
                     Created: {formatDate(inv.createdAt)} • Due: {formatDate(inv.dueDate)}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-[#171717]">{formatCurrency(inv.totalAmount)}</p>
+                  <p className="font-bold text-[#171717] text-base">{formatCurrency(inv.totalAmount)}</p>
                   <span
-                    className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full inline-block mt-0.5 ${
                       inv.status === 'PAID'
                         ? 'bg-emerald-100 text-emerald-800'
                         : 'bg-amber-100 text-amber-800'

@@ -497,7 +497,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
 
                   {/* Occupancy bar */}
                   <div className="space-y-1 pt-1">
-                    <div className="flex justify-between text-[11px] font-semibold text-slate-500">
+                    <div className="flex justify-between text-xs font-semibold text-slate-500">
                       <span>Occupancy</span>
                       <span>
                         {room.occupiedBeds} / {room.capacity} Beds
@@ -648,7 +648,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
                           onClick={() =>
                             setRollCallRecords((prev) => ({ ...prev, [alloc.studentId]: st }))
                           }
-                          className={`py-1 rounded text-[10px] font-bold transition-all cursor-pointer ${
+                          className={`py-1 rounded text-xs font-bold transition-all cursor-pointer ${
                             currentStatus === st
                               ? st === 'PRESENT'
                                 ? 'bg-emerald-600 text-white'

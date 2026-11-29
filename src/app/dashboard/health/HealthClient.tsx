@@ -164,7 +164,7 @@ export const HealthClient: React.FC<{
           <span className="font-bold text-slate-900">
             {row.student?.user?.firstName} {row.student?.user?.lastName || ''}
           </span>
-          <span className="block text-[11px] text-slate-400 font-mono">
+          <span className="block text-xs text-slate-400 font-mono">
             Adm #{row.student?.admissionNumber} • {row.student?.enrollments?.[0]?.class?.name || 'Class 10'} - {row.student?.enrollments?.[0]?.section?.name || 'A'}
           </span>
         </div>
@@ -185,7 +185,7 @@ export const HealthClient: React.FC<{
       render: (row) => (
         <div className="text-xs text-slate-700 space-y-0.5">
           <div>Height: <strong className="text-slate-900">{row.heightCm} cm</strong> • Weight: <strong className="text-slate-900">{row.weightKg} kg</strong></div>
-          <div className="text-[11px] text-slate-500">Vision: L {row.visionLeft} / R {row.visionRight}</div>
+          <div className="text-xs text-slate-500">Vision: L {row.visionLeft} / R {row.visionRight}</div>
         </div>
       ),
     },
@@ -202,7 +202,7 @@ export const HealthClient: React.FC<{
             <span className="text-xs text-slate-400">None reported</span>
           )}
           {row.chronicConditions && (
-            <span className="block text-[11px] text-amber-700 mt-1 font-medium">
+            <span className="block text-xs text-amber-700 mt-1 font-medium">
               Note: {row.chronicConditions}
             </span>
           )}
@@ -227,7 +227,7 @@ export const HealthClient: React.FC<{
       render: (row) => (
         <div>
           <span className="font-bold text-slate-900 text-xs">{formatDate(row.visitDate)}</span>
-          <span className="block text-[11px] text-slate-400 font-mono">
+          <span className="block text-xs text-slate-400 font-mono">
             {new Date(row.visitDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
@@ -241,7 +241,7 @@ export const HealthClient: React.FC<{
           <span className="font-semibold text-slate-900 text-xs">
             {row.student?.user?.firstName} {row.student?.user?.lastName || ''}
           </span>
-          <span className="block text-[11px] text-slate-400">
+          <span className="block text-xs text-slate-400">
             {row.student?.enrollments?.[0]?.class?.name || 'Class 10'} - {row.student?.enrollments?.[0]?.section?.name || 'A'}
           </span>
         </div>
@@ -259,7 +259,7 @@ export const HealthClient: React.FC<{
         <div className="text-xs">
           <span className="text-slate-800">{row.treatmentGiven}</span>
           {row.medicineAdministered && (
-            <span className="block text-[11px] text-slate-500 font-mono">Rx: {row.medicineAdministered}</span>
+            <span className="block text-xs text-slate-500 font-mono">Rx: {row.medicineAdministered}</span>
           )}
         </div>
       ),
@@ -282,7 +282,7 @@ export const HealthClient: React.FC<{
     {
       key: 'nurse',
       header: 'Attended By',
-      render: (row) => <span className="text-[11px] text-slate-600">{row.attendedByNurse}</span>,
+      render: (row) => <span className="text-xs text-slate-600">{row.attendedByNurse}</span>,
     },
   ];
 

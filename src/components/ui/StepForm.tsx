@@ -52,14 +52,14 @@ export const StepForm: React.FC<StepFormProps> = ({
                 <div className="hidden sm:block">
                   <p
                     className={clsx(
-                      'text-xs font-bold leading-tight',
+                      'text-sm font-bold leading-tight',
                       isCurrent ? 'text-[#990000]' : isCompleted ? 'text-[#171717]' : 'text-[#737373]'
                     )}
                   >
                     {step.title}
                   </p>
                   {step.description && (
-                    <p className="text-[10px] text-[#737373] leading-none mt-0.5">{step.description}</p>
+                    <p className="text-xs text-[#737373] mt-0.5">{step.description}</p>
                   )}
                 </div>
               </div>

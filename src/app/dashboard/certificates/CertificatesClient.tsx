@@ -171,12 +171,12 @@ export const CertificatesClient: React.FC<{
               <div>
                 <span className="font-mono font-bold text-slate-900 block">{c.certificateNo}</span>
                 <span className="text-slate-500 font-semibold">{c.certificateType.replace('_', ' ')}</span>
-                <span className="text-[11px] text-slate-400 block">
+                <span className="text-xs text-slate-400 block">
                   Student: {c.student?.user ? `${c.student.user.firstName} ${c.student.user.lastName || ''}`.trim() : 'Enrolled Student'} • Purpose: {c.purpose}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-slate-500 block text-[11px]">{formatDate(c.issueDate)}</span>
+                <span className="text-slate-500 block text-xs">{formatDate(c.issueDate)}</span>
                 <Button
                   size="xs"
                   variant="outline"
@@ -221,15 +221,15 @@ export const CertificatesClient: React.FC<{
               <div className="flex justify-between items-center border-b border-slate-300 pb-4 mb-6">
                 <div className="text-left">
                   <h3 className="font-extrabold text-base tracking-tight text-slate-900">EDVONEST ACADEMY</h3>
-                  <span className="text-[10px] text-slate-500 uppercase font-mono">
+                  <span className="text-xs text-slate-500 uppercase font-mono">
                     Affiliated to CBSE, New Delhi • School Code: 40221
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="font-mono text-[10px] font-bold text-slate-600 block">
+                  <span className="font-mono text-xs font-bold text-slate-600 block">
                     No: {viewCertificate.certificateNo}
                   </span>
-                  <span className="text-[10px] text-slate-400">Date: {formatDate(viewCertificate.date)}</span>
+                  <span className="text-xs text-slate-400">Date: {formatDate(viewCertificate.date)}</span>
                 </div>
               </div>
 
@@ -261,7 +261,7 @@ export const CertificatesClient: React.FC<{
                   <div className="w-16 h-16 bg-slate-900 p-1.5 rounded flex items-center justify-center text-white mb-1">
                     <QrIcon className="w-12 h-12" />
                   </div>
-                  <span className="text-[9px] font-mono text-slate-400 uppercase tracking-widest">
+                  <span className="text-xs font-mono text-slate-400 uppercase tracking-widest">
                     Digital Seal Verification
                   </span>
                 </div>
@@ -269,7 +269,7 @@ export const CertificatesClient: React.FC<{
                 <div className="flex flex-col justify-end items-center">
                   <div className="border-b border-slate-800 w-36 mb-1" />
                   <span className="font-bold text-slate-900 text-xs">Dr. Sunita Mehra</span>
-                  <span className="text-[10px] text-slate-500 uppercase tracking-wider">
+                  <span className="text-xs text-slate-500 uppercase tracking-wider">
                     Principal &amp; Head of Institution
                   </span>
                 </div>

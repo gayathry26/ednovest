@@ -216,7 +216,7 @@ export const StudentsClient: React.FC<{
             >
               {row.name}
             </Link>
-            <span className="text-[10.5px] text-[#737373] block">{row.email}</span>
+            <span className="text-xs text-[#737373] block">{row.email}</span>
           </div>
         </div>
       ),
@@ -250,7 +250,7 @@ export const StudentsClient: React.FC<{
       render: (row) => (
         <div>
           <span className="font-medium text-[#171717] text-xs block">{row.parentName}</span>
-          <span className="text-[10.5px] text-[#737373] font-mono">{row.parentPhone}</span>
+          <span className="text-xs text-[#737373] font-mono">{row.parentPhone}</span>
         </div>
       ),
     },
@@ -851,45 +851,45 @@ export const StudentsClient: React.FC<{
                   <span className="font-bold text-[#990000] block">Father Details</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#171717] mb-0.5">Full Name</label>
+                      <label className="block text-xs font-semibold text-[#171717] mb-1">Full Name</label>
                       <input
                         type="text"
                         value={formData.fatherName}
                         onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
                         placeholder="Father's full name"
-                        className="w-full px-2.5 py-1.5 border border-[#E5E5E5] bg-white rounded-md focus:outline-none focus:border-[#990000]"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-[#990000]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#171717] mb-0.5">Phone Number *</label>
+                      <label className="block text-xs font-semibold text-[#171717] mb-1">Phone Number *</label>
                       <input
                         type="tel"
                         value={formData.fatherPhone}
                         onChange={(e) => setFormData({ ...formData, fatherPhone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full px-2.5 py-1.5 border border-[#E5E5E5] bg-white rounded-md focus:outline-none focus:border-[#990000]"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-[#990000]"
                       />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#171717] mb-0.5">Email Address</label>
+                      <label className="block text-xs font-semibold text-[#171717] mb-1">Email Address</label>
                       <input
                         type="email"
                         value={formData.fatherEmail}
                         onChange={(e) => setFormData({ ...formData, fatherEmail: e.target.value })}
                         placeholder="father@example.com"
-                        className="w-full px-2.5 py-1.5 border border-[#E5E5E5] bg-white rounded-md focus:outline-none focus:border-[#990000]"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-[#990000]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#171717] mb-0.5">Occupation</label>
+                      <label className="block text-xs font-semibold text-[#171717] mb-1">Occupation</label>
                       <input
                         type="text"
                         value={formData.fatherOccupation}
                         onChange={(e) => setFormData({ ...formData, fatherOccupation: e.target.value })}
                         placeholder="e.g. Chartered Accountant"
-                        className="w-full px-2.5 py-1.5 border border-[#E5E5E5] bg-white rounded-md focus:outline-none focus:border-[#990000]"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-[#990000]"
                       />
                     </div>
                   </div>
@@ -899,23 +899,23 @@ export const StudentsClient: React.FC<{
                   <span className="font-bold text-[#171717] block">Mother Details</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#171717] mb-0.5">Full Name</label>
+                      <label className="block text-xs font-semibold text-[#171717] mb-1">Full Name</label>
                       <input
                         type="text"
                         value={formData.motherName}
                         onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
                         placeholder="Mother's full name"
-                        className="w-full px-2.5 py-1.5 border border-[#E5E5E5] bg-white rounded-md focus:outline-none focus:border-[#990000]"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-[#990000]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#171717] mb-0.5">Phone Number</label>
+                      <label className="block text-xs font-semibold text-[#171717] mb-1">Phone Number</label>
                       <input
                         type="tel"
                         value={formData.motherPhone}
                         onChange={(e) => setFormData({ ...formData, motherPhone: e.target.value })}
                         placeholder="+91 98765 00000"
-                        className="w-full px-2.5 py-1.5 border border-[#E5E5E5] bg-white rounded-md focus:outline-none focus:border-[#990000]"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-[#990000]"
                       />
                     </div>
                   </div>
@@ -966,7 +966,7 @@ export const StudentsClient: React.FC<{
                   <div>
                     <div className="flex items-center justify-between mb-1">
                       <label className="block font-bold text-[#171717]">Section Allocation *</label>
-                      <span className="text-[10px] font-bold text-[#990000] bg-red-50 border border-red-200 px-1.5 py-0.5 rounded-full">
+                      <span className="text-xs font-bold text-[#990000] bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
                         Admin Only
                       </span>
                     </div>
@@ -974,7 +974,7 @@ export const StudentsClient: React.FC<{
                       disabled={!isAdmin}
                       value={formData.sectionId}
                       onChange={(e) => setFormData({ ...formData, sectionId: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000] font-semibold disabled:bg-neutral-100 disabled:text-neutral-500"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000] font-semibold disabled:bg-neutral-100 disabled:text-neutral-500 text-sm"
                     >
                       {classes
                         .find((c) => c.id === formData.classId)
@@ -985,7 +985,7 @@ export const StudentsClient: React.FC<{
                         ))}
                     </select>
                     {!isAdmin && (
-                      <p className="text-[11px] text-[#737373] mt-1 font-medium">
+                      <p className="text-xs text-[#737373] mt-1 font-medium">
                         Section allocation is managed exclusively by the School Administrator.
                       </p>
                     )}
@@ -1219,7 +1219,7 @@ export const StudentsClient: React.FC<{
                 <CheckCircle2 className="w-8 h-8 text-[#990000] mx-auto" />
                 <h3 className="font-bold text-[#990000] text-sm">Transfer Certificate Issued!</h3>
                 <p className="font-mono font-bold text-[#171717] text-base">{issuedTc.tcNumber}</p>
-                <p className="text-[#737373] text-[11px]">
+                <p className="text-[#737373] text-xs">
                   Student record has been archived and marked as TC_ISSUED.
                 </p>
               </div>
@@ -1265,7 +1265,7 @@ export const StudentsClient: React.FC<{
             <div className="space-y-4 text-xs">
               <div className="p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl space-y-1">
                 <span className="font-bold block">Important Notice:</span>
-                <p className="text-[11px] leading-relaxed">
+                <p className="text-xs leading-relaxed">
                   Issuing a Transfer Certificate will mark this student as <strong>TC_ISSUED</strong> and automatically archive their active enrollment in the current academic session.
                 </p>
               </div>
@@ -1453,7 +1453,7 @@ export const StudentsClient: React.FC<{
             <div className="space-y-2">
               <span className="font-bold text-[#171717]">Preview Parsed Records ({importRows.length}):</span>
               <div className="max-h-40 overflow-y-auto border border-[#E5E5E5] rounded-lg">
-                <table className="w-full text-left text-[11px]">
+                <table className="w-full text-left text-xs">
                   <thead className="bg-[#F5F5F5] sticky top-0 font-bold border-b">
                     <tr>
                       <th className="p-2">Name</th>
@@ -1482,7 +1482,7 @@ export const StudentsClient: React.FC<{
           {importErrors.length > 0 && (
             <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg space-y-1">
               {importErrors.map((err, i) => (
-                <p key={i} className="text-[11px] font-semibold">{err}</p>
+                <p key={i} className="text-xs font-semibold">{err}</p>
               ))}
             </div>
           )}

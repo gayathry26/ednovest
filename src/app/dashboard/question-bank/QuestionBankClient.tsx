@@ -321,7 +321,7 @@ export const QuestionBankClient: React.FC<{
                         </Badge>
                         <span className="text-xs font-bold text-[#990000]">{q.subject?.name}</span>
                         {q.chapter && (
-                          <span className="text-[11px] text-slate-400 font-mono">
+                          <span className="text-xs text-slate-400 font-mono">
                             • {q.chapter.name}
                           </span>
                         )}
@@ -338,12 +338,12 @@ export const QuestionBankClient: React.FC<{
                         {q.options.map((opt: any) => (
                           <div
                             key={opt.id}
-                            className={`p-2 rounded-lg text-[11px] flex items-center gap-2 border ${opt.isCorrect
+                            className={`p-2 rounded-lg text-xs flex items-center gap-2 border ${opt.isCorrect
                               ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
                               : 'bg-slate-50 border-slate-200 text-slate-700'
                               }`}
                           >
-                            <span className="w-4 h-4 rounded-full border border-current flex items-center justify-center font-bold text-[9px] shrink-0">
+                            <span className="w-4 h-4 rounded-full border border-current flex items-center justify-center font-bold text-xs shrink-0">
                               {opt.optionKey}
                             </span>
                             <span>{opt.optionText}</span>
@@ -353,7 +353,7 @@ export const QuestionBankClient: React.FC<{
                     )}
 
                     {q.explanation && (
-                      <p className="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-md border border-slate-100">
+                      <p className="text-xs text-slate-500 bg-slate-50 p-2 rounded-md border border-slate-100">
                         <strong className="text-slate-700">Explanation:</strong> {q.explanation}
                       </p>
                     )}
@@ -395,12 +395,12 @@ export const QuestionBankClient: React.FC<{
                       </p>
                     </div>
 
-                    <div className="p-2.5 bg-slate-50 rounded-lg text-[11px] text-slate-600 whitespace-pre-wrap font-mono">
+                    <div className="p-2.5 bg-slate-50 rounded-lg text-xs text-slate-600 whitespace-pre-wrap font-mono">
                       {p.instructions}
                     </div>
 
                     <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         Created: {formatDate(p.createdAt)}
                       </span>
                       <div className="flex items-center gap-2">

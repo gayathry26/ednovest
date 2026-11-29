@@ -92,7 +92,7 @@ export const CommandCentreClient: React.FC<{
         {/* Global Filter Controls */}
         <div className="flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15 text-xs">
           <div>
-            <label className="block text-[10px] uppercase font-mono text-cyan-200">Campus Wing</label>
+            <label className="block text-xs font-semibold uppercase font-mono text-cyan-200">Campus Wing</label>
             <select
               value={selectedWing}
               onChange={(e) => setSelectedWing(e.target.value)}
@@ -106,7 +106,7 @@ export const CommandCentreClient: React.FC<{
           </div>
 
           <div>
-            <label className="block text-[10px] uppercase font-mono text-cyan-200">Academic Term</label>
+            <label className="block text-xs font-semibold uppercase font-mono text-cyan-200">Academic Term</label>
             <select
               value={selectedTimeframe}
               onChange={(e) => setSelectedTimeframe(e.target.value)}
@@ -231,7 +231,7 @@ export const CommandCentreClient: React.FC<{
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-slate-500">
+                    <div className="flex justify-between text-xs text-slate-500">
                       <span>{cls.sections?.length || 1} Sections Active</span>
                       <span>{pct}% Filled</span>
                     </div>
@@ -288,7 +288,7 @@ export const CommandCentreClient: React.FC<{
                 <div key={t.id} className="p-2.5 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-between">
                   <div>
                     <span className="font-bold text-slate-900">{t.vehicle?.vehicleNumber || 'Bus UP-16'}</span>
-                    <span className="block text-[11px] text-slate-500">Speed: {t.currentSpeedKm || 38} km/h</span>
+                    <span className="block text-xs text-slate-500">Speed: {t.currentSpeedKm || 38} km/h</span>
                   </div>
                   <Badge variant={t.deviationAlert ? 'rose' : 'emerald'} size="sm">
                     {t.deviationAlert ? 'Deviation' : 'On Route'}
@@ -315,7 +315,7 @@ export const CommandCentreClient: React.FC<{
                       {inc.severity}
                     </Badge>
                   </div>
-                  <span className="text-[11px] text-slate-500 block mt-0.5">{inc.location} • {formatDate(inc.createdAt)}</span>
+                  <span className="text-xs text-slate-500 block mt-0.5">{inc.location} • {formatDate(inc.createdAt)}</span>
                 </div>
               ))}
             </div>

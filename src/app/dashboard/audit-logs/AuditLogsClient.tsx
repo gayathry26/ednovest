@@ -25,7 +25,7 @@ export const AuditLogsClient: React.FC<{ logs: any[] }> = ({ logs }) => {
           <span className="font-bold text-slate-900 text-xs">
             {row.user?.firstName} {row.user?.lastName}
           </span>
-          <span className="block text-[10px] text-slate-400 font-mono">
+          <span className="block text-xs text-slate-400 font-mono">
             Role: {row.user?.role || 'SYSTEM'}
           </span>
         </div>

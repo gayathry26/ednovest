@@ -141,30 +141,30 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
                 { class: 'Class 12-Science (Senior)', attendance: 97, syllabus: 91, risk: 0, teacher: 'Dr. Sen Gupta' },
                 { class: 'Class 12-Commerce (Senior)', attendance: 89, syllabus: 78, risk: 4, teacher: 'Mrs. Neha Mehta' },
               ].map((item, idx) => (
-                <div key={idx} className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div key={idx} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#171717]">{item.class}</span>
+                      <span className="font-bold text-[#171717] text-sm">{item.class}</span>
                       {item.risk > 0 && (
-                        <span className="text-[10px] bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded font-bold border border-rose-200">
+                        <span className="text-xs bg-rose-50 text-rose-700 px-2 py-0.5 rounded font-bold border border-rose-200">
                           {item.risk} At Risk
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#737373] mt-0.5">Class Teacher: {item.teacher}</p>
+                    <p className="text-xs sm:text-[13px] text-[#737373] mt-0.5">Class Teacher: {item.teacher}</p>
                   </div>
 
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <span className="text-[10px] text-[#737373]">Attendance</span>
-                      <p className="font-bold text-emerald-700">{item.attendance}%</p>
+                      <span className="text-xs text-[#737373]">Attendance</span>
+                      <p className="font-bold text-emerald-700 text-sm">{item.attendance}%</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-[#737373]">Syllabus</span>
-                      <p className="font-bold text-[#990000]">{item.syllabus}%</p>
+                      <span className="text-xs text-[#737373]">Syllabus</span>
+                      <p className="font-bold text-[#990000] text-sm">{item.syllabus}%</p>
                     </div>
                     <Link href="/dashboard/academic-intelligence">
-                      <Button variant="outline" size="xs">Audit</Button>
+                      <Button variant="outline" size="sm">Audit</Button>
                     </Link>
                   </div>
                 </div>
@@ -181,21 +181,21 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
                 <AlertTriangle className="w-4 h-4 text-rose-600" />
                 <span>Academic Intervention Watchlist</span>
               </CardTitle>
-              <Badge variant="rose" size="xs">High Priority</Badge>
+              <Badge variant="rose" size="sm">High Priority</Badge>
             </CardHeader>
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {[
                 { name: 'Karan Malhotra', class: 'Class 10-B', issue: 'Math score dropped to 38%', tag: 'Needs Remedial' },
                 { name: 'Riya Singhania', class: 'Class 9-A', issue: 'Attendance 68% (< 75% CBSE)', tag: 'Parent Call' },
                 { name: 'Devendra Patel', class: 'Class 12-Commerce', issue: 'Failed Unit Test 2 Accountancy', tag: 'Doubt Clearing' },
               ].map((student, idx) => (
-                <div key={idx} className="p-3 bg-rose-50/40 border border-rose-100 rounded-xl flex items-center justify-between text-xs">
+                <div key={idx} className="p-3.5 bg-rose-50/40 border border-rose-100 rounded-xl flex items-center justify-between text-sm">
                   <div>
-                    <p className="font-bold text-[#171717]">{student.name}</p>
-                    <p className="text-[11px] text-rose-700 font-medium">{student.issue}</p>
-                    <p className="text-[10px] text-[#737373] mt-0.5">{student.class}</p>
+                    <p className="font-bold text-[#171717] text-sm">{student.name}</p>
+                    <p className="text-xs text-rose-700 font-medium mt-0.5">{student.issue}</p>
+                    <p className="text-xs text-[#737373] mt-0.5">{student.class}</p>
                   </div>
-                  <Badge variant="rose" size="xs">{student.tag}</Badge>
+                  <Badge variant="rose" size="sm">{student.tag}</Badge>
                 </div>
               ))}
             </div>
@@ -208,25 +208,25 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
                 <CheckCircle2 className="w-4 h-4 text-[#C00000]" />
                 <span>Pending Approvals</span>
               </CardTitle>
-              <Badge variant="teal" size="xs">3 Pending</Badge>
+              <Badge variant="teal" size="sm">3 Pending</Badge>
             </CardHeader>
-            <div className="space-y-2 text-xs">
-              <div className="p-2.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg flex items-center justify-between">
+            <div className="space-y-2.5 text-sm">
+              <div className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between">
                 <div>
-                  <p className="font-bold text-[#171717]">Staff Medical Leave (2 Days)</p>
-                  <p className="text-[10px] text-[#737373]">Mrs. Anjali Rao • Biology Dept</p>
+                  <p className="font-bold text-[#171717] text-sm">Staff Medical Leave (2 Days)</p>
+                  <p className="text-xs text-[#737373] mt-0.5">Mrs. Anjali Rao • Biology Dept</p>
                 </div>
                 <div className="flex gap-1.5">
-                  <Button variant="success" size="xs">Approve</Button>
+                  <Button variant="success" size="sm">Approve</Button>
                 </div>
               </div>
-              <div className="p-2.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg flex items-center justify-between">
+              <div className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between">
                 <div>
-                  <p className="font-bold text-[#171717]">Science Lab Reagents Purchase</p>
-                  <p className="text-[10px] text-[#737373]">Voucher #VCH-2025-081 • ₹14,200</p>
+                  <p className="font-bold text-[#171717] text-sm">Science Lab Reagents Purchase</p>
+                  <p className="text-xs text-[#737373] mt-0.5">Voucher #VCH-2025-081 • ₹14,200</p>
                 </div>
                 <div className="flex gap-1.5">
-                  <Button variant="success" size="xs">Approve</Button>
+                  <Button variant="success" size="sm">Approve</Button>
                 </div>
               </div>
             </div>
@@ -243,22 +243,22 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
               <span>Examination Schedules &amp; Status</span>
             </CardTitle>
             <Link href="/dashboard/exams">
-              <Button variant="ghost" size="xs">Exam Management</Button>
+              <Button variant="ghost" size="sm">Exam Management</Button>
             </Link>
           </CardHeader>
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {recentExams.length === 0 ? (
-              <p className="text-xs text-[#737373] py-4 text-center">No exams currently configured.</p>
+              <p className="text-sm text-[#737373] py-6 text-center">No exams currently configured.</p>
             ) : (
               recentExams.map((ex) => (
-                <div key={ex.id} className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-xs">
+                <div key={ex.id} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-sm">
                   <div>
-                    <h4 className="font-bold text-[#171717]">{ex.name}</h4>
-                    <p className="text-[10px] text-[#737373]">
+                    <h4 className="font-bold text-[#171717] text-sm">{ex.name}</h4>
+                    <p className="text-xs text-[#737373] mt-0.5">
                       {formatDate(ex.startDate)} to {formatDate(ex.endDate)}
                     </p>
                   </div>
-                  <Badge variant={ex.isLocked ? 'rose' : 'green'} size="xs">
+                  <Badge variant={ex.isLocked ? 'rose' : 'green'} size="sm">
                     {ex.isLocked ? 'Locked / Finalized' : 'Marks Entry Open'}
                   </Badge>
                 </div>
@@ -274,19 +274,19 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
               <span>Upcoming School Events &amp; Inspections</span>
             </CardTitle>
             <Link href="/dashboard/events">
-              <Button variant="ghost" size="xs">Full Calendar</Button>
+              <Button variant="ghost" size="sm">Full Calendar</Button>
             </Link>
           </CardHeader>
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {upcomingEvents.map((evt) => (
-              <div key={evt.id} className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-xs">
+              <div key={evt.id} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-sm">
                 <div>
-                  <h4 className="font-bold text-[#171717]">{evt.title}</h4>
-                  <p className="text-[10px] text-[#737373]">
+                  <h4 className="font-bold text-[#171717] text-sm">{evt.title}</h4>
+                  <p className="text-xs text-[#737373] mt-0.5">
                     {formatDate(evt.startDate)} • {evt.category || 'General'}
                   </p>
                 </div>
-                <Badge variant="blue" size="xs">{evt.category || 'Institutional'}</Badge>
+                <Badge variant="blue" size="sm">{evt.category || 'Institutional'}</Badge>
               </div>
             ))}
           </div>

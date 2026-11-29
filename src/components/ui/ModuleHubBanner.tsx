@@ -33,11 +33,11 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] rounded-lg transition-colors border border-[#EAEAEA] cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-2 text-[13.5px] font-semibold text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] rounded-xl transition-colors border border-[#EAEAEA] cursor-pointer"
           >
-            <LayoutGrid className="w-3.5 h-3.5 text-[#990000]" />
+            <LayoutGrid className="w-4 h-4 text-[#990000]" />
             <span>{isOpen ? 'Hide Feature Cards' : 'Feature Navigation'}</span>
-            {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
         }
       />

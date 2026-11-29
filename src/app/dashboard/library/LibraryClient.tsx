@@ -181,8 +181,8 @@ export const LibraryClient: React.FC<{
           <div className="flex items-center gap-3">
             {/* 3D-styled mini book thumbnail with spine accent */}
             <div className={`w-9 h-12 rounded-r-md rounded-l-xs bg-gradient-to-br ${theme.gradient} shadow-sm border-l-3 border-black/30 flex flex-col justify-between p-1 text-white shrink-0`}>
-              <span className="text-[9px] leading-none">{theme.icon}</span>
-              <span className="text-[7px] font-black uppercase tracking-tighter opacity-80 truncate">
+              <span className="text-xs leading-none">{theme.icon}</span>
+              <span className="text-xs font-black uppercase tracking-tighter opacity-80 truncate">
                 {row.isbn ? row.isbn.slice(-4) : 'CBSE'}
               </span>
             </div>
@@ -190,7 +190,7 @@ export const LibraryClient: React.FC<{
               <span className="font-bold text-slate-900 block hover:text-[#990000] transition-colors">
                 {row.title}
               </span>
-              <span className="block text-[11px] text-slate-500">Author: {row.author}</span>
+              <span className="block text-xs text-slate-500">Author: {row.author}</span>
             </div>
           </div>
         );
@@ -206,13 +206,13 @@ export const LibraryClient: React.FC<{
       header: 'Category',
       render: (row) => {
         const theme = getBookCoverTheme(row.category);
-        return <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${theme.badge}`}>{row.category}</span>;
+        return <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${theme.badge}`}>{row.category}</span>;
       },
     },
     {
       key: 'rackNumber',
       header: 'Rack / Shelf',
-      render: (row) => <span className="font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded text-[11px]">{row.rackNumber || 'RACK-01'}</span>,
+      render: (row) => <span className="font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded text-xs">{row.rackNumber || 'RACK-01'}</span>,
     },
     {
       key: 'copies',
@@ -258,7 +258,7 @@ export const LibraryClient: React.FC<{
               <span className="font-bold text-slate-900 text-xs block">
                 {studentName}
               </span>
-              <span className="block text-[10px] text-slate-500 font-mono">
+              <span className="block text-xs text-slate-500 font-mono">
                 Adm #{row.student?.admissionNumber}
               </span>
             </div>

@@ -111,10 +111,10 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
                 <h3 className="text-sm font-bold text-[#171717]">{formData.name}</h3>
                 <Badge variant="blue" size="xs">{formData.board} Accredited</Badge>
               </div>
-              <p className="text-[11px] text-[#737373] mt-0.5">
+              <p className="text-xs text-[#737373] mt-0.5">
                 Affiliation: <span className="font-mono font-semibold text-[#990000]">{formData.affiliationNo}</span> • EdvoNest Unified School OS
               </p>
-              <p className="text-[10px] text-[#C00000] font-semibold mt-1">
+              <p className="text-xs text-[#C00000] font-semibold mt-1">
                 Learn • Grow • Succeed
               </p>
             </div>
@@ -242,14 +242,14 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
                 <span className="font-bold text-slate-900">Minimum Exam Eligibility Attendance:</span>
                 <span className="font-bold text-emerald-700 text-sm font-mono">75.0%</span>
               </div>
-              <p className="text-slate-500 text-[11px]">
+              <p className="text-slate-500 text-xs">
                 Students falling below 75% attendance trigger automated parent alerts and administrative review for board exam roll numbers.
               </p>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <span className="font-bold text-slate-900 block">CBSE 9-Point Grading Scale:</span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
                 <div className="p-2 bg-white rounded border border-slate-200">A1: 91% – 100%</div>
                 <div className="p-2 bg-white rounded border border-slate-200">A2: 81% – 90%</div>
                 <div className="p-2 bg-white rounded border border-slate-200">B1: 71% – 80%</div>
@@ -311,7 +311,7 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
               <div key={i} className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-slate-900">{n.title}</h4>
-                  <p className="text-slate-500 text-[11px]">{n.desc}</p>
+                  <p className="text-slate-500 text-xs">{n.desc}</p>
                 </div>
                 <Badge variant="emerald">Enabled</Badge>
               </div>

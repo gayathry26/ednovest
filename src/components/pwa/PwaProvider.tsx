@@ -153,7 +153,7 @@ export const PwaProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               Offline Mode — Viewing cached data. Attendance & actions will sync automatically when reconnected.
             </span>
           </div>
-          <span className="bg-amber-700 text-[10.5px] px-2 py-0.5 rounded font-mono font-bold">
+          <span className="bg-amber-700 text-xs px-2 py-0.5 rounded font-mono font-bold">
             {getOfflineAttendanceCount()} Pending Sync
           </span>
         </div>
@@ -175,8 +175,8 @@ export const PwaProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               <Download className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-bold text-slate-900 leading-tight">Install EdvoNest App</p>
-              <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
+              <p className="text-sm font-bold text-slate-900 leading-tight">Install EdvoNest App</p>
+              <p className="text-xs text-slate-500 leading-tight mt-0.5">
                 Fast home screen access & instant alerts
               </p>
             </div>
@@ -210,7 +210,7 @@ export const PwaProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               <X className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-[11.5px] text-slate-600">
+          <p className="text-xs text-slate-600">
             To install: Tap the <Share2 className="w-3.5 h-3.5 inline mx-0.5 text-blue-600" /> Share button in Safari,
             then scroll and select <PlusSquare className="w-3.5 h-3.5 inline mx-0.5 text-slate-800" /> &ldquo;Add to Home Screen&rdquo;.
           </p>

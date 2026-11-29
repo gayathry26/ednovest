@@ -63,8 +63,8 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         </div>
 
         {/* Session Indicator */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[#F5F5F5] border border-[#EAEAEA] rounded-lg text-xs font-semibold text-[#171717]">
-          <Calendar className="w-3.5 h-3.5 text-[#990000]" />
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[#F5F5F5] border border-[#EAEAEA] rounded-xl text-[13.5px] font-semibold text-[#171717]">
+          <Calendar className="w-4 h-4 text-[#990000]" />
           <span className="text-[#525252]">Session:</span>
           <span className="font-bold text-[#990000]">2026–2027 (CBSE)</span>
           <span className="w-2 h-2 rounded-full bg-[#990000] animate-pulse" />
@@ -74,10 +74,10 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
 
         <button
           onClick={() => triggerQuickAction('LAUNCHER')}
-          className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#FFF1F1] hover:bg-[#990000] text-[#990000] hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-[#FECACA]"
+          className="hidden xl:flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FFF1F1] hover:bg-[#990000] text-[#990000] hover:text-white rounded-xl text-[13.5px] font-bold transition-all cursor-pointer border border-[#FECACA]"
           title="Open Quick Action Launcher"
         >
-          <Zap className="w-3.5 h-3.5 text-[#990000]" />
+          <Zap className="w-4 h-4 text-[#990000]" />
           <span>Quick Actions</span>
         </button>
       </div>
@@ -87,20 +87,20 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         {/* Role Walkthrough Trigger */}
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('start-walkthrough'))}
-          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] rounded-lg transition-colors border border-[#EAEAEA] hover:border-[#FECACA] cursor-pointer"
+          className="hidden md:flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] rounded-xl transition-colors border border-[#EAEAEA] hover:border-[#FECACA] cursor-pointer"
           title="Restart guided tour for your role"
         >
-          <Compass className="w-3.5 h-3.5 text-[#990000]" />
+          <Compass className="w-4 h-4 text-[#990000]" />
           <span>Tour</span>
         </button>
 
         {/* Real-time Network Indicator */}
         <div
-          className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${online ? 'bg-[#F5F5F5] text-[#171717] border border-[#EAEAEA]' : 'bg-[#FFF1F1] text-[#990000] border border-[#FECACA]'
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${online ? 'bg-[#F5F5F5] text-[#171717] border border-[#EAEAEA]' : 'bg-[#FFF1F1] text-[#990000] border border-[#FECACA]'
             }`}
           title={online ? 'Connected to Institutional Cloud OS' : 'Offline mode active (Local Queue)'}
         >
-          {online ? <Wifi className="w-3 h-3 text-[#990000]" /> : <WifiOff className="w-3 h-3 text-[#990000]" />}
+          {online ? <Wifi className="w-3.5 h-3.5 text-[#990000]" /> : <WifiOff className="w-3.5 h-3.5 text-[#990000]" />}
           <span className="hidden sm:inline">{online ? 'Cloud Synced' : 'Offline Mode'}</span>
         </div>
 
@@ -111,24 +111,24 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         <NotificationCenter userRole={user.role} />
 
         {/* User Mini Profile Avatar */}
-        <div className="flex items-center gap-2 pl-2 border-l border-[#EAEAEA]">
-          <div className="w-8 h-8 rounded-full bg-[#990000] text-white flex items-center justify-center text-xs font-bold shadow-2xs">
+        <div className="flex items-center gap-2.5 pl-3 border-l border-[#EAEAEA]">
+          <div className="w-9 h-9 rounded-full bg-[#990000] text-white flex items-center justify-center text-xs font-bold shadow-2xs">
             {user.firstName[0]}
             {user.lastName[0]}
           </div>
 
           <div className="hidden sm:block text-left text-xs leading-tight">
-            <div className="font-bold text-[#171717] truncate max-w-[110px]">
+            <div className="font-bold text-sm text-[#171717] truncate max-w-[130px]">
               {user.firstName} {user.lastName}
             </div>
-            <div className="text-[10px] font-semibold text-[#990000] capitalize">
+            <div className="text-xs font-semibold text-[#990000] capitalize mt-0.5">
               {user.role.toLowerCase().replace('_', ' ')}
             </div>
           </div>
 
           <button
             onClick={handleLogout}
-            className="p-1.5 rounded-lg text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] transition-colors ml-1 cursor-pointer"
+            className="p-2 rounded-xl text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] transition-colors ml-1 cursor-pointer"
             title="Sign Out"
             aria-label="Sign Out"
           >

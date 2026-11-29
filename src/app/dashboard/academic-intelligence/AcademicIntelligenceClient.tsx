@@ -104,7 +104,7 @@ export const AcademicIntelligenceClient: React.FC<{
           <span className="font-bold text-slate-900 text-xs">
             {row.student?.user?.firstName} {row.student?.user?.lastName}
           </span>
-          <span className="block text-[11px] font-mono text-slate-400">
+          <span className="block text-xs font-mono text-slate-400">
             Adm #{row.student?.admissionNumber} • {row.student?.enrollments[0]?.class?.name} - {row.student?.enrollments[0]?.section?.name}
           </span>
         </div>
@@ -125,7 +125,7 @@ export const AcademicIntelligenceClient: React.FC<{
       render: (row) => (
         <div>
           <span className="font-semibold text-xs text-slate-800">{row.metricName}</span>
-          <p className="text-[11px] text-slate-500 line-clamp-1">{row.reason}</p>
+          <p className="text-xs text-slate-500 line-clamp-1">{row.reason}</p>
         </div>
       ),
     },
@@ -249,7 +249,7 @@ export const AcademicIntelligenceClient: React.FC<{
                       <span className="text-slate-800 flex items-center gap-1.5">
                         {sub.name}
                         {sub.isWeak && (
-                          <span className="text-[10px] bg-rose-50 text-rose-600 px-1.5 py-0.5 rounded font-bold border border-rose-200">
+                          <span className="text-xs bg-rose-50 text-rose-600 px-1.5 py-0.5 rounded font-bold border border-rose-200">
                             Focus Needed
                           </span>
                         )}
@@ -279,7 +279,7 @@ export const AcademicIntelligenceClient: React.FC<{
               </CardHeader>
               <div className="space-y-3">
                 <div className="p-3.5 bg-red-50/60 border border-red-100 rounded-xl space-y-1">
-                  <span className="text-[11px] font-bold text-[#990000] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#990000] uppercase tracking-wider">
                     Core Correlation Discovered
                   </span>
                   <p className="text-xs text-neutral-800 leading-relaxed">
@@ -288,7 +288,7 @@ export const AcademicIntelligenceClient: React.FC<{
                 </div>
 
                 <div className="p-3.5 bg-amber-50/70 border border-amber-100 rounded-xl space-y-1">
-                  <span className="text-[11px] font-bold text-amber-900 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-amber-900 uppercase tracking-wider">
                     Remedial Action In Progress
                   </span>
                   <p className="text-xs text-amber-950 leading-relaxed">
@@ -297,7 +297,7 @@ export const AcademicIntelligenceClient: React.FC<{
                 </div>
 
                 <div className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-xl space-y-1">
-                  <span className="text-[11px] font-bold text-neutral-800 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-neutral-800 uppercase tracking-wider">
                     Board Exam Preparedness
                   </span>
                   <p className="text-xs text-neutral-700 leading-relaxed">
@@ -341,7 +341,7 @@ export const AcademicIntelligenceClient: React.FC<{
                 <Badge variant={ch.isCompleted ? 'green' : 'slate'} size="xs">
                   {ch.isCompleted ? 'Completed' : 'In Progress'}
                 </Badge>
-                <span className="text-[11px] font-mono text-slate-400">
+                <span className="text-xs font-mono text-slate-400">
                   {ch.totalPeriods} Periods Allocated
                 </span>
               </div>
@@ -350,7 +350,7 @@ export const AcademicIntelligenceClient: React.FC<{
                 <p className="text-xs text-[#990000] font-semibold mt-0.5">{ch.subject?.name}</p>
               </div>
               {ch.completedAt ? (
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Completed on: {formatDate(ch.completedAt)}
                 </p>
               ) : (

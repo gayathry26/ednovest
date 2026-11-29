@@ -358,7 +358,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
             <Building2 className="w-4 h-4 text-[#990000]" />
           </div>
           <span className="text-2xl font-bold text-slate-900 mt-2 block">{kpis.totalSchools}</span>
-          <span className="text-[10px] text-emerald-600 font-bold mt-1 block">
+          <span className="text-xs text-emerald-600 font-bold mt-1 block">
             {kpis.activeSchools} Active &bull; {kpis.suspendedSchools} Suspended
           </span>
         </Card>
@@ -369,7 +369,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
             <Users className="w-4 h-4 text-emerald-600" />
           </div>
           <span className="text-2xl font-bold text-slate-900 mt-2 block">{kpis.totalStudents}</span>
-          <span className="text-[10px] text-slate-400 font-medium mt-1 block">Platform-wide enrollment</span>
+          <span className="text-xs text-slate-400 font-medium mt-1 block">Platform-wide enrollment</span>
         </Card>
 
         <Card className="p-4 border-slate-200 bg-white">
@@ -378,7 +378,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
             <Users className="w-4 h-4 text-blue-600" />
           </div>
           <span className="text-2xl font-bold text-slate-900 mt-2 block">{kpis.totalStaff}</span>
-          <span className="text-[10px] text-slate-400 font-medium mt-1 block">Across all institutions</span>
+          <span className="text-xs text-slate-400 font-medium mt-1 block">Across all institutions</span>
         </Card>
 
         <Card className="p-4 border-slate-200 bg-white">
@@ -389,7 +389,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
           <span className="text-2xl font-bold text-slate-900 mt-2 block">
             ₹ {(kpis.totalPaidRevenue / 100000).toFixed(1)}L
           </span>
-          <span className="text-[10px] text-emerald-600 font-bold mt-1 block">Subscriptions Collected</span>
+          <span className="text-xs text-emerald-600 font-bold mt-1 block">Subscriptions Collected</span>
         </Card>
 
         <Card className="p-4 border-slate-200 bg-white">
@@ -398,7 +398,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
             <Layers className="w-4 h-4 text-purple-600" />
           </div>
           <span className="text-2xl font-bold text-slate-900 mt-2 block">{plans.length}</span>
-          <span className="text-[10px] text-purple-600 font-bold mt-1 block">Trial, Basic, Std, Prem</span>
+          <span className="text-xs text-purple-600 font-bold mt-1 block">Trial, Basic, Std, Prem</span>
         </Card>
 
         <Card className="p-4 border-slate-200 bg-emerald-50/50 border-emerald-200">
@@ -407,7 +407,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
           </div>
           <span className="text-base font-bold text-emerald-900 mt-2 block">100% Enforced</span>
-          <span className="text-[10px] text-emerald-700 font-bold mt-1 block">Zero Cross-Tenant Leak</span>
+          <span className="text-xs text-emerald-700 font-bold mt-1 block">Zero Cross-Tenant Leak</span>
         </Card>
       </div>
 
@@ -474,7 +474,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-[10px]">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-sm">
                   <tr>
                     <th className="py-3.5 px-4">School &amp; Tenant ID</th>
                     <th className="py-3.5 px-4">Affiliation &amp; Board</th>
@@ -494,13 +494,13 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                       <tr key={sch.id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="py-3.5 px-4">
                           <div className="font-bold text-slate-900">{sch.name}</div>
-                          <div className="text-[11px] text-slate-400 font-mono">
+                          <div className="text-xs text-slate-400 font-mono">
                             Tenant: <span className="font-bold text-[#990000]">{sch.tenantCode}</span> &bull; ID: {sch.id}
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-bold text-slate-800">{sch.board}</span>
-                          <span className="text-[10px] text-slate-400 block font-mono">{sch.affiliationNo}</span>
+                          <span className="text-xs text-slate-400 block font-mono">{sch.affiliationNo}</span>
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-semibold text-slate-800">{sch.city}</span>, {sch.state}
@@ -516,7 +516,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                                 ? 'teal'
                                 : 'amber'
                             }
-                            className="text-[10px] font-bold uppercase"
+                            className="text-xs font-bold uppercase"
                           >
                             {sch.subscriptionPlan.replace('_', ' ')}
                           </Badge>
@@ -526,7 +526,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                             <span className="font-bold text-slate-900">
                               {studentCount} / {sch.maxStudents}
                             </span>
-                            <span className="text-[10px] text-slate-400">({capacityPct}%)</span>
+                            <span className="text-xs text-slate-400">({capacityPct}%)</span>
                           </div>
                           <div className="w-24 bg-slate-100 h-1.5 rounded-full overflow-hidden mt-1">
                             <div
@@ -546,7 +546,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                                 ? 'rose'
                                 : 'amber'
                             }
-                            className="text-[10px] font-bold uppercase"
+                            className="text-xs font-bold uppercase"
                           >
                             {sch.status}
                           </Badge>
@@ -565,7 +565,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                                   enabledModules: sch.enabledModules || 'ALL',
                                 });
                               }}
-                              className="text-[10px] h-7 px-2 font-semibold"
+                              className="text-xs h-7 px-2 font-semibold"
                             >
                               <Settings className="w-3 h-3 mr-1" /> Plan &amp; Quota
                             </Button>
@@ -575,7 +575,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                                 size="xs"
                                 variant="outline"
                                 onClick={() => handleUpdateSchoolStatus(sch.id, 'SUSPENDED')}
-                                className="text-[10px] h-7 px-2 font-semibold text-rose-600 border-rose-200 hover:bg-rose-50"
+                                className="text-xs h-7 px-2 font-semibold text-rose-600 border-rose-200 hover:bg-rose-50"
                               >
                                 <Ban className="w-3 h-3 mr-1" /> Suspend
                               </Button>
@@ -584,7 +584,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                                 size="xs"
                                 variant="outline"
                                 onClick={() => handleUpdateSchoolStatus(sch.id, 'ACTIVE')}
-                                className="text-[10px] h-7 px-2 font-semibold text-emerald-700 border-emerald-200 hover:bg-emerald-50"
+                                className="text-xs h-7 px-2 font-semibold text-emerald-700 border-emerald-200 hover:bg-emerald-50"
                               >
                                 <CheckCircle2 className="w-3 h-3 mr-1" /> Reinstate
                               </Button>
@@ -634,12 +634,12 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                             ? 'teal'
                             : 'amber'
                         }
-                        className="text-[10px] uppercase font-bold"
+                        className="text-xs uppercase font-bold"
                       >
                         {pl.name}
                       </Badge>
                       {pl.isPopular && (
-                        <span className="text-[10px] font-bold text-[#990000] bg-[#FEF2F2] px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-bold text-[#990000] bg-[#FEF2F2] px-2 py-0.5 rounded-full">
                           Most Popular
                         </span>
                       )}
@@ -652,7 +652,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                         </span>
                         <span className="text-xs text-slate-500 font-medium">/ year</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-1">{pl.description}</p>
+                      <p className="text-xs text-slate-500 mt-1">{pl.description}</p>
                     </div>
 
                     <div className="p-3 bg-slate-50 rounded-xl space-y-2 text-xs">
@@ -671,8 +671,8 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                     </div>
 
                     <div className="space-y-1.5 text-xs text-slate-700">
-                      <div className="font-semibold text-slate-900 text-[11px]">Included Capabilities:</div>
-                      <div className="text-[11px] text-slate-600 leading-relaxed font-medium">
+                      <div className="font-semibold text-slate-900 text-xs">Included Capabilities:</div>
+                      <div className="text-xs text-slate-600 leading-relaxed font-medium">
                         {pl.features || 'Core academic and attendance features'}
                       </div>
                     </div>
@@ -715,7 +715,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-[10px]">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-sm">
                   <tr>
                     <th className="py-3.5 px-4">Invoice #</th>
                     <th className="py-3.5 px-4">Institution Name</th>
@@ -739,7 +739,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                         <td className="py-3.5 px-4 font-mono font-bold text-slate-900">{inv.invoiceNumber}</td>
                         <td className="py-3.5 px-4 font-bold text-slate-800">{inv.school?.name || inv.schoolId}</td>
                         <td className="py-3.5 px-4">
-                          <Badge variant="blue" className="text-[10px]">
+                          <Badge variant="blue" className="text-xs">
                             {inv.planCode}
                           </Badge>
                         </td>
@@ -750,7 +750,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                         <td className="py-3.5 px-4">
                           <Badge
                             variant={inv.status === 'PAID' ? 'emerald' : inv.status === 'OVERDUE' ? 'rose' : 'amber'}
-                            className="text-[10px] uppercase font-bold"
+                            className="text-xs uppercase font-bold"
                           >
                             {inv.status}
                           </Badge>
@@ -761,7 +761,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                               size="xs"
                               variant="outline"
                               onClick={() => setShowRecordPaymentModal(inv)}
-                              className="text-[10px] h-7 px-2 font-semibold text-emerald-700 border-emerald-200 hover:bg-emerald-50"
+                              className="text-xs h-7 px-2 font-semibold text-emerald-700 border-emerald-200 hover:bg-emerald-50"
                             >
                               <CheckCircle2 className="w-3 h-3 mr-1" /> Mark Paid
                             </Button>
@@ -802,7 +802,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                 </span>
                 <div>
                   <h4 className="text-xs font-bold text-slate-900">Tenant Code Boundary</h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Every school is assigned an immutable uppercase tenant code (e.g. <code>MAIN</code>, <code>DPSNOIDA</code>). User accounts, academic sessions, fee structures, and audit trails are tagged with <code>schoolId</code>.
                   </p>
                 </div>
@@ -814,7 +814,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                 </span>
                 <div>
                   <h4 className="text-xs font-bold text-slate-900">Cross-Tenant Mutation Guarding</h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Server APIs verify <code>enforceTenantIsolation(user, targetSchoolId)</code>. Any user attempting to inspect or edit another institution’s records receives a <code>403 Forbidden</code>.
                   </p>
                 </div>
@@ -826,7 +826,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                 </span>
                 <div>
                   <h4 className="text-xs font-bold text-slate-900">Subscription Student Quota Gates</h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Enrolling students triggers capacity check <code>checkStudentCapacity(schoolId)</code>. Institutions cannot exceed their subscription student allowance.
                   </p>
                 </div>
@@ -918,7 +918,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600 block mb-1">Admin First Name</label>
+                    <label className="text-xs font-semibold font-bold text-slate-600 block mb-1">Admin First Name</label>
                     <input
                       type="text"
                       required
@@ -928,7 +928,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600 block mb-1">Admin Last Name</label>
+                    <label className="text-xs font-semibold font-bold text-slate-600 block mb-1">Admin Last Name</label>
                     <input
                       type="text"
                       required
@@ -938,7 +938,7 @@ export const PlatformAdminClient: React.FC<PlatformAdminClientProps> = ({
                     />
                   </div>
                   <div className="col-span-2">
-                    <label className="text-[11px] font-bold text-slate-600 block mb-1">Admin Sign-in Email</label>
+                    <label className="text-xs font-semibold font-bold text-slate-600 block mb-1">Admin Sign-in Email</label>
                     <input
                       type="email"
                       required

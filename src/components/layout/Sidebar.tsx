@@ -312,20 +312,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {!isCollapsed && (
         <div className="p-3 border-b border-[#EAEAEA] bg-[#F5F5F5] shrink-0">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#525252]" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#525252]" />
             <input
               type="text"
               placeholder="Search features..."
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
-              className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-white border border-[#EAEAEA] rounded-lg text-[#171717] placeholder:text-[#525252] focus:outline-none focus:border-[#990000]"
+              className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#EAEAEA] rounded-xl text-[#171717] placeholder:text-[#525252] focus:outline-none focus:border-[#990000]"
             />
           </div>
         </div>
       )}
 
       {/* 3. NAVIGATION ITEMS */}
-      <div className={`flex-1 overflow-y-auto space-y-1 ${isCollapsed ? 'px-2 py-2' : 'px-3 py-3'}`}>
+      <div className={`flex-1 overflow-y-auto space-y-1.5 ${isCollapsed ? 'px-2 py-2.5' : 'px-3 py-3'}`}>
         {authorizedModules.map((item) => {
           const Icon = item.icon;
           const isActive = isModuleActive(item);
@@ -351,25 +351,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <span className="absolute -left-2 top-2.5 bottom-2.5 w-1 rounded-r-md bg-[#990000]" />
                   )}
 
-                  <Icon className={`w-5 h-5 shrink-0 transition-transform ${isActive ? 'text-[#990000] scale-105' : 'text-[#525252] group-hover:text-[#990000]'}`} />
+                  <Icon className={`w-[21px] h-[21px] shrink-0 transition-transform ${isActive ? 'text-[#990000] scale-105' : 'text-[#525252] group-hover:text-[#990000]'}`} />
 
                   {item.badge && (
-                    <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#990000]" />
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#990000]" />
                   )}
                 </Link>
 
                 {/* CampusCorpo Rich Hover Tooltip */}
                 {hoveredItem === item.id && (
-                  <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 w-52 p-2.5 bg-[#171717] text-white rounded-xl shadow-xl z-50 pointer-events-none animate-in fade-in zoom-in-95">
-                    <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="font-bold text-xs">{item.label}</span>
+                  <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 w-56 p-3 bg-[#171717] text-white rounded-xl shadow-xl z-50 pointer-events-none animate-in fade-in zoom-in-95">
+                    <div className="flex items-center justify-between gap-1.5 mb-1.5">
+                      <span className="font-bold text-sm">{item.label}</span>
                       {item.badge && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 bg-[#990000] text-white rounded">
+                        <span className="text-xs font-semibold px-2 py-0.5 bg-[#990000] text-white rounded">
                           {item.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-[10.5px] text-slate-300 leading-snug">
+                    <p className="text-[13px] text-slate-200 leading-snug">
                       {item.description}
                     </p>
                   </div>
@@ -383,14 +383,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <Link
               key={item.id}
               href={item.href}
-              className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all group ${isActive
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all group ${isActive
                 ? 'bg-[#FFF1F1] text-[#990000] border border-[#FECACA] font-bold shadow-2xs'
                 : 'text-[#171717] hover:bg-[#FFF1F1] hover:text-[#990000]'
                 }`}
             >
-              <div className="flex items-center gap-2.5 truncate">
+              <div className="flex items-center gap-3 truncate">
                 <Icon
-                  className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-[#990000]' : 'text-[#525252] group-hover:text-[#990000]'
+                  className={`w-5 h-5 shrink-0 transition-colors ${isActive ? 'text-[#990000]' : 'text-[#525252] group-hover:text-[#990000]'
                     }`}
                 />
                 <span className="truncate">{item.label}</span>
@@ -398,7 +398,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
               {item.badge && (
                 <span
-                  className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${isActive
+                  className={`text-xs font-semibold px-2 py-0.5 rounded border ${isActive
                     ? 'bg-[#990000] text-white border-transparent'
                     : 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]'
                     }`}
@@ -413,20 +413,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* 4. BOTTOM FOOTER CONTROLS & LOGOUT */}
       <div
-        className={`border-t border-[#EAEAEA] bg-white p-2 shrink-0 flex flex-col gap-1 ${isCollapsed ? 'items-center' : ''
+        className={`border-t border-[#EAEAEA] bg-white p-2.5 shrink-0 flex flex-col gap-1.5 ${isCollapsed ? 'items-center' : ''
           }`}
       >
         {/* Quick Action Button when Expanded */}
         {!isCollapsed && (
           <button
             onClick={() => triggerQuickAction('LAUNCHER')}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFF1F1] text-[#990000] hover:bg-[#990000] hover:text-white transition-all text-xs font-bold border border-[#FECACA] cursor-pointer"
+            className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FFF1F1] text-[#990000] hover:bg-[#990000] hover:text-white transition-all text-[13.5px] font-bold border border-[#FECACA] cursor-pointer"
           >
             <div className="flex items-center gap-2">
-              <Zap className="w-3.5 h-3.5 text-[#990000]" />
+              <Zap className="w-4 h-4 text-[#990000]" />
               <span>Quick Actions</span>
             </div>
-            <kbd className="text-[10px] bg-white text-[#990000] px-1.5 py-0.5 rounded border border-[#FECACA] font-mono">
+            <kbd className="text-xs bg-white text-[#990000] px-2 py-0.5 rounded border border-[#FECACA] font-mono font-semibold">
               ⚡
             </kbd>
           </button>
@@ -434,7 +434,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* User Role Pill when Expanded */}
         {!isCollapsed && (
-          <div className="px-3 py-2 rounded-xl bg-[#F5F5F5] text-[11px] font-medium text-[#525252] flex items-center justify-between">
+          <div className="px-3.5 py-2 rounded-xl bg-[#F5F5F5] text-xs font-semibold text-[#525252] flex items-center justify-between">
             <span className="truncate">{currentRole.replace(/_/g, ' ')}</span>
             <span className="w-2 h-2 rounded-full bg-[#990000]" />
           </div>
@@ -445,13 +445,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={handleLogout}
           className={`flex items-center rounded-xl text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] transition-all cursor-pointer ${isCollapsed
             ? 'w-11 h-11 justify-center'
-            : 'w-full px-3 py-2 text-xs font-bold justify-between'
+            : 'w-full px-3.5 py-2.5 text-[13.5px] font-semibold justify-between'
             }`}
           title="Sign out of EdvoNest"
           aria-label="Sign out"
         >
-          <div className="flex items-center gap-2">
-            <LogOut className="w-4 h-4 shrink-0 text-[#525252] hover:text-[#990000]" />
+          <div className="flex items-center gap-2.5">
+            <LogOut className="w-5 h-5 shrink-0 text-[#525252] hover:text-[#990000]" />
             {!isCollapsed && <span>Sign Out</span>}
           </div>
         </button>

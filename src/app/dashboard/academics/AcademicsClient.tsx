@@ -126,7 +126,7 @@ export const AcademicsClient: React.FC<{
                   <h4 className="font-bold text-slate-900 text-xs">
                     NCERT Mathematics Class 10 — Heights &amp; Trigonometry
                   </h4>
-                  <p className="text-[11px] text-slate-500">Subject: Mathematics • PDF Format • 4.2 MB</p>
+                  <p className="text-xs text-slate-500">Subject: Mathematics • PDF Format • 4.2 MB</p>
                 </div>
               </div>
               <Button variant="outline" size="sm" leftIcon={<Download className="w-3.5 h-3.5" />}>
@@ -148,7 +148,7 @@ export const AcademicsClient: React.FC<{
                   <h4 className="font-bold text-slate-900 text-xs">
                     Physics Lab Manual &amp; Optics Ray Diagrams
                   </h4>
-                  <p className="text-[11px] text-slate-500">Subject: Science &amp; Tech • PDF Format • 6.8 MB</p>
+                  <p className="text-xs text-slate-500">Subject: Science &amp; Tech • PDF Format • 6.8 MB</p>
                 </div>
               </div>
               <Button variant="outline" size="sm" leftIcon={<Download className="w-3.5 h-3.5" />}>

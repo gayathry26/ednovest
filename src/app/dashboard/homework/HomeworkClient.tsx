@@ -163,7 +163,7 @@ export const HomeworkClient: React.FC<{
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[10px] bg-[#FEF2F2] text-[#990000] font-bold px-2 py-0.5 rounded border border-[#FECACA]">
+                      <span className="text-xs bg-[#FEF2F2] text-[#990000] font-bold px-2 py-0.5 rounded border border-[#FECACA]">
                         {hw.class?.name || 'Class'} {hw.section ? `- Sec ${hw.section.name}` : ''} • {hw.subject?.name || 'General'}
                       </span>
                       <h3 className="font-bold text-slate-900 text-sm mt-1.5 leading-snug">{hw.title}</h3>
@@ -213,7 +213,7 @@ export const HomeworkClient: React.FC<{
         >
           <form onSubmit={handleExecuteSubmit} className="space-y-4 text-xs">
             <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
-              <span className="text-[11px] text-slate-500 block">ASSIGNMENT DETAILS</span>
+              <span className="text-xs text-slate-500 block">ASSIGNMENT DETAILS</span>
               <p className="font-bold text-slate-900 text-sm mt-0.5">{selectedHw.title}</p>
               <p className="text-slate-600 text-xs mt-1">{selectedHw.description}</p>
             </div>

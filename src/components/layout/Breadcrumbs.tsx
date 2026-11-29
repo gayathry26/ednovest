@@ -198,32 +198,32 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   // If custom items passed, render them
   if (customItems && customItems.length > 0) {
     return (
-      <div className={`flex items-center justify-between text-xs py-1 gap-3 flex-wrap ${className}`}>
+      <div className={`flex items-center justify-between text-[13.5px] sm:text-sm py-1.5 gap-3 flex-wrap ${className}`}>
         <nav aria-label="Breadcrumb" className="flex items-center text-[#737373]">
-          <ol className="flex items-center gap-1.5 flex-wrap">
-            <li className="flex items-center gap-1">
+          <ol className="flex items-center gap-2 flex-wrap">
+            <li className="flex items-center gap-1.5">
               <Link
                 href="/dashboard"
-                className="flex items-center gap-1 text-[#737373] hover:text-[#990000] transition-colors"
+                className="flex items-center gap-1.5 text-[#525252] hover:text-[#990000] font-medium transition-colors"
               >
-                <Home className="w-3.5 h-3.5 text-[#990000]" />
+                <Home className="w-4 h-4 text-[#990000]" />
                 <span className="hidden sm:inline">Home</span>
               </Link>
             </li>
             {customItems.map((item, index) => {
               const isLast = index === customItems.length - 1;
               return (
-                <li key={index} className="flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-[#c8d5d9]" />
+                <li key={index} className="flex items-center gap-2">
+                  <ChevronRight className="w-3.5 h-3.5 text-[#A3A3A3]" />
                   {item.href && !isLast ? (
                     <Link
                       href={item.href}
-                      className="text-[#737373] hover:text-[#990000] transition-colors"
+                      className="text-[#525252] hover:text-[#990000] font-medium transition-colors"
                     >
                       {item.label}
                     </Link>
                   ) : (
-                    <span className="font-semibold text-[#171717] truncate max-w-[200px] sm:max-w-none">
+                    <span className="font-semibold text-[#171717] truncate max-w-[220px] sm:max-w-none">
                       {item.label}
                     </span>
                   )}
@@ -234,27 +234,27 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
         </nav>
 
         {/* Right side Contextual Action Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           {contextualAction && (
             <button
               onClick={contextualAction.onClick}
-              className="flex items-center gap-1.5 px-2.5 py-1 bg-[#990000] hover:bg-[#990000]/90 text-white rounded-lg text-xs font-bold transition-all shadow-2xs cursor-pointer"
+              className="flex items-center gap-2 px-3 py-1.5 bg-[#990000] hover:bg-[#800000] text-white rounded-lg text-[13px] font-semibold transition-all shadow-2xs cursor-pointer"
             >
-              <contextualAction.icon className="w-3.5 h-3.5" />
+              <contextualAction.icon className="w-4 h-4" />
               <span>{contextualAction.label}</span>
             </button>
           )}
 
           <button
             onClick={togglePinCurrentPage}
-            className={`flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[13px] font-semibold transition-all cursor-pointer ${
               isPinned
                 ? 'bg-amber-50 text-amber-800 border-amber-200'
-                : 'bg-white text-[#737373] border-[#E5E5E5] hover:text-[#990000]'
+                : 'bg-white text-[#525252] border-[#E5E5E5] hover:text-[#990000]'
             }`}
             title={isPinned ? 'Remove from Pinned Modules' : 'Pin module to navigation sidebar'}
           >
-            <Star className={`w-3.5 h-3.5 ${isPinned ? 'fill-amber-400 text-amber-500' : 'text-[#737373]'}`} />
+            <Star className={`w-4 h-4 ${isPinned ? 'fill-amber-400 text-amber-500' : 'text-[#737373]'}`} />
             <span className="hidden sm:inline">{isPinned ? 'Pinned' : 'Pin'}</span>
           </button>
         </div>
@@ -304,30 +304,30 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   });
 
   return (
-    <div className={`flex items-center justify-between text-xs py-1 gap-3 flex-wrap ${className}`}>
+    <div className={`flex items-center justify-between text-[13.5px] sm:text-sm py-1.5 gap-3 flex-wrap ${className}`}>
       {/* Left side: Hierarchical Breadcrumbs Trail */}
       <nav aria-label="Breadcrumb" className="flex items-center text-[#737373]">
-        <ol className="flex items-center gap-1.5 flex-wrap">
-          <li className="flex items-center gap-1">
+        <ol className="flex items-center gap-2 flex-wrap">
+          <li className="flex items-center gap-1.5">
             <Link
               href="/dashboard"
-              className="flex items-center gap-1 text-[#737373] hover:text-[#990000] transition-colors"
+              className="flex items-center gap-1.5 text-[#525252] hover:text-[#990000] font-medium transition-colors"
             >
-              <Home className="w-3.5 h-3.5 text-[#990000]" />
+              <Home className="w-4 h-4 text-[#990000]" />
               <span className="hidden sm:inline">Home</span>
             </Link>
           </li>
           {breadcrumbs.slice(1).map((b) => (
-            <li key={b.href} className="flex items-center gap-1.5">
-              <ChevronRight className="w-3 h-3 text-[#c8d5d9]" />
+            <li key={b.href} className="flex items-center gap-2">
+              <ChevronRight className="w-3.5 h-3.5 text-[#A3A3A3]" />
               {b.isLast ? (
-                <span className="font-bold text-[#171717] truncate max-w-[200px] sm:max-w-none">
+                <span className="font-semibold text-[#171717] truncate max-w-[220px] sm:max-w-none">
                   {b.label}
                 </span>
               ) : (
                 <Link
                   href={b.href}
-                  className="text-[#737373] hover:text-[#990000] transition-colors truncate max-w-[150px] sm:max-w-none"
+                  className="text-[#525252] hover:text-[#990000] font-medium transition-colors truncate max-w-[170px] sm:max-w-none"
                 >
                   {b.label}
                 </Link>
@@ -338,27 +338,27 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
       </nav>
 
       {/* Right side: Contextual Actions & Pin Toggle */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         {contextualAction && (
           <button
             onClick={contextualAction.onClick}
-            className="flex items-center gap-1.5 px-2.5 py-1 bg-[#990000] hover:bg-[#990000]/90 text-white rounded-lg text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="flex items-center gap-2 px-3 py-1.5 bg-[#990000] hover:bg-[#800000] text-white rounded-lg text-[13px] font-semibold transition-all shadow-2xs cursor-pointer"
           >
-            <contextualAction.icon className="w-3.5 h-3.5" />
+            <contextualAction.icon className="w-4 h-4" />
             <span>{contextualAction.label}</span>
           </button>
         )}
 
         <button
           onClick={togglePinCurrentPage}
-          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[13px] font-semibold transition-all cursor-pointer ${
             isPinned
               ? 'bg-amber-50 text-amber-800 border-amber-200'
               : 'bg-white text-[#525252] border-[#EAEAEA] hover:text-[#990000]'
           }`}
           title={isPinned ? 'Remove from Pinned Modules' : 'Pin module to navigation sidebar'}
         >
-          <Star className={`w-3.5 h-3.5 ${isPinned ? 'fill-amber-400 text-amber-500' : 'text-[#737373]'}`} />
+          <Star className={`w-4 h-4 ${isPinned ? 'fill-amber-400 text-amber-500' : 'text-[#737373]'}`} />
           <span className="hidden sm:inline">{isPinned ? 'Pinned' : 'Pin'}</span>
         </button>
       </div>

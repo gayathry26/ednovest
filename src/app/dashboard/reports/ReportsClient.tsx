@@ -167,7 +167,7 @@ export const ReportsClient: React.FC<{
                     </div>
                     <div>
                       <h3 className="font-bold text-[#171717] text-sm">{cat.title}</h3>
-                      <span className="text-[10px] text-[#737373] font-semibold">{cat.count}</span>
+                      <span className="text-xs text-[#737373] font-semibold">{cat.count}</span>
                     </div>
                   </div>
                 </div>

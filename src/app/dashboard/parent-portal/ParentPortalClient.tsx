@@ -133,17 +133,17 @@ export const ParentPortalClient: React.FC<{
 
         <div className="flex flex-wrap items-center gap-4 bg-white/10 backdrop-blur-xs p-3.5 rounded-xl border border-white/15 text-xs">
           <div>
-            <span className="text-white/70 block text-[10px] uppercase font-mono">Attendance Rate</span>
+            <span className="text-white/70 block text-xs uppercase font-mono">Attendance Rate</span>
             <strong className="text-emerald-300 text-sm">96.4% Present</strong>
           </div>
           <div className="w-px h-8 bg-white/20" />
           <div>
-            <span className="text-white/70 block text-[10px] uppercase font-mono">School Bus</span>
+            <span className="text-white/70 block text-xs uppercase font-mono">School Bus</span>
             <strong className="text-white text-sm">Route #1 (Stop 3)</strong>
           </div>
           <div className="w-px h-8 bg-white/20" />
           <div>
-            <span className="text-white/70 block text-[10px] uppercase font-mono">Academic Standing</span>
+            <span className="text-white/70 block text-xs uppercase font-mono">Academic Standing</span>
             <strong className="text-amber-300 text-sm">Grade A1 (91.2%)</strong>
           </div>
         </div>
@@ -185,24 +185,24 @@ export const ParentPortalClient: React.FC<{
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div className="p-3 bg-white border border-slate-200 rounded-xl">
-                      <span className="text-slate-400 font-mono text-[10px]">08:00 - 08:45 AM • Period 1</span>
+                      <span className="text-slate-400 font-mono text-xs">08:00 - 08:45 AM • Period 1</span>
                       <strong className="block text-slate-900 font-bold mt-0.5">Mathematics (Quadratic Equations)</strong>
-                      <span className="text-slate-500 text-[11px]">Teacher: Mr. Rajesh Kumar • Chapter 4 Exercise 4.2</span>
+                      <span className="text-slate-500 text-xs">Teacher: Mr. Rajesh Kumar • Chapter 4 Exercise 4.2</span>
                     </div>
                     <div className="p-3 bg-white border border-slate-200 rounded-xl">
-                      <span className="text-slate-400 font-mono text-[10px]">08:50 - 09:35 AM • Period 2</span>
+                      <span className="text-slate-400 font-mono text-xs">08:50 - 09:35 AM • Period 2</span>
                       <strong className="block text-slate-900 font-bold mt-0.5">Physics Lab (Ohm&apos;s Law Practical)</strong>
-                      <span className="text-slate-500 text-[11px]">Teacher: Dr. S. K. Verma • Lab Equipment verified</span>
+                      <span className="text-slate-500 text-xs">Teacher: Dr. S. K. Verma • Lab Equipment verified</span>
                     </div>
                     <div className="p-3 bg-white border border-slate-200 rounded-xl">
-                      <span className="text-slate-400 font-mono text-[10px]">09:40 - 10:25 AM • Period 3</span>
+                      <span className="text-slate-400 font-mono text-xs">09:40 - 10:25 AM • Period 3</span>
                       <strong className="block text-slate-900 font-bold mt-0.5">English Literature (The Necklace)</strong>
-                      <span className="text-slate-500 text-[11px]">Teacher: Ms. Ananya Sen • Character Analysis Discussion</span>
+                      <span className="text-slate-500 text-xs">Teacher: Ms. Ananya Sen • Character Analysis Discussion</span>
                     </div>
                     <div className="p-3 bg-white border border-slate-200 rounded-xl">
-                      <span className="text-slate-400 font-mono text-[10px]">10:45 - 11:30 AM • Period 4</span>
+                      <span className="text-slate-400 font-mono text-xs">10:45 - 11:30 AM • Period 4</span>
                       <strong className="block text-slate-900 font-bold mt-0.5">Computer Science (Python Functions)</strong>
-                      <span className="text-slate-500 text-[11px]">Teacher: Mr. Arun Saxena • Lab Session Complete</span>
+                      <span className="text-slate-500 text-xs">Teacher: Mr. Arun Saxena • Lab Session Complete</span>
                     </div>
                   </div>
                 </div>
@@ -233,7 +233,7 @@ export const ParentPortalClient: React.FC<{
                 <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
                   <div>
                     <strong className="text-slate-800 block">WhatsApp Gate &amp; Bus Pings</strong>
-                    <span className="text-[11px] text-slate-500">Live entry/exit &amp; bus arrivals</span>
+                    <span className="text-xs text-slate-500">Live entry/exit &amp; bus arrivals</span>
                   </div>
                   <input
                     type="checkbox"
@@ -246,7 +246,7 @@ export const ParentPortalClient: React.FC<{
                 <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
                   <div>
                     <strong className="text-slate-800 block">SMS Absence &amp; Fee Alerts</strong>
-                    <span className="text-[11px] text-slate-500">High-priority transactional SMS</span>
+                    <span className="text-xs text-slate-500">High-priority transactional SMS</span>
                   </div>
                   <input
                     type="checkbox"
@@ -295,7 +295,7 @@ export const ParentPortalClient: React.FC<{
                 </div>
                 <h4 className="font-bold text-slate-900 text-sm">{hw.title}</h4>
                 <p className="text-xs text-slate-600">{hw.description}</p>
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                   <span>Faculty: {hw.subject?.name || 'Department Faculty'}</span>
                   <span className="text-emerald-700 font-semibold">Ready for Upload</span>
                 </div>
@@ -387,7 +387,7 @@ export const ParentPortalClient: React.FC<{
                     </Badge>
                   </div>
                   <p className="text-xs text-slate-600 mt-1 max-w-2xl">{c.description}</p>
-                  <span className="text-[11px] font-mono text-slate-400 mt-1 block">
+                  <span className="text-xs font-mono text-slate-400 mt-1 block">
                     Response Deadline: {formatDate(c.deadline)}
                   </span>
                 </div>
@@ -451,7 +451,7 @@ export const ParentPortalClient: React.FC<{
                 </div>
                 <div>
                   <span className="font-bold text-slate-900 text-sm font-mono">{formatCurrency(inv.totalAmount)}</span>
-                  <span className="block text-[11px] text-slate-400">Total Billable</span>
+                  <span className="block text-xs text-slate-400">Total Billable</span>
                 </div>
                 <Badge variant={inv.status === 'PAID' ? 'emerald' : 'amber'}>{inv.status}</Badge>
                 <Button size="xs" variant="outline" onClick={() => alert('Viewing invoice PDF')}>

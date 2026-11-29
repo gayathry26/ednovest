@@ -68,7 +68,7 @@ export const IdCardsClient: React.FC<{
                   </div>
                   <span className="text-xs font-bold tracking-wider uppercase">EDVONEST ACADEMY</span>
                 </div>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded font-mono">
+                <span className="text-xs bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded font-mono">
                   2025–26
                 </span>
               </div>
@@ -86,12 +86,12 @@ export const IdCardsClient: React.FC<{
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-700/80 text-[10px] text-slate-400">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-700/80 text-xs text-slate-400">
                 <div>
                   <p>House: {st.house || 'Emerald'}</p>
                   <p>Emergency: {st.emergencyContact}</p>
                 </div>
-                <div className="w-12 h-12 bg-white p-1 rounded flex items-center justify-center text-slate-900 font-mono text-[8px] text-center">
+                <div className="w-12 h-12 bg-white p-1 rounded flex items-center justify-center text-slate-900 font-mono text-xs text-center">
                   <QrIcon className="w-8 h-8 text-slate-900" />
                 </div>
               </div>
@@ -115,7 +115,7 @@ export const IdCardsClient: React.FC<{
                   </div>
                   <span className="text-xs font-bold tracking-wider uppercase">STAFF IDENTITY CARD</span>
                 </div>
-                <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.2 rounded font-mono">
+                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-1.5 py-0.2 rounded font-mono">
                   FACULTY
                 </span>
               </div>
@@ -133,12 +133,12 @@ export const IdCardsClient: React.FC<{
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-indigo-800 text-[10px] text-slate-400">
+              <div className="flex items-center justify-between pt-2 border-t border-indigo-800 text-xs text-slate-400">
                 <div>
                   <p>Dept: Academics</p>
                   <p>Phone: {t.user.phone || '+91 98XXX XXXXX'}</p>
                 </div>
-                <div className="w-12 h-12 bg-white p-1 rounded flex items-center justify-center text-slate-900 font-mono text-[8px] text-center">
+                <div className="w-12 h-12 bg-white p-1 rounded flex items-center justify-center text-slate-900 font-mono text-xs text-center">
                   <QrIcon className="w-8 h-8 text-slate-900" />
                 </div>
               </div>

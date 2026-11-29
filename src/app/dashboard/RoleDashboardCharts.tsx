@@ -62,7 +62,7 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
         <CardHeader className="mb-2">
           <div>
             <CardTitle>Today&apos;s Attendance Overview</CardTitle>
-            <p className="text-[11px] text-[#737373] mt-0.5">
+            <p className="text-xs text-[#525252] mt-1 font-normal">
               Breakdown across Present, Absent, and On Leave
             </p>
           </div>
@@ -73,14 +73,14 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#ffffff',
-                  borderRadius: '10px',
+                  borderRadius: '12px',
                   borderColor: '#E5E5E5',
-                  fontSize: '11px',
+                  fontSize: '13px',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
                 }}
               />
               <Legend
-                wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }}
+                wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }}
                 formatter={(value) => <span className="text-[#171717] font-semibold">{value}</span>}
               />
               <Pie
@@ -97,18 +97,18 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className="pt-2 border-t border-[#E5E5E5] grid grid-cols-3 text-center text-xs">
+        <div className="pt-2.5 border-t border-[#E5E5E5] grid grid-cols-3 text-center text-sm font-semibold">
           <div>
-            <p className="text-[#35B84A] font-bold">{attendancePresent}</p>
-            <p className="text-[10px] text-[#737373]">Present</p>
+            <p className="text-[#35B84A] font-bold text-base">{attendancePresent}</p>
+            <p className="text-xs text-[#525252] font-normal">Present</p>
           </div>
           <div>
-            <p className="text-[#DC2626] font-bold">{attendanceAbsent}</p>
-            <p className="text-[10px] text-[#737373]">Absent</p>
+            <p className="text-[#DC2626] font-bold text-base">{attendanceAbsent}</p>
+            <p className="text-xs text-[#525252] font-normal">Absent</p>
           </div>
           <div>
-            <p className="text-[#D97706] font-bold">{attendanceLeave}</p>
-            <p className="text-[10px] text-[#737373]">Leave</p>
+            <p className="text-[#D97706] font-bold text-base">{attendanceLeave}</p>
+            <p className="text-xs text-[#525252] font-normal">Leave</p>
           </div>
         </div>
       </Card>
@@ -118,7 +118,7 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
         <CardHeader className="mb-2">
           <div>
             <CardTitle>Fee Collection &amp; Pending Dues</CardTitle>
-            <p className="text-[11px] text-[#737373] mt-0.5">
+            <p className="text-xs text-[#525252] mt-1 font-normal">
               Monthly collections vs outstanding balances (in ₹ INR)
             </p>
           </div>
@@ -137,22 +137,22 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
-              <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#737373' }} />
+              <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#525252' }} />
               <YAxis
-                tick={{ fontSize: 11, fill: '#737373' }}
+                tick={{ fontSize: 12, fill: '#525252' }}
                 tickFormatter={(val) => `₹${val / 1000}k`}
               />
               <Tooltip
                 formatter={(val: any) => formatCurrency(Number(val))}
                 contentStyle={{
                   backgroundColor: '#ffffff',
-                  borderRadius: '10px',
+                  borderRadius: '12px',
                   borderColor: '#E5E5E5',
-                  fontSize: '11px',
+                  fontSize: '13px',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
+              <Legend wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }} />
               <Area
                 type="monotone"
                 dataKey="Collected"

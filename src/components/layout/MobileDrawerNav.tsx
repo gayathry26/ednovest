@@ -181,13 +181,13 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
           <div className="flex items-center gap-2.5">
             <Avatar name={`${user.firstName} ${user.lastName}`} size="md" shape="circle" />
             <div>
-              <p className="text-xs font-bold text-slate-900 leading-tight">
+              <p className="text-sm font-bold text-slate-900 leading-tight">
                 {user.firstName} {user.lastName}
               </p>
-              <span className="text-[10px] text-[#990000] font-semibold">{user.role.replace(/_/g, ' ')}</span>
+              <span className="text-xs text-[#990000] font-semibold">{user.role.replace(/_/g, ' ')}</span>
             </div>
           </div>
-          <Badge variant="teal">Online</Badge>
+          <Badge variant="teal" size="sm">Online</Badge>
         </div>
 
         {/* Quick Action Launcher Trigger */}
@@ -197,13 +197,13 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
               onClose();
               triggerQuickAction('LAUNCHER');
             }}
-            className="w-full flex items-center justify-between p-2 rounded-xl bg-white border border-[#FECACA] text-[#990000] font-bold text-xs shadow-2xs hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#FECACA] text-[#990000] font-bold text-sm shadow-2xs hover:bg-[#FEF2F2] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#35B84A]" />
               <span>⚡ Quick Actions</span>
             </div>
-            <ArrowRight className="w-3.5 h-3.5 text-[#990000]" />
+            <ArrowRight className="w-4 h-4 text-[#990000]" />
           </button>
         </div>
 
@@ -211,7 +211,7 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
         <div className="flex-1 overflow-y-auto p-3 space-y-4">
           {filteredCategories.map((group) => (
             <div key={group.category} className="space-y-1">
-              <p className="px-2 text-[10px] font-black uppercase tracking-wider text-[#737373]">
+              <p className="px-2 text-xs font-black uppercase tracking-wider text-[#737373]">
                 {group.category}
               </p>
               <div className="space-y-0.5">
@@ -224,7 +224,7 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
                       key={item.href}
                       href={item.href}
                       onClick={onClose}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors ${isActive
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-colors ${isActive
                         ? 'bg-[#990000] text-white font-bold shadow-xs'
                         : 'text-[#171717] hover:bg-[#FEF2F2] hover:text-[#990000]'
                         }`}

@@ -194,7 +194,7 @@ export const TimetableClient: React.FC<{
                   <th key={p.index} className="p-3 border-r border-slate-200 min-w-[140px]">
                     <div>
                       <span>Period {p.index}</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">
+                      <span className="block text-xs text-slate-400 font-normal">
                         {p.start} - {p.end}
                       </span>
                     </div>
@@ -205,7 +205,7 @@ export const TimetableClient: React.FC<{
             <tbody className="divide-y divide-slate-200">
               {DAYS.map((day) => (
                 <tr key={day} className="hover:bg-slate-50/50">
-                  <td className="p-3 font-bold text-slate-900 bg-slate-50 border-r border-slate-200 uppercase tracking-wider text-[11px]">
+                  <td className="p-3 font-bold text-slate-900 bg-slate-50 border-r border-slate-200 uppercase tracking-wider text-sm">
                     {day}
                   </td>
                   {PERIOD_TIMES.map((p) => {
@@ -227,10 +227,10 @@ export const TimetableClient: React.FC<{
                             <p className="font-bold text-slate-900 text-xs">
                               {slot.subject?.name || 'Subject'}
                             </p>
-                            <p className="text-[10px] text-slate-600">
+                            <p className="text-xs text-slate-600">
                               {slot.teacher?.user?.firstName} {slot.teacher?.user?.lastName}
                             </p>
-                            <div className="flex justify-between items-center text-[10px] text-slate-400 pt-1 border-t border-emerald-200">
+                            <div className="flex justify-between items-center text-xs text-slate-400 pt-1 border-t border-emerald-200">
                               <span>{slot.roomNumber || 'Room 101'}</span>
                               <Edit2 className="w-3 h-3 text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity" />
                             </div>
@@ -238,7 +238,7 @@ export const TimetableClient: React.FC<{
                         ) : (
                           <div className="h-16 rounded-lg border border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-400 group-hover:border-emerald-400 group-hover:text-emerald-700 transition-all">
                             <Plus className="w-3.5 h-3.5" />
-                            <span className="text-[10px] mt-0.5">Assign</span>
+                            <span className="text-xs mt-0.5">Assign</span>
                           </div>
                         )}
                       </td>

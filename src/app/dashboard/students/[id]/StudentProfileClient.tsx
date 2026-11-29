@@ -628,7 +628,7 @@ export const StudentProfileClient: React.FC<{
                 <span className="text-emerald-700 font-semibold">House: {student.house || 'Emerald'}</span>
               </div>
 
-              <div className="flex items-center gap-4 text-[11px] text-slate-500 pt-1 flex-wrap">
+              <div className="flex items-center gap-4 text-xs text-slate-500 pt-1 flex-wrap">
                 <span className="flex items-center gap-1">
                   <Mail className="w-3.5 h-3.5 text-[#990000]" /> {student.user.email}
                 </span>
@@ -645,13 +645,13 @@ export const StudentProfileClient: React.FC<{
           {/* Col 2: Institutional Digital QR Code Verification */}
           <div className="lg:col-span-4 flex items-center justify-start lg:justify-end gap-3.5 border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-6">
             <div className="text-left lg:text-right">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
                 Digital ID Verification
               </span>
               <p className="text-xs font-bold text-slate-900 mt-0.5">Encrypted Gate Access</p>
               <button
                 onClick={() => setIsQrModalOpen(true)}
-                className="text-[11px] text-[#990000] font-semibold hover:underline mt-0.5 inline-block"
+                className="text-xs text-[#990000] font-semibold hover:underline mt-0.5 inline-block"
               >
                 Scan &amp; Verify Code
               </button>
@@ -781,7 +781,7 @@ export const StudentProfileClient: React.FC<{
                           <strong className="text-slate-900 block font-semibold">
                             {ex.exam?.title}: {ex.subject?.name}
                           </strong>
-                          <span className="text-slate-500 text-[11px]">
+                          <span className="text-slate-500 text-xs">
                             Max Marks: {ex.maxMarks} • Exam Date: {formatDate(ex.examDate)}
                           </span>
                         </div>
@@ -825,8 +825,8 @@ export const StudentProfileClient: React.FC<{
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-slate-800 leading-snug truncate">{act.title}</p>
-                          <p className="text-[11px] text-slate-500 truncate">{act.description}</p>
-                          <span className="text-[10px] text-slate-400 font-mono">{formatDate(act.date)}</span>
+                          <p className="text-xs text-slate-500 truncate">{act.description}</p>
+                          <span className="text-xs text-slate-400 font-mono">{formatDate(act.date)}</span>
                         </div>
                       </div>
                     );
@@ -1139,8 +1139,8 @@ export const StudentProfileClient: React.FC<{
                     key={i}
                     className={`h-12 rounded-xl border p-1.5 flex flex-col justify-between text-xs transition ${bg}`}
                   >
-                    <span className="font-semibold text-[11px]">{dayNum}</span>
-                    <span className="text-[9px] uppercase font-bold tracking-tight">
+                    <span className="font-semibold text-xs">{dayNum}</span>
+                    <span className="text-xs uppercase font-bold tracking-tight">
                       {isSunday ? 'OFF' : isFuture ? '—' : isLate ? 'LATE' : isAbsent ? 'ABSENT' : 'OK'}
                     </span>
                   </div>
@@ -1177,7 +1177,7 @@ export const StudentProfileClient: React.FC<{
                   <div key={att.id} className="py-2.5 flex items-center justify-between">
                     <div>
                       <strong className="text-slate-800 block">{formatDate(att.date)}</strong>
-                      <span className="text-slate-500 text-[11px]">{att.remarks || 'Standard biometric punch verified'}</span>
+                      <span className="text-slate-500 text-xs">{att.remarks || 'Standard biometric punch verified'}</span>
                     </div>
                     <Badge
                       variant={att.status === 'PRESENT' ? 'emerald' : att.status === 'LATE' ? 'amber' : 'rose'}
@@ -1232,7 +1232,7 @@ export const StudentProfileClient: React.FC<{
                     <tr key={m.id} className="hover:bg-slate-50/50">
                       <td className="py-3 px-3 font-bold text-slate-900">
                         {m.examSchedule?.subject?.name || 'Subject'}
-                        <span className="block text-[10px] text-slate-400 font-mono">
+                        <span className="block text-xs text-slate-400 font-mono">
                           {m.examSchedule?.subject?.code || '041'}
                         </span>
                       </td>
@@ -1289,7 +1289,7 @@ export const StudentProfileClient: React.FC<{
                     <Badge variant="blue" size="xs">
                       {sub.homework?.subject?.name || 'Mathematics'}
                     </Badge>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Submitted: {formatDate(sub.submittedDate)}
                     </span>
                   </div>
@@ -1360,7 +1360,7 @@ export const StudentProfileClient: React.FC<{
                           {inv.status}
                         </Badge>
                       </div>
-                      <span className="text-slate-500 text-[11px] block mt-0.5">
+                      <span className="text-slate-500 text-xs block mt-0.5">
                         Due Date: {formatDate(inv.dueDate)} • Total: {formatCurrency(inv.totalAmount)}
                       </span>
                     </div>
@@ -1425,7 +1425,7 @@ export const StudentProfileClient: React.FC<{
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold uppercase text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                      <span className="text-xs font-mono font-bold uppercase text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                         {doc.documentType?.replace('_', ' ') || doc.category || 'DOCUMENT'}
                       </span>
                       <Badge
@@ -1436,11 +1436,11 @@ export const StudentProfileClient: React.FC<{
                       </Badge>
                     </div>
                     <h5 className="font-bold text-slate-900 text-xs mt-2 line-clamp-1">{doc.title}</h5>
-                    <span className="text-[11px] text-slate-500 block mt-0.5">
+                    <span className="text-xs text-slate-500 block mt-0.5">
                       {doc.format || 'PDF'} • {doc.fileSize || '1.2 MB'} • Uploaded {formatDate(doc.createdAt || doc.uploadDate || new Date())}
                     </span>
                     {doc.notes && (
-                      <p className="text-[10.5px] text-slate-400 mt-1 italic line-clamp-1">{doc.notes}</p>
+                      <p className="text-xs text-slate-400 mt-1 italic line-clamp-1">{doc.notes}</p>
                     )}
                   </div>
 
@@ -1463,7 +1463,7 @@ export const StudentProfileClient: React.FC<{
                         {!isVerified && (
                           <button
                             onClick={() => handleVerifyDocument(doc.id, 'VERIFIED')}
-                            className="text-[10.5px] font-bold text-[#990000] hover:underline cursor-pointer"
+                            className="text-xs font-bold text-[#990000] hover:underline cursor-pointer"
                           >
                             Mark Verified
                           </button>
@@ -1471,14 +1471,14 @@ export const StudentProfileClient: React.FC<{
                         {!isRejected && (
                           <button
                             onClick={() => handleVerifyDocument(doc.id, 'REJECTED')}
-                            className="text-[10.5px] font-semibold text-slate-500 hover:text-slate-800 ml-auto cursor-pointer"
+                            className="text-xs font-semibold text-slate-500 hover:text-slate-800 ml-auto cursor-pointer"
                           >
                             Reject
                           </button>
                         )}
                         <button
                           onClick={() => handleDeleteDocument(doc.id)}
-                          className="text-[10.5px] font-semibold text-rose-600 hover:underline ml-auto cursor-pointer"
+                          className="text-xs font-semibold text-rose-600 hover:underline ml-auto cursor-pointer"
                         >
                           Delete
                         </button>
@@ -1542,9 +1542,9 @@ export const StudentProfileClient: React.FC<{
                   <div>
                     <div className="flex items-center gap-2">
                       <strong className="text-slate-900 font-bold">{cv.symptoms}</strong>
-                      <span className="text-[10px] text-slate-400">{formatDate(cv.visitDate)}</span>
+                      <span className="text-xs text-slate-400">{formatDate(cv.visitDate)}</span>
                     </div>
-                    <span className="text-slate-600 text-[11px] block mt-0.5">
+                    <span className="text-slate-600 text-xs block mt-0.5">
                       Treatment: {cv.treatmentGiven} • Medicine: {cv.medicineAdministered || 'None'}
                     </span>
                   </div>
@@ -1578,7 +1578,7 @@ export const StudentProfileClient: React.FC<{
                 className="p-4 rounded-xl border border-slate-200 bg-white hover:border-[#990000] hover:shadow-xs transition space-y-2.5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
                     {ach.category}
                   </span>
                   <Badge variant="emerald" size="xs">
@@ -1589,7 +1589,7 @@ export const StudentProfileClient: React.FC<{
                 <p className="text-xs text-slate-600">
                   {ach.rankOrPosition} • Issued by {ach.issuingAuthority}
                 </p>
-                <span className="text-[10px] text-slate-400 block pt-1 font-mono">
+                <span className="text-xs text-slate-400 block pt-1 font-mono">
                   Awarded: {formatDate(ach.achievementDate)}
                 </span>
               </div>
@@ -1677,19 +1677,19 @@ export const StudentProfileClient: React.FC<{
             {/* Emergency & Guardian Contact */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs pt-4 border-t border-slate-100 mt-4">
               <div className="p-3 bg-white rounded-xl border border-slate-200">
-                <span className="text-slate-400 block font-semibold text-[11px]">Emergency Contact</span>
+                <span className="text-slate-400 block font-semibold text-xs">Emergency Contact</span>
                 <span className="font-bold text-[#990000] text-sm font-mono mt-0.5 block">
                   {student.emergencyContact || parentState.fatherPhone || '-'}
                 </span>
               </div>
               <div className="p-3 bg-white rounded-xl border border-slate-200">
-                <span className="text-slate-400 block font-semibold text-[11px]">Residential Address</span>
+                <span className="text-slate-400 block font-semibold text-xs">Residential Address</span>
                 <span className="font-medium text-slate-800 text-xs mt-0.5 block line-clamp-1">
                   {student.address || 'Campus Neighborhood'}, {student.city || 'Noida'}
                 </span>
               </div>
               <div className="p-3 bg-white rounded-xl border border-slate-200">
-                <span className="text-slate-400 block font-semibold text-[11px]">Parent Portal Account</span>
+                <span className="text-slate-400 block font-semibold text-xs">Parent Portal Account</span>
                 <Badge variant="rose" size="xs" className="mt-1">
                   Active &amp; Linked
                 </Badge>
@@ -1708,7 +1708,7 @@ export const StudentProfileClient: React.FC<{
                 <div key={p.id} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between">
                   <div>
                     <strong className="text-slate-900 block font-semibold">{p.guardianName}</strong>
-                    <span className="text-slate-500 text-[11px]">Relation: {p.relationship} • Phone: {p.phone}</span>
+                    <span className="text-slate-500 text-xs">Relation: {p.relationship} • Phone: {p.phone}</span>
                   </div>
                   <Badge variant="slate" size="sm">
                     {p.idProofType} Verified
@@ -1779,11 +1779,11 @@ export const StudentProfileClient: React.FC<{
                       : 'bg-[#F5F5F5] border-[#E5E5E5] text-neutral-400'
                   }`}
                 >
-                  <div className="flex items-center justify-between font-bold text-[11px]">
+                  <div className="flex items-center justify-between font-bold text-xs">
                     <span>{step.label}</span>
                     {step.done && <CheckCircle2 className="w-3.5 h-3.5 text-[#990000]" />}
                   </div>
-                  <span className="text-[10px] block mt-1 opacity-80">{step.date}</span>
+                  <span className="text-xs block mt-1 opacity-80">{step.date}</span>
                 </div>
               ))}
             </div>
@@ -1810,19 +1810,19 @@ export const StudentProfileClient: React.FC<{
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs pt-4">
                 <div className="p-3 bg-[#F5F5F5] rounded-xl border border-[#E5E5E5]">
-                  <span className="text-[#737373] block text-[11px]">Class at Leaving</span>
+                  <span className="text-[#737373] block text-xs">Class at Leaving</span>
                   <strong className="text-[#171717] text-sm">{activeTc.classLeaving}</strong>
                 </div>
                 <div className="p-3 bg-[#F5F5F5] rounded-xl border border-[#E5E5E5]">
-                  <span className="text-[#737373] block text-[11px]">Leaving Reason</span>
+                  <span className="text-[#737373] block text-xs">Leaving Reason</span>
                   <strong className="text-[#171717] text-sm">{activeTc.reasonForLeaving}</strong>
                 </div>
                 <div className="p-3 bg-[#F5F5F5] rounded-xl border border-[#E5E5E5]">
-                  <span className="text-[#737373] block text-[11px]">General Conduct</span>
+                  <span className="text-[#737373] block text-xs">General Conduct</span>
                   <strong className="text-[#171717] text-sm">{activeTc.conduct}</strong>
                 </div>
                 <div className="p-3 bg-[#F5F5F5] rounded-xl border border-[#E5E5E5]">
-                  <span className="text-[#737373] block text-[11px]">Fee Dues Clearance</span>
+                  <span className="text-[#737373] block text-xs">Fee Dues Clearance</span>
                   <strong className="text-[#990000] text-sm">{activeTc.duesCleared ? 'Full Cleared' : 'Pending'}</strong>
                 </div>
               </div>
@@ -1882,9 +1882,9 @@ export const StudentProfileClient: React.FC<{
                     <div key={st.id} className="p-3 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] space-y-1">
                       <div className="flex justify-between font-semibold">
                         <span className="text-[#171717]">Reallocated Section</span>
-                        <span className="text-[10px] text-slate-400">{formatDate(st.transferredAt)}</span>
+                        <span className="text-xs text-slate-400">{formatDate(st.transferredAt)}</span>
                       </div>
-                      <p className="text-slate-600 text-[11px]">{st.reason || 'Administrative adjustment'}</p>
+                      <p className="text-slate-600 text-xs">{st.reason || 'Administrative adjustment'}</p>
                     </div>
                   ))
                 )}
@@ -1905,9 +1905,9 @@ export const StudentProfileClient: React.FC<{
                     <div key={pl.id} className="p-3 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] space-y-1">
                       <div className="flex justify-between font-semibold">
                         <span className="text-[#990000]">Status: {pl.status}</span>
-                        <span className="text-[10px] text-slate-400">{formatDate(pl.createdAt)}</span>
+                        <span className="text-xs text-slate-400">{formatDate(pl.createdAt)}</span>
                       </div>
-                      <p className="text-slate-600 text-[11px]">{pl.eligibilityNotes || 'Annual academic clearance'}</p>
+                      <p className="text-slate-600 text-xs">{pl.eligibilityNotes || 'Annual academic clearance'}</p>
                     </div>
                   ))
                 )}
@@ -1963,7 +1963,7 @@ export const StudentProfileClient: React.FC<{
                   <div className="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-[#990000] transition text-xs space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 text-sm">{item.title}</span>
-                      <span className="text-[10px] text-slate-400 font-mono">{formatDate(item.date)}</span>
+                      <span className="text-xs text-slate-400 font-mono">{formatDate(item.date)}</span>
                     </div>
                     <p className="text-slate-600 leading-relaxed">{item.description}</p>
                   </div>
@@ -2034,7 +2034,7 @@ export const StudentProfileClient: React.FC<{
             <div className="p-12 border-2 border-dashed border-slate-200 rounded-xl text-center space-y-2">
               <FileText className="w-10 h-10 text-[#990000] mx-auto" />
               <p className="font-bold text-slate-800">Secure PDF Preview Verified</p>
-              <p className="text-[11px] text-slate-400">Digitally signed encrypted document stored on institutional S3.</p>
+              <p className="text-xs text-slate-400">Digitally signed encrypted document stored on institutional S3.</p>
             </div>
 
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -2292,7 +2292,7 @@ export const StudentProfileClient: React.FC<{
         <form onSubmit={handleIssueTc} className="space-y-4 text-xs">
           <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl space-y-1">
             <span className="font-bold block">Permanent Withdrawal Notice</span>
-            <p className="text-[11px] leading-relaxed">
+            <p className="text-xs leading-relaxed">
               Generating an official TC permanently marks this student as <strong>TC_ISSUED</strong> and archives their active session enrollment.
             </p>
           </div>
@@ -2375,10 +2375,10 @@ export const StudentProfileClient: React.FC<{
                 <h2 className="text-xl font-black text-[#990000] tracking-wider uppercase">
                   EDVONEST ACADEMY
                 </h2>
-                <p className="text-[11px] text-slate-600 uppercase font-semibold">
+                <p className="text-xs text-slate-600 uppercase font-semibold">
                   Recognized &amp; Affiliated to Central Board of Secondary Education (CBSE)
                 </p>
-                <p className="text-[10px] text-slate-400 font-mono">
+                <p className="text-xs text-slate-400 font-mono">
                   Affiliation No. 2130892 • School Code: 71029 • Institutional Reg. #EDV-9921
                 </p>
                 <div className="inline-block px-3 py-1 bg-red-50 border border-red-200 text-[#990000] font-black rounded-md text-xs mt-2 uppercase">
@@ -2387,7 +2387,7 @@ export const StudentProfileClient: React.FC<{
               </div>
 
               {/* Certificate Metadata */}
-              <div className="flex justify-between font-mono text-[11px] border-b pb-2">
+              <div className="flex justify-between font-mono text-xs border-b pb-2">
                 <span>TC Number: <strong className="text-[#990000]">{activeTc.tcNumber}</strong></span>
                 <span>Admission No: <strong className="text-slate-900">{student.admissionNumber}</strong></span>
                 <span>Date: <strong>{formatDate(activeTc.leavingDate || new Date())}</strong></span>
@@ -2411,7 +2411,7 @@ export const StudentProfileClient: React.FC<{
               </div>
 
               {/* Signatures */}
-              <div className="grid grid-cols-3 gap-6 pt-10 text-center text-[11px] font-bold text-slate-700">
+              <div className="grid grid-cols-3 gap-6 pt-10 text-center text-xs font-bold text-slate-700">
                 <div className="border-t border-slate-300 pt-2">
                   <span>Class Teacher</span>
                 </div>

@@ -167,7 +167,7 @@ export const TransportClient: React.FC<{
                 <span className="font-bold text-slate-900 block">
                   {studentName}
                 </span>
-                <span className="block text-[11px] text-slate-400 font-mono">
+                <span className="block text-xs text-slate-400 font-mono">
                   Adm #{row.student?.admissionNumber} • {row.student?.enrollments?.[0]?.class?.name || 'Class 10'} - {row.student?.enrollments?.[0]?.section?.name || 'A'}
                 </span>
               </div>
@@ -181,7 +181,7 @@ export const TransportClient: React.FC<{
         render: (row) => (
           <div>
             <span className="font-semibold text-slate-800">{row.route?.routeName}</span>
-            <span className="block text-[11px] text-slate-400 font-mono">Bus: {row.route?.vehicle?.vehicleNumber || 'UP-16-ED-1001'}</span>
+            <span className="block text-xs text-slate-400 font-mono">Bus: {row.route?.vehicle?.vehicleNumber || 'UP-16-ED-1001'}</span>
           </div>
         ),
       },
@@ -191,7 +191,7 @@ export const TransportClient: React.FC<{
         render: (row) => (
           <div>
             <span className="font-bold text-slate-900 text-xs">{row.stop?.stopName}</span>
-            <span className="block text-[11px] text-slate-500 font-mono">
+            <span className="block text-xs text-slate-500 font-mono">
               Pickup: {row.stop?.pickupTime} • Drop: {row.stop?.dropTime}
             </span>
           </div>
@@ -230,7 +230,7 @@ export const TransportClient: React.FC<{
         render: (row) => (
           <div>
             <span className="font-bold text-slate-900">{row.vehicle?.vehicleNumber || 'Bus UP-16'}</span>
-            <span className="block text-[11px] text-slate-400">{row.vehicle?.model || 'Tata Starbus 42-Seater'}</span>
+            <span className="block text-xs text-slate-400">{row.vehicle?.model || 'Tata Starbus 42-Seater'}</span>
           </div>
         ),
       },
@@ -257,7 +257,7 @@ export const TransportClient: React.FC<{
         render: (row) => (
           <div>
             <span className="font-semibold text-slate-900 text-xs">{formatDate(row.scheduledDate)}</span>
-            <span className="block text-[11px] text-slate-500 font-mono">{formatCurrency(row.cost)}</span>
+            <span className="block text-xs text-slate-500 font-mono">{formatCurrency(row.cost)}</span>
           </div>
         ),
       },
@@ -400,7 +400,7 @@ export const TransportClient: React.FC<{
                     <Button
                       size="xs"
                       variant="outline"
-                      className="border-slate-700 text-slate-300 hover:bg-slate-800 text-[11px]"
+                      className="border-slate-700 text-slate-300 hover:bg-slate-800 text-xs"
                       onClick={() => handleSimulateGps(trips[0]?.id || 'trip-1', false)}
                     >
                       Simulate Normal Ping
@@ -408,7 +408,7 @@ export const TransportClient: React.FC<{
                     <Button
                       size="xs"
                       variant="outline"
-                      className="border-rose-900 bg-rose-950/40 text-rose-300 hover:bg-rose-900/60 text-[11px]"
+                      className="border-rose-900 bg-rose-950/40 text-rose-300 hover:bg-rose-900/60 text-xs"
                       onClick={() => handleSimulateGps(trips[0]?.id || 'trip-1', true)}
                     >
                       Simulate Deviation Alert
@@ -423,7 +423,7 @@ export const TransportClient: React.FC<{
                       <Bus className="w-7 h-7" />
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-400 uppercase font-mono">Bus Vehicle</span>
+                      <span className="text-xs text-slate-400 uppercase font-mono">Bus Vehicle</span>
                       <h4 className="text-base font-bold text-white">UP-16-ED-1001</h4>
                       <span className="text-xs text-slate-400">Driver: Harpal Singh • (+91 98101-22444)</span>
                     </div>
@@ -432,7 +432,7 @@ export const TransportClient: React.FC<{
                   <div className="h-10 w-px bg-slate-800 hidden sm:block" />
 
                   <div>
-                    <span className="text-[11px] text-slate-400 uppercase font-mono">Current Coordinates</span>
+                    <span className="text-xs text-slate-400 uppercase font-mono">Current Coordinates</span>
                     <div className="text-sm font-mono text-cyan-300 font-semibold mt-0.5">
                       {trips[0]?.currentLat?.toFixed(4) || '28.6280'}° N, {trips[0]?.currentLng?.toFixed(4) || '77.3649'}° E
                     </div>
@@ -444,12 +444,12 @@ export const TransportClient: React.FC<{
                   <div className="h-10 w-px bg-slate-800 hidden sm:block" />
 
                   <div>
-                    <span className="text-[11px] text-slate-400 uppercase font-mono">Estimated Campus Arrival</span>
+                    <span className="text-xs text-slate-400 uppercase font-mono">Estimated Campus Arrival</span>
                     <div className="text-lg font-bold text-emerald-400 flex items-center gap-1.5">
                       <Clock className="w-4 h-4" />
                       <span>~{trips[0]?.etaMinutes || 12} mins</span>
                     </div>
-                    <span className="text-[11px] text-slate-400">Scheduled: 08:00 AM</span>
+                    <span className="text-xs text-slate-400">Scheduled: 08:00 AM</span>
                   </div>
                 </div>
 
@@ -468,7 +468,7 @@ export const TransportClient: React.FC<{
                       </span>
                     )}
                   </div>
-                  <div className="font-mono text-[11px] text-slate-500">
+                  <div className="font-mono text-xs text-slate-500">
                     Last Telemetry Packet: {new Date().toLocaleTimeString()}
                   </div>
                 </div>
@@ -505,11 +505,11 @@ export const TransportClient: React.FC<{
                         </div>
 
                         <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                          <span className="text-[11px] text-slate-400">Driver: {trip.driverName}</span>
+                          <span className="text-xs text-slate-400">Driver: {trip.driverName}</span>
                           <Button
                             size="xs"
                             variant="ghost"
-                            className="text-[#990000] text-[11px] p-0 h-auto hover:underline"
+                            className="text-[#990000] text-xs p-0 h-auto hover:underline"
                             onClick={() => handleSimulateGps(trip.id)}
                           >
                             Ping GPS
@@ -526,10 +526,10 @@ export const TransportClient: React.FC<{
                     <Zap className="w-3.5 h-3.5 text-amber-600" />
                     <span>Hardware GPS Webhook Endpoint</span>
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Plug any AIS-140 certified GPS tracker or mobile simulator via our JSON telemetry webhook:
                   </p>
-                  <code className="block p-2 bg-slate-900 text-cyan-300 rounded font-mono text-[10px] break-all">
+                  <code className="block p-2 bg-slate-900 text-cyan-300 rounded font-mono text-xs break-all">
                     POST /api/transport &#123; action: &apos;SIMULATE_GPS_PING&apos;, tripId: &apos;...&apos; &#125;
                   </code>
                 </div>
@@ -598,12 +598,12 @@ export const TransportClient: React.FC<{
                       className="flex items-center justify-between p-3 rounded-lg border border-slate-100 bg-slate-50 text-xs"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px]">
+                        <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs">
                           {idx + 1}
                         </span>
                         <div>
                           <span className="font-semibold text-slate-900">{stop.stopName}</span>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             Pickup: <strong className="text-slate-700">{stop.pickupTime}</strong> • Drop:{' '}
                             <strong className="text-slate-700">{stop.dropTime}</strong>
                           </div>
@@ -639,19 +639,19 @@ export const TransportClient: React.FC<{
 
                   <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-100">
                     <div>
-                      <span className="text-slate-400 block text-[11px]">Seating Capacity</span>
+                      <span className="text-slate-400 block text-xs">Seating Capacity</span>
                       <strong className="text-slate-800">{v.capacity || 42} Passengers</strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[11px]">Insurance Policy</span>
+                      <span className="text-slate-400 block text-xs">Insurance Policy</span>
                       <strong className="text-slate-800">{v.insuranceExpiry ? formatDate(v.insuranceExpiry) : 'Valid (2027)'}</strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[11px]">Pollution (PUC)</span>
+                      <span className="text-slate-400 block text-xs">Pollution (PUC)</span>
                       <strong className="text-emerald-700">Valid Certificate</strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[11px]">Speed Governor</span>
+                      <span className="text-slate-400 block text-xs">Speed Governor</span>
                       <strong className="text-slate-800">Capped @ 40 km/h</strong>
                     </div>
                   </div>
@@ -659,7 +659,7 @@ export const TransportClient: React.FC<{
                   {v.driverStaff && (
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between text-xs">
                       <div>
-                        <span className="text-[10px] uppercase font-mono text-slate-400 block">Assigned Driver</span>
+                        <span className="text-xs uppercase font-mono text-slate-400 block">Assigned Driver</span>
                         <strong className="text-slate-800">
                           {v.driverStaff.user?.firstName} {v.driverStaff.user?.lastName || ''}
                         </strong>

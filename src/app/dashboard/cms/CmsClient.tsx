@@ -143,7 +143,7 @@ export const CmsClient: React.FC<{
                 <ImageIcon className="w-8 h-8 opacity-40" />
               </div>
               <h4 className="font-bold text-slate-900 text-xs">{alb.title}</h4>
-              <div className="flex justify-between items-center text-[11px] text-slate-500">
+              <div className="flex justify-between items-center text-xs text-slate-500">
                 <span>{alb.count} Photos</span>
                 <Badge variant="slate">{alb.tag}</Badge>
               </div>

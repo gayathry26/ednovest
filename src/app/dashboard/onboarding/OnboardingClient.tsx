@@ -611,7 +611,7 @@ export const OnboardingClient: React.FC<{
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
                 Institutional Setup Wizard
               </span>
@@ -630,12 +630,12 @@ export const OnboardingClient: React.FC<{
           {/* Readiness gauge pill */}
           <div className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl flex items-center gap-4 shrink-0">
             <div>
-              <span className="text-[10px] uppercase font-bold text-white/70 block">Readiness Score</span>
+              <span className="text-xs uppercase font-bold text-white/70 block">Readiness Score</span>
               <span className="text-2xl font-black text-cyan-300">{readinessScore}%</span>
             </div>
             <div className="h-10 w-[1px] bg-white/20" />
             <div>
-              <span className="text-[10px] uppercase font-bold text-white/70 block">Current Step</span>
+              <span className="text-xs uppercase font-bold text-white/70 block">Current Step</span>
               <span className="text-sm font-bold text-white">{currentStep} of 10</span>
             </div>
           </div>
@@ -679,7 +679,7 @@ export const OnboardingClient: React.FC<{
                   <div>
                     <span className="text-xs font-bold block leading-tight truncate">{s.title}</span>
                     <span
-                      className={`text-[9.5px] block leading-none truncate ${
+                      className={`text-xs block leading-none truncate ${
                         isCurrent ? 'text-white/80' : 'text-slate-400'
                       }`}
                     >
@@ -976,7 +976,7 @@ export const OnboardingClient: React.FC<{
                             setCustomClasses(updated);
                           }
                         }}
-                        className="px-2.5 py-1 text-[11px] font-semibold text-[#990000] bg-sky-50 rounded-lg hover:bg-sky-100 border border-sky-200 transition"
+                        className="px-2.5 py-1 text-xs font-semibold text-[#990000] bg-sky-50 rounded-lg hover:bg-sky-100 border border-sky-200 transition"
                       >
                         + Add Section
                       </button>
@@ -1162,7 +1162,7 @@ export const OnboardingClient: React.FC<{
                 <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 space-y-1">
                   <strong>Validation Issues Detected:</strong>
                   {teacherErrors.map((err, i) => (
-                    <p key={i} className="text-[11px]">• {err}</p>
+                    <p key={i} className="text-xs">• {err}</p>
                   ))}
                 </div>
               )}
@@ -1257,7 +1257,7 @@ export const OnboardingClient: React.FC<{
                 <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 space-y-1">
                   <strong>Validation Issues Detected:</strong>
                   {studentErrors.map((err, i) => (
-                    <p key={i} className="text-[11px]">• {err}</p>
+                    <p key={i} className="text-xs">• {err}</p>
                   ))}
                 </div>
               )}
@@ -1543,7 +1543,7 @@ export const OnboardingClient: React.FC<{
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <div className="p-2.5 rounded-lg border border-slate-200 bg-white">
                     <span className="font-bold text-slate-800 block">Principal</span>
                     <span className="text-slate-500">18 Subsystems</span>
@@ -1601,7 +1601,7 @@ export const OnboardingClient: React.FC<{
               {/* Congratulatory Hero Banner */}
               <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">
                     Setup Complete
                   </span>
                   <h4 className="text-lg font-bold mt-1 text-white">{school?.name || 'Your School'} is Ready!</h4>
@@ -1611,7 +1611,7 @@ export const OnboardingClient: React.FC<{
                 </div>
                 <div className="text-center sm:text-right shrink-0">
                   <span className="text-3xl font-black text-cyan-200">{readinessScore}%</span>
-                  <span className="text-[10px] uppercase font-bold text-white/80 block">Verified Score</span>
+                  <span className="text-xs uppercase font-bold text-white/80 block">Verified Score</span>
                 </div>
               </div>
 
@@ -1741,7 +1741,7 @@ export const OnboardingClient: React.FC<{
                   >
                     <div className="flex items-center gap-2 truncate">
                       <div
-                        className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold ${
+                        className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${
                           isCompleted
                             ? 'bg-emerald-600 text-white'
                             : isCurrent
@@ -1759,7 +1759,7 @@ export const OnboardingClient: React.FC<{
                         Done
                       </Badge>
                     ) : s.isOptional ? (
-                      <span className="text-[10px] text-slate-400">Optional</span>
+                      <span className="text-xs text-slate-400">Optional</span>
                     ) : null}
                   </div>
                 );
@@ -1775,11 +1775,11 @@ export const OnboardingClient: React.FC<{
               </div>
               <div>
                 <strong className="text-xs text-slate-900 block font-bold">Interactive Role Tour</strong>
-                <span className="text-[11px] text-slate-500">Need a guided tour of features?</span>
+                <span className="text-xs text-slate-500">Need a guided tour of features?</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-600 leading-snug">
+            <p className="text-xs text-slate-600 leading-snug">
               Launch lightweight contextual tooltips explaining key operations for your role.
             </p>
 

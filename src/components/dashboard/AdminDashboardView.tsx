@@ -77,106 +77,106 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* 8 Core Vital Stat KPI Cards as specified in ERP Directive */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <StatCard
           title="Total Students"
           value={totalStudents.toLocaleString()}
           subtitle="LKG to Class 12 • CBSE & ICSE"
-          icon={<GraduationCap className="w-5 h-5" />}
+          icon={<GraduationCap className="w-6 h-6" />}
           variant="red"
         />
         <StatCard
           title="Total Teachers"
           value={totalTeachers.toLocaleString()}
           subtitle={`${totalStaff} total campus staff`}
-          icon={<Users className="w-5 h-5" />}
+          icon={<Users className="w-6 h-6" />}
           variant="red"
         />
         <StatCard
           title="Today's Attendance"
           value={`${attendanceRate}%`}
           subtitle={`${presentCount} Present • ${absentCount} Absent`}
-          icon={<CalendarCheck className="w-5 h-5" />}
+          icon={<CalendarCheck className="w-6 h-6" />}
           variant="red"
         />
         <StatCard
           title="Fee Collection"
           value={formatCurrency(totalCollected)}
           subtitle="Realized institutional revenue"
-          icon={<DollarSign className="w-5 h-5" />}
+          icon={<DollarSign className="w-6 h-6" />}
           variant="red"
         />
         <StatCard
           title="Pending Fees"
           value={formatCurrency(totalPending)}
           subtitle="Outstanding term balances"
-          icon={<Receipt className="w-5 h-5" />}
+          icon={<Receipt className="w-6 h-6" />}
           variant="amber"
         />
         <StatCard
           title="Upcoming Examinations"
           value={recentExams.length.toString()}
           subtitle="Active term assessments"
-          icon={<FileCheck2 className="w-5 h-5" />}
+          icon={<FileCheck2 className="w-6 h-6" />}
           variant="red"
         />
         <StatCard
           title="Recent Admissions"
           value="18"
           subtitle="New student enrollments"
-          icon={<UserPlus className="w-5 h-5" />}
+          icon={<UserPlus className="w-6 h-6" />}
           variant="red"
         />
         <StatCard
           title="Academic Performance"
           value="84.2%"
           subtitle="School Index (A1 Exemplary)"
-          icon={<TrendingUp className="w-5 h-5" />}
+          icon={<TrendingUp className="w-6 h-6" />}
           variant="red"
         />
       </div>
 
       {/* Quick Action Shortcuts */}
-      <div className="bg-white border border-[#EAEAEA] rounded-xl p-4 shadow-2xs">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xs font-bold text-[#171717] uppercase tracking-wider">
+      <div className="bg-white border border-[#EAEAEA] rounded-2xl p-5 shadow-2xs">
+        <div className="flex items-center justify-between mb-3.5">
+          <h3 className="text-sm font-bold text-[#171717] uppercase tracking-wider">
             Administrative Fast-Actions
           </h3>
-          <span className="text-[11px] text-[#525252]">1-Tap Operations</span>
+          <span className="text-xs text-[#525252] font-semibold">1-Tap Operations</span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <Link href="/dashboard/students">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
               <UserPlus className="w-4 h-4 text-[#990000]" />
               <span>+ Add Student</span>
             </button>
           </Link>
           <Link href="/dashboard/attendance">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
               <CalendarCheck className="w-4 h-4 text-[#990000]" />
               <span>Mark Attendance</span>
             </button>
           </Link>
           <Link href="/dashboard/fees">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
               <DollarSign className="w-4 h-4 text-[#990000]" />
               <span>Collect Fee</span>
             </button>
           </Link>
           <Link href="/dashboard/communication">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
               <MessageSquare className="w-4 h-4 text-[#990000]" />
               <span>Announcement</span>
             </button>
           </Link>
           <Link href="/dashboard/exams">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#C00000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#C00000] transition-all cursor-pointer">
               <FileCheck2 className="w-4 h-4 text-[#C00000]" />
               <span>Create Exam</span>
             </button>
           </Link>
           <Link href="/dashboard/homework">
-            <button className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-xs font-semibold text-[#990000] transition-all cursor-pointer">
+            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
               <BookMarked className="w-4 h-4 text-[#990000]" />
               <span>Add Homework</span>
             </button>
@@ -209,64 +209,64 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               </CardTitle>
               <Badge variant="amber" size="xs">4 Action Items</Badge>
             </CardHeader>
-            <div className="space-y-2.5">
-              <div className="p-3 bg-[#FEF3C7]/40 border border-[#FDE68A] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-[#FEF3C7] text-[#D97706] shrink-0">
+            <div className="space-y-3">
+              <div className="p-3.5 bg-[#FEF3C7]/40 border border-[#FDE68A] rounded-xl flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2 rounded-lg bg-[#FEF3C7] text-[#D97706] shrink-0">
                     <AlertCircle className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <p className="text-xs font-bold text-[#171717] truncate">12 students have low attendance</p>
-                    <p className="text-[10px] text-[#737373]">Attendance below 75% CBSE threshold</p>
+                    <p className="text-sm font-bold text-[#171717] truncate">12 students have low attendance</p>
+                    <p className="text-xs text-[#525252] mt-0.5">Attendance below 75% CBSE threshold</p>
                   </div>
                 </div>
                 <Link href="/dashboard/attendance">
-                  <Button variant="outline" size="xs">View Students</Button>
+                  <Button variant="outline" size="sm">View Students</Button>
                 </Link>
               </div>
 
-              <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-[#d5eef5] text-[#990000] shrink-0">
+              <div className="p-3.5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2 rounded-lg bg-[#d5eef5] text-[#990000] shrink-0">
                     <DollarSign className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <p className="text-xs font-bold text-[#171717] truncate">28 students have pending fees</p>
-                    <p className="text-[10px] text-[#737373]">Q3 Term fee due this week</p>
+                    <p className="text-sm font-bold text-[#171717] truncate">28 students have pending fees</p>
+                    <p className="text-xs text-[#525252] mt-0.5">Q3 Term fee due this week</p>
                   </div>
                 </div>
                 <Link href="/dashboard/fees">
-                  <Button variant="outline" size="xs">Collect Fees</Button>
+                  <Button variant="outline" size="sm">Collect Fees</Button>
                 </Link>
               </div>
 
-              <div className="p-3 bg-[#F1F5F7] border border-[#E5E5E5] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-white text-[#737373] shrink-0 border border-[#E5E5E5]">
+              <div className="p-3.5 bg-[#F1F5F7] border border-[#E5E5E5] rounded-xl flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2 rounded-lg bg-white text-[#737373] shrink-0 border border-[#E5E5E5]">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <p className="text-xs font-bold text-[#171717] truncate">3 teachers haven&apos;t submitted attendance</p>
-                    <p className="text-[10px] text-[#737373]">Class 8-B, 9-A, 11-Science</p>
+                    <p className="text-sm font-bold text-[#171717] truncate">3 teachers haven&apos;t submitted attendance</p>
+                    <p className="text-xs text-[#525252] mt-0.5">Class 8-B, 9-A, 11-Science</p>
                   </div>
                 </div>
                 <Link href="/dashboard/attendance">
-                  <Button variant="outline" size="xs">Send Reminder</Button>
+                  <Button variant="outline" size="sm">Send Reminder</Button>
                 </Link>
               </div>
 
-              <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-[#FEE2E2] text-[#990000] shrink-0">
+              <div className="p-3.5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2 rounded-lg bg-[#FEE2E2] text-[#990000] shrink-0">
                     <FileCheck2 className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <p className="text-xs font-bold text-[#171717] truncate">2 exams scheduled this week</p>
-                    <p className="text-[10px] text-[#737373]">Mid Term Mathematics &amp; Science</p>
+                    <p className="text-sm font-bold text-[#171717] truncate">2 exams scheduled this week</p>
+                    <p className="text-xs text-[#525252] mt-0.5">Mid Term Mathematics &amp; Science</p>
                   </div>
                 </div>
                 <Link href="/dashboard/exams">
-                  <Button variant="outline" size="xs">View Exams</Button>
+                  <Button variant="outline" size="sm">View Exams</Button>
                 </Link>
               </div>
             </div>
@@ -287,50 +287,50 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 </Button>
               </Link>
             </CardHeader>
-            <div className="space-y-3">
-              <div className="flex items-start gap-3 text-xs">
-                <div className="w-2 h-2 rounded-full bg-[#990000] mt-1.5 shrink-0" />
+            <div className="space-y-3.5">
+              <div className="flex items-start gap-3 text-sm">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#990000] mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-[#171717]">Student admission completed</p>
-                  <p className="text-[11px] text-[#737373]">Aarav Verma enrolled in Class 10-A (#EDV-2025-0142)</p>
+                  <p className="text-xs text-[#525252] mt-0.5">Aarav Verma enrolled in Class 10-A (#EDV-2025-0142)</p>
                 </div>
-                <span className="text-[10px] text-[#737373] shrink-0">10m ago</span>
+                <span className="text-xs text-[#737373] shrink-0 font-medium">10m ago</span>
               </div>
 
-              <div className="flex items-start gap-3 text-xs">
-                <div className="w-2 h-2 rounded-full bg-[#990000] mt-1.5 shrink-0" />
+              <div className="flex items-start gap-3 text-sm">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#990000] mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-[#171717]">Fee payment received</p>
-                  <p className="text-[11px] text-[#737373]">₹18,500 received online for Ananya Sharma (Receipt #RCP-8821)</p>
+                  <p className="text-xs text-[#525252] mt-0.5">₹18,500 received online for Ananya Sharma (Receipt #RCP-8821)</p>
                 </div>
-                <span className="text-[10px] text-[#737373] shrink-0">25m ago</span>
+                <span className="text-xs text-[#737373] shrink-0 font-medium">25m ago</span>
               </div>
 
-              <div className="flex items-start gap-3 text-xs">
-                <div className="w-2 h-2 rounded-full bg-[#C00000] mt-1.5 shrink-0" />
+              <div className="flex items-start gap-3 text-sm">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#C00000] mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-[#171717]">Attendance submitted</p>
-                  <p className="text-[11px] text-[#737373]">Class 10-A attendance submitted by Mr. Vikram Verma (42 Present)</p>
+                  <p className="text-xs text-[#525252] mt-0.5">Class 10-A attendance submitted by Mr. Vikram Verma (42 Present)</p>
                 </div>
-                <span className="text-[10px] text-[#737373] shrink-0">1h ago</span>
+                <span className="text-xs text-[#737373] shrink-0 font-medium">1h ago</span>
               </div>
 
-              <div className="flex items-start gap-3 text-xs">
-                <div className="w-2 h-2 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
+              <div className="flex items-start gap-3 text-sm">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-[#171717]">New announcement published</p>
-                  <p className="text-[11px] text-[#737373]">Annual Sports Day registration open for all grades</p>
+                  <p className="text-xs text-[#525252] mt-0.5">Annual Sports Day registration open for all grades</p>
                 </div>
-                <span className="text-[10px] text-[#737373] shrink-0">2h ago</span>
+                <span className="text-xs text-[#737373] shrink-0 font-medium">2h ago</span>
               </div>
 
-              <div className="flex items-start gap-3 text-xs">
-                <div className="w-2 h-2 rounded-full bg-[#990000] mt-1.5 shrink-0" />
+              <div className="flex items-start gap-3 text-sm">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#990000] mt-1.5 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-[#171717]">Exam results published</p>
-                  <p className="text-[11px] text-[#737373]">Unit Test 1 Marks finalized for Class 9 Physics</p>
+                  <p className="text-xs text-[#525252] mt-0.5">Unit Test 1 Marks finalized for Class 9 Physics</p>
                 </div>
-                <span className="text-[10px] text-[#737373] shrink-0">3h ago</span>
+                <span className="text-xs text-[#737373] shrink-0 font-medium">3h ago</span>
               </div>
             </div>
           </Card>
@@ -342,29 +342,29 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-[#990000]" />
+              <Receipt className="w-5 h-5 text-[#990000]" />
               <span>Recent Fee Invoices</span>
             </CardTitle>
             <Link href="/dashboard/fees">
-              <Button variant="ghost" size="xs">View All</Button>
+              <Button variant="ghost" size="sm">View All</Button>
             </Link>
           </CardHeader>
           <div className="divide-y divide-[#E5E5E5]">
             {recentInvoices.length === 0 ? (
-              <p className="text-xs text-[#737373] py-4 text-center">No fee invoices recorded yet.</p>
+              <p className="text-sm text-[#737373] py-4 text-center">No fee invoices recorded yet.</p>
             ) : (
               recentInvoices.map((inv) => (
-                <div key={inv.id} className="py-2.5 flex items-center justify-between text-xs">
+                <div key={inv.id} className="py-3 flex items-center justify-between text-sm">
                   <div>
                     <p className="font-bold text-[#171717]">
                       {inv.student.user.firstName} {inv.student.user.lastName}
                     </p>
-                    <p className="text-[10px] text-[#737373]">Invoice #{inv.invoiceNumber}</p>
+                    <p className="text-xs text-[#525252] mt-0.5">Invoice #{inv.invoiceNumber}</p>
                   </div>
                   <div className="text-right">
                     <p className="font-bold text-[#171717]">{formatCurrency(inv.totalAmount)}</p>
                     <span
-                      className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
+                      className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                         inv.status === 'PAID'
                           ? 'bg-emerald-100 text-emerald-800'
                           : 'bg-amber-100 text-amber-800'
@@ -382,26 +382,26 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <CalendarCheck className="w-4 h-4 text-[#990000]" />
+              <CalendarCheck className="w-5 h-5 text-[#990000]" />
               <span>Upcoming Campus Events</span>
             </CardTitle>
             <Link href="/dashboard/events">
-              <Button variant="ghost" size="xs">Full Calendar</Button>
+              <Button variant="ghost" size="sm">Full Calendar</Button>
             </Link>
           </CardHeader>
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {upcomingEvents.length === 0 ? (
-              <p className="text-xs text-[#737373] py-4 text-center">No upcoming events scheduled.</p>
+              <p className="text-sm text-[#737373] py-4 text-center">No upcoming events scheduled.</p>
             ) : (
               upcomingEvents.map((evt) => (
-                <div key={evt.id} className="p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between">
+                <div key={evt.id} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-[#171717]">{evt.title}</h4>
-                    <p className="text-[10px] text-[#737373]">
+                    <h4 className="text-sm font-bold text-[#171717]">{evt.title}</h4>
+                    <p className="text-xs text-[#525252] mt-0.5">
                       {formatDate(evt.startDate)} • {evt.category || 'General'}
                     </p>
                   </div>
-                  <Badge variant="blue" size="xs">{evt.category || 'Campus'}</Badge>
+                  <Badge variant="blue" size="sm">{evt.category || 'Campus'}</Badge>
                 </div>
               ))
             )}

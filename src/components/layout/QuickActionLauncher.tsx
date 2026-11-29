@@ -408,15 +408,15 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     <Icon className={`w-5 h-5 ${action.color}`} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <h4 className="text-xs font-bold text-[#171717] group-hover:text-[#990000] transition-colors truncate">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <h4 className="text-sm font-bold text-[#171717] group-hover:text-[#990000] transition-colors truncate">
                         {action.title}
                       </h4>
                       <Badge variant="slate" size="xs">
                         {action.badge}
                       </Badge>
                     </div>
-                    <p className="text-[11px] text-[#737373] mt-0.5 truncate">{action.subtitle}</p>
+                    <p className="text-[13px] text-[#525252] mt-1 truncate">{action.subtitle}</p>
                   </div>
                 </button>
               );
@@ -431,7 +431,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         onClose={handleClose}
         title="Quick Action: Enroll New Student"
       >
-        <form onSubmit={handleSubmitStudent} className="space-y-3 text-xs">
+        <form onSubmit={handleSubmitStudent} className="space-y-4 text-sm">
           {successMessage && (
             <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
@@ -529,7 +529,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="block font-semibold text-[#171717]">Section Allocation *</label>
-              <span className="text-[10px] font-bold text-[#990000] bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-[#990000] bg-[#FFF1F1] border border-[#FECACA] px-2.5 py-0.5 rounded-full">
                 Admin Only
               </span>
             </div>
@@ -602,7 +602,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         onClose={handleClose}
         title="Quick Action: Record Counter Fee Payment"
       >
-        <form onSubmit={handleSubmitPayment} className="space-y-3 text-xs">
+        <form onSubmit={handleSubmitPayment} className="space-y-4 text-sm">
           {successMessage && (
             <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
@@ -690,7 +690,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         onClose={handleClose}
         title="Quick Action: Assign Homework"
       >
-        <form onSubmit={handleSubmitHomework} className="space-y-3 text-xs">
+        <form onSubmit={handleSubmitHomework} className="space-y-4 text-sm">
           {successMessage && (
             <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
@@ -793,7 +793,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         onClose={handleClose}
         title="Quick Action: Schedule Examination"
       >
-        <form onSubmit={handleSubmitExam} className="space-y-3 text-xs">
+        <form onSubmit={handleSubmitExam} className="space-y-4 text-sm">
           {successMessage && (
             <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
@@ -904,7 +904,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         onClose={handleClose}
         title="Quick Action: Broadcast Notice"
       >
-        <form onSubmit={handleSubmitAnnouncement} className="space-y-3 text-xs">
+        <form onSubmit={handleSubmitAnnouncement} className="space-y-4 text-sm">
           {successMessage && (
             <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
@@ -980,7 +980,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         onClose={handleClose}
         title="Quick Action: Onboard Faculty Member"
       >
-        <form onSubmit={handleSubmitTeacher} className="space-y-3 text-xs">
+        <form onSubmit={handleSubmitTeacher} className="space-y-4 text-sm">
           {successMessage && (
             <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
@@ -1068,7 +1068,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         onClose={handleClose}
         title="Quick Action: Export Institutional Report"
       >
-        <form onSubmit={handleSubmitReport} className="space-y-3 text-xs">
+        <form onSubmit={handleSubmitReport} className="space-y-4 text-sm">
           {successMessage && (
             <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />

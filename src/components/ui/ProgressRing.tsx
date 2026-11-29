@@ -83,7 +83,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
       </div>
 
       {subtitle && (
-        <span className="text-[11px] font-semibold text-slate-500 mt-1.5 text-center block">
+        <span className="text-xs font-semibold text-slate-500 mt-1.5 text-center block">
           {subtitle}
         </span>
       )}

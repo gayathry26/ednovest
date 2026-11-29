@@ -305,13 +305,13 @@ export const CampusSafetyClient: React.FC<{
             <CardHeader>
               <CardTitle className="text-sm flex items-center justify-between">
                 <span>Live Gate Access Ledger ({gateLogs.length} Events)</span>
-                <span className="text-[11px] font-normal text-slate-400">Main Gate &amp; Turnstiles</span>
+                <span className="text-xs font-normal text-slate-400">Main Gate &amp; Turnstiles</span>
               </CardTitle>
             </CardHeader>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-100 bg-slate-50/70 text-slate-500 text-[11px]">
+                  <tr className="border-b border-slate-100 bg-slate-50/70 text-slate-500 text-xs">
                     <th className="p-3">Person</th>
                     <th className="p-3">Type</th>
                     <th className="p-3">Gate</th>
@@ -324,15 +324,15 @@ export const CampusSafetyClient: React.FC<{
                     <tr key={log.id} className="hover:bg-slate-50">
                       <td className="p-3">
                         <span className="font-bold text-slate-900 block">{log.personName}</span>
-                        <span className="font-mono text-[10px] text-slate-400">{log.identifierCard}</span>
+                        <span className="font-mono text-xs text-slate-400">{log.identifierCard}</span>
                       </td>
                       <td className="p-3">
                         <Badge variant="slate" size="xs">
                           {log.personType}
                         </Badge>
                       </td>
-                      <td className="p-3 text-slate-600 text-[11px]">{log.gateNumber}</td>
-                      <td className="p-3 font-mono text-slate-600 text-[11px]">
+                      <td className="p-3 text-slate-600 text-sm">{log.gateNumber}</td>
+                      <td className="p-3 font-mono text-slate-600 text-sm">
                         {formatDate(log.entryTime, 'hh:mm a')}
                       </td>
                       <td className="p-3">
@@ -371,7 +371,7 @@ export const CampusSafetyClient: React.FC<{
                 <div>
                   <strong className="text-slate-700">Host:</strong> {vp.hostStaffName}
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono pt-1">
+                <div className="text-xs text-slate-400 font-mono pt-1">
                   Checked in: {formatDate(vp.checkInTime, 'hh:mm a')}
                 </div>
               </div>
@@ -399,7 +399,7 @@ export const CampusSafetyClient: React.FC<{
                 <p className="text-xs text-[#990000] font-semibold mt-1">
                   Ward: {pick.student?.user?.firstName} {pick.student?.user?.lastName} (Adm #{pick.student?.admissionNumber})
                 </p>
-                <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block font-bold">
+                <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block font-bold">
                   {pick.idProofType}
                 </span>
               </div>

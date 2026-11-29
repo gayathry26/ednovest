@@ -241,7 +241,7 @@ export const PortfolioClient: React.FC<{
               </div>
 
               <div>
-                <span className="text-[11px] font-mono text-[#990000] font-semibold uppercase tracking-wider block">
+                <span className="text-xs font-mono text-[#990000] font-semibold uppercase tracking-wider block">
                   {item.category} • {formatDate(item.achievementDate)}
                 </span>
                 <h4 className="text-base font-bold text-slate-900 mt-1 leading-snug">{item.title}</h4>
@@ -261,7 +261,7 @@ export const PortfolioClient: React.FC<{
                     <strong className="text-slate-800 block text-xs">
                       {item.student?.user?.firstName} {item.student?.user?.lastName || ''}
                     </strong>
-                    <span className="block text-[10px] text-slate-400">
+                    <span className="block text-xs text-slate-400">
                       {item.student?.enrollments?.[0]?.class?.name || 'Class 10'} - {item.student?.enrollments?.[0]?.section?.name || 'A'}
                     </span>
                   </div>
@@ -284,7 +284,7 @@ export const PortfolioClient: React.FC<{
                     size="xs"
                     variant="ghost"
                     onClick={() => handleVerify(item.id, item.isVerified)}
-                    className="text-[11px] text-slate-600 hover:text-slate-900"
+                    className="text-xs text-slate-600 hover:text-slate-900"
                   >
                     {item.isVerified ? 'Revoke Verification' : 'Verify as Faculty'}
                   </Button>
@@ -435,12 +435,12 @@ export const PortfolioClient: React.FC<{
                 <div className="w-24 h-24 bg-slate-900 p-2 rounded-lg flex items-center justify-center text-white">
                   <QrCode className="w-20 h-20 text-white" />
                 </div>
-                <span className="font-mono text-[9px] text-slate-500 mt-1.5 break-all">
+                <span className="font-mono text-xs text-slate-500 mt-1.5 break-all">
                   UID: CERT-{selectedAchievement.id.slice(0, 10).toUpperCase()}
                 </span>
               </div>
 
-              <div className="text-[11px] text-slate-500 mt-4 border-t border-amber-200/80 pt-3">
+              <div className="text-xs text-slate-500 mt-4 border-t border-amber-200/80 pt-3">
                 Verified By: <strong className="text-slate-700">{selectedAchievement.verifiedByStaff || 'Faculty Panel'}</strong> • Validated on CBSE Digital Locker Protocol
               </div>
             </div>

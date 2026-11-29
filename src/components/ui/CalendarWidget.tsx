@@ -90,7 +90,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
       </div>
 
       {/* Weekday labels */}
-      <div className="grid grid-cols-7 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+      <div className="grid grid-cols-7 text-center text-xs font-bold text-slate-500 uppercase tracking-wider">
         <span className="text-rose-500">Su</span>
         <span>Mo</span>
         <span>Tu</span>
@@ -133,7 +133,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
                   : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <span className="text-[11px] leading-none">{dayNum}</span>
+              <span className="text-xs leading-none">{dayNum}</span>
               {hasEvents && (
                 <span
                   className={`w-1 h-1 rounded-full absolute bottom-1 ${
@@ -148,30 +148,30 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
 
       {/* Events summary below selected day */}
       <div className="pt-2 border-t border-slate-100 space-y-1.5">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
           Events for {selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
         </span>
 
         {selectedEvents.length === 0 ? (
-          <p className="text-[11px] text-slate-400 italic py-1">No scheduled items</p>
+          <p className="text-xs text-slate-400 italic py-1">No scheduled items</p>
         ) : (
           <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
             {selectedEvents.map((ev) => (
               <div
                 key={ev.id}
-                className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-center justify-between"
+                className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-center justify-between"
               >
                 <div className="min-w-0 pr-2">
-                  <span className="font-bold text-slate-900 block truncate text-[11px]">
+                  <span className="font-bold text-slate-900 block truncate text-xs">
                     {ev.title}
                   </span>
                   {ev.time && (
-                    <span className="text-[10px] text-slate-400 flex items-center gap-1">
-                      <Clock className="w-2.5 h-2.5" /> {ev.time}
+                    <span className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                      <Clock className="w-3 h-3" /> {ev.time}
                     </span>
                   )}
                 </div>
-                <Badge variant={ev.category === 'EXAM' ? 'purple' : ev.category === 'HOLIDAY' ? 'rose' : 'emerald'} size="xs">
+                <Badge variant={ev.category === 'EXAM' ? 'purple' : ev.category === 'HOLIDAY' ? 'rose' : 'emerald'} size="sm">
                   {ev.category || 'Event'}
                 </Badge>
               </div>

@@ -781,7 +781,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                 setIsBarcodeModalOpen(true);
               }}
               title="Print Barcode / QR Label"
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
             >
               <Barcode className="w-3 h-3 text-slate-500" />
               <span>{row.barcode || '890100234'}</span>
@@ -821,7 +821,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
       render: (row) => (
         <div>
           <span className="text-xs font-semibold text-slate-800 block">{row.location}</span>
-          <span className="text-[11px] text-slate-400 font-mono">Unit: {row.unit || 'PIECES'}</span>
+          <span className="text-xs text-slate-400 font-mono">Unit: {row.unit || 'PIECES'}</span>
         </div>
       ),
     },
@@ -852,7 +852,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                 }`}
               />
             </div>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Min: {row.minStockThreshold} • Reorder: {row.reorderLevel || 5} • Max: {row.maxStockThreshold || 100}
             </span>
           </div>
@@ -867,7 +867,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
           <span className="font-mono text-xs font-semibold text-slate-900 block">
             {formatCurrency(row.purchaseCost)} / unit
           </span>
-          <span className="text-[11px] font-mono text-emerald-700 font-bold block">
+          <span className="text-xs font-mono text-emerald-700 font-bold block">
             Total: {formatCurrency(row.purchaseCost * row.currentQuantity)}
           </span>
         </div>
@@ -943,7 +943,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
           <span className="font-mono text-xs text-slate-900 font-semibold block">
             {formatDate(row.createdAt, 'dd MMM yyyy')}
           </span>
-          <span className="text-[10px] text-slate-400 font-mono">
+          <span className="text-xs text-slate-400 font-mono">
             {new Date(row.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
@@ -955,7 +955,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
       render: (row) => (
         <div>
           <span className="font-bold text-slate-900 text-xs block">{row.assetItem?.name || 'Inventory Item'}</span>
-          <span className="text-[11px] font-mono text-[#990000]">{row.assetItem?.assetCode}</span>
+          <span className="text-xs font-mono text-[#990000]">{row.assetItem?.assetCode}</span>
         </div>
       ),
     },
@@ -990,7 +990,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
           <span className="font-bold font-mono text-slate-900 text-xs block">
             Qty: {row.quantity}
           </span>
-          <span className="text-[11px] text-slate-500 font-mono">
+          <span className="text-xs text-slate-500 font-mono">
             {row.previousQuantity} &rarr; <strong className="text-slate-800">{row.newQuantity}</strong>
           </span>
         </div>
@@ -1001,8 +1001,8 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
       header: 'From &rarr; To Location',
       render: (row) => (
         <div className="text-xs text-slate-700">
-          <span className="text-slate-500 block text-[11px]">From: {row.fromLocation || 'Store'}</span>
-          <span className="font-semibold text-slate-800 block text-[11px]">To: {row.toLocation || 'Campus'}</span>
+          <span className="text-slate-500 block text-xs">From: {row.fromLocation || 'Store'}</span>
+          <span className="font-semibold text-slate-800 block text-xs">To: {row.toLocation || 'Campus'}</span>
         </div>
       ),
     },
@@ -1011,11 +1011,11 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
       header: 'Reference & Reason',
       render: (row) => (
         <div>
-          <span className="font-mono text-[11px] font-bold text-slate-700 block">
+          <span className="font-mono text-xs font-bold text-slate-700 block">
             Ref: {row.referenceNumber}
           </span>
           <span className="text-slate-500 text-xs block max-w-xs truncate">{row.reason}</span>
-          <span className="text-[10px] text-slate-400 block mt-0.5">By: {row.recordedBy}</span>
+          <span className="text-xs text-slate-400 block mt-0.5">By: {row.recordedBy}</span>
         </div>
       ),
     },
@@ -1343,7 +1343,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                       </Badge>
                     </div>
                     <p className="text-slate-600">{req.reason}</p>
-                    <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 font-mono">
+                    <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 font-mono">
                       <span>Category: {req.categoryName}</span>
                       <span>Dept: {req.departmentName || 'General'}</span>
                       <span>Qty: {req.quantity}</span>
@@ -1490,7 +1490,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                     {po.items?.map((it: any) => (
                       <div key={it.id} className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
                         <span className="font-semibold text-slate-900 block truncate">{it.itemTitle}</span>
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono mt-0.5">
+                        <div className="flex items-center justify-between text-xs text-slate-500 font-mono mt-0.5">
                           <span>Qty: {it.quantity} &times; {formatCurrency(it.unitPrice)}</span>
                           <span className="font-bold text-slate-800">{formatCurrency(it.totalPrice)}</span>
                         </div>
@@ -1500,7 +1500,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
 
                   {/* GRN & Invoice Reference if already delivered */}
                   {po.grns && po.grns.length > 0 && (
-                    <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] flex items-center justify-between text-emerald-900">
+                    <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs flex items-center justify-between text-emerald-900">
                       <div>
                         <strong>GRN Received:</strong> {po.grns[0]?.grnNumber} • Invoice #{' '}
                         {po.grns[0]?.invoiceNumber || 'N/A'} (
@@ -1556,13 +1556,13 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                         <span className="text-slate-500">
                           Issued to: <strong className="text-slate-800">{issue.issuedTo?.firstName} {issue.issuedTo?.lastName || ''}</strong> • Qty: {issue.quantity} unit(s)
                         </span>
-                        <span className="block text-[11px] text-slate-400 mt-0.5">{issue.remarks}</span>
+                        <span className="block text-xs text-slate-400 mt-0.5">{issue.remarks}</span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3 self-end sm:self-center">
                       <div className="text-right">
-                        <span className="text-[11px] text-slate-400 block">Return Due Date</span>
+                        <span className="text-xs text-slate-400 block">Return Due Date</span>
                         <span className="font-mono font-bold text-slate-900 block">{formatDate(issue.returnDueDate)}</span>
                       </div>
                       <Button
@@ -1622,7 +1622,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                       </Badge>
                     </div>
                     <p className="text-slate-600">{log.description}</p>
-                    <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 font-mono">
+                    <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 font-mono">
                       <span>Service Provider: {log.serviceProvider}</span>
                       {log.technicianName && <span>Tech: {log.technicianName} ({log.technicianContact})</span>}
                       <span>Service Date: {formatDate(log.serviceDate)}</span>
@@ -1635,7 +1635,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-[11px] text-slate-400 block">Service Cost</span>
+                    <span className="text-xs text-slate-400 block">Service Cost</span>
                     <span className="font-mono font-bold text-slate-900 text-sm">
                       {formatCurrency(log.cost)}
                     </span>
@@ -1715,7 +1715,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                         <tr key={it.id}>
                           <td className="py-2.5">
                             <span className="font-bold text-slate-900 block">{it.assetItem?.name}</span>
-                            <span className="font-mono text-[10px] text-slate-400">{it.assetItem?.assetCode}</span>
+                            <span className="font-mono text-xs text-slate-400">{it.assetItem?.assetCode}</span>
                           </td>
                           <td className="py-2.5 font-mono">{it.systemQuantity}</td>
                           <td className="py-2.5 font-mono font-bold text-slate-900">{it.physicalQuantity}</td>
@@ -1796,7 +1796,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                   </div>
                   <h4 className="font-bold text-slate-900 text-sm">{v.name}</h4>
                   <p className="text-xs text-slate-600 line-clamp-1">{v.address || 'Noida Industrial Area'}</p>
-                  <div className="pt-2 border-t border-slate-100 text-[11px] space-y-1 font-mono text-slate-600">
+                  <div className="pt-2 border-t border-slate-100 text-xs space-y-1 font-mono text-slate-600">
                     <div>GSTIN: {v.gstNumber || '07AAAAA0000A1Z5'}</div>
                     <div>Contact: {v.contactPerson || 'Sales Desk'} ({v.phone})</div>
                     <div>Terms: {v.paymentTerms || 'Net 30 Days'}</div>
@@ -1836,8 +1836,8 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                       {c.isAsset ? 'Capital' : 'Consumable'}
                     </Badge>
                   </div>
-                  <span className="font-mono text-[10px] text-slate-400 block mt-1">{c.code}</span>
-                  <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{c.description || 'Institutional supplies'}</p>
+                  <span className="font-mono text-xs text-slate-400 block mt-1">{c.code}</span>
+                  <p className="text-xs text-slate-500 mt-1 line-clamp-2">{c.description || 'Institutional supplies'}</p>
                 </div>
               ))}
             </div>
@@ -1989,7 +1989,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
               <span className="text-xs font-bold text-slate-800 block">Capital Asset Specifications</span>
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Serial Number</label>
+                  <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Serial Number</label>
                   <input
                     type="text"
                     placeholder="e.g. SN-8940-2026"
@@ -1999,7 +1999,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Warranty Expiry</label>
+                  <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Warranty Expiry</label>
                   <input
                     type="date"
                     value={itemForm.warrantyExpiry}
@@ -2008,7 +2008,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">Depreciation (% p.a.)</label>
+                  <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Depreciation (% p.a.)</label>
                   <input
                     type="number"
                     value={itemForm.depreciationRate}
@@ -2349,10 +2349,10 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
 
           {/* Quotation attachment details */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-            <span className="text-[11px] font-bold text-slate-700 block">Vendor Quotation Details</span>
+            <span className="text-xs font-bold text-slate-700 block">Vendor Quotation Details</span>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="block text-[10px] font-semibold text-slate-500 mb-1">Quotation Ref #</label>
+                <label className="block text-xs font-semibold font-semibold text-slate-500 mb-1">Quotation Ref #</label>
                 <input
                   type="text"
                   value={requestForm.quotationRef}
@@ -2361,7 +2361,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-semibold text-slate-500 mb-1">Quoting Supplier</label>
+                <label className="block text-xs font-semibold font-semibold text-slate-500 mb-1">Quoting Supplier</label>
                 <input
                   type="text"
                   value={requestForm.quotationVendor}
@@ -2370,7 +2370,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-semibold text-slate-500 mb-1">Quoted Price (₹)</label>
+                <label className="block text-xs font-semibold font-semibold text-slate-500 mb-1">Quoted Price (₹)</label>
                 <input
                   type="number"
                   value={requestForm.quotationAmount}
@@ -2442,7 +2442,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
             <span className="text-xs font-bold text-slate-800 block">Order Line Item</span>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-600 mb-1">Item Title *</label>
+              <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Item Title *</label>
               <input
                 type="text"
                 required
@@ -2453,7 +2453,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Order Quantity</label>
+                <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Order Quantity</label>
                 <input
                   type="number"
                   min="1"
@@ -2463,7 +2463,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Unit Price (₹)</label>
+                <label className="block text-xs font-semibold font-semibold text-slate-600 mb-1">Unit Price (₹)</label>
                 <input
                   type="number"
                   min="0"
@@ -2534,7 +2534,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
             <span className="font-bold block">Purchase Order Summary</span>
             <div>Vendor: {selectedPo?.vendor?.name}</div>
             <div>Total PO Value: {formatCurrency(selectedPo?.totalAmount)}</div>
-            <div className="text-[11px] text-emerald-700">
+            <div className="text-xs text-emerald-700">
               Note: Checking this shipment in will automatically increment catalog quantities and record a ledger movement.
             </div>
           </div>
@@ -2775,13 +2775,13 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                 >
                   <div className="w-1/3">
                     <span className="font-semibold text-slate-900 block truncate">{c.assetName}</span>
-                    <span className="font-mono text-[10px] text-slate-400">{c.assetCode}</span>
+                    <span className="font-mono text-xs text-slate-400">{c.assetCode}</span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <span className="font-mono text-slate-500">Sys: {c.systemQuantity}</span>
                     <div className="flex items-center gap-1">
-                      <span className="text-[11px] font-semibold text-slate-700">Count:</span>
+                      <span className="text-xs font-semibold text-slate-700">Count:</span>
                       <input
                         type="number"
                         min="0"
@@ -2802,7 +2802,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                     >
                       {diff > 0 ? `+${diff}` : diff}
                     </span>
-                    <label className="flex items-center gap-1 text-[11px] text-slate-600 cursor-pointer">
+                    <label className="flex items-center gap-1 text-xs font-semibold text-slate-600 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={c.reconcile}
@@ -3044,7 +3044,7 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
 
               <div>
                 <h4 className="font-bold text-slate-900 text-sm">{selectedAsset.name}</h4>
-                <span className="text-[11px] text-slate-500 font-mono">
+                <span className="text-xs text-slate-500 font-mono">
                   Location: {selectedAsset.location} • Category: {selectedAsset.category?.name || 'General'}
                 </span>
               </div>
@@ -3096,12 +3096,12 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
                   </svg>
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] text-slate-400 font-mono uppercase block">System Tag ID</span>
+                  <span className="text-xs text-slate-400 font-mono uppercase block">System Tag ID</span>
                   <span className="font-mono font-bold text-slate-900 text-sm block">{selectedAsset.assetCode}</span>
-                  <span className="text-[10px] text-slate-500 font-mono block mt-0.5">
+                  <span className="text-xs text-slate-500 font-mono block mt-0.5">
                     Unit Value: {formatCurrency(selectedAsset.purchaseCost)}
                   </span>
-                  <span className="text-[10px] text-emerald-700 font-semibold block">Verified Physical Asset</span>
+                  <span className="text-xs text-emerald-700 font-semibold block">Verified Physical Asset</span>
                 </div>
               </div>
             </div>

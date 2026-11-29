@@ -412,10 +412,10 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       >
         <span className="flex items-center gap-2">
           <Search className="w-3.5 h-3.5 text-[#737373] group-hover:text-[#990000] transition-colors" />
-          <span className="group-hover:text-[#171717] transition-colors">Search or Command...</span>
+          <span className="group-hover:text-[#171717] transition-colors text-sm">Search or Command...</span>
         </span>
-        <div className="flex items-center gap-1">
-          <kbd className="px-1.5 py-0.5 text-[10px] bg-white border border-[#E5E5E5] rounded text-[#171717] font-mono shadow-2xs font-semibold">
+        <div className="flex items-center gap-1.5">
+          <kbd className="px-2 py-0.5 text-xs bg-white border border-[#E5E5E5] rounded-md text-[#171717] font-mono shadow-2xs font-semibold">
             Ctrl K
           </kbd>
         </div>
@@ -465,14 +465,14 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-white border border-[#E5E5E5] rounded text-[#737373] font-mono">
+              <kbd className="hidden sm:inline-block px-2 py-0.5 text-xs bg-white border border-[#E5E5E5] rounded text-[#737373] font-mono">
                 ESC
               </kbd>
             </div>
 
             {/* Filter Tabs Bar */}
-            <div className="flex items-center gap-1.5 px-3 py-2 bg-white border-b border-[#E5E5E5]/70 text-[11px] overflow-x-auto">
-              <span className="text-[10px] font-bold uppercase text-[#737373] mr-1 shrink-0">Filter:</span>
+            <div className="flex items-center gap-1.5 px-3 py-2 bg-white border-b border-[#E5E5E5]/70 text-xs overflow-x-auto">
+              <span className="text-xs font-bold uppercase text-[#737373] mr-1 shrink-0">Filter:</span>
               {(['ALL', 'ACTIONS', 'RECENT', 'MODULES', 'STUDENTS'] as const).map((tab) => (
                 <button
                   key={tab}
@@ -480,7 +480,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                     setActiveTab(tab);
                     setSelectedIndex(0);
                   }}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap cursor-pointer text-xs ${
                     activeTab === tab
                       ? 'bg-[#990000] text-white shadow-2xs'
                       : 'text-[#737373] hover:bg-[#F5F5F5] hover:text-[#171717]'
@@ -499,9 +499,9 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
             <div className="overflow-y-auto p-2 divide-y divide-[#E5E5E5]/50 max-h-[58vh]">
               {/* No matches state */}
               {query.length >= 2 && displayItems.length === 0 && !loading && (
-                <div className="p-8 text-center text-xs text-[#737373] space-y-2">
+                <div className="p-8 text-center text-sm text-[#737373] space-y-2">
                   <p className="font-semibold text-[#171717]">No matches found for &ldquo;{query}&rdquo;</p>
-                  <p className="text-[11px]">
+                  <p className="text-xs">
                     Try searching by student name, admission number, module keyword (e.g. &ldquo;fees&rdquo;, &ldquo;attendance&rdquo;) or class.
                   </p>
                 </div>
@@ -510,7 +510,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
               {/* Display items */}
               {displayItems.length > 0 && (
                 <div className="space-y-1">
-                  <div className="px-3 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#737373]">
+                  <div className="px-3 py-1.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#737373]">
                     <span>
                       {query.length >= 2
                         ? `Search Results (${displayItems.length})`
@@ -520,7 +520,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                         ? 'Quick Action Launcher'
                         : 'Suggested Actions & Recent Pages'}
                     </span>
-                    <span className="font-mono text-[9px] lowercase">use &uarr;&darr; + enter</span>
+                    <span className="font-mono text-xs lowercase">use &uarr;&darr; + enter</span>
                   </div>
 
                   {displayItems.map((item, idx) => {
@@ -553,27 +553,27 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                           </div>
                           <div className="truncate">
                             <div className="flex items-center gap-2">
-                              <p className="text-xs font-bold text-[#171717] truncate">
+                              <p className="text-sm font-bold text-[#171717] truncate">
                                 {item.title}
                               </p>
                               {isPinned && (
-                                <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
+                                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500 shrink-0" />
                               )}
                             </div>
-                            <p className="text-[11px] text-[#737373] truncate mt-0.5">
+                            <p className="text-xs text-[#737373] truncate mt-0.5">
                               {item.subtitle}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0 ml-2">
-                          <span className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full font-semibold">
+                          <span className="text-xs bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-semibold">
                             {item.category}
                           </span>
                           {isSelected ? (
-                            <CornerDownLeft className="w-3.5 h-3.5 text-[#990000]" />
+                            <CornerDownLeft className="w-4 h-4 text-[#990000]" />
                           ) : (
-                            <ArrowRight className="w-3.5 h-3.5 text-[#737373] group-hover:text-[#990000] transition-colors" />
+                            <ArrowRight className="w-4 h-4 text-[#737373] group-hover:text-[#990000] transition-colors" />
                           )}
                         </div>
                       </button>
@@ -584,23 +584,23 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
             </div>
 
             {/* Bottom Keyboard Shortcut Hint Footer */}
-            <div className="p-2.5 bg-[#F5F5F5] border-t border-[#E5E5E5] flex items-center justify-between text-[11px] text-[#737373] px-4">
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E5E5] rounded text-[10px] font-mono">↑↓</kbd>
+            <div className="p-3 bg-[#F5F5F5] border-t border-[#E5E5E5] flex items-center justify-between text-xs text-[#525252] px-4 font-medium">
+              <div className="flex items-center gap-3.5">
+                <span className="flex items-center gap-1.5">
+                  <kbd className="px-2 py-0.5 bg-white border border-[#E5E5E5] rounded text-xs font-mono font-semibold">↑↓</kbd>
                   <span>navigate</span>
                 </span>
-                <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E5E5] rounded text-[10px] font-mono">↵</kbd>
+                <span className="flex items-center gap-1.5">
+                  <kbd className="px-2 py-0.5 bg-white border border-[#E5E5E5] rounded text-xs font-mono font-semibold">↵</kbd>
                   <span>select / launch</span>
                 </span>
-                <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E5E5] rounded text-[10px] font-mono">esc</kbd>
+                <span className="flex items-center gap-1.5">
+                  <kbd className="px-2 py-0.5 bg-white border border-[#E5E5E5] rounded text-xs font-mono font-semibold">esc</kbd>
                   <span>close</span>
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-[#990000] font-semibold">
-                <Zap className="w-3 h-3 text-[#35B84A]" />
+              <div className="flex items-center gap-1.5 text-[#990000] font-bold">
+                <Zap className="w-3.5 h-3.5 text-[#990000]" />
                 <span>EdvoNest Instant Command</span>
               </div>
             </div>

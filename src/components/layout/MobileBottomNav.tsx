@@ -84,7 +84,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentRole, o
                 className="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 hover:text-[#990000] transition-colors cursor-pointer"
               >
                 <Icon className="w-5 h-5" />
-                <span className="text-[10px] font-medium tracking-tight mt-0.5">{tab.label}</span>
+                <span className="text-xs font-semibold tracking-tight mt-0.5">{tab.label}</span>
               </button>
             );
           }
@@ -105,7 +105,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentRole, o
                   <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#990000]" />
                 )}
               </div>
-              <span className={`text-[10px] tracking-tight mt-0.5 ${isActive ? 'font-black' : 'font-medium'}`}>
+              <span className={`text-xs tracking-tight mt-0.5 ${isActive ? 'font-black' : 'font-semibold'}`}>
                 {tab.label}
               </span>
             </Link>

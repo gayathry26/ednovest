@@ -259,7 +259,7 @@ export const FinanceClient: React.FC<FinanceClientProps> = ({
       render: (row) => (
         <div>
           <span className="font-mono font-bold text-slate-900">{row.entryNumber}</span>
-          <span className="block text-[11px] text-slate-400 font-medium">{formatDate(row.transactionDate)}</span>
+          <span className="block text-xs text-slate-400 font-medium">{formatDate(row.transactionDate)}</span>
         </div>
       ),
     },
@@ -313,7 +313,7 @@ export const FinanceClient: React.FC<FinanceClientProps> = ({
       key: 'paymentMode',
       header: 'Mode',
       render: (row) => (
-        <span className="text-[11px] font-medium bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">
+        <span className="text-xs font-medium bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">
           {row.paymentMode}
         </span>
       ),
@@ -338,7 +338,7 @@ export const FinanceClient: React.FC<FinanceClientProps> = ({
       render: (row) => (
         <div>
           <span className="font-bold text-slate-900">{row.title}</span>
-          <span className="block text-[11px] text-slate-500">Category: {row.category?.name}</span>
+          <span className="block text-xs text-slate-500">Category: {row.category?.name}</span>
         </div>
       ),
     },
@@ -349,7 +349,7 @@ export const FinanceClient: React.FC<FinanceClientProps> = ({
         <div>
           <span className="font-medium text-slate-800">{row.vendorName || 'School General'}</span>
           {row.vendorInvoice && (
-            <span className="block text-[10px] text-slate-400 font-mono">Bill #{row.vendorInvoice}</span>
+            <span className="block text-xs text-slate-400 font-mono">Bill #{row.vendorInvoice}</span>
           )}
         </div>
       ),
@@ -529,7 +529,7 @@ export const FinanceClient: React.FC<FinanceClientProps> = ({
                     <p className="text-xs font-mono text-slate-600 mt-0.5">A/C: {acc.accountNumber}</p>
                   )}
                   {acc.ifscCode && (
-                    <p className="text-[11px] font-mono text-slate-400 mt-0.5">IFSC: {acc.ifscCode}</p>
+                    <p className="text-xs font-mono text-slate-400 mt-0.5">IFSC: {acc.ifscCode}</p>
                   )}
                 </div>
 
@@ -622,31 +622,31 @@ export const FinanceClient: React.FC<FinanceClientProps> = ({
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">
               <div className="p-3 bg-slate-50 rounded border border-slate-100 text-center">
-                <span className="text-[11px] text-slate-500 block font-medium">UPI / QR</span>
+                <span className="text-xs text-slate-500 block font-medium">UPI / QR</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {formatCurrency(dailyCollection.byMode?.UPI || 0)}
                 </span>
               </div>
               <div className="p-3 bg-slate-50 rounded border border-slate-100 text-center">
-                <span className="text-[11px] text-slate-500 block font-medium">Cash Drawer</span>
+                <span className="text-xs text-slate-500 block font-medium">Cash Drawer</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {formatCurrency(dailyCollection.byMode?.CASH || 0)}
                 </span>
               </div>
               <div className="p-3 bg-slate-50 rounded border border-slate-100 text-center">
-                <span className="text-[11px] text-slate-500 block font-medium">Cheque / DD</span>
+                <span className="text-xs text-slate-500 block font-medium">Cheque / DD</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {formatCurrency(dailyCollection.byMode?.CHEQUE || 0)}
                 </span>
               </div>
               <div className="p-3 bg-slate-50 rounded border border-slate-100 text-center">
-                <span className="text-[11px] text-slate-500 block font-medium">Debit/Credit Card</span>
+                <span className="text-xs text-slate-500 block font-medium">Debit/Credit Card</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {formatCurrency(dailyCollection.byMode?.CARD || 0)}
                 </span>
               </div>
               <div className="p-3 bg-slate-50 rounded border border-slate-100 text-center">
-                <span className="text-[11px] text-slate-500 block font-medium">Net Banking</span>
+                <span className="text-xs text-slate-500 block font-medium">Net Banking</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {formatCurrency(dailyCollection.byMode?.NET_BANKING || 0)}
                 </span>

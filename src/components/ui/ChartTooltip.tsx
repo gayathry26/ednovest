@@ -31,10 +31,10 @@ export const ChartTooltip: React.FC<ChartTooltipProps> = ({
     >
       {title && (
         <div className="flex items-center justify-between gap-2 pb-1 border-b border-slate-800">
-          <span className="font-bold text-[11px] text-slate-300 uppercase tracking-wider">{title}</span>
+          <span className="font-bold text-xs text-slate-300 uppercase tracking-wider">{title}</span>
           {delta && (
             <span
-              className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${
+              className={`text-xs font-bold px-2 py-0.5 rounded ${
                 delta.isPositive ? 'bg-emerald-950 text-emerald-400' : 'bg-rose-950 text-rose-400'
               }`}
             >
