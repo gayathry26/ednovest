@@ -12,7 +12,6 @@ import {
   User,
   Lock,
   ArrowRight,
-  ArrowLeft,
   Eye,
   EyeOff,
   Sparkles,
@@ -186,13 +185,14 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Bottom Navigation Links */}
+        {/* Bottom Metadata */}
         <div className="flex items-center justify-between text-xs text-[#737373] pt-6 border-t border-[#262626]">
-          <Link href="/" className="hover:text-white transition-colors flex items-center gap-1.5 font-medium">
-            <span>&larr; Public Website</span>
-          </Link>
-          <span className="hover:text-white transition-colors font-medium">
-            Platform Admin Console &rarr;
+          <span className="flex items-center gap-1.5 font-medium text-[#A3A3A3]">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
+            <span>Secure TLS 1.3 Enterprise Gateway</span>
+          </span>
+          <span className="text-[#A3A3A3] font-medium">
+            EdvoNest v2.4 Active
           </span>
         </div>
       </div>
@@ -202,15 +202,13 @@ export default function LoginPage() {
           ========================================================================= */}
       <div className="bg-white text-[#171717] min-h-full flex flex-col justify-center px-8 sm:px-14 lg:px-16 xl:px-24 py-12">
         <div className="w-full max-w-md mx-auto space-y-6">
-          {/* Top Link */}
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#737373] hover:text-[#171717] transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to EdvoNest Website</span>
-            </Link>
+          {/* Top Brand Tag */}
+          <div className="flex items-center justify-between pb-1">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-[#990000] bg-[#FFF1F1] border border-[#FECACA]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#990000]" />
+              Official School ERP Login
+            </span>
+            <span className="text-xs text-[#737373] font-medium">Session 2026–2027</span>
           </div>
 
           {/* Role Experience Switcher */}

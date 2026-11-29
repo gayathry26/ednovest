@@ -1,13 +1,12 @@
-import React from 'react';
-import { Metadata } from 'next';
-import { LandingPage } from '@/components/landing/LandingPage';
+import { redirect } from 'next/navigation';
+import { getCurrentUser } from '@/lib/auth';
 
-export const metadata: Metadata = {
-  title: 'EdvoNest — Modern School Management Operating System',
-  description:
-    'Edvonest Model International Academy ERP. Unified attendance, automated fee ledgers, CBSE examinations, live bus GPS tracking, parent transparency, and student learning.',
-};
+export const dynamic = 'force-dynamic';
 
-export default function HomePage() {
-  return <LandingPage />;
+export default async function HomePage() {
+  const user = await getCurrentUser();
+  if (user) {
+    redirect('/dashboard');
+  }
+  redirect('/login');
 }
