@@ -14,12 +14,13 @@ export interface ProgressRingProps {
 }
 
 const VARIANT_COLORS: Record<string, { stroke: string; track: string; text: string }> = {
-  emerald: { stroke: '#16A34A', track: '#EAF8EC', text: 'text-emerald-700' },
-  ocean: { stroke: '#990000', track: '#FEF2F2', text: 'text-[#990000]' },
+  emerald: { stroke: '#16A34A', track: '#DCFCE7', text: 'text-emerald-700' },
+  ocean: { stroke: '#0D9488', track: '#CCFBF1', text: 'text-teal-700' },
+  indigo: { stroke: '#3730A3', track: '#EEF2FF', text: 'text-indigo-700' },
   purple: { stroke: '#7C3AED', track: '#FAF5FF', text: 'text-purple-700' },
   amber: { stroke: '#D97706', track: '#FEF3C7', text: 'text-amber-700' },
   rose: { stroke: '#DC2626', track: '#FEE2E2', text: 'text-rose-700' },
-  slate: { stroke: '#64748B', track: '#F1F5F7', text: 'text-slate-700' },
+  slate: { stroke: '#64748B', track: '#F1F5F9', text: 'text-slate-700' },
 };
 
 export const ProgressRing: React.FC<ProgressRingProps> = ({

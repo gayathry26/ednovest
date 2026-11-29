@@ -54,8 +54,8 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
 
   if (loading) {
     return (
-      <div className="p-6 bg-white rounded-2xl border border-[#E5E5E5] flex items-center justify-center gap-3 text-sm text-[#525252]">
-        <div className="w-5 h-5 border-2 border-[#990000] border-t-transparent rounded-full animate-spin" />
+      <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-center gap-3 text-sm text-slate-500">
+        <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
         <span>Loading Class Advisor Cockpit...</span>
       </div>
     );
@@ -70,18 +70,18 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
   return (
     <div className="space-y-6">
       {/* Advisor Header Banner */}
-      <div className="bg-gradient-to-r from-[#800000] via-[#990000] to-[#C00000] text-white p-6 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white p-6 rounded-2xl shadow-soft border border-indigo-800/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider backdrop-blur-xs">
+            <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 text-xs font-semibold uppercase tracking-wider backdrop-blur-xs border border-indigo-400/30">
               Class Advisor Cockpit
             </span>
-            <span className="text-xs text-red-100 font-mono">• Room: {section.roomNo || 'Room 101'}</span>
+            <span className="text-xs text-indigo-300 font-mono">• Room: {section.roomNo || 'Room 101'}</span>
           </div>
-          <h2 className="text-2xl font-black text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-white tracking-tight font-heading">
             {section.className} — Section {section.name}
           </h2>
-          <p className="text-xs sm:text-sm text-red-100/90 max-w-xl">
+          <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
             You are the designated Form Tutor for this class. You have administrative jurisdiction to mark morning registers, publish section notices, verify parent communication, and track student marks.
           </p>
         </div>
@@ -91,7 +91,7 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
             <Button
               variant="outline"
               size="md"
-              className="bg-white text-[#990000] hover:bg-neutral-100 font-bold border-transparent text-xs sm:text-sm shadow-xs"
+              className="bg-white text-indigo-700 hover:bg-slate-100 font-semibold border-transparent text-xs sm:text-sm shadow-xs"
               leftIcon={<CalendarCheck className="w-4 h-4" />}
             >
               Mark Morning Register
@@ -101,7 +101,7 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
             <Button
               variant="secondary"
               size="md"
-              className="bg-[#171717] text-white hover:bg-neutral-800 font-bold border-transparent text-xs sm:text-sm shadow-xs"
+              className="bg-teal-600 hover:bg-teal-700 text-white font-semibold border-transparent text-xs sm:text-sm shadow-xs"
               leftIcon={<BookOpen className="w-4 h-4" />}
             >
               Post Homework
@@ -117,21 +117,21 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
           value={stats.totalStudents}
           subtitle={`Capacity: ${stats.capacity} (${stats.availableSeats} seats open)`}
           icon={<Users className="w-5 h-5" />}
-          variant="red"
+          variant="indigo"
         />
         <StatCard
           title="Present Today"
           value={stats.presentToday}
           subtitle={`${stats.attendancePercentage}% Daily Attendance Rate`}
           icon={<CheckCircle2 className="w-5 h-5" />}
-          variant="green"
+          variant="emerald"
         />
         <StatCard
           title="Absent / Unmarked"
           value={`${stats.absentToday} Absent`}
           subtitle={`${stats.unmarkedToday} students unmarked`}
           icon={<AlertCircle className="w-5 h-5" />}
-          variant="rose"
+          variant="danger"
         />
         <StatCard
           title="Pending Homework & Exams"
@@ -143,43 +143,43 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
       </div>
 
       {/* Interactive Tabs */}
-      <div className="bg-white rounded-2xl border border-[#E5E5E5] p-5 shadow-2xs space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('roster')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === 'roster'
-                  ? 'bg-[#990000] text-white shadow-xs'
-                  : 'bg-[#F5F5F5] text-[#525252] hover:text-[#171717]'
+                  ? 'bg-indigo-700 text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
               }`}
             >
               Class Roster ({studentRoster.length})
             </button>
             <button
               onClick={() => setActiveTab('homework')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === 'homework'
-                  ? 'bg-[#990000] text-white shadow-xs'
-                  : 'bg-[#F5F5F5] text-[#525252] hover:text-[#171717]'
+                  ? 'bg-indigo-700 text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
               }`}
             >
               Section Homework ({pendingHomeworks.length})
             </button>
             <button
               onClick={() => setActiveTab('exams')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === 'exams'
-                  ? 'bg-[#990000] text-white shadow-xs'
-                  : 'bg-[#F5F5F5] text-[#525252] hover:text-[#171717]'
+                  ? 'bg-indigo-700 text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
               }`}
             >
               Upcoming Examinations ({upcomingExams.length})
             </button>
           </div>
 
-          <span className="text-xs text-[#525252] font-semibold hidden sm:inline">
-            Class Advisor: <strong className="text-[#171717]">{section.advisorName}</strong>
+          <span className="text-xs text-slate-500 font-medium hidden sm:inline">
+            Class Advisor: <strong className="text-slate-800 dark:text-slate-200">{section.advisorName}</strong>
           </span>
         </div>
 
@@ -187,7 +187,7 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
         {activeTab === 'roster' && (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F5F5F5] text-[#525252] font-bold border-b border-[#E5E5E5]">
+              <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="p-3">Roll #</th>
                   <th className="p-3">Student Name</th>
@@ -198,39 +198,39 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
                   <th className="p-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5E5]">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {studentRoster.map((student: any) => (
-                  <tr key={student.id} className="hover:bg-[#F5F5F5]/60 transition-colors">
-                    <td className="p-3 font-mono font-bold text-[#171717]">{student.rollNumber}</td>
+                  <tr key={student.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                    <td className="p-3 font-mono font-bold text-slate-800 dark:text-slate-200">{student.rollNumber}</td>
                     <td className="p-3">
-                      <div className="font-bold text-[#171717] text-sm">{student.name}</div>
-                      <div className="text-xs text-[#525252]">{student.email}</div>
+                      <div className="font-semibold text-slate-900 dark:text-slate-100 text-sm">{student.name}</div>
+                      <div className="text-xs text-slate-500">{student.email}</div>
                     </td>
-                    <td className="p-3 font-mono text-sm text-[#525252]">{student.admissionNumber}</td>
+                    <td className="p-3 font-mono text-sm text-slate-500">{student.admissionNumber}</td>
                     <td className="p-3">
                       {student.todayStatus === 'PRESENT' ? (
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
                           PRESENT
                         </span>
                       ) : student.todayStatus === 'ABSENT' ? (
-                        <span className="px-2.5 py-1 rounded-full bg-red-50 text-[#990000] text-xs font-bold border border-red-200">
+                        <span className="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200">
                           ABSENT
                         </span>
                       ) : (
-                        <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+                        <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-200">
                           UNMARKED
                         </span>
                       )}
                     </td>
-                    <td className="p-3 font-medium text-sm text-[#171717]">{student.parentName}</td>
-                    <td className="p-3 font-mono text-sm text-[#525252] flex items-center gap-1.5 pt-4">
-                      <Phone className="w-3.5 h-3.5 text-[#990000]" />
+                    <td className="p-3 font-medium text-sm text-slate-800 dark:text-slate-200">{student.parentName}</td>
+                    <td className="p-3 font-mono text-sm text-slate-500 flex items-center gap-1.5 pt-4">
+                      <Phone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                       <span>{student.parentPhone}</span>
                     </td>
                     <td className="p-3 text-right">
                       <Link
                         href={`/dashboard/students/${student.id}`}
-                        className="text-xs font-bold text-[#990000] hover:underline"
+                        className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                       >
                         Dossier &rarr;
                       </Link>
@@ -246,29 +246,29 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
         {activeTab === 'homework' && (
           <div className="space-y-3">
             {pendingHomeworks.length === 0 ? (
-              <p className="text-sm text-[#525252] py-6 text-center">
+              <p className="text-sm text-slate-500 py-6 text-center">
                 No active homework tasks assigned for this section.
               </p>
             ) : (
               pendingHomeworks.map((hw: any) => (
                 <div
                   key={hw.id}
-                  className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-sm"
+                  className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#171717] text-sm">{hw.title}</span>
-                      <span className="bg-red-50 text-[#990000] font-bold px-2 py-0.5 rounded border border-red-200 text-xs">
+                      <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm">{hw.title}</span>
+                      <span className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-semibold px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800 text-xs">
                         {hw.subject?.name}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-[13px] text-[#525252]">{hw.description}</p>
-                    <p className="text-[#737373] text-xs">
+                    <p className="text-xs sm:text-[13px] text-slate-500">{hw.description}</p>
+                    <p className="text-slate-400 text-xs">
                       Due: {formatDate(hw.dueDate)} • Max Marks: {hw.maxMarks}
                     </p>
                   </div>
                   <div className="text-right space-y-1">
-                    <span className="font-mono font-bold text-sm text-[#990000]">
+                    <span className="font-mono font-semibold text-sm text-indigo-600 dark:text-indigo-400">
                       {hw._count?.submissions || 0} Submitted
                     </span>
                   </div>
@@ -282,23 +282,23 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
         {activeTab === 'exams' && (
           <div className="space-y-3">
             {upcomingExams.length === 0 ? (
-              <p className="text-sm text-[#525252] py-6 text-center">
+              <p className="text-sm text-slate-500 py-6 text-center">
                 No upcoming term examinations scheduled for this class.
               </p>
             ) : (
               upcomingExams.map((ex: any) => (
                 <div
                   key={ex.id}
-                  className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-sm"
+                  className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#171717] text-sm">{ex.name}</span>
-                      <span className="bg-red-50 text-[#990000] font-bold px-2 py-0.5 rounded border border-red-200 text-xs">
+                      <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm">{ex.name}</span>
+                      <span className="bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 font-semibold px-2 py-0.5 rounded border border-teal-200 dark:border-teal-800 text-xs">
                         Term {ex.term}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-[13px] text-[#525252]">
+                    <p className="text-xs sm:text-[13px] text-slate-500">
                       Window: {formatDate(ex.startDate)} to {formatDate(ex.endDate)}
                     </p>
                   </div>

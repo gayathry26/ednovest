@@ -18,7 +18,6 @@ import {
   HeartPulse,
   Compass,
   Headphones,
-  FileCheck2,
 } from 'lucide-react';
 
 export const ROLES_LIST = [
@@ -42,7 +41,6 @@ export const ROLES_LIST = [
 
 export const RoleSwitcher: React.FC<{ currentRole: string; currentUserName?: string }> = ({
   currentRole,
-  currentUserName,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSwitching, setIsSwitching] = useState(false);
@@ -76,15 +74,15 @@ export const RoleSwitcher: React.FC<{ currentRole: string; currentUserName?: str
       <button
         onClick={() => setIsOpen(!isOpen)}
         disabled={isSwitching}
-        className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-[#F5F5F5] hover:bg-[#FEF2F2] border border-[#E5E5E5] rounded-lg text-xs font-semibold text-[#171717] transition-all cursor-pointer"
+        className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 transition-all cursor-pointer shadow-2xs"
         title="Switch user role to test permissions"
       >
-        <div className="flex items-center gap-2">
-          <IconComponent className="w-4 h-4 text-[#990000]" />
-          <span className="hidden sm:inline text-[#525252]">Role:</span>
-          <span className="text-[#990000] font-bold text-[13.5px]">{activeRoleObj.label}</span>
+        <div className="flex items-center gap-1.5">
+          <IconComponent className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+          <span className="hidden sm:inline text-slate-500 dark:text-slate-400">Role:</span>
+          <span className="text-indigo-700 dark:text-indigo-300 font-semibold">{activeRoleObj.label}</span>
         </div>
-        <ChevronDown className={`w-4 h-4 text-[#737373] transition-transform ${isOpen ? 'rotate-180 text-[#990000]' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : ''}`} />
       </button>
 
       {isOpen && (
@@ -95,18 +93,18 @@ export const RoleSwitcher: React.FC<{ currentRole: string; currentUserName?: str
       )}
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-84 bg-white rounded-2xl shadow-xl border border-[#E5E5E5] p-2.5 z-50 animate-in fade-in-50 zoom-in-95">
-          <div className="p-2.5 border-b border-[#E5E5E5] mb-1.5 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#990000] flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#35B84A]" />
+        <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#111827] rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50 animate-in fade-in-50 zoom-in-95">
+          <div className="p-2 border-b border-slate-100 dark:border-slate-800 mb-1 flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 font-heading">
+              <Sparkles className="w-3.5 h-3.5 text-teal-500" />
               Role Switcher
             </span>
-            <span className="text-xs bg-[#FEF2F2] text-[#990000] px-2 py-0.5 rounded font-mono font-bold">
-              Test RBAC
+            <span className="text-[11px] bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded font-medium">
+              Demo RBAC
             </span>
           </div>
 
-          <div className="max-h-96 overflow-y-auto space-y-1">
+          <div className="max-h-80 overflow-y-auto space-y-1">
             {ROLES_LIST.map((role) => {
               const RoleIcon = role.icon;
               const isSelected = role.id === currentRole;
@@ -114,27 +112,26 @@ export const RoleSwitcher: React.FC<{ currentRole: string; currentUserName?: str
                 <button
                   key={role.id}
                   onClick={() => handleSwitch(role.id)}
-                  className={`w-full text-left p-2.5 rounded-xl flex items-start gap-3 transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#FEF2F2] border border-[#FECACA] text-[#990000]'
-                      : 'hover:bg-[#F5F5F5] text-[#171717]'
-                  }`}
+                  className={`w-full text-left p-2 rounded-lg flex items-start gap-2.5 transition-colors cursor-pointer ${isSelected
+                    ? 'bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 text-indigo-900 dark:text-indigo-200'
+                    : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    }`}
                 >
-                  <div className={`p-2 rounded-lg ${isSelected ? 'bg-[#990000] text-white' : 'bg-[#F1F5F7] text-[#737373]'}`}>
-                    <RoleIcon className="w-4 h-4" />
+                  <div className={`p-1.5 rounded-md ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+                    <RoleIcon className="w-3.5 h-3.5" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <p className={`text-sm font-bold truncate ${isSelected ? 'text-[#990000]' : 'text-[#171717]'}`}>
+                      <p className={`text-xs font-semibold truncate ${isSelected ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-900 dark:text-white'}`}>
                         {role.label}
                       </p>
                       {isSelected && (
-                        <span className="text-xs bg-[#35B84A] text-white px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[10px] bg-emerald-500 text-white px-1.5 py-0.2 rounded-full font-bold">
                           Active
                         </span>
                       )}
                     </div>
-                    <p className={`text-xs mt-0.5 truncate ${isSelected ? 'text-[#C00000]' : 'text-[#737373]'}`}>
+                    <p className={`text-[11px] mt-0.5 truncate ${isSelected ? 'text-indigo-600/80 dark:text-indigo-300/80' : 'text-slate-500'}`}>
                       {role.desc}
                     </p>
                   </div>

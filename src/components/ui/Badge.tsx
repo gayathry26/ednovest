@@ -14,26 +14,26 @@ export const Badge: React.FC<BadgeProps> = ({
   size = 'sm',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center font-semibold rounded-full border leading-none';
+  const baseStyles = 'inline-flex items-center font-medium rounded-full border leading-none shrink-0 transition-colors';
 
   const variants = {
-    slate: 'bg-[#F5F5F5] text-[#171717] border-[#EAEAEA]',
-    red: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
-    'dark-red': 'bg-[#990000] text-white border-[#800000]',
-    green: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
-    emerald: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
-    teal: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected from teal to brand red
-    blue: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected from blue to brand red
-    amber: 'bg-amber-50 text-amber-800 border-amber-200',
-    rose: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]',
-    indigo: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected to brand red
-    purple: 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]', // Redirected to brand red
+    slate: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800/50',
+    blue: 'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/50',
+    teal: 'bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/50',
+    green: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50',
+    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50',
+    amber: 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50',
+    rose: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/50',
+    red: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/50',
+    'dark-red': 'bg-rose-700 text-white border-rose-800',
+    purple: 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-950/40 dark:text-violet-300 dark:border-violet-800/50',
   };
 
   const sizes = {
-    xs: 'px-2.5 py-0.5 text-xs font-semibold',
-    sm: 'px-3 py-1 text-[12.5px] font-semibold',
-    md: 'px-3.5 py-1.5 text-[13px] font-semibold',
+    xs: 'px-2 py-0.5 text-xs',
+    sm: 'px-2.5 py-1 text-xs',
+    md: 'px-3 py-1 text-xs font-semibold',
   };
 
   return (

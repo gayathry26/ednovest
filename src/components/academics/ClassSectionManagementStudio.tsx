@@ -407,14 +407,14 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
           className={`p-4 rounded-xl text-sm flex items-center justify-between border ${
             statusMessage.type === 'success'
               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-              : 'bg-red-50 text-[#990000] border-red-200'
+              : 'bg-rose-50 text-rose-700 border-rose-200'
           }`}
         >
           <div className="flex items-center gap-2.5">
             {statusMessage.type === 'success' ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             ) : (
-              <AlertTriangle className="w-5 h-5 text-[#990000] shrink-0" />
+              <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
             )}
             <span className="font-semibold">{statusMessage.text}</span>
           </div>
@@ -429,30 +429,30 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
 
       {/* Header Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 sm:p-5 bg-white rounded-2xl border border-[#E5E5E5] shadow-2xs space-y-1.5">
-          <div className="flex items-center justify-between text-sm text-[#525252] font-semibold">
+        <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1.5">
+          <div className="flex items-center justify-between text-sm text-slate-500 font-medium">
             <span>Total Classes</span>
-            <Layers className="w-5 h-5 text-[#990000]" />
+            <Layers className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#171717]">{totalClassesCount}</div>
-          <p className="text-xs sm:text-[13px] text-[#737373]">Pre-KG through Grade 12</p>
+          <div className="text-2xl sm:text-3xl font-bold font-heading text-slate-900 dark:text-slate-100">{totalClassesCount}</div>
+          <p className="text-xs text-slate-500">Pre-KG through Grade 12</p>
         </div>
 
-        <div className="p-4 sm:p-5 bg-white rounded-2xl border border-[#E5E5E5] shadow-2xs space-y-1.5">
-          <div className="flex items-center justify-between text-sm text-[#525252] font-semibold">
+        <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1.5">
+          <div className="flex items-center justify-between text-sm text-slate-500 font-medium">
             <span>Total Sections</span>
-            <Building2 className="w-5 h-5 text-[#990000]" />
+            <Building2 className="w-5 h-5 text-teal-600 dark:text-teal-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#990000]">{totalSectionsCount}</div>
-          <p className="text-xs sm:text-[13px] text-[#737373]">Active Classroom Groups</p>
+          <div className="text-2xl sm:text-3xl font-bold font-heading text-teal-600 dark:text-teal-400">{totalSectionsCount}</div>
+          <p className="text-xs text-slate-500">Active Classroom Groups</p>
         </div>
 
-        <div className="p-4 sm:p-5 bg-white rounded-2xl border border-[#E5E5E5] shadow-2xs space-y-1.5">
-          <div className="flex items-center justify-between text-sm text-[#525252] font-semibold">
+        <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1.5">
+          <div className="flex items-center justify-between text-sm text-slate-500 font-medium">
             <span>Class Advisors Assigned</span>
-            <UserCheck className="w-5 h-5 text-[#C00000]" />
+            <UserCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#C00000]">
+          <div className="text-2xl sm:text-3xl font-bold font-heading text-indigo-600 dark:text-indigo-400">
             {assignedAdvisorsCount} / {totalSectionsCount}
           </div>
           <p className="text-xs sm:text-[13px] text-[#737373]">
@@ -480,7 +480,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
             onClick={() => setActiveTab('matrix')}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
               activeTab === 'matrix'
-                ? 'bg-[#990000] text-white shadow-xs'
+                ? 'bg-indigo-700 text-white shadow-xs'
                 : 'bg-[#F5F5F5] text-[#525252] hover:text-[#171717]'
             }`}
           >
@@ -493,7 +493,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
             }}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 ${
               activeTab === 'history'
-                ? 'bg-[#990000] text-white shadow-xs'
+                ? 'bg-indigo-700 text-white shadow-xs'
                 : 'bg-[#F5F5F5] text-[#525252] hover:text-[#171717]'
             }`}
           >
@@ -518,7 +518,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
               placeholder="Search classes..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl focus:outline-none focus:border-[#990000]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -526,7 +526,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
             variant="primary"
             size="sm"
             onClick={openCreateClassModal}
-            className="bg-[#990000] hover:bg-[#800000] text-white font-bold text-xs shrink-0"
+            className="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs shrink-0"
             leftIcon={<Plus className="w-3.5 h-3.5" />}
           >
             New Class
@@ -550,7 +550,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                 variant="primary"
                 size="sm"
                 onClick={openCreateClassModal}
-                className="bg-[#990000] text-white font-bold text-xs mt-2"
+                className="bg-indigo-700 text-white font-bold text-xs mt-2"
               >
                 Create First Class
               </Button>
@@ -570,22 +570,22 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   {/* Class Header */}
                   <div className="p-4 sm:p-5 bg-[#F5F5F5]/60 border-b border-[#E5E5E5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#990000] text-white flex items-center justify-center font-black text-sm shadow-2xs">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-black text-sm shadow-2xs">
                         {cls.numericOrder}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-extrabold text-[#171717]">{cls.name}</h3>
-                          <span className="bg-red-50 text-[#990000] text-xs font-bold px-2.5 py-0.5 rounded-full border border-red-200">
+                          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{cls.name}</h3>
+                          <span className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
                             {cls.stream || 'General Stream'}
                           </span>
                           {!cls.isActive && (
-                            <span className="bg-neutral-200 text-[#525252] text-xs font-bold px-2.5 py-0.5 rounded-full">
+                            <span className="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 text-xs font-semibold px-2.5 py-0.5 rounded-full">
                               Inactive
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#525252] mt-0.5">
+                        <p className="text-xs text-slate-500 mt-0.5">
                           {cls.sections?.length || 0} Sections • {classEnrollmentCount} Enrolled Students
                         </p>
                       </div>
@@ -596,7 +596,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                         variant="outline"
                         size="sm"
                         onClick={() => openCreateSectionModal(cls)}
-                        className="text-xs font-bold text-[#990000] border-red-200 hover:bg-red-50"
+                        className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 border-indigo-200 hover:bg-indigo-50"
                         leftIcon={<Plus className="w-3.5 h-3.5" />}
                       >
                         Add Section
@@ -605,7 +605,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                         variant="ghost"
                         size="sm"
                         onClick={() => openEditClassModal(cls)}
-                        className="text-xs text-[#525252] hover:text-[#171717]"
+                        className="text-xs text-slate-500 hover:text-slate-800"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </Button>
@@ -613,7 +613,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                         variant="ghost"
                         size="sm"
                         onClick={() => handleDeleteClass(cls.id, cls.name)}
-                        className="text-xs text-[#990000] hover:bg-red-50"
+                        className="text-xs text-rose-600 hover:bg-rose-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
@@ -623,13 +623,13 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   {/* Sections List in this Class */}
                   <div className="p-4 sm:p-5">
                     {cls.sections?.length === 0 ? (
-                      <div className="p-6 text-center border-2 border-dashed border-[#E5E5E5] rounded-xl text-xs text-[#525252] space-y-2">
+                      <div className="p-6 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-500 space-y-2">
                         <p>No sections created under {cls.name} yet.</p>
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => openCreateSectionModal(cls)}
-                          className="text-xs font-semibold text-[#990000]"
+                          className="text-xs font-semibold text-indigo-700 dark:text-indigo-300"
                         >
                           + Create Section A
                         </Button>
@@ -669,16 +669,16 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                                   {sec.classTeacher?.user ? (
                                     <div className="flex items-center justify-between">
                                       <div className="flex items-center gap-2">
-                                        <div className="w-6 h-6 rounded-full bg-red-50 text-[#990000] font-bold text-xs flex items-center justify-center border border-red-200">
+                                        <div className="w-6 h-6 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs flex items-center justify-center border border-indigo-200">
                                           {sec.classTeacher.user.firstName[0]}
                                         </div>
-                                        <span className="text-sm font-bold text-[#171717]">
+                                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                                           {sec.classTeacher.user.firstName} {sec.classTeacher.user.lastName}
                                         </span>
                                       </div>
                                       <button
                                         onClick={() => openAdvisorAssignmentModal(sec)}
-                                        className="text-xs font-bold text-[#990000] hover:underline cursor-pointer"
+                                        className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                                       >
                                         Change
                                       </button>
@@ -691,7 +691,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                                       </span>
                                       <button
                                         onClick={() => openAdvisorAssignmentModal(sec)}
-                                        className="text-xs font-bold text-[#990000] hover:underline cursor-pointer"
+                                        className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                                       >
                                         Assign Now
                                       </button>
@@ -702,16 +702,16 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                                 {/* Student Capacity Meter */}
                                 <div className="space-y-1 pt-1">
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="text-[#525252] font-medium">Students Enrolled</span>
-                                    <span className="font-mono font-bold text-[#171717]">
+                                    <span className="text-slate-500 font-medium">Students Enrolled</span>
+                                    <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                                       {enrolled} / {capacity}
                                     </span>
                                   </div>
-                                  <div className="w-full bg-[#E5E5E5] h-1.5 rounded-full overflow-hidden">
+                                  <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                                     <div
                                       className={`h-full rounded-full transition-all duration-300 ${
                                         capacityPercent >= 90
-                                          ? 'bg-[#990000]'
+                                          ? 'bg-indigo-700'
                                           : capacityPercent >= 70
                                           ? 'bg-amber-600'
                                           : 'bg-emerald-600'
@@ -723,10 +723,10 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                               </div>
 
                               {/* Section Actions */}
-                              <div className="pt-2 border-t border-[#E5E5E5] flex items-center justify-between text-xs">
+                              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
                                 <button
                                   onClick={() => openEditSectionModal(cls, sec)}
-                                  className="text-[#525252] hover:text-[#171717] font-semibold flex items-center gap-1"
+                                  className="text-slate-500 hover:text-slate-800 font-semibold flex items-center gap-1"
                                 >
                                   <Edit2 className="w-3 h-3" />
                                   <span>Edit</span>
@@ -734,7 +734,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
 
                                 <button
                                   onClick={() => handleDeleteSection(sec.id, `${cls.name} - ${sec.name}`)}
-                                  className="text-[#990000] hover:underline font-semibold flex items-center gap-1"
+                                  className="text-rose-600 hover:underline font-semibold flex items-center gap-1"
                                 >
                                   <Trash2 className="w-3 h-3" />
                                   <span>Delete</span>
@@ -858,7 +858,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   placeholder="e.g. Class 10"
                   value={classForm.name}
                   onChange={(e) => setClassForm({ ...classForm, name: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                 />
               </div>
 
@@ -872,7 +872,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                     required
                     value={classForm.numericOrder}
                     onChange={(e) => setClassForm({ ...classForm, numericOrder: Number(e.target.value) })}
-                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                   />
                 </div>
 
@@ -881,7 +881,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   <select
                     value={classForm.stream}
                     onChange={(e) => setClassForm({ ...classForm, stream: e.target.value })}
-                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                   >
                     <option value="General">General</option>
                     <option value="Science (PCM)">Science (PCM)</option>
@@ -898,7 +898,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                 <select
                   value={classForm.academicYearId}
                   onChange={(e) => setClassForm({ ...classForm, academicYearId: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                 >
                   {academicYears.map((y) => (
                     <option key={y.id} value={y.id}>
@@ -914,7 +914,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   id="classActive"
                   checked={classForm.isActive}
                   onChange={(e) => setClassForm({ ...classForm, isActive: e.target.checked })}
-                  className="rounded text-[#990000] focus:ring-[#990000]"
+                  className="rounded text-indigo-600 focus:ring-indigo-600"
                 />
                 <label htmlFor="classActive" className="text-xs text-[#171717] font-semibold cursor-pointer">
                   Class is Active for Admissions &amp; Enrollments
@@ -934,7 +934,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   type="submit"
                   variant="primary"
                   size="sm"
-                  className="bg-[#990000] text-white font-bold"
+                  className="bg-indigo-700 text-white font-bold"
                 >
                   {editingClass ? 'Update Class' : 'Create Class'}
                 </Button>
@@ -979,7 +979,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                     placeholder="e.g. A, B, C"
                     value={sectionForm.name}
                     onChange={(e) => setSectionForm({ ...sectionForm, name: e.target.value.toUpperCase() })}
-                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none uppercase font-bold"
+                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none uppercase font-bold"
                   />
                 </div>
 
@@ -990,7 +990,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                     placeholder="e.g. Room 1001"
                     value={sectionForm.roomNo}
                     onChange={(e) => setSectionForm({ ...sectionForm, roomNo: e.target.value })}
-                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                    className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1004,7 +1004,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   required
                   value={sectionForm.capacity}
                   onChange={(e) => setSectionForm({ ...sectionForm, capacity: Number(e.target.value) })}
-                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none font-mono"
+                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none font-mono"
                 />
                 <p className="text-xs text-[#737373] mt-1">
                   Enforces student enrollment cutoff per CBSE standards (recommended: 40 students).
@@ -1016,7 +1016,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                 <select
                   value={sectionForm.classTeacherId}
                   onChange={(e) => setSectionForm({ ...sectionForm, classTeacherId: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                 >
                   <option value="">-- No Class Advisor (Assign Later) --</option>
                   {teachers.map((t) => (
@@ -1033,7 +1033,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   id="sectionActive"
                   checked={sectionForm.isActive}
                   onChange={(e) => setSectionForm({ ...sectionForm, isActive: e.target.checked })}
-                  className="rounded text-[#990000] focus:ring-[#990000]"
+                  className="rounded text-indigo-600 focus:ring-indigo-600"
                 />
                 <label htmlFor="sectionActive" className="text-xs text-[#171717] font-semibold cursor-pointer">
                   Section is Active for Timetable &amp; Attendance
@@ -1053,7 +1053,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   type="submit"
                   variant="primary"
                   size="sm"
-                  className="bg-[#990000] text-white font-bold"
+                  className="bg-indigo-700 text-white font-bold"
                 >
                   {editingSection ? 'Update Section' : 'Create Section'}
                 </Button>
@@ -1091,7 +1091,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                     id="allowTransfer"
                     checked={advisorForm.allowTransfer}
                     onChange={(e) => setAdvisorForm({ ...advisorForm, allowTransfer: e.target.checked })}
-                    className="rounded text-[#990000]"
+                    className="rounded text-indigo-600"
                   />
                   <label htmlFor="allowTransfer" className="font-bold text-amber-950 cursor-pointer">
                     Relieve from current section and transfer to this section
@@ -1107,7 +1107,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   required
                   value={advisorForm.teacherId}
                   onChange={(e) => setAdvisorForm({ ...advisorForm, teacherId: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                 >
                   <option value="">-- Choose Faculty Member --</option>
                   {teachers.map((t) => (
@@ -1125,7 +1125,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   placeholder="e.g. Appointed as Grade 10 Form Tutor for Session 2026–27"
                   value={advisorForm.remarks}
                   onChange={(e) => setAdvisorForm({ ...advisorForm, remarks: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-[#990000] focus:outline-none"
+                  className="w-full px-3 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-[#171717] focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                 />
               </div>
 
@@ -1156,7 +1156,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                     type="submit"
                     variant="primary"
                     size="sm"
-                    className="bg-[#990000] text-white font-bold"
+                    className="bg-indigo-700 text-white font-bold"
                   >
                     Confirm Assignment
                   </Button>
@@ -1286,7 +1286,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                           setSelectedStudentIds(promotionStudents.map((s) => s.id));
                         }
                       }}
-                      className="text-xs font-bold text-[#990000] hover:underline"
+                      className="text-xs font-bold text-indigo-600 hover:underline"
                     >
                       {selectedStudentIds.length === promotionStudents.length ? 'Deselect All' : 'Select All'}
                     </button>
@@ -1309,7 +1309,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                                 setSelectedStudentIds(selectedStudentIds.filter((id) => id !== s.id));
                               }
                             }}
-                            className="rounded text-[#990000]"
+                            className="rounded text-indigo-600"
                           />
                           <span className="font-bold text-[#171717]">{s.name}</span>
                           <span className="text-[#737373] font-mono">({s.admissionNumber})</span>
@@ -1336,7 +1336,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                   size="sm"
                   isLoading={promotionLoading}
                   disabled={selectedStudentIds.length === 0}
-                  className="bg-[#990000] text-white font-bold"
+                  className="bg-indigo-700 text-white font-bold"
                 >
                   Promote {selectedStudentIds.length} Students
                 </Button>

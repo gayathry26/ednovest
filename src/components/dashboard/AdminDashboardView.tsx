@@ -13,22 +13,14 @@ import {
   BookOpen,
   ClipboardList,
   Clock,
-  Bus,
-  CheckCircle2,
   TrendingUp,
   Receipt,
-  Download,
-  CreditCard,
-  MessageSquare,
   UserPlus,
-  PlusCircle,
-  BellRing,
   AlertCircle,
-  ChevronRight,
   BookMarked,
-  ShieldAlert,
   Sparkles,
-  Building,
+  Calendar,
+  MessageSquare,
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -76,118 +68,135 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* 8 Core Vital Stat KPI Cards as specified in ERP Directive */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {/* 1. 8 Core Vital Stat KPI Cards (Consistent height, 12px radius, soft shadow, hover lift) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           title="Total Students"
           value={totalStudents.toLocaleString()}
-          subtitle="LKG to Class 12 • CBSE & ICSE"
-          icon={<GraduationCap className="w-6 h-6" />}
-          variant="red"
+          subtitle="LKG to Class 12 • Active Roster"
+          icon={<GraduationCap className="w-5 h-5" />}
+          variant="indigo"
+          trend={{ value: '+4.2% vs last mo', isPositive: true }}
+          sparkline={[1120, 1150, 1180, 1205, 1220, 1238, 1248]}
         />
         <StatCard
-          title="Total Teachers"
+          title="Teaching Faculty"
           value={totalTeachers.toLocaleString()}
           subtitle={`${totalStaff} total campus staff`}
-          icon={<Users className="w-6 h-6" />}
-          variant="red"
+          icon={<Users className="w-5 h-5" />}
+          variant="teal"
+          trend={{ value: '+2 new onboarded', isPositive: true }}
+          sparkline={[38, 40, 41, 41, 42, 43, 44]}
         />
         <StatCard
           title="Today's Attendance"
           value={`${attendanceRate}%`}
           subtitle={`${presentCount} Present • ${absentCount} Absent`}
-          icon={<CalendarCheck className="w-6 h-6" />}
-          variant="red"
+          icon={<CalendarCheck className="w-5 h-5" />}
+          variant="emerald"
+          trend={{ value: '+1.8% vs yesterday', isPositive: true }}
+          sparkline={[92, 93, 91, 95, 94, 96, 96.8]}
         />
         <StatCard
           title="Fee Collection"
           value={formatCurrency(totalCollected)}
-          subtitle="Realized institutional revenue"
-          icon={<DollarSign className="w-6 h-6" />}
-          variant="red"
+          subtitle="Realized institutional receipts"
+          icon={<DollarSign className="w-5 h-5" />}
+          variant="indigo"
+          trend={{ value: '+8.4% target', isPositive: true }}
+          sparkline={[320000, 380000, 420000, 460000, 490000, 560000]}
         />
         <StatCard
           title="Pending Fees"
           value={formatCurrency(totalPending)}
           subtitle="Outstanding term balances"
-          icon={<Receipt className="w-6 h-6" />}
+          icon={<Receipt className="w-5 h-5" />}
           variant="amber"
+          trend={{ value: '-3.2% recovery', isPositive: false }}
+          sparkline={[180000, 165000, 158000, 152000, 148000]}
         />
         <StatCard
-          title="Upcoming Examinations"
+          title="Upcoming Assessments"
           value={recentExams.length.toString()}
-          subtitle="Active term assessments"
-          icon={<FileCheck2 className="w-6 h-6" />}
-          variant="red"
+          subtitle="Active term papers scheduled"
+          icon={<FileCheck2 className="w-5 h-5" />}
+          variant="violet"
+          trend={{ value: 'Term 2 Active', isPositive: true }}
+          sparkline={[2, 3, 3, 4, 4, 4, 4]}
         />
         <StatCard
           title="Recent Admissions"
           value="18"
-          subtitle="New student enrollments"
-          icon={<UserPlus className="w-6 h-6" />}
-          variant="red"
+          subtitle="New student registrations"
+          icon={<UserPlus className="w-5 h-5" />}
+          variant="sky"
+          trend={{ value: '+18 seats filled', isPositive: true }}
+          sparkline={[4, 6, 9, 12, 15, 17, 18]}
         />
         <StatCard
           title="Academic Performance"
           value="84.2%"
           subtitle="School Index (A1 Exemplary)"
-          icon={<TrendingUp className="w-6 h-6" />}
-          variant="red"
+          icon={<TrendingUp className="w-5 h-5" />}
+          variant="teal"
+          trend={{ value: '+2.4% avg mark', isPositive: true }}
+          sparkline={[78, 80, 81, 82, 83, 84.2]}
         />
       </div>
 
-      {/* Quick Action Shortcuts */}
-      <div className="bg-white border border-[#EAEAEA] rounded-2xl p-5 shadow-2xs">
-        <div className="flex items-center justify-between mb-3.5">
-          <h3 className="text-sm font-bold text-[#171717] uppercase tracking-wider">
-            Administrative Fast-Actions
-          </h3>
-          <span className="text-xs text-[#525252] font-semibold">1-Tap Operations</span>
+      {/* 2. Fast Actions Bar: Pill buttons, first one solid primary indigo */}
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-soft">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white font-heading">
+              Administrative Fast Actions
+            </h3>
+            <span className="text-xs text-slate-400 font-normal">• 1-Tap Workflows</span>
+          </div>
+          <span className="text-xs text-slate-400 font-medium">Quick Shortcuts</span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <Link href="/dashboard/students">
-            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
-              <UserPlus className="w-4 h-4 text-[#990000]" />
-              <span>+ Add Student</span>
+
+        <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+          <Link href="/dashboard/students?action=new">
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold shadow-xs transition-all whitespace-nowrap cursor-pointer active:scale-[0.99]">
+              <UserPlus className="w-4 h-4" />
+              <span>+ Enroll Student</span>
             </button>
           </Link>
           <Link href="/dashboard/attendance">
-            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
-              <CalendarCheck className="w-4 h-4 text-[#990000]" />
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all whitespace-nowrap cursor-pointer shadow-2xs">
+              <CalendarCheck className="w-4 h-4 text-emerald-600" />
               <span>Mark Attendance</span>
             </button>
           </Link>
-          <Link href="/dashboard/fees">
-            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
-              <DollarSign className="w-4 h-4 text-[#990000]" />
+          <Link href="/dashboard/fees?action=collect">
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all whitespace-nowrap cursor-pointer shadow-2xs">
+              <DollarSign className="w-4 h-4 text-indigo-600" />
               <span>Collect Fee</span>
             </button>
           </Link>
-          <Link href="/dashboard/communication">
-            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
-              <MessageSquare className="w-4 h-4 text-[#990000]" />
-              <span>Announcement</span>
+          <Link href="/dashboard/exams?action=new">
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all whitespace-nowrap cursor-pointer shadow-2xs">
+              <FileCheck2 className="w-4 h-4 text-violet-600" />
+              <span>New Assessment</span>
             </button>
           </Link>
-          <Link href="/dashboard/exams">
-            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#C00000] transition-all cursor-pointer">
-              <FileCheck2 className="w-4 h-4 text-[#C00000]" />
-              <span>Create Exam</span>
+          <Link href="/dashboard/communication?action=new">
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all whitespace-nowrap cursor-pointer shadow-2xs">
+              <MessageSquare className="w-4 h-4 text-teal-600" />
+              <span>Publish Circular</span>
             </button>
           </Link>
-          <Link href="/dashboard/homework">
-            <button className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-[#EAEAEA] bg-[#F5F5F5] hover:bg-[#FFF1F1] hover:border-[#FECACA] text-sm font-semibold text-[#990000] transition-all cursor-pointer">
-              <BookMarked className="w-4 h-4 text-[#990000]" />
-              <span>Add Homework</span>
+          <Link href="/dashboard/hr?action=new">
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all whitespace-nowrap cursor-pointer shadow-2xs">
+              <Users className="w-4 h-4 text-sky-600" />
+              <span>Add Faculty</span>
             </button>
           </Link>
         </div>
       </div>
 
-      {/* Interactive School Operating System Architecture Hub */}
-      <CampusArchitectureWidget />
-
-      {/* 2 Visual Interactive Data Charts */}
+      {/* 3. Recharts Visual Analytics Suite (Attendance trend, Fee collection vs pending, Wing performance, Funnel) */}
       <RoleDashboardCharts
         totalCollected={totalCollected}
         totalPending={totalPending}
@@ -197,218 +206,203 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
         attendanceLeave={leaveCount}
       />
 
-      {/* Needs Attention & Recent Activity */}
+      {/* 4. Smart Ecosystem Hubs Widget */}
+      <CampusArchitectureWidget />
+
+      {/* 5. Three Side-by-Side Information Panels: Alerts, Activity, and Upcoming Events */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Needs Attention / Alerts */}
-        <div className="lg:col-span-6 space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#D97706]" />
-                <span>Needs Attention</span>
-              </CardTitle>
-              <Badge variant="amber" size="xs">4 Action Items</Badge>
-            </CardHeader>
-            <div className="space-y-3">
-              <div className="p-3.5 bg-[#FEF3C7]/40 border border-[#FDE68A] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-lg bg-[#FEF3C7] text-[#D97706] shrink-0">
-                    <AlertCircle className="w-4 h-4" />
-                  </div>
-                  <div className="truncate">
-                    <p className="text-sm font-bold text-[#171717] truncate">12 students have low attendance</p>
-                    <p className="text-xs text-[#525252] mt-0.5">Attendance below 75% CBSE threshold</p>
-                  </div>
-                </div>
-                <Link href="/dashboard/attendance">
-                  <Button variant="outline" size="sm">View Students</Button>
-                </Link>
-              </div>
+        {/* Panel 1: Alerts Needing Attention (4 cols) */}
+        <div className="lg:col-span-4">
+          <Card className="h-full flex flex-col justify-between">
+            <div>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-500" />
+                  <span>Needs Attention</span>
+                </CardTitle>
+                <Badge variant="amber" size="xs">4 Action Items</Badge>
+              </CardHeader>
 
-              <div className="p-3.5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-lg bg-[#d5eef5] text-[#990000] shrink-0">
-                    <DollarSign className="w-4 h-4" />
+              <div className="space-y-3">
+                <div className="p-3 bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 rounded-lg flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">12 students with low attendance</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Below 75% CBSE minimum</p>
                   </div>
-                  <div className="truncate">
-                    <p className="text-sm font-bold text-[#171717] truncate">28 students have pending fees</p>
-                    <p className="text-xs text-[#525252] mt-0.5">Q3 Term fee due this week</p>
-                  </div>
+                  <Link href="/dashboard/attendance?filter=absent">
+                    <Button variant="outline" size="xs">Review</Button>
+                  </Link>
                 </div>
-                <Link href="/dashboard/fees">
-                  <Button variant="outline" size="sm">Collect Fees</Button>
-                </Link>
-              </div>
 
-              <div className="p-3.5 bg-[#F1F5F7] border border-[#E5E5E5] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-lg bg-white text-[#737373] shrink-0 border border-[#E5E5E5]">
-                    <Clock className="w-4 h-4" />
+                <div className="p-3 bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/40 rounded-lg flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">28 fee accounts overdue</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Term 2 tuition balance</p>
                   </div>
-                  <div className="truncate">
-                    <p className="text-sm font-bold text-[#171717] truncate">3 teachers haven&apos;t submitted attendance</p>
-                    <p className="text-xs text-[#525252] mt-0.5">Class 8-B, 9-A, 11-Science</p>
-                  </div>
+                  <Link href="/dashboard/fees?filter=pending">
+                    <Button variant="outline" size="xs">Collect</Button>
+                  </Link>
                 </div>
-                <Link href="/dashboard/attendance">
-                  <Button variant="outline" size="sm">Send Reminder</Button>
-                </Link>
-              </div>
 
-              <div className="p-3.5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-lg bg-[#FEE2E2] text-[#990000] shrink-0">
-                    <FileCheck2 className="w-4 h-4" />
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-lg flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">3 teacher registers pending</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Class 8-B, 9-A, 11-Science</p>
                   </div>
-                  <div className="truncate">
-                    <p className="text-sm font-bold text-[#171717] truncate">2 exams scheduled this week</p>
-                    <p className="text-xs text-[#525252] mt-0.5">Mid Term Mathematics &amp; Science</p>
-                  </div>
+                  <Link href="/dashboard/attendance">
+                    <Button variant="outline" size="xs">Remind</Button>
+                  </Link>
                 </div>
-                <Link href="/dashboard/exams">
-                  <Button variant="outline" size="sm">View Exams</Button>
-                </Link>
+
+                <div className="p-3 bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-900/40 rounded-lg flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">2 exam papers this week</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Mathematics & Physics Mocks</p>
+                  </div>
+                  <Link href="/dashboard/exams">
+                    <Button variant="outline" size="xs">Date Sheet</Button>
+                  </Link>
+                </div>
               </div>
             </div>
           </Card>
         </div>
 
-        {/* Recent Activity Timeline */}
-        <div className="lg:col-span-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#990000]" />
-                <span>Recent Institutional Activity</span>
-              </CardTitle>
-              <Link href="/dashboard/audit-logs">
-                <Button variant="ghost" size="xs" rightIcon={<ArrowRight className="w-3 h-3" />}>
-                  Audit Log
-                </Button>
-              </Link>
-            </CardHeader>
-            <div className="space-y-3.5">
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#990000] mt-1.5 shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#171717]">Student admission completed</p>
-                  <p className="text-xs text-[#525252] mt-0.5">Aarav Verma enrolled in Class 10-A (#EDV-2025-0142)</p>
-                </div>
-                <span className="text-xs text-[#737373] shrink-0 font-medium">10m ago</span>
-              </div>
+        {/* Panel 2: Recent Activity Ledger (4 cols) */}
+        <div className="lg:col-span-4">
+          <Card className="h-full flex flex-col justify-between">
+            <div>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <span>Recent Activity</span>
+                </CardTitle>
+                <Link href="/dashboard/audit-logs">
+                  <Button variant="ghost" size="xs" rightIcon={<ArrowRight className="w-3 h-3" />}>
+                    Audit Log
+                  </Button>
+                </Link>
+              </CardHeader>
 
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#990000] mt-1.5 shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#171717]">Fee payment received</p>
-                  <p className="text-xs text-[#525252] mt-0.5">₹18,500 received online for Ananya Sharma (Receipt #RCP-8821)</p>
+              <div className="space-y-3.5">
+                <div className="flex items-start gap-3 text-xs">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-slate-900 dark:text-white truncate">Student admission confirmed</p>
+                    <p className="text-slate-500 mt-0.5 truncate">Aarav Verma enrolled in Class 10-A (#EDV-2026-0142)</p>
+                  </div>
+                  <span className="text-slate-400 shrink-0">10m ago</span>
                 </div>
-                <span className="text-xs text-[#737373] shrink-0 font-medium">25m ago</span>
-              </div>
 
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#C00000] mt-1.5 shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#171717]">Attendance submitted</p>
-                  <p className="text-xs text-[#525252] mt-0.5">Class 10-A attendance submitted by Mr. Vikram Verma (42 Present)</p>
+                <div className="flex items-start gap-3 text-xs">
+                  <span className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-slate-900 dark:text-white truncate">Fee counter payment receipt</p>
+                    <p className="text-slate-500 mt-0.5 truncate">₹18,500 paid by cash for Diya Sharma (10-A)</p>
+                  </div>
+                  <span className="text-slate-400 shrink-0">28m ago</span>
                 </div>
-                <span className="text-xs text-[#737373] shrink-0 font-medium">1h ago</span>
-              </div>
 
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#171717]">New announcement published</p>
-                  <p className="text-xs text-[#525252] mt-0.5">Annual Sports Day registration open for all grades</p>
+                <div className="flex items-start gap-3 text-xs">
+                  <span className="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-slate-900 dark:text-white truncate">Staff leave request approved</p>
+                    <p className="text-slate-500 mt-0.5 truncate">Casual leave approved for Meenakshi Sundaram</p>
+                  </div>
+                  <span className="text-slate-400 shrink-0">1h ago</span>
                 </div>
-                <span className="text-xs text-[#737373] shrink-0 font-medium">2h ago</span>
-              </div>
 
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#990000] mt-1.5 shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#171717]">Exam results published</p>
-                  <p className="text-xs text-[#525252] mt-0.5">Unit Test 1 Marks finalized for Class 9 Physics</p>
+                <div className="flex items-start gap-3 text-xs">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-slate-900 dark:text-white truncate">Bus route GPS deviation alert</p>
+                    <p className="text-slate-500 mt-0.5 truncate">Route #4 delayed by 12 mins due to traffic</p>
+                  </div>
+                  <span className="text-slate-400 shrink-0">2h ago</span>
                 </div>
-                <span className="text-xs text-[#737373] shrink-0 font-medium">3h ago</span>
+
+                <div className="flex items-start gap-3 text-xs">
+                  <span className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-slate-900 dark:text-white truncate">Exam schedule published</p>
+                    <p className="text-slate-500 mt-0.5 truncate">Term 2 Assessment Routine circulated to parents</p>
+                  </div>
+                  <span className="text-slate-400 shrink-0">3h ago</span>
+                </div>
               </div>
             </div>
           </Card>
         </div>
-      </div>
 
-      {/* Bottom Grid: Recent Invoices & School Calendar Events */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Receipt className="w-5 h-5 text-[#990000]" />
-              <span>Recent Fee Invoices</span>
-            </CardTitle>
-            <Link href="/dashboard/fees">
-              <Button variant="ghost" size="sm">View All</Button>
-            </Link>
-          </CardHeader>
-          <div className="divide-y divide-[#E5E5E5]">
-            {recentInvoices.length === 0 ? (
-              <p className="text-sm text-[#737373] py-4 text-center">No fee invoices recorded yet.</p>
-            ) : (
-              recentInvoices.map((inv) => (
-                <div key={inv.id} className="py-3 flex items-center justify-between text-sm">
-                  <div>
-                    <p className="font-bold text-[#171717]">
-                      {inv.student.user.firstName} {inv.student.user.lastName}
-                    </p>
-                    <p className="text-xs text-[#525252] mt-0.5">Invoice #{inv.invoiceNumber}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-bold text-[#171717]">{formatCurrency(inv.totalAmount)}</p>
-                    <span
-                      className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                        inv.status === 'PAID'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}
-                    >
-                      {inv.status}
-                    </span>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </Card>
+        {/* Panel 3: Upcoming Events & Examinations (4 cols) */}
+        <div className="lg:col-span-4">
+          <Card className="h-full flex flex-col justify-between">
+            <div>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                  <span>Upcoming Events</span>
+                </CardTitle>
+                <Link href="/dashboard/events">
+                  <Button variant="ghost" size="xs" rightIcon={<ArrowRight className="w-3 h-3" />}>
+                    Calendar
+                  </Button>
+                </Link>
+              </CardHeader>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <CalendarCheck className="w-5 h-5 text-[#990000]" />
-              <span>Upcoming Campus Events</span>
-            </CardTitle>
-            <Link href="/dashboard/events">
-              <Button variant="ghost" size="sm">Full Calendar</Button>
-            </Link>
-          </CardHeader>
-          <div className="space-y-3">
-            {upcomingEvents.length === 0 ? (
-              <p className="text-sm text-[#737373] py-4 text-center">No upcoming events scheduled.</p>
-            ) : (
-              upcomingEvents.map((evt) => (
-                <div key={evt.id} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between">
-                  <div>
-                    <h4 className="text-sm font-bold text-[#171717]">{evt.title}</h4>
-                    <p className="text-xs text-[#525252] mt-0.5">
-                      {formatDate(evt.startDate)} • {evt.category || 'General'}
-                    </p>
-                  </div>
-                  <Badge variant="blue" size="sm">{evt.category || 'Campus'}</Badge>
-                </div>
-              ))
-            )}
-          </div>
-        </Card>
+              <div className="space-y-3">
+                {upcomingEvents.length > 0 ? (
+                  upcomingEvents.map((evt: any) => (
+                    <div key={evt.id} className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/50 flex flex-col items-center justify-center shrink-0 leading-none">
+                        <span className="text-[10px] font-semibold uppercase">{new Date(evt.startDate).toLocaleString('en-US', { month: 'short' })}</span>
+                        <span className="text-sm font-bold mt-0.5">{new Date(evt.startDate).getDate()}</span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{evt.title}</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{evt.location || 'Main Campus Auditorium'}</p>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <>
+                    <div className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/50 flex flex-col items-center justify-center shrink-0 leading-none">
+                        <span className="text-[10px] font-semibold uppercase">Dec</span>
+                        <span className="text-sm font-bold mt-0.5">04</span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">Term 2 Mathematics Examination</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Senior Wing Examination Hall</p>
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/50 flex flex-col items-center justify-center shrink-0 leading-none">
+                        <span className="text-[10px] font-semibold uppercase">Dec</span>
+                        <span className="text-sm font-bold mt-0.5">10</span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">Annual Science Exhibition</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Innovation & Robotics Lab</p>
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/50 flex flex-col items-center justify-center shrink-0 leading-none">
+                        <span className="text-[10px] font-semibold uppercase">Dec</span>
+                        <span className="text-sm font-bold mt-0.5">16</span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">Parent-Teacher Conference (PTM)</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Classrooms & Online Portal</p>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   );
 };
-

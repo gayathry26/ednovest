@@ -17,7 +17,7 @@ export const TrustSection: React.FC = () => {
       metric: 'CBSE Affiliated',
       detail: 'Affiliation No. 89410',
       description: 'Senior Secondary K-12 curriculum with automated CBSE report cards',
-      color: 'text-[#990000]',
+      color: 'text-indigo-600 dark:text-indigo-400',
       bg: 'bg-red-50',
     },
     {
@@ -25,7 +25,7 @@ export const TrustSection: React.FC = () => {
       metric: '16+ Core Modules',
       detail: 'Unified Operating System',
       description: 'Attendance, fees, exams, timetable, transport, library, and HR',
-      color: 'text-[#990000]',
+      color: 'text-indigo-600 dark:text-indigo-400',
       bg: 'bg-red-50',
     },
     {
@@ -33,7 +33,7 @@ export const TrustSection: React.FC = () => {
       metric: '1:20 Ratio',
       detail: 'Personalized Mentorship',
       description: 'Dedicated form tutors, parent transparent communication, and student portfolios',
-      color: 'text-[#990000]',
+      color: 'text-indigo-600 dark:text-indigo-400',
       bg: 'bg-red-50',
     },
     {
@@ -41,7 +41,7 @@ export const TrustSection: React.FC = () => {
       metric: 'Offline-First PWA',
       detail: 'Background Auto-Sync',
       description: 'Take attendance and record marks even during campus internet drops',
-      color: 'text-[#990000]',
+      color: 'text-indigo-600 dark:text-indigo-400',
       bg: 'bg-red-50',
     },
     {
@@ -49,7 +49,7 @@ export const TrustSection: React.FC = () => {
       metric: 'AES-256 Encrypted',
       detail: 'Data Sovereignty',
       description: 'Scheduled automated database backups and strict role-based access',
-      color: 'text-[#990000]',
+      color: 'text-indigo-600 dark:text-indigo-400',
       bg: 'bg-red-50',
     },
   ];
@@ -58,7 +58,7 @@ export const TrustSection: React.FC = () => {
     <section className="bg-white border-y border-[#E5E5E5] py-14 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#990000]">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
             Verified School &amp; Technology Standards
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#171717]">
@@ -79,7 +79,7 @@ export const TrustSection: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-[#171717]">{item.metric}</h3>
-                  <p className="text-xs sm:text-sm font-bold text-[#990000] mt-0.5">{item.detail}</p>
+                  <p className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">{item.detail}</p>
                   <p className="text-xs sm:text-sm text-[#525252] mt-1.5 leading-relaxed">
                     {item.description}
                   </p>

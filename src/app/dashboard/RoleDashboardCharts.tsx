@@ -4,6 +4,8 @@ import React from 'react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import {
   ResponsiveContainer,
+  LineChart,
+  Line,
   BarChart,
   Bar,
   XAxis,
@@ -11,11 +13,7 @@ import {
   Tooltip,
   Legend,
   CartesianGrid,
-  AreaChart,
-  Area,
-  PieChart,
-  Pie,
-  Cell,
+  ReferenceLine,
 } from 'recharts';
 import { formatCurrency } from '@/lib/formatters';
 
@@ -28,13 +26,38 @@ export interface ChartsProps {
   attendanceLeave?: number;
 }
 
-const MONTHLY_COLLECTION_DATA = [
-  { month: 'Apr', Collected: 145000, Pending: 25000 },
-  { month: 'May', Collected: 180000, Pending: 35000 },
-  { month: 'Jun', Collected: 160000, Pending: 30000 },
-  { month: 'Jul', Collected: 210000, Pending: 40000 },
-  { month: 'Aug', Collected: 195000, Pending: 28000 },
-  { month: 'Sep', Collected: 240000, Pending: 45000 },
+// 1. Weekly Attendance Trend Data (Line chart)
+const ATTENDANCE_TREND_DATA = [
+  { day: 'Mon', attendance: 95.4, target: 90 },
+  { day: 'Tue', attendance: 96.8, target: 90 },
+  { day: 'Wed', attendance: 94.2, target: 90 },
+  { day: 'Thu', attendance: 97.1, target: 90 },
+  { day: 'Fri', attendance: 96.3, target: 90 },
+  { day: 'Sat', attendance: 93.8, target: 90 },
+];
+
+// 2. Quarterly Fee Collection vs Pending Dues (Stacked Bar chart)
+const FEE_QUARTERLY_DATA = [
+  { quarter: 'Q1 (Apr–Jun)', Collected: 485000, Pending: 45000 },
+  { quarter: 'Q2 (Jul–Sep)', Collected: 520000, Pending: 62000 },
+  { quarter: 'Q3 (Oct–Dec)', Collected: 490000, Pending: 78000 },
+  { quarter: 'Q4 (Jan–Mar)', Collected: 380000, Pending: 95000 },
+];
+
+// 3. Class-wise Academic Performance (Bar chart)
+const ACADEMIC_PERFORMANCE_DATA = [
+  { wing: 'Primary (1-5)', Distinction: 78, Average: 84 },
+  { wing: 'Middle (6-8)', Distinction: 72, Average: 81 },
+  { wing: 'Secondary (9-10)', Distinction: 85, Average: 88 },
+  { wing: 'Sr. Sec (11-12)', Distinction: 82, Average: 86 },
+];
+
+// 4. Admissions Funnel Data
+const ADMISSIONS_FUNNEL_DATA = [
+  { stage: 'Initial Inquiries', count: 480, pct: '100%', fill: '#3730A3' },
+  { stage: 'Applications Submitted', count: 320, pct: '66.7%', fill: '#4F46E5' },
+  { stage: 'Documents Verified', count: 210, pct: '43.8%', fill: '#0D9488' },
+  { stage: 'Seats Confirmed & Paid', count: 165, pct: '34.4%', fill: '#14B8A6' },
 ];
 
 export const RoleDashboardCharts: React.FC<ChartsProps> = ({
@@ -45,138 +68,182 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
   attendanceAbsent = 2,
   attendanceLeave = 1,
 }) => {
-  const attendancePieData = [
-    { name: 'Present', value: attendancePresent, color: '#35B84A' },
-    { name: 'Absent', value: attendanceAbsent, color: '#DC2626' },
-    { name: 'On Leave', value: attendanceLeave, color: '#D97706' },
-  ];
-
-  const feeBarData = [
-    { category: 'Fee Ledger', Collected: totalCollected, Pending: totalPending, Overdue: 35000 },
-  ];
-
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      {/* 1. Attendance Overview Chart */}
-      <Card className="lg:col-span-5 flex flex-col justify-between">
-        <CardHeader className="mb-2">
-          <div>
-            <CardTitle>Today&apos;s Attendance Overview</CardTitle>
-            <p className="text-xs text-[#525252] mt-1 font-normal">
-              Breakdown across Present, Absent, and On Leave
-            </p>
+    <div className="space-y-6">
+      {/* Top 2 Primary Charts: Attendance Trend (Line) & Fee Collection vs Pending (Stacked Bar) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* 1. Attendance Trend (Line Chart) */}
+        <Card className="lg:col-span-6 flex flex-col justify-between">
+          <CardHeader className="mb-2">
+            <div>
+              <CardTitle>Attendance Pacing Trend</CardTitle>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-normal">
+                Weekly attendance trajectory vs. 90% statutory CBSE threshold
+              </p>
+            </div>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              Avg 95.6%
+            </span>
+          </CardHeader>
+          <div className="h-64 w-full pt-1">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={ATTENDANCE_TREND_DATA} margin={{ top: 10, right: 15, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" opacity={0.6} />
+                <XAxis dataKey="day" tick={{ fontSize: 12, fill: '#64748B' }} />
+                <YAxis domain={[80, 100]} tick={{ fontSize: 12, fill: '#64748B' }} tickFormatter={(val) => `${val}%`} />
+                <Tooltip
+                  formatter={(val: any) => [`${val}%`, 'Attendance']}
+                  contentStyle={{
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: '8px',
+                    borderColor: '#E2E8F0',
+                    fontSize: '12px',
+                    boxShadow: '0 4px 12px rgba(15,23,42,0.08)',
+                  }}
+                />
+                <ReferenceLine y={90} stroke="#F59E0B" strokeDasharray="3 3" label={{ value: 'Min 90%', fill: '#D97706', fontSize: 10 }} />
+                <Line
+                  type="monotone"
+                  dataKey="attendance"
+                  stroke="#3730A3"
+                  strokeWidth={2.5}
+                  dot={{ r: 4, fill: '#3730A3', strokeWidth: 2, stroke: '#FFFFFF' }}
+                  activeDot={{ r: 6 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
           </div>
-        </CardHeader>
-        <div className="h-60 w-full flex items-center justify-center">
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: '#ffffff',
-                  borderRadius: '12px',
-                  borderColor: '#E5E5E5',
-                  fontSize: '13px',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
-                }}
-              />
-              <Legend
-                wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }}
-                formatter={(value) => <span className="text-[#171717] font-semibold">{value}</span>}
-              />
-              <Pie
-                data={attendancePieData}
-                innerRadius={50}
-                outerRadius={78}
-                paddingAngle={4}
-                dataKey="value"
-              >
-                {attendancePieData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
-        <div className="pt-2.5 border-t border-[#E5E5E5] grid grid-cols-3 text-center text-sm font-semibold">
-          <div>
-            <p className="text-[#35B84A] font-bold text-base">{attendancePresent}</p>
-            <p className="text-xs text-[#525252] font-normal">Present</p>
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>Classroom Roll Call: <strong className="text-slate-900 dark:text-white font-semibold">{attendancePresent} Present</strong></span>
+            <span>Absentees Flagged: <strong className="text-rose-600 font-semibold">{attendanceAbsent} Students</strong></span>
           </div>
-          <div>
-            <p className="text-[#DC2626] font-bold text-base">{attendanceAbsent}</p>
-            <p className="text-xs text-[#525252] font-normal">Absent</p>
-          </div>
-          <div>
-            <p className="text-[#D97706] font-bold text-base">{attendanceLeave}</p>
-            <p className="text-xs text-[#525252] font-normal">Leave</p>
-          </div>
-        </div>
-      </Card>
+        </Card>
 
-      {/* 2. Fee Collection Trend Chart */}
-      <Card className="lg:col-span-7 flex flex-col justify-between">
-        <CardHeader className="mb-2">
-          <div>
-            <CardTitle>Fee Collection &amp; Pending Dues</CardTitle>
-            <p className="text-xs text-[#525252] mt-1 font-normal">
-              Monthly collections vs outstanding balances (in ₹ INR)
-            </p>
+        {/* 2. Fee Collection vs Pending (Stacked Bar Chart) */}
+        <Card className="lg:col-span-6 flex flex-col justify-between">
+          <CardHeader className="mb-2">
+            <div>
+              <CardTitle>Fee Collection vs. Pending Dues</CardTitle>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-normal">
+                Quarterly tuition realization and outstanding recovery balances
+              </p>
+            </div>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+              FY 2026–27
+            </span>
+          </CardHeader>
+          <div className="h-64 w-full pt-1">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={FEE_QUARTERLY_DATA} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" opacity={0.6} />
+                <XAxis dataKey="quarter" tick={{ fontSize: 11, fill: '#64748B' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(val) => `₹${val / 1000}k`} />
+                <Tooltip
+                  formatter={(val: any) => formatCurrency(Number(val))}
+                  contentStyle={{
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: '8px',
+                    borderColor: '#E2E8F0',
+                    fontSize: '12px',
+                    boxShadow: '0 4px 12px rgba(15,23,42,0.08)',
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px' }} />
+                <Bar dataKey="Collected" stackId="a" fill="#3730A3" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="Pending" stackId="a" fill="#F59E0B" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
-        </CardHeader>
-        <div className="h-60 w-full pt-1">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={MONTHLY_COLLECTION_DATA} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-              <defs>
-                <linearGradient id="colorCollected" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#990000" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#990000" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="colorPending" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#D97706" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="#D97706" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
-              <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#525252' }} />
-              <YAxis
-                tick={{ fontSize: 12, fill: '#525252' }}
-                tickFormatter={(val) => `₹${val / 1000}k`}
-              />
-              <Tooltip
-                formatter={(val: any) => formatCurrency(Number(val))}
-                contentStyle={{
-                  backgroundColor: '#ffffff',
-                  borderRadius: '12px',
-                  borderColor: '#E5E5E5',
-                  fontSize: '13px',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
-                }}
-              />
-              <Legend wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }} />
-              <Area
-                type="monotone"
-                dataKey="Collected"
-                stroke="#990000"
-                strokeWidth={2}
-                fillOpacity={1}
-                fill="url(#colorCollected)"
-              />
-              <Area
-                type="monotone"
-                dataKey="Pending"
-                stroke="#D97706"
-                strokeWidth={2}
-                fillOpacity={1}
-                fill="url(#colorPending)"
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-        <div className="pt-2 border-t border-[#E5E5E5] flex items-center justify-between text-xs px-2">
-          <span className="text-[#737373]">Total Collected (YTD): <strong className="text-[#990000]">{formatCurrency(totalCollected)}</strong></span>
-          <span className="text-[#737373]">Outstanding: <strong className="text-[#D97706]">{formatCurrency(totalPending)}</strong></span>
-        </div>
-      </Card>
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>Total Realized: <strong className="text-indigo-700 dark:text-indigo-400 font-semibold">{formatCurrency(totalCollected)}</strong></span>
+            <span>Total Outstanding: <strong className="text-amber-600 font-semibold">{formatCurrency(totalPending)}</strong></span>
+          </div>
+        </Card>
+      </div>
+
+      {/* Bottom 2 Supporting Charts: Class-wise Academic Performance (Bar) & Admissions Funnel */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* 3. Class-wise Academic Performance */}
+        <Card className="lg:col-span-6 flex flex-col justify-between">
+          <CardHeader className="mb-2">
+            <div>
+              <CardTitle>Academic Wing Performance</CardTitle>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-normal">
+                Term examination distinction rate vs school grade point average
+              </p>
+            </div>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+              CBSE / ICSE
+            </span>
+          </CardHeader>
+          <div className="h-60 w-full pt-1">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={ACADEMIC_PERFORMANCE_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" opacity={0.6} />
+                <XAxis dataKey="wing" tick={{ fontSize: 11, fill: '#64748B' }} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(val) => `${val}%`} />
+                <Tooltip
+                  formatter={(val: any) => [`${val}%`, '']}
+                  contentStyle={{
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: '8px',
+                    borderColor: '#E2E8F0',
+                    fontSize: '12px',
+                    boxShadow: '0 4px 12px rgba(15,23,42,0.08)',
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px' }} />
+                <Bar dataKey="Distinction" fill="#0D9488" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Average" fill="#3730A3" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>Overall School Index: <strong className="text-teal-700 dark:text-teal-400 font-semibold">84.8% (Exemplary A1)</strong></span>
+            <span>Board Mock Readiness: <strong className="text-indigo-700 dark:text-indigo-400 font-semibold">98.5%</strong></span>
+          </div>
+        </Card>
+
+        {/* 4. Admissions Funnel */}
+        <Card className="lg:col-span-6 flex flex-col justify-between">
+          <CardHeader className="mb-2">
+            <div>
+              <CardTitle>Admissions Pipeline Funnel</CardTitle>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-normal">
+                Prospective intake conversion from initial inquiry to enrollment
+              </p>
+            </div>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              Session 2026–27
+            </span>
+          </CardHeader>
+
+          <div className="h-60 w-full flex flex-col justify-center space-y-3 px-2">
+            {ADMISSIONS_FUNNEL_DATA.map((item) => (
+              <div key={item.stage} className="space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-slate-700 dark:text-slate-300">{item.stage}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-semibold text-slate-900 dark:text-white tabular-nums">{item.count}</span>
+                    <span className="text-[11px] text-slate-400 tabular-nums">({item.pct})</span>
+                  </div>
+                </div>
+                <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{ width: item.pct, backgroundColor: item.fill }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>Total Enquiries: <strong className="text-slate-900 dark:text-white font-semibold">480</strong></span>
+            <span>Target Capacity: <strong className="text-teal-700 dark:text-teal-400 font-semibold">180 Seats (91% Filled)</strong></span>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 };

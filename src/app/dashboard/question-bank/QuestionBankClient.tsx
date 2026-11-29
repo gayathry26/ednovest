@@ -177,7 +177,7 @@ export const QuestionBankClient: React.FC<{
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                <BookOpen className="w-6 h-6 text-[#990000]" />
+                <BookOpen className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                 <span>Smart Examination Question Bank &amp; Blueprint Studio</span>
               </h2>
               <Badge variant="blue" size="sm">
@@ -194,7 +194,7 @@ export const QuestionBankClient: React.FC<{
               variant="outline"
               size="sm"
               onClick={() => setIsGeneratePaperOpen(true)}
-              leftIcon={<Sparkles className="w-3.5 h-3.5 text-[#990000]" />}
+              leftIcon={<Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
             >
               Auto-Generate Paper
             </Button>
@@ -319,7 +319,7 @@ export const QuestionBankClient: React.FC<{
                         <Badge variant="slate" size="xs">
                           {q.questionType}
                         </Badge>
-                        <span className="text-xs font-bold text-[#990000]">{q.subject?.name}</span>
+                        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">{q.subject?.name}</span>
                         {q.chapter && (
                           <span className="text-xs text-slate-400 font-mono">
                             • {q.chapter.name}
@@ -390,7 +390,7 @@ export const QuestionBankClient: React.FC<{
 
                     <div>
                       <h3 className="font-bold text-slate-900 text-sm">{p.title}</h3>
-                      <p className="text-xs text-[#990000] font-semibold mt-0.5">
+                      <p className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5">
                         {p.class?.name} • {p.subject?.name}
                       </p>
                     </div>

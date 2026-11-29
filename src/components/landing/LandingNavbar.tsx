@@ -37,7 +37,7 @@ export const LandingNavbar: React.FC = () => {
   return (
     <>
       {/* Top Notification Strip */}
-      <div className="bg-[#990000] text-white text-xs sm:text-sm py-2 px-4 border-b border-[#800000] relative z-40">
+      <div className="bg-indigo-700 text-white text-xs sm:text-sm py-2 px-4 border-b border-[#800000] relative z-40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-5 text-xs sm:text-sm">
             <span className="flex items-center gap-2 font-medium">
@@ -54,7 +54,7 @@ export const LandingNavbar: React.FC = () => {
             </span>
             <Link
               href="/login"
-              className="bg-white text-[#990000] hover:bg-slate-100 font-bold px-3 py-1 rounded-md text-xs sm:text-sm transition-colors shadow-2xs"
+              className="bg-white text-indigo-600 dark:text-indigo-400 hover:bg-slate-100 font-bold px-3 py-1 rounded-md text-xs sm:text-sm transition-colors shadow-2xs"
             >
               Staff &amp; Parent Portal &rarr;
             </Link>
@@ -82,10 +82,10 @@ export const LandingNavbar: React.FC = () => {
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:text-[#990000] transition-colors py-1 relative group"
+                className="hover:text-indigo-600 transition-colors py-1 relative group"
               >
                 <span>{link.label}</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#990000] transition-all duration-200 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-700 transition-all duration-200 group-hover:w-full" />
               </a>
             ))}
           </nav>
@@ -105,7 +105,7 @@ export const LandingNavbar: React.FC = () => {
               <Button
                 variant="primary"
                 size="md"
-                className="text-sm font-bold bg-[#990000] hover:bg-[#800000] text-white shadow-sm cursor-pointer"
+                className="text-sm font-bold bg-indigo-700 hover:bg-indigo-800 text-white shadow-sm cursor-pointer"
                 rightIcon={<ArrowRight className="w-4 h-4" />}
               >
                 ERP Login
@@ -132,7 +132,7 @@ export const LandingNavbar: React.FC = () => {
                   key={link.label}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#990000] transition-colors"
+                  className="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-indigo-600 transition-colors"
                 >
                   {link.label}
                 </a>
@@ -146,7 +146,7 @@ export const LandingNavbar: React.FC = () => {
                 </Button>
               </a>
               <Link href="/login" className="w-full">
-                <Button variant="primary" size="md" className="w-full justify-center bg-[#990000] text-white">
+                <Button variant="primary" size="md" className="w-full justify-center bg-indigo-700 text-white">
                   ERP Login
                 </Button>
               </Link>

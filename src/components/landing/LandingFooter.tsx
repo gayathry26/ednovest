@@ -26,15 +26,15 @@ export const LandingFooter: React.FC = () => {
 
             <div className="space-y-2.5 text-[#A3A3A3] text-xs sm:text-sm pt-2">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 sm:w-5 h-5 text-[#990000] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 sm:w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                 <span>Plot 12, Institutional Area, Sector 62, Noida, UP 201309</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 sm:w-5 h-5 text-[#990000] shrink-0" />
+                <Phone className="w-4 h-4 sm:w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>+91 11 4982 3000 • Admissions Helpline</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 sm:w-5 h-5 text-[#990000] shrink-0" />
+                <Mail className="w-4 h-4 sm:w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>contact@edvonest-academy.edu.in</span>
               </div>
             </div>
@@ -101,8 +101,8 @@ export const LandingFooter: React.FC = () => {
               Compliance &amp; Safety
             </h4>
             <div className="p-3.5 bg-[#262626]/50 rounded-xl border border-[#333333] space-y-2 text-xs sm:text-sm">
-              <div className="flex items-center gap-2 text-[#990000] font-bold">
-                <Award className="w-4 h-4 shrink-0 text-[#990000]" />
+              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold">
+                <Award className="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
                 <span className="text-white">CBSE Board Affiliated</span>
               </div>
               <p className="text-[#A3A3A3] text-xs leading-relaxed">
@@ -111,8 +111,8 @@ export const LandingFooter: React.FC = () => {
             </div>
 
             <div className="p-3.5 bg-[#262626]/50 rounded-xl border border-[#333333] space-y-2 text-xs sm:text-sm">
-              <div className="flex items-center gap-2 text-[#990000] font-bold">
-                <ShieldCheck className="w-4 h-4 text-[#990000] shrink-0" />
+              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold">
+                <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span className="text-white">Enterprise Security</span>
               </div>
               <p className="text-[#A3A3A3] text-xs leading-relaxed">
@@ -129,7 +129,7 @@ export const LandingFooter: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-4 font-semibold">
-            <span className="text-[#990000] tracking-wider uppercase font-bold">
+            <span className="text-indigo-600 dark:text-indigo-400 tracking-wider uppercase font-bold">
               LEARN • GROW • SUCCEED
             </span>
           </div>

@@ -308,7 +308,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: UserPlus,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'],
       badge: 'Admissions',
-      color: 'text-[#990000]',
+      color: 'text-indigo-600',
     },
     {
       key: 'MARK_ATTENDANCE' as QuickActionKey,
@@ -317,7 +317,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: CalendarCheck,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
       badge: 'Daily',
-      color: 'text-[#990000]',
+      color: 'text-teal-600',
     },
     {
       key: 'CREATE_HOMEWORK' as QuickActionKey,
@@ -326,7 +326,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: ClipboardList,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
       badge: 'Academic',
-      color: 'text-[#C00000]',
+      color: 'text-amber-600',
     },
     {
       key: 'CREATE_EXAM' as QuickActionKey,
@@ -335,7 +335,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: FileCheck2,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
       badge: 'Assessment',
-      color: 'text-[#C00000]',
+      color: 'text-violet-600',
     },
     {
       key: 'RECORD_PAYMENT' as QuickActionKey,
@@ -344,7 +344,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: DollarSign,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'],
       badge: 'Finance',
-      color: 'text-[#990000]',
+      color: 'text-emerald-600',
     },
     {
       key: 'SEND_ANNOUNCEMENT' as QuickActionKey,
@@ -353,7 +353,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: MessageSquare,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
       badge: 'Broadcast',
-      color: 'text-[#990000]',
+      color: 'text-sky-600',
     },
     {
       key: 'GENERATE_REPORT' as QuickActionKey,
@@ -362,7 +362,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: FileDown,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT', 'HR_MANAGER'],
       badge: 'Analytics',
-      color: 'text-[#990000]',
+      color: 'text-indigo-600',
     },
     {
       key: 'ADD_TEACHER' as QuickActionKey,
@@ -371,7 +371,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: Users,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'HR_MANAGER'],
       badge: 'HR Staff',
-      color: 'text-[#C00000]',
+      color: 'text-teal-600',
     },
   ].filter((item) => item.roles.includes(currentRole));
 
@@ -402,21 +402,21 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                       setActiveAction(action.key);
                     }
                   }}
-                  className="flex items-start gap-3 p-3 rounded-xl border border-[#E5E5E5] hover:border-[#990000] hover:bg-[#FEF2F2]/40 transition-all text-left group cursor-pointer"
+                  className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 transition-all text-left group cursor-pointer"
                 >
-                  <div className="p-2.5 rounded-lg bg-[#F5F5F5] group-hover:bg-white text-[#171717] shadow-2xs shrink-0">
+                  <div className="p-2.5 rounded-lg bg-slate-100 group-hover:bg-white text-slate-900 shadow-2xs shrink-0">
                     <Icon className={`w-5 h-5 ${action.color}`} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1.5">
-                      <h4 className="text-sm font-bold text-[#171717] group-hover:text-[#990000] transition-colors truncate">
+                      <h4 className="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">
                         {action.title}
                       </h4>
                       <Badge variant="slate" size="xs">
                         {action.badge}
                       </Badge>
                     </div>
-                    <p className="text-[13px] text-[#525252] mt-1 truncate">{action.subtitle}</p>
+                    <p className="text-[13px] text-slate-500 mt-1 truncate">{action.subtitle}</p>
                   </div>
                 </button>
               );
@@ -433,167 +433,167 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       >
         <form onSubmit={handleSubmitStudent} className="space-y-4 text-sm">
           {successMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="font-semibold">{successMessage}</span>
             </div>
           )}
-          {errorMessage && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-              <span>{errorMessage}</span>
-            </div>
-          )}
+              {errorMessage && (
+                <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">First Name *</label>
-              <input
-                type="text"
-                required
-                value={studentForm.firstName}
-                onChange={(e) => setStudentForm({ ...studentForm, firstName: e.target.value })}
-                placeholder="e.g. Aarav"
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Last Name *</label>
-              <input
-                type="text"
-                required
-                value={studentForm.lastName}
-                onChange={(e) => setStudentForm({ ...studentForm, lastName: e.target.value })}
-                placeholder="e.g. Verma"
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Class *</label>
-              <select
-                value={studentForm.className}
-                onChange={(e) => {
-                  const newClassName = e.target.value;
-                  const targetCls = classesList.find((c) => c.name === newClassName || c.id === newClassName);
-                  const firstSec = targetCls?.sections?.[0]?.name || 'A';
-                  setStudentForm({ ...studentForm, className: newClassName, sectionName: firstSec });
-                }}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000] font-medium"
-              >
-                {(classesList.length > 0
-                  ? classesList.map((c) => ({
-                      value: c.name,
-                      label: `${c.name}${c.stream ? ` (${c.stream})` : ''}`,
-                    }))
-                  : [
-                      { value: 'LKG', label: 'LKG (Kindergarten)' },
-                      { value: 'UKG', label: 'UKG (Kindergarten)' },
-                      { value: 'Class 1', label: 'Class 1 (Primary)' },
-                      { value: 'Class 2', label: 'Class 2 (Primary)' },
-                      { value: 'Class 3', label: 'Class 3 (Primary)' },
-                      { value: 'Class 4', label: 'Class 4 (Primary)' },
-                      { value: 'Class 5', label: 'Class 5 (Primary)' },
-                      { value: 'Class 6', label: 'Class 6 (Middle)' },
-                      { value: 'Class 7', label: 'Class 7 (Middle)' },
-                      { value: 'Class 8', label: 'Class 8 (Middle)' },
-                      { value: 'Class 9', label: 'Class 9 (Secondary)' },
-                      { value: 'Class 10', label: 'Class 10 (Secondary)' },
-                      { value: 'Class 11', label: 'Class 11 (Senior Secondary)' },
-                      { value: 'Class 12', label: 'Class 12 (Senior Secondary)' },
-                    ]
-                ).map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Gender *</label>
-              <select
-                value={studentForm.gender}
-                onChange={(e) => setStudentForm({ ...studentForm, gender: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="MALE">Male</option>
-                <option value="FEMALE">Female</option>
-                <option value="OTHER">Other</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Section Allocation - Restricted to Admin */}
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="block font-semibold text-[#171717]">Section Allocation *</label>
-              <span className="text-xs font-bold text-[#990000] bg-[#FFF1F1] border border-[#FECACA] px-2.5 py-0.5 rounded-full">
-                Admin Only
-              </span>
-            </div>
-            {currentRole === 'SUPER_ADMIN' || currentRole === 'SCHOOL_ADMIN' ? (
-              <select
-                value={studentForm.sectionName}
-                onChange={(e) => setStudentForm({ ...studentForm, sectionName: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000] font-medium"
-              >
-                {(() => {
-                  const selectedClassObj = classesList.find(
-                    (c) => c.name === studentForm.className || c.id === studentForm.className
-                  );
-                  const sections =
-                    selectedClassObj?.sections && selectedClassObj.sections.length > 0
-                      ? selectedClassObj.sections
-                      : [{ id: 'A', name: 'A' }, { id: 'B', name: 'B' }, { id: 'C', name: 'C' }];
-                  return sections.map((sec) => (
-                    <option key={sec.id || sec.name} value={sec.name}>
-                      Section {sec.name}
-                    </option>
-                  ));
-                })()}
-              </select>
-            ) : (
-              <div className="p-2.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-xs text-[#737373] font-medium">
-                Section allocation is managed exclusively by the School Administrator.
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">First Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={studentForm.firstName}
+                    onChange={(e) => setStudentForm({ ...studentForm, firstName: e.target.value })}
+                    placeholder="e.g. Aarav"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Last Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={studentForm.lastName}
+                    onChange={(e) => setStudentForm({ ...studentForm, lastName: e.target.value })}
+                    placeholder="e.g. Verma"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
               </div>
-            )}
-          </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Parent Name</label>
-              <input
-                type="text"
-                value={studentForm.parentName}
-                onChange={(e) => setStudentForm({ ...studentForm, parentName: e.target.value })}
-                placeholder="e.g. Ramesh Verma"
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Parent Mobile *</label>
-              <input
-                type="tel"
-                required
-                value={studentForm.parentPhone}
-                onChange={(e) => setStudentForm({ ...studentForm, parentPhone: e.target.value })}
-                placeholder="+91 98765 43210"
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Class *</label>
+                  <select
+                    value={studentForm.className}
+                    onChange={(e) => {
+                      const newClassName = e.target.value;
+                      const targetCls = classesList.find((c) => c.name === newClassName || c.id === newClassName);
+                      const firstSec = targetCls?.sections?.[0]?.name || 'A';
+                      setStudentForm({ ...studentForm, className: newClassName, sectionName: firstSec });
+                    }}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                  >
+                    {(classesList.length > 0
+                      ? classesList.map((c) => ({
+                        value: c.name,
+                        label: `${c.name}${c.stream ? ` (${c.stream})` : ''}`,
+                      }))
+                      : [
+                        { value: 'LKG', label: 'LKG (Kindergarten)' },
+                        { value: 'UKG', label: 'UKG (Kindergarten)' },
+                        { value: 'Class 1', label: 'Class 1 (Primary)' },
+                        { value: 'Class 2', label: 'Class 2 (Primary)' },
+                        { value: 'Class 3', label: 'Class 3 (Primary)' },
+                        { value: 'Class 4', label: 'Class 4 (Primary)' },
+                        { value: 'Class 5', label: 'Class 5 (Primary)' },
+                        { value: 'Class 6', label: 'Class 6 (Middle)' },
+                        { value: 'Class 7', label: 'Class 7 (Middle)' },
+                        { value: 'Class 8', label: 'Class 8 (Middle)' },
+                        { value: 'Class 9', label: 'Class 9 (Secondary)' },
+                        { value: 'Class 10', label: 'Class 10 (Secondary)' },
+                        { value: 'Class 11', label: 'Class 11 (Senior Secondary)' },
+                        { value: 'Class 12', label: 'Class 12 (Senior Secondary)' },
+                      ]
+                    ).map((c) => (
+                      <option key={c.value} value={c.value}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Gender *</label>
+                  <select
+                    value={studentForm.gender}
+                    onChange={(e) => setStudentForm({ ...studentForm, gender: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                </div>
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
-            <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
-              Enroll Student
-            </Button>
-          </div>
-        </form>
+              {/* Section Allocation - Restricted to Admin */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block font-semibold text-slate-800">Section Allocation *</label>
+                  <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+                    Admin Only
+                  </span>
+                </div>
+                {currentRole === 'SUPER_ADMIN' || currentRole === 'SCHOOL_ADMIN' ? (
+                  <select
+                    value={studentForm.sectionName}
+                    onChange={(e) => setStudentForm({ ...studentForm, sectionName: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                  >
+                    {(() => {
+                      const selectedClassObj = classesList.find(
+                        (c) => c.name === studentForm.className || c.id === studentForm.className
+                      );
+                      const sections =
+                        selectedClassObj?.sections && selectedClassObj.sections.length > 0
+                          ? selectedClassObj.sections
+                          : [{ id: 'A', name: 'A' }, { id: 'B', name: 'B' }, { id: 'C', name: 'C' }];
+                      return sections.map((sec) => (
+                        <option key={sec.id || sec.name} value={sec.name}>
+                          Section {sec.name}
+                        </option>
+                      ));
+                    })()}
+                  </select>
+                ) : (
+                  <div className="p-2.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-xs text-[#737373] font-medium">
+                    Section allocation is managed exclusively by the School Administrator.
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Parent Name</label>
+                  <input
+                    type="text"
+                    value={studentForm.parentName}
+                    onChange={(e) => setStudentForm({ ...studentForm, parentName: e.target.value })}
+                    placeholder="e.g. Ramesh Verma"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Parent Mobile *</label>
+                  <input
+                    type="tel"
+                    required
+                    value={studentForm.parentPhone}
+                    onChange={(e) => setStudentForm({ ...studentForm, parentPhone: e.target.value })}
+                    placeholder="+91 98765 43210"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+                <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
+                  Enroll Student
+                </Button>
+              </div>
+            </form>
       </Modal>
 
       {/* 3. RECORD PAYMENT MODAL */}
@@ -604,84 +604,84 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       >
         <form onSubmit={handleSubmitPayment} className="space-y-4 text-sm">
           {successMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="font-semibold">{successMessage}</span>
             </div>
           )}
 
-          <div>
-            <label className="block font-semibold text-[#171717] mb-1">Student</label>
-            <input
-              type="text"
-              required
-              value={paymentForm.studentSearch}
-              onChange={(e) => setPaymentForm({ ...paymentForm, studentSearch: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-            />
-          </div>
+              <div>
+                <label className="block font-semibold text-[#171717] mb-1">Student</label>
+                <input
+                  type="text"
+                  required
+                  value={paymentForm.studentSearch}
+                  onChange={(e) => setPaymentForm({ ...paymentForm, studentSearch: e.target.value })}
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                />
+              </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Fee Head</label>
-              <select
-                value={paymentForm.feeHead}
-                onChange={(e) => setPaymentForm({ ...paymentForm, feeHead: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="Term 2 Tuition Fee">Term 2 Tuition Fee</option>
-                <option value="Transport Bus Pass">Transport Bus Pass</option>
-                <option value="Annual Examination Fee">Annual Examination Fee</option>
-                <option value="Admission Enrolment Fee">Admission Enrolment Fee</option>
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Amount (₹) *</label>
-              <input
-                type="number"
-                required
-                value={paymentForm.amount}
-                onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg font-mono font-bold text-[#990000] focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Fee Head</label>
+                  <select
+                    value={paymentForm.feeHead}
+                    onChange={(e) => setPaymentForm({ ...paymentForm, feeHead: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="Term 2 Tuition Fee">Term 2 Tuition Fee</option>
+                    <option value="Transport Bus Pass">Transport Bus Pass</option>
+                    <option value="Annual Examination Fee">Annual Examination Fee</option>
+                    <option value="Admission Enrolment Fee">Admission Enrolment Fee</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Amount (₹) *</label>
+                  <input
+                    type="number"
+                    required
+                    value={paymentForm.amount}
+                    onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono font-bold text-emerald-600 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+              </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Payment Mode</label>
-              <select
-                value={paymentForm.paymentMode}
-                onChange={(e) => setPaymentForm({ ...paymentForm, paymentMode: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="CASH">Cash (Counter)</option>
-                <option value="UPI">UPI / QR Scan</option>
-                <option value="CARD">Debit / Credit Card</option>
-                <option value="CHEQUE">Bank Cheque / DD</option>
-                <option value="NET_BANKING">Net Banking (NEFT/RTGS)</option>
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Receipt Reference</label>
-              <input
-                type="text"
-                value={paymentForm.transactionRef}
-                onChange={(e) => setPaymentForm({ ...paymentForm, transactionRef: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg font-mono focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Payment Mode</label>
+                  <select
+                    value={paymentForm.paymentMode}
+                    onChange={(e) => setPaymentForm({ ...paymentForm, paymentMode: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="CASH">Cash (Counter)</option>
+                    <option value="UPI">UPI / QR Scan</option>
+                    <option value="CARD">Debit / Credit Card</option>
+                    <option value="CHEQUE">Bank Cheque / DD</option>
+                    <option value="NET_BANKING">Net Banking (NEFT/RTGS)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Receipt Reference</label>
+                  <input
+                    type="text"
+                    value={paymentForm.transactionRef}
+                    onChange={(e) => setPaymentForm({ ...paymentForm, transactionRef: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg font-mono focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
-            <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
-              Generate Official Receipt
-            </Button>
-          </div>
-        </form>
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+                <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
+                  Generate Official Receipt
+                </Button>
+              </div>
+            </form>
       </Modal>
 
       {/* 4. CREATE HOMEWORK MODAL */}
@@ -692,99 +692,99 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       >
         <form onSubmit={handleSubmitHomework} className="space-y-4 text-sm">
           {successMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="font-semibold">{successMessage}</span>
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Target Class *</label>
-              <select
-                value={homeworkForm.className}
-                onChange={(e) => setHomeworkForm({ ...homeworkForm, className: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000] font-medium"
-              >
-                {[
-                  'LKG-A', 'LKG-B',
-                  'UKG-A', 'UKG-B',
-                  'Class 1-A', 'Class 1-B',
-                  'Class 2-A', 'Class 2-B',
-                  'Class 3-A', 'Class 3-B',
-                  'Class 4-A', 'Class 4-B',
-                  'Class 5-A', 'Class 5-B',
-                  'Class 6-A', 'Class 6-B',
-                  'Class 7-A', 'Class 7-B',
-                  'Class 8-A', 'Class 8-B',
-                  'Class 9-A', 'Class 9-B',
-                  'Class 10-A', 'Class 10-B',
-                  'Class 11-A', 'Class 11-B',
-                  'Class 12-A', 'Class 12-B',
-                ].map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Subject *</label>
-              <select
-                value={homeworkForm.subject}
-                onChange={(e) => setHomeworkForm({ ...homeworkForm, subject: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="Mathematics">Mathematics</option>
-                <option value="Science">Science (Physics & Chem)</option>
-                <option value="English">English Literature</option>
-                <option value="Social Science">Social Science</option>
-                <option value="Computer Science">Computer Science</option>
-              </select>
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Target Class *</label>
+                  <select
+                    value={homeworkForm.className}
+                    onChange={(e) => setHomeworkForm({ ...homeworkForm, className: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                  >
+                    {[
+                      'LKG-A', 'LKG-B',
+                      'UKG-A', 'UKG-B',
+                      'Class 1-A', 'Class 1-B',
+                      'Class 2-A', 'Class 2-B',
+                      'Class 3-A', 'Class 3-B',
+                      'Class 4-A', 'Class 4-B',
+                      'Class 5-A', 'Class 5-B',
+                      'Class 6-A', 'Class 6-B',
+                      'Class 7-A', 'Class 7-B',
+                      'Class 8-A', 'Class 8-B',
+                      'Class 9-A', 'Class 9-B',
+                      'Class 10-A', 'Class 10-B',
+                      'Class 11-A', 'Class 11-B',
+                      'Class 12-A', 'Class 12-B',
+                    ].map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Subject *</label>
+                  <select
+                    value={homeworkForm.subject}
+                    onChange={(e) => setHomeworkForm({ ...homeworkForm, subject: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science (Physics & Chem)</option>
+                    <option value="English">English Literature</option>
+                    <option value="Social Science">Social Science</option>
+                    <option value="Computer Science">Computer Science</option>
+                  </select>
+                </div>
+              </div>
 
-          <div>
-            <label className="block font-semibold text-[#171717] mb-1">Assignment Title *</label>
-            <input
-              type="text"
-              required
-              value={homeworkForm.title}
-              onChange={(e) => setHomeworkForm({ ...homeworkForm, title: e.target.value })}
-              placeholder="e.g. Chapter 4: Quadratic Equations Problem Set 4.2"
-              className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-            />
-          </div>
+              <div>
+                <label className="block font-semibold text-[#171717] mb-1">Assignment Title *</label>
+                <input
+                  type="text"
+                  required
+                  value={homeworkForm.title}
+                  onChange={(e) => setHomeworkForm({ ...homeworkForm, title: e.target.value })}
+                  placeholder="e.g. Chapter 4: Quadratic Equations Problem Set 4.2"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                />
+              </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Due Date *</label>
-              <input
-                type="date"
-                required
-                value={homeworkForm.dueDate}
-                onChange={(e) => setHomeworkForm({ ...homeworkForm, dueDate: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Max Marks</label>
-              <input
-                type="number"
-                value={homeworkForm.maxMarks}
-                onChange={(e) => setHomeworkForm({ ...homeworkForm, maxMarks: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Due Date *</label>
+                  <input
+                    type="date"
+                    required
+                    value={homeworkForm.dueDate}
+                    onChange={(e) => setHomeworkForm({ ...homeworkForm, dueDate: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Max Marks</label>
+                  <input
+                    type="number"
+                    value={homeworkForm.maxMarks}
+                    onChange={(e) => setHomeworkForm({ ...homeworkForm, maxMarks: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
-            <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
-              Publish Assignment
-            </Button>
-          </div>
-        </form>
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+                <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
+                  Publish Assignment
+                </Button>
+              </div>
+            </form>
       </Modal>
 
       {/* 5. CREATE EXAM MODAL */}
@@ -795,107 +795,107 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       >
         <form onSubmit={handleSubmitExam} className="space-y-4 text-sm">
           {successMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="font-semibold">{successMessage}</span>
             </div>
           )}
 
-          <div>
-            <label className="block font-semibold text-[#171717] mb-1">Exam Title *</label>
-            <input
-              type="text"
-              required
-              value={examForm.examName}
-              onChange={(e) => setExamForm({ ...examForm, examName: e.target.value })}
-              placeholder="e.g. Term 2 Periodic Assessment - Mathematics"
-              className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-            />
-          </div>
+              <div>
+                <label className="block font-semibold text-[#171717] mb-1">Exam Title *</label>
+                <input
+                  type="text"
+                  required
+                  value={examForm.examName}
+                  onChange={(e) => setExamForm({ ...examForm, examName: e.target.value })}
+                  placeholder="e.g. Term 2 Periodic Assessment - Mathematics"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                />
+              </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Class *</label>
-              <select
-                value={examForm.className}
-                onChange={(e) => setExamForm({ ...examForm, className: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000] font-medium"
-              >
-                {[
-                  'LKG',
-                  'UKG',
-                  'Class 1',
-                  'Class 2',
-                  'Class 3',
-                  'Class 4',
-                  'Class 5',
-                  'Class 6',
-                  'Class 7',
-                  'Class 8',
-                  'Class 9',
-                  'Class 10',
-                  'Class 11',
-                  'Class 12',
-                ].map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Subject *</label>
-              <select
-                value={examForm.subject}
-                onChange={(e) => setExamForm({ ...examForm, subject: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="Science">Science</option>
-                <option value="Mathematics">Mathematics</option>
-                <option value="Social Studies">Social Studies</option>
-                <option value="English">English</option>
-              </select>
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Class *</label>
+                  <select
+                    value={examForm.className}
+                    onChange={(e) => setExamForm({ ...examForm, className: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                  >
+                    {[
+                      'LKG',
+                      'UKG',
+                      'Class 1',
+                      'Class 2',
+                      'Class 3',
+                      'Class 4',
+                      'Class 5',
+                      'Class 6',
+                      'Class 7',
+                      'Class 8',
+                      'Class 9',
+                      'Class 10',
+                      'Class 11',
+                      'Class 12',
+                    ].map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Subject *</label>
+                  <select
+                    value={examForm.subject}
+                    onChange={(e) => setExamForm({ ...examForm, subject: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="Science">Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Social Studies">Social Studies</option>
+                    <option value="English">English</option>
+                  </select>
+                </div>
+              </div>
 
-          <div className="grid grid-cols-3 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Exam Date *</label>
-              <input
-                type="date"
-                required
-                value={examForm.examDate}
-                onChange={(e) => setExamForm({ ...examForm, examDate: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Total Marks</label>
-              <input
-                type="number"
-                value={examForm.totalMarks}
-                onChange={(e) => setExamForm({ ...examForm, totalMarks: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Passing Marks</label>
-              <input
-                type="number"
-                value={examForm.passingMarks}
-                onChange={(e) => setExamForm({ ...examForm, passingMarks: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Exam Date *</label>
+                  <input
+                    type="date"
+                    required
+                    value={examForm.examDate}
+                    onChange={(e) => setExamForm({ ...examForm, examDate: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Total Marks</label>
+                  <input
+                    type="number"
+                    value={examForm.totalMarks}
+                    onChange={(e) => setExamForm({ ...examForm, totalMarks: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Passing Marks</label>
+                  <input
+                    type="number"
+                    value={examForm.passingMarks}
+                    onChange={(e) => setExamForm({ ...examForm, passingMarks: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
-            <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
-              Schedule Examination
-            </Button>
-          </div>
-        </form>
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+                <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
+                  Schedule Examination
+                </Button>
+              </div>
+            </form>
       </Modal>
 
       {/* 6. SEND ANNOUNCEMENT MODAL */}
@@ -906,72 +906,72 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       >
         <form onSubmit={handleSubmitAnnouncement} className="space-y-4 text-sm">
           {successMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="font-semibold">{successMessage}</span>
             </div>
           )}
 
-          <div>
-            <label className="block font-semibold text-[#171717] mb-1">Notice Headline *</label>
-            <input
-              type="text"
-              required
-              value={announcementForm.title}
-              onChange={(e) => setAnnouncementForm({ ...announcementForm, title: e.target.value })}
-              placeholder="e.g. Annual Sports Meet Scheduled for Dec 15"
-              className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-            />
-          </div>
+              <div>
+                <label className="block font-semibold text-[#171717] mb-1">Notice Headline *</label>
+                <input
+                  type="text"
+                  required
+                  value={announcementForm.title}
+                  onChange={(e) => setAnnouncementForm({ ...announcementForm, title: e.target.value })}
+                  placeholder="e.g. Annual Sports Meet Scheduled for Dec 15"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                />
+              </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Target Audience</label>
-              <select
-                value={announcementForm.targetAudience}
-                onChange={(e) => setAnnouncementForm({ ...announcementForm, targetAudience: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="ALL">Entire Campus Community</option>
-                <option value="PARENTS">Parents Only</option>
-                <option value="TEACHERS">Faculty &amp; Staff Only</option>
-                <option value="STUDENTS">Students Only</option>
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Priority</label>
-              <select
-                value={announcementForm.priority}
-                onChange={(e) => setAnnouncementForm({ ...announcementForm, priority: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="NORMAL">Standard Notice</option>
-                <option value="URGENT">High Priority Alert</option>
-              </select>
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Target Audience</label>
+                  <select
+                    value={announcementForm.targetAudience}
+                    onChange={(e) => setAnnouncementForm({ ...announcementForm, targetAudience: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="ALL">Entire Campus Community</option>
+                    <option value="PARENTS">Parents Only</option>
+                    <option value="TEACHERS">Faculty &amp; Staff Only</option>
+                    <option value="STUDENTS">Students Only</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Priority</label>
+                  <select
+                    value={announcementForm.priority}
+                    onChange={(e) => setAnnouncementForm({ ...announcementForm, priority: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="NORMAL">Standard Notice</option>
+                    <option value="URGENT">High Priority Alert</option>
+                  </select>
+                </div>
+              </div>
 
-          <div>
-            <label className="block font-semibold text-[#171717] mb-1">Circular Message *</label>
-            <textarea
-              required
-              rows={4}
-              value={announcementForm.content}
-              onChange={(e) => setAnnouncementForm({ ...announcementForm, content: e.target.value })}
-              placeholder="Compose official circular details, timing, venue, instructions..."
-              className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-            />
-          </div>
+              <div>
+                <label className="block font-semibold text-[#171717] mb-1">Circular Message *</label>
+                <textarea
+                  required
+                  rows={4}
+                  value={announcementForm.content}
+                  onChange={(e) => setAnnouncementForm({ ...announcementForm, content: e.target.value })}
+                  placeholder="Compose official circular details, timing, venue, instructions..."
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                />
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
-            <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
-              Broadcast Announcement
-            </Button>
-          </div>
-        </form>
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+                <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
+                  Broadcast Announcement
+                </Button>
+              </div>
+            </form>
       </Modal>
 
       {/* 7. ADD TEACHER MODAL */}
@@ -982,84 +982,84 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       >
         <form onSubmit={handleSubmitTeacher} className="space-y-4 text-sm">
           {successMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="font-semibold">{successMessage}</span>
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">First Name *</label>
-              <input
-                type="text"
-                required
-                value={teacherForm.firstName}
-                onChange={(e) => setTeacherForm({ ...teacherForm, firstName: e.target.value })}
-                placeholder="e.g. Shalini"
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Last Name *</label>
-              <input
-                type="text"
-                required
-                value={teacherForm.lastName}
-                onChange={(e) => setTeacherForm({ ...teacherForm, lastName: e.target.value })}
-                placeholder="e.g. Nair"
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">First Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={teacherForm.firstName}
+                    onChange={(e) => setTeacherForm({ ...teacherForm, firstName: e.target.value })}
+                    placeholder="e.g. Shalini"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Last Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={teacherForm.lastName}
+                    onChange={(e) => setTeacherForm({ ...teacherForm, lastName: e.target.value })}
+                    placeholder="e.g. Nair"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+              </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Department</label>
-              <select
-                value={teacherForm.department}
-                onChange={(e) => setTeacherForm({ ...teacherForm, department: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="Mathematics">Mathematics</option>
-                <option value="Physics & Science">Physics &amp; Science</option>
-                <option value="Languages">Languages &amp; Literature</option>
-                <option value="Social Sciences">Social Sciences</option>
-                <option value="Computer Science">Computer Science &amp; AI</option>
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Designation</label>
-              <input
-                type="text"
-                value={teacherForm.designation}
-                onChange={(e) => setTeacherForm({ ...teacherForm, designation: e.target.value })}
-                placeholder="e.g. Senior PGT Teacher"
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-              />
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Department</label>
+                  <select
+                    value={teacherForm.department}
+                    onChange={(e) => setTeacherForm({ ...teacherForm, department: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics & Science">Physics &amp; Science</option>
+                    <option value="Languages">Languages &amp; Literature</option>
+                    <option value="Social Sciences">Social Sciences</option>
+                    <option value="Computer Science">Computer Science &amp; AI</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Designation</label>
+                  <input
+                    type="text"
+                    value={teacherForm.designation}
+                    onChange={(e) => setTeacherForm({ ...teacherForm, designation: e.target.value })}
+                    placeholder="e.g. Senior PGT Teacher"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  />
+                </div>
+              </div>
 
-          <div>
-            <label className="block font-semibold text-[#171717] mb-1">Official Email</label>
-            <input
-              type="email"
-              value={teacherForm.email}
-              onChange={(e) => setTeacherForm({ ...teacherForm, email: e.target.value })}
-              placeholder="e.g. s.nair@edvonest-academy.edu.in"
-              className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-[#990000]"
-            />
-          </div>
+              <div>
+                <label className="block font-semibold text-[#171717] mb-1">Official Email</label>
+                <input
+                  type="email"
+                  value={teacherForm.email}
+                  onChange={(e) => setTeacherForm({ ...teacherForm, email: e.target.value })}
+                  placeholder="e.g. s.nair@edvonest-academy.edu.in"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                />
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
-            <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
-              Add Faculty Member
-            </Button>
-          </div>
-        </form>
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+                <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
+                  Add Faculty Member
+                </Button>
+              </div>
+            </form>
       </Modal>
 
       {/* 8. GENERATE REPORT MODAL */}
@@ -1070,61 +1070,61 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       >
         <form onSubmit={handleSubmitReport} className="space-y-4 text-sm">
           {successMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 text-[#990000] rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#990000] shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="font-semibold">{successMessage}</span>
             </div>
           )}
 
-          <div>
-            <label className="block font-semibold text-[#171717] mb-1">Select Report Type</label>
-            <select
-              value={reportForm.reportType}
-              onChange={(e) => setReportForm({ ...reportForm, reportType: e.target.value })}
-              className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-            >
-              <option value="CBSE_COMPLIANCE">CBSE Annual Regulatory Compliance Report</option>
-              <option value="FEE_COLLECTION">Daily &amp; Monthly Fee Reconciliation Ledger</option>
-              <option value="ATTENDANCE_AUDIT">Campus Attendance &amp; Defaulter Audit</option>
-              <option value="ACADEMIC_RESULTS">Term Examination Result &amp; Rank Distribution</option>
-            </select>
-          </div>
+              <div>
+                <label className="block font-semibold text-[#171717] mb-1">Select Report Type</label>
+                <select
+                  value={reportForm.reportType}
+                  onChange={(e) => setReportForm({ ...reportForm, reportType: e.target.value })}
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                >
+                  <option value="CBSE_COMPLIANCE">CBSE Annual Regulatory Compliance Report</option>
+                  <option value="FEE_COLLECTION">Daily &amp; Monthly Fee Reconciliation Ledger</option>
+                  <option value="ATTENDANCE_AUDIT">Campus Attendance &amp; Defaulter Audit</option>
+                  <option value="ACADEMIC_RESULTS">Term Examination Result &amp; Rank Distribution</option>
+                </select>
+              </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Export Format</label>
-              <select
-                value={reportForm.format}
-                onChange={(e) => setReportForm({ ...reportForm, format: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="PDF">Standard Signed PDF (.pdf)</option>
-                <option value="CSV">Data Spreadsheet (.csv)</option>
-              </select>
-            </div>
-            <div>
-              <label className="block font-semibold text-[#171717] mb-1">Timeframe</label>
-              <select
-                value={reportForm.timeframe}
-                onChange={(e) => setReportForm({ ...reportForm, timeframe: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-[#990000]"
-              >
-                <option value="CURRENT_TERM">Current Term (2025–2026)</option>
-                <option value="YEAR_TO_DATE">Full Academic Year</option>
-                <option value="PAST_MONTH">Past 30 Days</option>
-              </select>
-            </div>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Export Format</label>
+                  <select
+                    value={reportForm.format}
+                    onChange={(e) => setReportForm({ ...reportForm, format: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="PDF">Standard Signed PDF (.pdf)</option>
+                    <option value="CSV">Data Spreadsheet (.csv)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-[#171717] mb-1">Timeframe</label>
+                  <select
+                    value={reportForm.timeframe}
+                    onChange={(e) => setReportForm({ ...reportForm, timeframe: e.target.value })}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  >
+                    <option value="CURRENT_TERM">Current Term (2025–2026)</option>
+                    <option value="YEAR_TO_DATE">Full Academic Year</option>
+                    <option value="PAST_MONTH">Past 30 Days</option>
+                  </select>
+                </div>
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
-            <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
-              Generate &amp; Download
-            </Button>
-          </div>
-        </form>
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+                <Button variant="ghost" size="sm" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit" isLoading={isSubmitting}>
+                  Generate &amp; Download
+                </Button>
+              </div>
+            </form>
       </Modal>
     </>
   );

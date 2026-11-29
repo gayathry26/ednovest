@@ -30,10 +30,10 @@ const THEME_STYLES: Record<
   { iconBg: string; iconColor: string; barBg: string; borderHover: string }
 > = {
   ocean: {
-    iconBg: 'bg-[#FEF2F2]',
-    iconColor: 'text-[#990000]',
-    barBg: 'bg-[#990000]',
-    borderHover: 'hover:border-[#990000]',
+    iconBg: 'bg-indigo-50 dark:bg-indigo-950/40',
+    iconColor: 'text-indigo-600 dark:text-indigo-400',
+    barBg: 'bg-indigo-600',
+    borderHover: 'hover:border-indigo-500',
   },
   emerald: {
     iconBg: 'bg-emerald-50',

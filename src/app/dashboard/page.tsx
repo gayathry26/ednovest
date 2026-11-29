@@ -119,29 +119,38 @@ export default async function DashboardPage() {
     }
   };
 
-  return (
-    <div className="space-y-5">
-      {/* Top Greeting & Role Context Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-2xs">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg sm:text-xl font-bold text-[#171717]">
-              Good morning, {user.firstName} 👋
-            </h1>
-            <Badge variant="blue" size="xs">
-              {user.role.replace(/_/g, ' ')}
-            </Badge>
-          </div>
-          <p className="text-xs text-[#737373] mt-0.5">
-            {getRoleGreetingSubtitle()}
-          </p>
-        </div>
+    return (
+    <div className="space-y-6">
+      {/* Top Welcome Header Banner: Indigo -> Teal subtle gradient */}
+      <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-indigo-950 via-indigo-900 to-teal-900 text-white p-5 sm:p-6 shadow-soft border border-indigo-900/60">
+        {/* Subtle decorative glow */}
+        <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -left-10 -top-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex items-center gap-2 text-xs">
-          <span className="text-[#737373]">Active Term:</span>
-          <span className="font-bold text-[#990000] bg-[#FEF2F2] px-2.5 py-1 rounded-lg border border-[#FECACA]">
-            Session 2025–2026 (Term 2)
-          </span>
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white font-heading">
+                Good morning, {user.firstName}
+              </h1>
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 text-indigo-200 border border-white/15 backdrop-blur-xs">
+                {user.role.replace(/_/g, ' ')}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-indigo-200/80 mt-1 max-w-2xl font-normal">
+              {getRoleGreetingSubtitle()}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2.5 flex-wrap self-stretch sm:self-auto justify-end text-xs">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-100 backdrop-blur-xs">
+              <span className="text-indigo-200">Session:</span>
+              <span className="font-semibold text-teal-300">2026–2027 (Term 2)</span>
+            </div>
+            <div className="hidden sm:flex items-center px-3 py-1.5 rounded-lg bg-white/5 text-indigo-200 border border-white/10">
+              {new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
+            </div>
+          </div>
         </div>
       </div>
 

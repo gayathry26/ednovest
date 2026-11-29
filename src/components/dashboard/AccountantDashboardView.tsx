@@ -113,24 +113,24 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-[#990000]" />
+                <CreditCard className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>Payment Mode Breakdown</span>
               </CardTitle>
               <Badge variant="blue" size="sm">This Month</Badge>
             </CardHeader>
             <div className="space-y-3 text-sm">
               {[
-                { mode: 'UPI & QR Terminal', amount: 285000, share: 51, color: 'bg-[#990000]' },
-                { mode: 'Net Banking / NEFT / IMPS', amount: 142000, share: 25, color: 'bg-[#990000]' },
-                { mode: 'Credit / Debit Cards', amount: 80000, share: 14, color: 'bg-[#C00000]' },
+                { mode: 'UPI & QR Terminal', amount: 285000, share: 51, color: 'bg-indigo-600' },
+                { mode: 'Net Banking / NEFT / IMPS', amount: 142000, share: 25, color: 'bg-teal-600' },
+                { mode: 'Credit / Debit Cards', amount: 80000, share: 14, color: 'bg-sky-600' },
                 { mode: 'Cash Counter Deposits', amount: 53000, share: 10, color: 'bg-amber-500' },
               ].map((item, idx) => (
-                <div key={idx} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl space-y-1.5">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-bold text-[#171717]">{item.mode}</span>
-                    <span className="font-bold text-[#171717]">{formatCurrency(item.amount)} ({item.share}%)</span>
+                <div key={idx} className="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-lg space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{item.mode}</span>
+                    <span className="font-semibold text-slate-900 dark:text-white tabular-nums">{formatCurrency(item.amount)} ({item.share}%)</span>
                   </div>
-                  <div className="w-full bg-[#E5E5E5] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
                     <div className={`${item.color} h-full rounded-full`} style={{ width: `${item.share}%` }} />
                   </div>
                 </div>
@@ -180,7 +180,7 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-[#990000]" />
+            <Receipt className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <span>Recent Invoices &amp; Receipts Ledger</span>
           </CardTitle>
           <Link href="/dashboard/fees">

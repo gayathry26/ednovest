@@ -171,7 +171,7 @@ export const HomeworkClient: React.FC<{
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-xs bg-[#FEF2F2] text-[#990000] font-bold px-2 py-0.5 rounded border border-[#FECACA]">
+                      <span className="text-xs bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 font-bold px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">
                         {hw.class?.name || 'Class'} {hw.section ? `- Sec ${hw.section.name}` : ''} • {hw.subject?.name || 'General'}
                       </span>
                       <h3 className="font-bold text-slate-900 text-sm mt-1.5 leading-snug">{hw.title}</h3>

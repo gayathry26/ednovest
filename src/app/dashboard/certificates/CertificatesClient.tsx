@@ -77,7 +77,7 @@ export const CertificatesClient: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Award className="w-6 h-6 text-[#990000]" />
+              <Award className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
               <span>Digital Certificates &amp; Institutional Credentials</span>
             </h2>
             <Badge variant="blue" size="sm">
@@ -147,7 +147,7 @@ export const CertificatesClient: React.FC<{
             size="sm"
             onClick={handleGenerateCertificate}
             disabled={isSaving}
-            className="bg-[#990000] hover:bg-[#800000] text-white flex items-center gap-1.5"
+            className="bg-indigo-700 hover:bg-indigo-800 text-white flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Issue &amp; Generate Document
@@ -180,7 +180,7 @@ export const CertificatesClient: React.FC<{
                 <Button
                   size="xs"
                   variant="outline"
-                  className="mt-1 text-[#990000]"
+                  className="mt-1 text-indigo-600 dark:text-indigo-400"
                   onClick={() =>
                     setViewCertificate({
                       certificateNo: c.certificateNo,
@@ -283,7 +283,7 @@ export const CertificatesClient: React.FC<{
               <Button
                 variant="primary"
                 size="sm"
-                className="bg-[#990000] text-white"
+                className="bg-indigo-700 text-white"
                 onClick={() => window.print()}
               >
                 <Printer className="w-3.5 h-3.5 mr-1" /> Print Official Certificate

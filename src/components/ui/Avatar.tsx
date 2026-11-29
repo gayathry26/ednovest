@@ -38,12 +38,12 @@ const HOUSE_RING_MAP: Record<string, string> = {
 };
 
 const GRADIENTS = [
-  'from-[#990000] to-[#C00000]',
-  'from-[#800000] to-[#990000]',
-  'from-[#171717] to-[#990000]',
-  'from-[#B45309] to-[#D97706]',
-  'from-[#4F46E5] to-[#7C3AED]',
-  'from-[#0D9488] to-[#10B981]',
+  'from-indigo-600 to-indigo-800',
+  'from-teal-600 to-teal-800',
+  'from-sky-600 to-indigo-700',
+  'from-violet-600 to-purple-800',
+  'from-slate-700 to-slate-900',
+  'from-emerald-600 to-teal-700',
 ];
 
 function getInitials(name: string): string {

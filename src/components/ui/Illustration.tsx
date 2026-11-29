@@ -41,7 +41,7 @@ export const Illustration: React.FC<IllustrationProps> = ({
           className={`shrink-0 ${className}`}
         >
           {/* Ambient soft glow */}
-          <circle cx="80" cy="80" r="64" fill="#FEF2F2" />
+          <circle cx="80" cy="80" r="64" fill="#EEF2FF" />
           <circle cx="80" cy="80" r="48" fill="#D4ECF2" opacity="0.6" />
           {/* Desk / Base platform */}
           <path
@@ -54,23 +54,23 @@ export const Illustration: React.FC<IllustrationProps> = ({
           <path
             d="M50 102C50 99.7909 51.7909 98 54 98H78V106H50V102Z"
             fill="#FFFFFF"
-            stroke="#990000"
+            stroke="#3730A3"
             strokeWidth="2"
           />
           <path
             d="M82 98H106C108.209 98 110 99.7909 110 102V106H82V98Z"
             fill="#FFFFFF"
-            stroke="#990000"
+            stroke="#3730A3"
             strokeWidth="2"
           />
           {/* Graduation Cap */}
           <path
             d="M80 50L116 66L80 82L44 66L80 50Z"
-            fill="#990000"
+            fill="#3730A3"
           />
           <path
             d="M80 82V98C80 101.314 74.6274 104 68 104C61.3726 104 56 101.314 56 98V82"
-            stroke="#C00000"
+            stroke="#0D9488"
             strokeWidth="3.5"
             strokeLinecap="round"
           />
@@ -97,7 +97,7 @@ export const Illustration: React.FC<IllustrationProps> = ({
           {/* Clipboard board */}
           <rect x="44" y="38" width="72" height="92" rx="10" fill="#FFFFFF" stroke="#E5E5E5" strokeWidth="3" />
           {/* Clipboard Top Clip */}
-          <rect x="62" y="30" width="36" height="14" rx="4" fill="#990000" />
+          <rect x="62" y="30" width="36" height="14" rx="4" fill="#3730A3" />
           <circle cx="80" cy="37" r="2.5" fill="#FFFFFF" />
           {/* Form / Task Lines */}
           <rect x="66" y="58" width="36" height="5" rx="2.5" fill="#E5E5E5" />
@@ -138,7 +138,7 @@ export const Illustration: React.FC<IllustrationProps> = ({
             strokeWidth="3"
           />
           {/* Receipt Lines */}
-          <rect x="60" y="52" width="40" height="5" rx="2.5" fill="#990000" opacity="0.8" />
+          <rect x="60" y="52" width="40" height="5" rx="2.5" fill="#3730A3" opacity="0.8" />
           <rect x="60" y="66" width="30" height="4" rx="2" fill="#E5E5E5" />
           <rect x="60" y="76" width="36" height="4" rx="2" fill="#E5E5E5" />
           <rect x="60" y="86" width="24" height="4" rx="2" fill="#E5E5E5" />
@@ -163,13 +163,13 @@ export const Illustration: React.FC<IllustrationProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           className={`shrink-0 ${className}`}
         >
-          <circle cx="80" cy="80" r="64" fill="#FEF2F2" />
+          <circle cx="80" cy="80" r="64" fill="#EEF2FF" />
           {/* Calendar Body */}
           <rect x="42" y="44" width="76" height="80" rx="12" fill="#FFFFFF" stroke="#E5E5E5" strokeWidth="3" />
           {/* Calendar Header Bar */}
           <path
             d="M42 56C42 49.3726 47.3726 44 54 44H106C112.627 44 118 49.3726 118 56V66H42V56Z"
-            fill="#990000"
+            fill="#3730A3"
           />
           {/* Binder Rings */}
           <rect x="56" y="36" width="6" height="14" rx="3" fill="#171717" />
@@ -205,10 +205,10 @@ export const Illustration: React.FC<IllustrationProps> = ({
           {/* Shelf Line */}
           <rect x="30" y="112" width="100" height="6" rx="3" fill="#171717" />
           {/* Book 1 (Blue) */}
-          <rect x="42" y="60" width="16" height="52" rx="3" fill="#990000" />
+          <rect x="42" y="60" width="16" height="52" rx="3" fill="#3730A3" />
           <rect x="45" y="68" width="10" height="2" fill="#FFFFFF" opacity="0.8" />
           {/* Book 2 (Teal) */}
-          <rect x="62" y="50" width="18" height="62" rx="3" fill="#C00000" />
+          <rect x="62" y="50" width="18" height="62" rx="3" fill="#0D9488" />
           <rect x="65" y="60" width="12" height="3" fill="#FFFFFF" opacity="0.8" />
           {/* Book 3 (Green) */}
           <rect x="84" y="68" width="14" height="44" rx="3" fill="#35B84A" />
@@ -240,9 +240,9 @@ export const Illustration: React.FC<IllustrationProps> = ({
           {/* Roof Line */}
           <rect x="44" y="50" width="72" height="6" rx="3" fill="#D97706" />
           {/* Windows */}
-          <rect x="44" y="64" width="18" height="18" rx="3" fill="#FEF2F2" stroke="#990000" strokeWidth="1.5" />
-          <rect x="68" y="64" width="18" height="18" rx="3" fill="#FEF2F2" stroke="#990000" strokeWidth="1.5" />
-          <rect x="92" y="64" width="22" height="18" rx="3" fill="#FEF2F2" stroke="#990000" strokeWidth="1.5" />
+          <rect x="44" y="64" width="18" height="18" rx="3" fill="#EEF2FF" stroke="#3730A3" strokeWidth="1.5" />
+          <rect x="68" y="64" width="18" height="18" rx="3" fill="#EEF2FF" stroke="#3730A3" strokeWidth="1.5" />
+          <rect x="92" y="64" width="22" height="18" rx="3" fill="#EEF2FF" stroke="#3730A3" strokeWidth="1.5" />
           {/* Bus Wheels */}
           <circle cx="56" cy="110" r="10" fill="#171717" />
           <circle cx="56" cy="110" r="4" fill="#E5E5E5" />
@@ -267,17 +267,17 @@ export const Illustration: React.FC<IllustrationProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           className={`shrink-0 ${className}`}
         >
-          <circle cx="80" cy="80" r="64" fill="#FEF2F2" />
+          <circle cx="80" cy="80" r="64" fill="#EEF2FF" />
           {/* Sound waves */}
-          <path d="M42 66C38 72 38 88 42 94" stroke="#C00000" strokeWidth="3" strokeLinecap="round" opacity="0.4" />
-          <path d="M118 66C122 72 122 88 118 94" stroke="#C00000" strokeWidth="3" strokeLinecap="round" opacity="0.4" />
+          <path d="M42 66C38 72 38 88 42 94" stroke="#0D9488" strokeWidth="3" strokeLinecap="round" opacity="0.4" />
+          <path d="M118 66C122 72 122 88 118 94" stroke="#0D9488" strokeWidth="3" strokeLinecap="round" opacity="0.4" />
           {/* Bell Body */}
           <path
             d="M80 42C67.8497 42 58 51.8497 58 64V88L50 96V100H110V96L102 88V64C102 51.8497 92.1503 42 80 42Z"
-            fill="#990000"
+            fill="#3730A3"
           />
           {/* Bell Top Knob */}
-          <circle cx="80" cy="38" r="4" fill="#C00000" />
+          <circle cx="80" cy="38" r="4" fill="#0D9488" />
           {/* Clapper */}
           <path
             d="M72 104C72 108.418 75.5817 112 80 112C84.4183 112 88 108.418 88 104H72Z"
@@ -304,8 +304,8 @@ export const Illustration: React.FC<IllustrationProps> = ({
           <rect x="54" y="64" width="44" height="4" rx="2" fill="#E5E5E5" />
           <rect x="54" y="76" width="36" height="4" rx="2" fill="#E5E5E5" />
           {/* Large Magnifying Glass */}
-          <circle cx="94" cy="94" r="24" fill="#FEF2F2" stroke="#990000" strokeWidth="4" />
-          <path d="M112 112L132 132" stroke="#990000" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="94" cy="94" r="24" fill="#EEF2FF" stroke="#3730A3" strokeWidth="4" />
+          <path d="M112 112L132 132" stroke="#3730A3" strokeWidth="5" strokeLinecap="round" />
           {/* Sparkles */}
           <path d="M88 88L90 92L94 94L90 96L88 100L86 96L82 94L86 92L88 88Z" fill="#35B84A" />
         </svg>
@@ -368,30 +368,30 @@ export const Illustration: React.FC<IllustrationProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           className={`shrink-0 ${className}`}
         >
-          <circle cx="80" cy="80" r="64" fill="#FEF2F2" />
+          <circle cx="80" cy="80" r="64" fill="#EEF2FF" />
           {/* Ground */}
           <path d="M24 126H136" stroke="#171717" strokeWidth="3" strokeLinecap="round" />
           {/* Main Central Tower */}
-          <rect x="64" y="54" width="32" height="72" fill="#990000" rx="2" />
+          <rect x="64" y="54" width="32" height="72" fill="#3730A3" rx="2" />
           {/* Clock face */}
           <circle cx="80" cy="72" r="7" fill="#FFFFFF" />
-          <path d="M80 68V72H83" stroke="#990000" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M80 68V72H83" stroke="#3730A3" strokeWidth="1.5" strokeLinecap="round" />
           {/* Spire / Roof */}
-          <path d="M60 54L80 32L100 54H60Z" fill="#C00000" />
+          <path d="M60 54L80 32L100 54H60Z" fill="#0D9488" />
           {/* Flag */}
           <path d="M80 32V24H90L86 28L90 32H80" fill="#35B84A" stroke="#35B84A" strokeWidth="1.5" />
           {/* Left Wing */}
-          <rect x="36" y="80" width="28" height="46" fill="#D4ECF2" stroke="#990000" strokeWidth="2" />
-          <rect x="42" y="88" width="6" height="8" rx="1" fill="#990000" />
-          <rect x="52" y="88" width="6" height="8" rx="1" fill="#990000" />
-          <rect x="42" y="104" width="6" height="8" rx="1" fill="#990000" />
-          <rect x="52" y="104" width="6" height="8" rx="1" fill="#990000" />
+          <rect x="36" y="80" width="28" height="46" fill="#D4ECF2" stroke="#3730A3" strokeWidth="2" />
+          <rect x="42" y="88" width="6" height="8" rx="1" fill="#3730A3" />
+          <rect x="52" y="88" width="6" height="8" rx="1" fill="#3730A3" />
+          <rect x="42" y="104" width="6" height="8" rx="1" fill="#3730A3" />
+          <rect x="52" y="104" width="6" height="8" rx="1" fill="#3730A3" />
           {/* Right Wing */}
-          <rect x="96" y="80" width="28" height="46" fill="#D4ECF2" stroke="#990000" strokeWidth="2" />
-          <rect x="102" y="88" width="6" height="8" rx="1" fill="#990000" />
-          <rect x="112" y="88" width="6" height="8" rx="1" fill="#990000" />
-          <rect x="102" y="104" width="6" height="8" rx="1" fill="#990000" />
-          <rect x="112" y="104" width="6" height="8" rx="1" fill="#990000" />
+          <rect x="96" y="80" width="28" height="46" fill="#D4ECF2" stroke="#3730A3" strokeWidth="2" />
+          <rect x="102" y="88" width="6" height="8" rx="1" fill="#3730A3" />
+          <rect x="112" y="88" width="6" height="8" rx="1" fill="#3730A3" />
+          <rect x="102" y="104" width="6" height="8" rx="1" fill="#3730A3" />
+          <rect x="112" y="104" width="6" height="8" rx="1" fill="#3730A3" />
           {/* Main Entrance Door */}
           <path d="M74 126V112C74 109.791 75.7909 108 78 108H82C84.2091 108 86 109.791 86 112V126H74Z" fill="#171717" />
         </svg>
@@ -412,10 +412,10 @@ export const Illustration: React.FC<IllustrationProps> = ({
           <path
             d="M38 102C48 98 68 96 80 102C92 96 112 98 122 102V68C112 64 92 62 80 68C68 62 48 64 38 68V102Z"
             fill="#FFFFFF"
-            stroke="#990000"
+            stroke="#3730A3"
             strokeWidth="3"
           />
-          <path d="M80 68V102" stroke="#990000" strokeWidth="2.5" />
+          <path d="M80 68V102" stroke="#3730A3" strokeWidth="2.5" />
           {/* AI Glowing Spark */}
           <path
             d="M80 26L84 42L100 46L84 50L80 66L76 50L60 46L76 42L80 26Z"
@@ -424,7 +424,7 @@ export const Illustration: React.FC<IllustrationProps> = ({
           <circle cx="80" cy="46" r="3" fill="#FFFFFF" />
           {/* Little Stars */}
           <circle cx="56" cy="38" r="2.5" fill="#D97706" />
-          <circle cx="106" cy="40" r="2" fill="#C00000" />
+          <circle cx="106" cy="40" r="2" fill="#0D9488" />
         </svg>
       );
 

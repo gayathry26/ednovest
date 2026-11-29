@@ -121,7 +121,7 @@ export const AiLearningClient: React.FC<{
         {student && (
           <div className="flex items-center gap-2 px-3 py-1.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl text-xs font-semibold text-slate-700">
             <span>Student:</span>
-            <span className="font-bold text-[#990000]">
+            <span className="font-bold text-indigo-600 dark:text-indigo-400">
               {student.user.firstName} {student.user.lastName} ({student.admissionNumber})
             </span>
           </div>
@@ -372,7 +372,7 @@ export const AiLearningClient: React.FC<{
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-[#990000]" />
+                <MessageSquare className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 <span>Instant Concept Explainer &amp; Homework Helper</span>
               </CardTitle>
             </CardHeader>
@@ -381,7 +381,7 @@ export const AiLearningClient: React.FC<{
                 value={doubtQuestion}
                 onChange={(e) => setDoubtQuestion(e.target.value)}
                 placeholder="Ask any question from NCERT Math, Science, Social Studies, e.g.: 'Explain why concave mirror is used in car headlights with ray diagram formula'..."
-                className="w-full h-28 p-3 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-[#990000] focus:ring-1 focus:ring-[#990000] placeholder:text-slate-400"
+                className="w-full h-28 p-3 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:ring-1 focus:ring-indigo-600 placeholder:text-slate-400"
               />
               <div className="flex justify-between items-center">
                 <span className="text-xs text-slate-400">

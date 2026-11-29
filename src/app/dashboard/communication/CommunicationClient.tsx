@@ -142,7 +142,7 @@ export const CommunicationClient: React.FC<{
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <MessageSquareText className="w-6 h-6 text-[#990000]" />
+            <MessageSquareText className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
             <span>Centralized Communication &amp; PTM Messaging</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">

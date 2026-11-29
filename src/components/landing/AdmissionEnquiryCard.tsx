@@ -94,13 +94,13 @@ export const AdmissionEnquiryCard: React.FC = () => {
   return (
     <div id="admissions" className="bg-white border border-[#E5E5E5] rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
       {/* Decorative accent edge */}
-      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#990000] via-[#C00000] to-[#E00000]" />
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-700 via-indigo-800 to-teal-700" />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E5E5E5] gap-2 mb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-lg bg-red-50 text-[#990000]">
+            <span className="p-2 rounded-lg bg-red-50 text-indigo-600 dark:text-indigo-400">
               <Sparkles className="w-5 h-5" />
             </span>
             <h3 className="text-lg sm:text-xl font-bold text-[#171717]">
@@ -112,8 +112,8 @@ export const AdmissionEnquiryCard: React.FC = () => {
           </p>
         </div>
 
-        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 text-[#990000] text-xs sm:text-sm font-bold border border-red-200 shrink-0 self-start sm:self-auto">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#990000] animate-pulse" />
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm font-bold border border-red-200 shrink-0 self-start sm:self-auto">
+          <span className="w-2.5 h-2.5 rounded-full bg-indigo-700 animate-pulse" />
           <span>Seats Open</span>
         </span>
       </div>
@@ -121,7 +121,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
       {/* SUCCESS STATE */}
       {successApplication ? (
         <div className="py-8 space-y-4 text-center animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 bg-red-50 text-[#990000] rounded-full flex items-center justify-center mx-auto shadow-2xs">
+          <div className="w-16 h-16 bg-red-50 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center mx-auto shadow-2xs">
             <CheckCircle2 className="w-9 h-9" />
           </div>
 
@@ -137,7 +137,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
           <div className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-2xl p-5 max-w-sm mx-auto text-sm space-y-2">
             <div className="flex justify-between items-center">
               <span className="text-slate-500 font-medium">Application Ref #:</span>
-              <span className="font-mono font-bold text-[#990000] text-base">
+              <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400 text-base">
                 {successApplication.applicationNo}
               </span>
             </div>
@@ -151,7 +151,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-500 font-medium">Status:</span>
-              <span className="text-xs font-bold bg-red-50 text-[#990000] px-2.5 py-1 rounded border border-red-200">
+              <span className="text-xs font-bold bg-red-50 text-indigo-600 dark:text-indigo-400 px-2.5 py-1 rounded border border-red-200">
                 Under Review
               </span>
             </div>
@@ -190,7 +190,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                   placeholder="e.g. Aarav Sharma"
                   value={formData.studentName}
                   onChange={(e) => setFormData({ ...formData, studentName: e.target.value })}
-                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#990000]/20 focus:border-[#990000] transition-all"
+                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all"
                 />
               </div>
             </div>
@@ -202,7 +202,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
               <select
                 value={formData.applyingForClass}
                 onChange={(e) => setFormData({ ...formData, applyingForClass: e.target.value })}
-                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] font-medium focus:outline-none focus:ring-2 focus:ring-[#990000]/20 focus:border-[#990000] transition-all"
+                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] font-medium focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all"
               >
                 <option value="Pre-Primary">Pre-Primary (Kindergarten)</option>
                 <option value="Grade 1">Grade 1</option>
@@ -230,7 +230,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                 placeholder="e.g. Ramesh Sharma"
                 value={formData.parentName}
                 onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
-                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#990000]/20 focus:border-[#990000] transition-all"
+                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all"
               />
             </div>
 
@@ -246,7 +246,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                   placeholder="+91 98XXX XXXXX"
                   value={formData.parentPhone}
                   onChange={(e) => setFormData({ ...formData, parentPhone: e.target.value })}
-                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#990000]/20 focus:border-[#990000] transition-all font-mono"
+                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all font-mono"
                 />
               </div>
             </div>
@@ -265,7 +265,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                   placeholder="parent.contact@gmail.com"
                   value={formData.parentEmail}
                   onChange={(e) => setFormData({ ...formData, parentEmail: e.target.value })}
-                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#990000]/20 focus:border-[#990000] transition-all"
+                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all"
                 />
               </div>
             </div>
@@ -279,7 +279,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                 placeholder="e.g. Sector 62, Noida"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#990000]/20 focus:border-[#990000] transition-all"
+                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all"
               />
             </div>
           </div>
@@ -290,7 +290,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
               type="submit"
               variant="primary"
               size="lg"
-              className="w-full text-base font-bold shadow-md cursor-pointer py-3.5 bg-[#990000] hover:bg-[#800000] text-white"
+              className="w-full text-base font-bold shadow-md cursor-pointer py-3.5 bg-indigo-700 hover:bg-indigo-800 text-white"
               isLoading={isLoading}
               rightIcon={<ArrowRight className="w-5 h-5" />}
             >
@@ -298,7 +298,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
             </Button>
 
             <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-[#525252]">
-              <ShieldCheck className="w-4 h-4 text-[#990000]" />
+              <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>256-bit encrypted submission. Zero public caching of sensitive records.</span>
             </div>
           </div>

@@ -47,7 +47,7 @@ export const Timeline: React.FC<TimelineProps> = ({
           {/* Timeline node icon / bullet */}
           <div
             className="absolute -left-6 top-0.5 w-5 h-5 rounded-full border-2 border-white shadow-xs flex items-center justify-center text-white"
-            style={{ backgroundColor: item.iconBgColor || '#990000' }}
+            style={{ backgroundColor: item.iconBgColor || '#3730A3' }}
           >
             {item.icon ? (
               <span className="w-2.5 h-2.5 flex items-center justify-center">{item.icon}</span>
@@ -57,12 +57,12 @@ export const Timeline: React.FC<TimelineProps> = ({
           </div>
 
           {/* Timeline item card */}
-          <div className="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-[#990000] hover:shadow-2xs transition-all text-xs sm:text-sm space-y-1.5">
+          <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 hover:shadow-soft transition-all text-xs sm:text-sm space-y-1.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-900 text-sm sm:text-base">{item.title}</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">{item.title}</span>
                 {item.category && (
-                  <Badge variant={item.badgeVariant || 'blue'} size="xs">
+                  <Badge variant={item.badgeVariant || 'indigo'} size="xs">
                     {item.category}
                   </Badge>
                 )}
@@ -73,21 +73,21 @@ export const Timeline: React.FC<TimelineProps> = ({
             </div>
 
             {item.description && (
-              <p className="text-slate-600 leading-relaxed text-xs sm:text-sm">{item.description}</p>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-xs sm:text-sm">{item.description}</p>
             )}
 
             {(item.authorName || item.action) && (
-              <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-xs sm:text-sm">
+              <div className="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm">
                 {item.authorName ? (
                   <span className="text-slate-500">
-                    By <strong className="text-slate-700">{item.authorName}</strong>
+                    By <strong className="text-slate-700 dark:text-slate-300">{item.authorName}</strong>
                   </span>
                 ) : <span />}
 
                 {item.action && (
                   <button
                     onClick={item.action.onClick}
-                    className="text-[#990000] font-semibold hover:underline"
+                    className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
                   >
                     {item.action.label}
                   </button>

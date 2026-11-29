@@ -133,7 +133,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#0A0A0A] font-sans selection:bg-[#990000] selection:text-white">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#0A0A0A] font-sans selection:bg-indigo-700 selection:text-white">
       {/* =========================================================================
           LEFT SIDE: Solid Dark / Pitch Black Presentation (Exact CampusCorpo Style)
           ========================================================================= */}
@@ -159,7 +159,7 @@ export default function LoginPage() {
         {/* Center: Core Value Proposition & Minimal Cards */}
         <div className="my-12 lg:my-0 max-w-lg space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#262626] text-xs font-semibold text-white">
-            <Sparkles className="w-3.5 h-3.5 text-[#990000]" />
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             <span>Unified Campus &amp; Academic Ecosystem</span>
           </div>
 
@@ -204,8 +204,8 @@ export default function LoginPage() {
         <div className="w-full max-w-md mx-auto space-y-6">
           {/* Top Brand Tag */}
           <div className="flex items-center justify-between pb-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-[#990000] bg-[#FFF1F1] border border-[#FECACA]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#990000]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               Official School ERP Login
             </span>
             <span className="text-xs text-[#737373] font-medium">Session 2026–2027</span>
@@ -252,7 +252,7 @@ export default function LoginPage() {
 
           {/* Error Message */}
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-[#990000] text-xs sm:text-sm flex items-start gap-2.5">
+            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="flex-1">
                 <p className="font-semibold">{error}</p>
@@ -355,7 +355,7 @@ export default function LoginPage() {
 
           {/* Institutional Compliance Tagline */}
           <div className="pt-4 text-center text-xs text-[#737373] flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#990000] shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <span>Institutional Cloud OS • CBSE Affiliation #89410</span>
           </div>
         </div>

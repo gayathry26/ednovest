@@ -455,7 +455,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
       header: 'Invoice #',
       render: (row) => (
         <div>
-          <span className="font-mono font-bold text-[#990000]">{row.invoiceNumber}</span>
+          <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{row.invoiceNumber}</span>
           <span className="block text-xs text-slate-400 font-medium">{formatDate(row.createdAt)}</span>
         </div>
       ),
@@ -726,7 +726,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
         <StatCard
           title="Total Expected Revenue"
           value={formatCurrency(totalExpected)}
-          icon={<DollarSign className="w-5 h-5 text-[#990000]" />}
+          icon={<DollarSign className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />}
           change={`${invoices.length} active invoices`}
           trend="neutral"
         />
@@ -770,7 +770,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
                   <input
                     type="text"
                     placeholder="Search student, adm #, inv #..."
-                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#990000]"
+                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
@@ -977,7 +977,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
                 <div className="text-3xl font-black text-slate-900 mt-2">{collectionPercentage}%</div>
                 <div className="w-full bg-slate-100 rounded-full h-2.5 mt-3 overflow-hidden">
                   <div
-                    className="bg-[#990000] h-2.5 rounded-full transition-all duration-500"
+                    className="bg-indigo-700 h-2.5 rounded-full transition-all duration-500"
                     style={{ width: `${Math.min(100, collectionPercentage)}%` }}
                   />
                 </div>
@@ -1205,7 +1205,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
             <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded border border-slate-200">
               <div>
                 <span className="text-slate-500 block text-xs">RECEIPT NUMBER</span>
-                <span className="font-mono font-bold text-sm text-[#990000]">{viewReceipt.receiptNumber}</span>
+                <span className="font-mono font-bold text-sm text-indigo-600 dark:text-indigo-400">{viewReceipt.receiptNumber}</span>
               </div>
               <div className="text-right">
                 <span className="text-slate-500 block text-xs">PAYMENT DATE</span>

@@ -96,7 +96,7 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Settings className="w-6 h-6 text-[#990000]" />
+            <Settings className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
             <span>School Configuration &amp; Global Settings</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -123,7 +123,7 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
           </CardHeader>
 
           {/* Institutional Brand Header Card */}
-          <div className="mx-6 mb-5 flex flex-col sm:flex-row items-center gap-4 p-4 bg-gradient-to-r from-[#FEF2F2] to-[#F5F5F5] border border-[#E5E5E5] rounded-2xl">
+          <div className="mx-6 mb-5 flex flex-col sm:flex-row items-center gap-4 p-4 bg-gradient-to-r from-indigo-50/70 to-slate-50 border border-slate-200 dark:border-slate-800 rounded-2xl">
             <Illustration variant="campus-welcome" size={68} />
             <div className="text-center sm:text-left flex-1">
               <div className="flex items-center justify-center sm:justify-start gap-2">
@@ -131,9 +131,9 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
                 <Badge variant="blue" size="xs">{formData.board} Accredited</Badge>
               </div>
               <p className="text-xs text-[#737373] mt-0.5">
-                Affiliation: <span className="font-mono font-semibold text-[#990000]">{formData.affiliationNo}</span> • EdvoNest Unified School OS
+                Affiliation: <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">{formData.affiliationNo}</span> • EdvoNest Unified School OS
               </p>
-              <p className="text-xs text-[#C00000] font-semibold mt-1">
+              <p className="text-xs text-teal-600 dark:text-teal-400 font-semibold mt-1">
                 Learn • Grow • Succeed
               </p>
             </div>

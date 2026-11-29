@@ -39,12 +39,12 @@ export const StepForm: React.FC<StepFormProps> = ({
               >
                 <div
                   className={clsx(
-                    'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 shrink-0',
+                    'w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-200 shrink-0',
                     isCompleted
-                      ? 'bg-[#35B84A] text-white'
+                      ? 'bg-emerald-600 text-white'
                       : isCurrent
-                        ? 'bg-[#990000] text-white ring-4 ring-[#990000]/15 shadow-xs'
-                        : 'bg-[#F1F5F7] text-[#737373] border border-[#E5E5E5]'
+                        ? 'bg-indigo-600 text-white ring-4 ring-indigo-500/20 shadow-xs'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
                   )}
                 >
                   {isCompleted ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : step.id}
@@ -52,14 +52,14 @@ export const StepForm: React.FC<StepFormProps> = ({
                 <div className="hidden sm:block">
                   <p
                     className={clsx(
-                      'text-sm font-bold leading-tight',
-                      isCurrent ? 'text-[#990000]' : isCompleted ? 'text-[#171717]' : 'text-[#737373]'
+                      'text-sm font-medium leading-tight font-heading',
+                      isCurrent ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : isCompleted ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'
                     )}
                   >
                     {step.title}
                   </p>
                   {step.description && (
-                    <p className="text-xs text-[#737373] mt-0.5">{step.description}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{step.description}</p>
                   )}
                 </div>
               </div>
@@ -68,7 +68,7 @@ export const StepForm: React.FC<StepFormProps> = ({
                 <div
                   className={clsx(
                     'flex-1 h-[2px] mx-2 transition-colors duration-200',
-                    step.id < currentStep ? 'bg-[#35B84A]' : 'bg-[#E5E5E5]'
+                    step.id < currentStep ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'
                   )}
                 />
               )}

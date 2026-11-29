@@ -10,23 +10,19 @@ import {
   DollarSign,
   Bus,
   HeartPulse,
-  Award,
   Sparkles,
   ArrowRight,
   BookOpen,
   CalendarCheck,
   Compass,
-  CheckCircle2,
-  TrendingUp,
+  FileCheck2,
 } from 'lucide-react';
 
 interface EcosystemNode {
   title: string;
   category: string;
   icon: React.ComponentType<{ className?: string }>;
-  color: string;
-  accentBg: string;
-  borderColor: string;
+  iconClass: string;
   metric: string;
   status: string;
   link: string;
@@ -36,141 +32,125 @@ interface EcosystemNode {
 const NODES: EcosystemNode[] = [
   {
     title: 'Academic Intelligence',
-    category: 'Module A • Academics',
+    category: 'Academics • AI',
     icon: BrainCircuit,
-    color: '#990000',
-    accentBg: 'bg-[#FEF2F2]',
-    borderColor: 'border-[#FECACA]',
+    iconClass: 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/40',
     metric: '94.2% Class Average',
-    status: 'Radar & Risks Active',
+    status: 'Active',
     link: '/dashboard/academic-intelligence',
     description: 'Subject-wise performance tracking, weak student alerts, and exam trend analytics.',
   },
   {
-    title: 'AI Learning Assistant',
-    category: 'Module B • AI Tutoring',
+    title: 'Adaptive Learning Assistant',
+    category: 'Academics • AI',
     icon: Sparkles,
-    color: '#35B84A',
-    accentBg: 'bg-[#EAF8EC]',
-    borderColor: 'border-[#bbf0c5]',
+    iconClass: 'bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 border-teal-100 dark:border-teal-900/40',
     metric: '18 Chapters Generated',
-    status: 'CBSE Adaptive Ready',
+    status: 'Ready',
     link: '/dashboard/ai-learning',
     description: 'Personalized practice questions, revision plans, and automated doubt solving.',
   },
   {
     title: 'Smart Campus Safety',
-    category: 'Module E • Security',
+    category: 'Security • Operations',
     icon: ShieldCheck,
-    color: '#C00000',
-    accentBg: 'bg-[#FEF2F2]',
-    borderColor: 'border-[#b6e8ea]',
+    iconClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/40',
     metric: '98.4% QR Scanned',
-    status: 'Gate Passes Active',
+    status: 'Active',
     link: '/dashboard/campus-safety',
     description: 'QR student entry/exit tracking, visitor security approval, and parent pickup alerts.',
   },
   {
     title: 'Live Transport GPS',
-    category: 'Module F • Fleet',
+    category: 'Fleet • Operations',
     icon: Bus,
-    color: '#D97706',
-    accentBg: 'bg-[#FEF3C7]',
-    borderColor: 'border-[#FDE68A]',
+    iconClass: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900/40',
     metric: '12 / 12 Buses Live',
-    status: 'Zero Deviations',
+    status: 'Active',
     link: '/dashboard/transport',
-    description: 'Real-time vehicle GPS tracking, route deviation alerts, and parent arrival notifications.',
+    description: 'Real-time telemetry, geofence deviation detection, and bus stop ETA calculations.',
   },
   {
-    title: 'Health & Clinic Logs',
-    category: 'Module G • Medical',
+    title: 'Campus Health Infirmary',
+    category: 'Security • Medical',
     icon: HeartPulse,
-    color: '#E11D48',
-    accentBg: 'bg-[#FFE4E6]',
-    borderColor: 'border-[#FECDD3]',
-    metric: '14 Checkups Logged',
-    status: 'Clinic Ready',
+    iconClass: 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-900/40',
+    metric: '0 Critical Cases',
+    status: 'Ready',
     link: '/dashboard/health',
-    description: 'Confidential student medical profiles, emergency allergy alerts, and nurse visits.',
+    description: 'Daily sick bay logs, student immunization tracking, and emergency clinic passes.',
   },
   {
-    title: 'Admissions CRM',
-    category: 'Module H • Growth',
-    icon: TrendingUp,
-    color: '#7E22CE',
-    accentBg: 'bg-[#F3E8FF]',
-    borderColor: 'border-[#E9D5FF]',
-    metric: '32 Active Leads',
-    status: 'Pipeline Active',
-    link: '/dashboard/admissions',
-    description: 'Online application funnel, document verification, interview scheduling & enrollment.',
+    title: 'Question Bank & Mocks',
+    category: 'Academics',
+    icon: FileCheck2,
+    iconClass: 'bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 border-violet-100 dark:border-violet-900/40',
+    metric: '420 Questions Indexed',
+    status: 'Active',
+    link: '/dashboard/question-bank',
+    description: 'Curriculum-aligned question paper drafting and automated periodic mocks.',
   },
   {
-    title: 'Parent Engagement',
-    category: 'Module J • Community',
-    icon: Users2,
-    color: '#990000',
-    accentBg: 'bg-[#FEF2F2]',
-    borderColor: 'border-[#FECACA]',
-    metric: '92% Parent Activity',
-    status: 'Live Feed Connected',
-    link: '/dashboard/parent-portal',
-    description: 'Homework tracking, fee payment receipts, attendance alerts, and direct teacher messaging.',
+    title: 'Fee Counter & POS',
+    category: 'Admin • Finance',
+    icon: DollarSign,
+    iconClass: 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/40',
+    metric: '₹5.60L Realized',
+    status: 'Active',
+    link: '/dashboard/fees',
+    description: 'Counter POS collection supporting Cash, UPI, Cards, and Net Banking.',
   },
   {
-    title: 'Multi-Campus Hub',
-    category: 'Module P • Governance',
+    title: 'Multi-Campus Network',
+    category: 'Admin • Governance',
     icon: Building2,
-    color: '#C00000',
-    accentBg: 'bg-[#FEF2F2]',
-    borderColor: 'border-[#b6e8ea]',
+    iconClass: 'bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border-sky-100 dark:border-sky-900/40',
     metric: '2 Branches Linked',
-    status: 'Synchronized',
+    status: 'Synced',
     link: '/dashboard/multi-campus',
     description: 'Central management dashboard, branch-level academic benchmarks, and tenant isolation.',
   },
 ];
 
 export const CampusArchitectureWidget: React.FC = () => {
-  const [filter, setFilter] = useState<'all' | 'academics' | 'safety' | 'admin'>('all');
+  const [filter, setFilter] = useState<'all' | 'academics' | 'operations' | 'admin'>('all');
 
   const filteredNodes = NODES.filter((n) => {
     if (filter === 'academics') return n.category.includes('Academics') || n.category.includes('AI');
-    if (filter === 'safety') return n.category.includes('Security') || n.category.includes('Fleet') || n.category.includes('Medical');
-    if (filter === 'admin') return n.category.includes('Growth') || n.category.includes('Community') || n.category.includes('Governance');
+    if (filter === 'operations') return n.category.includes('Operations') || n.category.includes('Security') || n.category.includes('Fleet') || n.category.includes('Medical');
+    if (filter === 'admin') return n.category.includes('Admin') || n.category.includes('Finance') || n.category.includes('Governance');
     return true;
   });
 
   return (
-    <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 shadow-2xs space-y-4">
+    <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 shadow-soft space-y-4">
       {/* Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#35B84A] animate-pulse" />
-            <h3 className="text-base font-bold text-[#171717] uppercase tracking-wider">
-              EdvoNest Smart Operating Ecosystem
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base font-semibold text-slate-900 dark:text-white font-heading">
+              Smart Operating Ecosystem
             </h3>
-            <span className="text-xs bg-[#EAF8EC] text-[#16A34A] font-bold px-2.5 py-0.5 rounded-full border border-[#bbf0c5]">
+            <span className="text-xs bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-medium px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               16 Modules Active
             </span>
           </div>
-          <p className="text-sm text-[#525252] mt-1">
-            Instant bird&apos;s-eye access to your connected campus modules and operational health.
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Real-time operational status across academic, safety, finance, and logistics services.
           </p>
         </div>
 
-        {/* Filter pills */}
-        <div className="flex items-center gap-1.5 self-start sm:self-auto bg-[#F5F5F5] p-1 rounded-xl border border-[#E5E5E5]">
-          {(['all', 'academics', 'safety', 'admin'] as const).map((cat) => (
+        {/* Filter Segmented Control */}
+        <div className="flex items-center gap-1 self-start sm:self-auto bg-slate-100 dark:bg-slate-800/80 p-1 rounded-lg border border-slate-200/80 dark:border-slate-700">
+          {(['all', 'academics', 'operations', 'admin'] as const).map((cat) => (
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer capitalize ${
+              className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer capitalize ${
                 filter === cat
-                  ? 'bg-white shadow-2xs text-[#990000] border border-[#FECACA]'
-                  : 'text-[#525252] hover:text-[#171717]'
+                  ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs font-semibold'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {cat === 'all' ? 'All Hubs' : cat}
@@ -180,43 +160,41 @@ export const CampusArchitectureWidget: React.FC = () => {
       </div>
 
       {/* Grid of Interactive Hub Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {filteredNodes.map((node) => {
           const Icon = node.icon;
           return (
             <Link
               key={node.title}
               href={node.link}
-              className={`p-4 rounded-xl border bg-white hover:bg-[#F5F5F5] transition-all duration-200 group flex flex-col justify-between hover:shadow-xs hover:-translate-y-0.5 ${node.borderColor}`}
+              className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-300 dark:hover:border-indigo-700/60 transition-all duration-180 group flex flex-col justify-between hover-lift shadow-soft"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center ${node.accentBg}`}
-                    style={{ color: node.color }}
-                  >
-                    <Icon className="w-5 h-5" />
+                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center border ${node.iconClass}`}>
+                    <Icon className="w-4.5 h-4.5" />
                   </div>
-                  <span className="text-xs font-semibold text-[#525252] bg-[#F5F5F5] px-2 py-0.5 rounded border border-[#E5E5E5]">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     {node.status}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-bold text-[#171717] group-hover:text-[#990000] transition-colors leading-snug">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug font-heading">
                     {node.title}
                   </h4>
-                  <p className="text-[13px] text-[#525252] mt-1 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                     {node.description}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3.5 pt-2.5 border-t border-[#F1F5F7] flex items-center justify-between">
-                <span className="text-xs font-bold text-[#171717]" style={{ color: node.color }}>
+              <div className="mt-3.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
                   {node.metric}
                 </span>
-                <span className="text-xs font-semibold text-[#990000] group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                <span className="font-medium text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                   Open <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>

@@ -40,33 +40,33 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Teacher Profile & Greeting Banner */}
-      <div className="bg-gradient-to-r from-[#990000] to-[#171717] text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-indigo-800/40">
         <div className="flex items-center gap-4">
           <Avatar
             name="Teacher Faculty"
             size="xl"
             shape="rounded"
             status="online"
-            className="ring-2 ring-white/30 shadow-md shrink-0"
+            className="ring-2 ring-white/20 shadow-md shrink-0"
           />
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold">Faculty Teaching Cockpit</h2>
-              <span className="text-xs bg-emerald-500/20 text-[#990000] px-2.5 py-0.5 rounded-full font-bold border border-emerald-400/30">
+              <h2 className="text-lg sm:text-xl font-bold font-heading">Faculty Teaching Cockpit</h2>
+              <span className="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-400/30">
                 Active Session
               </span>
             </div>
-            <p className="text-sm text-[#FEF2F2] mt-0.5">
+            <p className="text-sm text-slate-300 mt-0.5">
               Form Tutor • Class 10-A • Mathematics &amp; Science Department
             </p>
-            <p className="text-xs text-[#FFFFFF] mt-0.5 font-medium">
+            <p className="text-xs text-indigo-200 mt-0.5 font-medium">
               Academic Session 2026–2027 • CBSE Curriculum Grounded
             </p>
           </div>
         </div>
 
         <div className="text-left sm:text-right">
-          <span className="text-xs uppercase tracking-wider text-cyan-200 font-mono block">Today&apos;s Schedule</span>
+          <span className="text-xs uppercase tracking-wider text-teal-300 font-mono block">Today&apos;s Schedule</span>
           <span className="text-base font-bold text-white">4 Teaching Periods Allocated</span>
         </div>
       </div>
@@ -80,53 +80,53 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
           title="My Classes"
           value="4 Classes"
           subtitle="10-A, 9-B, 10-B, 11-A"
-          icon={<BookOpen className="w-6 h-6" />}
-          variant="red"
+          icon={<BookOpen className="w-5 h-5" />}
+          variant="indigo"
         />
         <StatCard
           title="Today's Timetable"
           value="4 Periods"
           subtitle="Next: 10:45 AM (Lab)"
-          icon={<Clock className="w-6 h-6" />}
-          variant="red"
+          icon={<Clock className="w-5 h-5" />}
+          variant="teal"
         />
         <StatCard
           title="Attendance"
           value="42 / 45"
           subtitle="93.3% Present Today"
-          icon={<CalendarCheck className="w-6 h-6" />}
-          variant="red"
+          icon={<CalendarCheck className="w-5 h-5" />}
+          variant="emerald"
         />
         <StatCard
           title="Homework"
           value="8 Tasks"
           subtitle="3 Active Assignments"
-          icon={<BookMarked className="w-6 h-6" />}
-          variant="red"
+          icon={<BookMarked className="w-5 h-5" />}
+          variant="sky"
         />
         <StatCard
           title="Pending Evaluations"
           value="18"
           subtitle="Assignments to grade"
-          icon={<ClipboardList className="w-6 h-6" />}
+          icon={<ClipboardList className="w-5 h-5" />}
           variant="amber"
         />
         <StatCard
           title="Student Performance"
           value="82.4%"
           subtitle="Class 10-A Term Avg"
-          icon={<TrendingUp className="w-6 h-6" />}
-          variant="red"
+          icon={<TrendingUp className="w-5 h-5" />}
+          variant="violet"
         />
       </div>
 
       {/* Teacher Quick Action Bar */}
-      <div className="bg-white border border-[#EAEAEA] rounded-2xl p-5 shadow-2xs">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
         <div className="flex items-center justify-between mb-3.5">
-          <h3 className="text-sm font-bold text-[#171717] uppercase tracking-wider">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider font-heading">
             Teacher Everyday Workflows
           </h3>
-          <span className="text-xs text-[#525252] font-semibold">Fast Action Bar</span>
+          <span className="text-xs text-slate-500 font-medium">Fast Action Bar</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Link href="/dashboard/attendance">
@@ -159,7 +159,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#990000]" />
+                <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>Today&apos;s Class Periods</span>
               </CardTitle>
               <Link href="/dashboard/timetable">
@@ -167,40 +167,40 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
               </Link>
             </CardHeader>
             <div className="space-y-3">
-              <div className="p-3.5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-center justify-between text-sm">
+              <div className="p-3.5 bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 rounded-xl flex items-center justify-between text-sm">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs bg-[#990000] text-white font-bold px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs bg-indigo-600 text-white font-bold px-2.5 py-0.5 rounded-full">
                       08:30 – 09:15 AM
                     </span>
                     <Badge variant="green" size="sm">Current / Active</Badge>
                   </div>
-                  <h4 className="text-sm font-bold text-[#171717] mt-1">Mathematics • Class 10-A</h4>
-                  <p className="text-xs text-[#525252]">Room 1001 • Class Form Teacher</p>
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">Mathematics • Class 10-A</h4>
+                  <p className="text-xs text-slate-500">Room 1001 • Class Form Teacher</p>
                 </div>
                 <Link href="/dashboard/attendance">
-                  <Button variant="success" size="sm">Mark Done</Button>
+                  <Button variant="primary" size="sm">Mark Done</Button>
                 </Link>
               </div>
 
-              <div className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-sm">
+              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
                 <div className="space-y-1">
-                  <span className="text-xs bg-[#F1F5F7] text-[#525252] font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold px-2.5 py-0.5 rounded-full">
                     10:15 – 11:00 AM
                   </span>
-                  <h4 className="text-sm font-bold text-[#171717] mt-1">Algebraic Proofs • Class 9-B</h4>
-                  <p className="text-xs text-[#525252]">Room 902 • Subject Teacher</p>
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">Algebraic Proofs • Class 9-B</h4>
+                  <p className="text-xs text-slate-500">Room 902 • Subject Teacher</p>
                 </div>
                 <Badge variant="slate" size="sm">Upcoming</Badge>
               </div>
 
-              <div className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-sm">
+              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
                 <div className="space-y-1">
-                  <span className="text-xs bg-[#F1F5F7] text-[#525252] font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold px-2.5 py-0.5 rounded-full">
                     11:30 – 12:15 PM
                   </span>
-                  <h4 className="text-sm font-bold text-[#171717] mt-1">Trigonometry Lab • Class 10-B</h4>
-                  <p className="text-xs text-[#525252]">Math Lab 2</p>
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">Trigonometry Lab • Class 10-B</h4>
+                  <p className="text-xs text-slate-500">Math Lab 2</p>
                 </div>
                 <Badge variant="slate" size="sm">Upcoming</Badge>
               </div>
@@ -213,7 +213,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <ClipboardList className="w-5 h-5 text-[#C00000]" />
+                <ClipboardList className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 <span>Active Lesson Plans</span>
               </CardTitle>
               <Link href="/dashboard/lesson-plans">
@@ -221,26 +221,26 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
               </Link>
             </CardHeader>
             <div className="space-y-3.5 text-sm">
-              <div className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl space-y-2.5">
+              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#171717]">Class 10-A: Coordinate Geometry</span>
-                  <span className="text-xs text-emerald-700 font-bold">85% Complete</span>
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">Class 10-A: Coordinate Geometry</span>
+                  <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">85% Complete</span>
                 </div>
-                <div className="w-full bg-[#E5E5E5] h-2.5 rounded-full overflow-hidden">
-                  <div className="bg-[#990000] h-full rounded-full" style={{ width: '85%' }} />
+                <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div className="bg-indigo-600 h-full rounded-full" style={{ width: '85%' }} />
                 </div>
-                <p className="text-xs text-[#525252]">Next: Section Formula &amp; Distance Problems</p>
+                <p className="text-xs text-slate-500">Next: Section Formula &amp; Distance Problems</p>
               </div>
 
-              <div className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl space-y-2.5">
+              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#171717]">Class 9-B: Polynomials</span>
-                  <span className="text-xs text-[#990000] font-bold">70% Complete</span>
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">Class 9-B: Polynomials</span>
+                  <span className="text-xs text-teal-600 dark:text-teal-400 font-semibold">70% Complete</span>
                 </div>
-                <div className="w-full bg-[#E5E5E5] h-2.5 rounded-full overflow-hidden">
-                  <div className="bg-[#990000] h-full rounded-full" style={{ width: '70%' }} />
+                <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div className="bg-teal-600 h-full rounded-full" style={{ width: '70%' }} />
                 </div>
-                <p className="text-xs text-[#525252]">Next: Remainder Theorem &amp; Factorization</p>
+                <p className="text-xs text-slate-500">Next: Remainder Theorem &amp; Factorization</p>
               </div>
             </div>
           </Card>
@@ -282,7 +282,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <FileCheck2 className="w-5 h-5 text-[#990000]" />
+              <FileCheck2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <span>Upcoming Exams &amp; Marks Entry</span>
             </CardTitle>
             <Link href="/dashboard/exams">
@@ -291,10 +291,10 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
           </CardHeader>
           <div className="space-y-3">
             {recentExams.map((ex) => (
-              <div key={ex.id} className="p-3.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl flex items-center justify-between text-sm">
+              <div key={ex.id} className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
                 <div>
-                  <h4 className="font-bold text-[#171717]">{ex.name}</h4>
-                  <p className="text-xs text-[#525252] mt-0.5">
+                  <h4 className="font-semibold text-slate-900 dark:text-slate-100">{ex.name}</h4>
+                  <p className="text-xs text-slate-500 mt-0.5">
                     {formatDate(ex.startDate)} to {formatDate(ex.endDate)}
                   </p>
                 </div>
@@ -309,7 +309,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-[#990000]" />
+              <MessageSquare className="w-5 h-5 text-teal-600 dark:text-teal-400" />
               <span>Staff &amp; Campus Notices</span>
             </CardTitle>
             <Link href="/dashboard/communication">
@@ -318,13 +318,13 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
           </CardHeader>
           <div className="space-y-3">
             {announcements.slice(0, 3).map((ann) => (
-              <div key={ann.id} className="p-3 bg-[#F5F5F5] rounded-xl border border-[#E5E5E5] text-sm">
-                <div className="flex items-center justify-between text-xs text-[#525252]">
-                  <span className="font-bold text-[#990000]">{ann.targetAudience}</span>
+              <div key={ann.id} className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-sm">
+                <div className="flex items-center justify-between text-xs text-slate-500">
+                  <span className="font-semibold text-indigo-600 dark:text-indigo-400">{ann.targetAudience}</span>
                   <span className="font-medium">{formatDate(ann.publishedAt, 'dd MMM')}</span>
                 </div>
-                <p className="font-bold text-[#171717] mt-1">{ann.title}</p>
-                <p className="text-xs text-[#525252] mt-0.5 line-clamp-1">{ann.content}</p>
+                <p className="font-semibold text-slate-900 dark:text-slate-100 mt-1">{ann.title}</p>
+                <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{ann.content}</p>
               </div>
             ))}
           </div>

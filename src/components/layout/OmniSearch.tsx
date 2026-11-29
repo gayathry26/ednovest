@@ -66,105 +66,105 @@ const DEFAULT_ACTIONS: Array<{
   quickActionKey?: QuickActionKey;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  {
-    id: 'act-attendance',
-    title: 'Mark Class Attendance',
-    subtitle: 'Daily classroom register & roll call',
-    url: '/dashboard/attendance',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
-    quickActionKey: 'MARK_ATTENDANCE',
-    icon: CalendarCheck,
-  },
-  {
-    id: 'act-fees',
-    title: 'Collect Student Fee',
-    subtitle: 'Fee counter instant payment receipt',
-    url: '/dashboard/fees',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'],
-    quickActionKey: 'RECORD_PAYMENT',
-    icon: DollarSign,
-  },
-  {
-    id: 'act-student',
-    title: 'Register New Student',
-    subtitle: 'Fast admission enrollment form',
-    url: '/dashboard/students',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'],
-    quickActionKey: 'ADD_STUDENT',
-    icon: UserPlus,
-  },
-  {
-    id: 'act-homework',
-    title: 'Assign Homework',
-    subtitle: 'Publish class section assignment',
-    url: '/dashboard/homework',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
-    quickActionKey: 'CREATE_HOMEWORK',
-    icon: ClipboardList,
-  },
-  {
-    id: 'act-exam',
-    title: 'Schedule Examination',
-    subtitle: 'Create test paper or term exam',
-    url: '/dashboard/exams',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
-    quickActionKey: 'CREATE_EXAM',
-    icon: FileCheck2,
-  },
-  {
-    id: 'act-announcement',
-    title: 'Broadcast Announcement',
-    subtitle: 'Dispatch circular to parents & staff',
-    url: '/dashboard/communication',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
-    quickActionKey: 'SEND_ANNOUNCEMENT',
-    icon: MessageSquare,
-  },
-  {
-    id: 'act-report',
-    title: 'Generate Executive Report',
-    subtitle: 'CBSE inspection, fees & attendance summary',
-    url: '/dashboard/reports',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT', 'HR_MANAGER'],
-    quickActionKey: 'GENERATE_REPORT',
-    icon: FileDown,
-  },
-  {
-    id: 'act-teacher',
-    title: 'Add Faculty Member',
-    subtitle: 'Onboard teaching faculty or staff',
-    url: '/dashboard/hr',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'HR_MANAGER'],
-    quickActionKey: 'ADD_TEACHER',
-    icon: Users,
-  },
-  {
-    id: 'act-ai',
-    title: 'Ask AI Study Tutor',
-    subtitle: 'Curriculum-grounded instant doubt solver',
-    url: '/dashboard/ai-learning',
-    category: 'AI Assistant',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'STUDENT', 'PARENT'],
-    icon: Sparkles,
-  },
-  {
-    id: 'act-transport',
-    title: 'Live School Bus GPS',
-    subtitle: 'Real-time vehicle transit coordinates',
-    url: '/dashboard/transport',
-    category: 'Campus',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TRANSPORT_MANAGER', 'PARENT', 'STUDENT'],
-    icon: Bus,
-  },
-];
+    {
+      id: 'act-attendance',
+      title: 'Mark Class Attendance',
+      subtitle: 'Daily classroom register & roll call',
+      url: '/dashboard/attendance',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
+      quickActionKey: 'MARK_ATTENDANCE',
+      icon: CalendarCheck,
+    },
+    {
+      id: 'act-fees',
+      title: 'Collect Student Fee',
+      subtitle: 'Fee counter instant payment receipt',
+      url: '/dashboard/fees',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'],
+      quickActionKey: 'RECORD_PAYMENT',
+      icon: DollarSign,
+    },
+    {
+      id: 'act-student',
+      title: 'Register New Student',
+      subtitle: 'Fast admission enrollment form',
+      url: '/dashboard/students',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'],
+      quickActionKey: 'ADD_STUDENT',
+      icon: UserPlus,
+    },
+    {
+      id: 'act-homework',
+      title: 'Assign Homework',
+      subtitle: 'Publish class section assignment',
+      url: '/dashboard/homework',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
+      quickActionKey: 'CREATE_HOMEWORK',
+      icon: ClipboardList,
+    },
+    {
+      id: 'act-exam',
+      title: 'Schedule Examination',
+      subtitle: 'Create test paper or term exam',
+      url: '/dashboard/exams',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
+      quickActionKey: 'CREATE_EXAM',
+      icon: FileCheck2,
+    },
+    {
+      id: 'act-announcement',
+      title: 'Broadcast Announcement',
+      subtitle: 'Dispatch circular to parents & staff',
+      url: '/dashboard/communication',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
+      quickActionKey: 'SEND_ANNOUNCEMENT',
+      icon: MessageSquare,
+    },
+    {
+      id: 'act-report',
+      title: 'Generate Executive Report',
+      subtitle: 'CBSE inspection, fees & attendance summary',
+      url: '/dashboard/reports',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT', 'HR_MANAGER'],
+      quickActionKey: 'GENERATE_REPORT',
+      icon: FileDown,
+    },
+    {
+      id: 'act-teacher',
+      title: 'Add Faculty Member',
+      subtitle: 'Onboard teaching faculty or staff',
+      url: '/dashboard/hr',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'HR_MANAGER'],
+      quickActionKey: 'ADD_TEACHER',
+      icon: Users,
+    },
+    {
+      id: 'act-ai',
+      title: 'Ask AI Study Tutor',
+      subtitle: 'Curriculum-grounded instant doubt solver',
+      url: '/dashboard/ai-learning',
+      category: 'AI Assistant',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'STUDENT', 'PARENT'],
+      icon: Sparkles,
+    },
+    {
+      id: 'act-transport',
+      title: 'Live School Bus GPS',
+      subtitle: 'Real-time vehicle transit coordinates',
+      url: '/dashboard/transport',
+      category: 'Campus',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TRANSPORT_MANAGER', 'PARENT', 'STUDENT'],
+      icon: Bus,
+    },
+  ];
 
 export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN' }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -377,28 +377,28 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case 'ERP Modules':
-        return <Layers className="w-4 h-4 text-[#990000]" />;
+        return <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
       case 'Students':
-        return <GraduationCap className="w-4 h-4 text-[#990000]" />;
+        return <GraduationCap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
       case 'Teachers & Staff':
-        return <Users className="w-4 h-4 text-[#C00000]" />;
+        return <Users className="w-4 h-4 text-teal-600 dark:text-teal-400" />;
       case 'Classes & Wings':
-        return <BookOpen className="w-4 h-4 text-[#35B84A]" />;
+        return <BookOpen className="w-4 h-4 text-emerald-600" />;
       case 'Library Books':
-        return <Library className="w-4 h-4 text-[#35B84A]" />;
+        return <Library className="w-4 h-4 text-emerald-600" />;
       case 'Fee Invoices':
-        return <DollarSign className="w-4 h-4 text-[#D97706]" />;
+        return <DollarSign className="w-4 h-4 text-amber-600" />;
       case 'Quick Action':
-        return <Zap className="w-4 h-4 text-[#990000]" />;
+        return <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
       case 'AI Assistant':
       case 'AI Tool':
-        return <Sparkles className="w-4 h-4 text-[#35B84A]" />;
+        return <Sparkles className="w-4 h-4 text-teal-600 dark:text-teal-400" />;
       case 'Campus':
-        return <Bus className="w-4 h-4 text-[#C00000]" />;
+        return <Bus className="w-4 h-4 text-teal-600 dark:text-teal-400" />;
       case 'Recent':
-        return <Clock className="w-4 h-4 text-[#737373]" />;
+        return <Clock className="w-4 h-4 text-slate-400" />;
       default:
-        return <ArrowRight className="w-4 h-4 text-[#990000]" />;
+        return <ArrowRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
     }
   };
 
@@ -407,15 +407,15 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       {/* Desktop Search Trigger Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#F5F5F5] hover:bg-[#FEF2F2] border border-[#E5E5E5] hover:border-[#990000] rounded-xl text-xs text-[#737373] transition-all w-60 sm:w-68 justify-between select-none cursor-pointer shadow-2xs group"
+        className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-600 rounded-lg text-xs text-slate-500 dark:text-slate-400 transition-all w-60 sm:w-72 justify-between select-none cursor-pointer shadow-2xs group"
         aria-label="Search or Quick Command"
       >
         <span className="flex items-center gap-2">
-          <Search className="w-3.5 h-3.5 text-[#737373] group-hover:text-[#990000] transition-colors" />
-          <span className="group-hover:text-[#171717] transition-colors text-sm">Search or Command...</span>
+          <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
+          <span className="group-hover:text-slate-900 dark:group-hover:text-white transition-colors text-xs font-medium">Search or Command...</span>
         </span>
         <div className="flex items-center gap-1.5">
-          <kbd className="px-2 py-0.5 text-xs bg-white border border-[#E5E5E5] rounded-md text-[#171717] font-mono shadow-2xs font-semibold">
+          <kbd className="px-1.5 py-0.5 text-[10px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-500 dark:text-slate-400 font-mono shadow-2xs font-semibold">
             Ctrl K
           </kbd>
         </div>
@@ -424,7 +424,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       {/* Mobile Search Trigger Icon Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="md:hidden p-2 text-[#737373] hover:text-[#990000] hover:bg-[#FEF2F2] rounded-xl border border-[#E5E5E5] transition-colors cursor-pointer"
+        className="md:hidden p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
         aria-label="Search or Quick Command"
         title="Search or Quick Command (Ctrl+K)"
       >
@@ -446,7 +446,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
           >
             {/* Top Search Input Bar */}
             <div className="p-3.5 border-b border-[#E5E5E5] flex items-center gap-2.5 bg-[#F5F5F5]">
-              <Search className="w-4 h-4 text-[#990000] shrink-0" />
+              <Search className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -454,9 +454,9 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder="Search students, faculty, classes, modules, or launch actions..."
-                className="w-full text-xs sm:text-sm bg-transparent border-none text-[#171717] placeholder:text-[#737373] focus:outline-none"
+                className="w-full text-xs sm:text-sm bg-transparent border-none text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
               />
-              {loading && <Loader2 className="w-4 h-4 animate-spin text-[#990000] shrink-0" />}
+              {loading && <Loader2 className="w-4 h-4 animate-spin text-indigo-600 dark:text-indigo-400 shrink-0" />}
               {query && (
                 <button
                   onClick={() => setQuery('')}
@@ -480,11 +480,10 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                     setActiveTab(tab);
                     setSelectedIndex(0);
                   }}
-                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap cursor-pointer text-xs ${
-                    activeTab === tab
-                      ? 'bg-[#990000] text-white shadow-2xs'
-                      : 'text-[#737373] hover:bg-[#F5F5F5] hover:text-[#171717]'
-                  }`}
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap cursor-pointer text-xs ${activeTab === tab
+                      ? 'bg-indigo-700 text-white shadow-soft'
+                      : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                    }`}
                 >
                   {tab === 'ALL' && 'All Results'}
                   {tab === 'ACTIONS' && '⚡ Quick Actions'}
@@ -496,11 +495,11 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
             </div>
 
             {/* Results / Action Items List */}
-            <div className="overflow-y-auto p-2 divide-y divide-[#E5E5E5]/50 max-h-[58vh]">
+            <div className="overflow-y-auto p-2 divide-y divide-slate-100 dark:divide-slate-800 max-h-[58vh]">
               {/* No matches state */}
               {query.length >= 2 && displayItems.length === 0 && !loading && (
-                <div className="p-8 text-center text-sm text-[#737373] space-y-2">
-                  <p className="font-semibold text-[#171717]">No matches found for &ldquo;{query}&rdquo;</p>
+                <div className="p-8 text-center text-sm text-slate-500 space-y-2">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">No matches found for &ldquo;{query}&rdquo;</p>
                   <p className="text-xs">
                     Try searching by student name, admission number, module keyword (e.g. &ldquo;fees&rdquo;, &ldquo;attendance&rdquo;) or class.
                   </p>
@@ -510,15 +509,15 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
               {/* Display items */}
               {displayItems.length > 0 && (
                 <div className="space-y-1">
-                  <div className="px-3 py-1.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#737373]">
+                  <div className="px-3 py-1.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
                     <span>
                       {query.length >= 2
                         ? `Search Results (${displayItems.length})`
                         : activeTab === 'RECENT'
-                        ? 'Recently Visited Pages'
-                        : activeTab === 'ACTIONS'
-                        ? 'Quick Action Launcher'
-                        : 'Suggested Actions & Recent Pages'}
+                          ? 'Recently Visited Pages'
+                          : activeTab === 'ACTIONS'
+                            ? 'Quick Action Launcher'
+                            : 'Suggested Actions & Recent Pages'}
                     </span>
                     <span className="font-mono text-xs lowercase">use &uarr;&darr; + enter</span>
                   </div>
@@ -533,17 +532,15 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                         key={`${('id' in item && item.id) ? item.id : item.url}-${idx}`}
                         onClick={() => handleSelect(item)}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between transition-all group cursor-pointer ${
-                          isSelected ? 'bg-[#FEF2F2] text-[#990000]' : 'hover:bg-[#F5F5F5]'
-                        }`}
+                        className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between transition-all group cursor-pointer ${isSelected ? 'bg-indigo-50 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300' : 'hover:bg-slate-50 dark:hover:bg-slate-850'
+                          }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div
-                            className={`p-2 rounded-lg transition-colors shrink-0 ${
-                              isSelected
-                                ? 'bg-white shadow-2xs text-[#990000]'
-                                : 'bg-[#F1F5F7] text-[#737373]'
-                            }`}
+                            className={`p-2 rounded-lg transition-colors shrink-0 ${isSelected
+                                ? 'bg-white dark:bg-slate-700 shadow-2xs text-indigo-600 dark:text-indigo-400'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                              }`}
                           >
                             {CustomIcon ? (
                               <CustomIcon className="w-4 h-4" />
@@ -553,27 +550,27 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                           </div>
                           <div className="truncate">
                             <div className="flex items-center gap-2">
-                              <p className="text-sm font-bold text-[#171717] truncate">
+                              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                                 {item.title}
                               </p>
                               {isPinned && (
                                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500 shrink-0" />
                               )}
                             </div>
-                            <p className="text-xs text-[#737373] truncate mt-0.5">
+                            <p className="text-xs text-slate-400 truncate mt-0.5">
                               {item.subtitle}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0 ml-2">
-                          <span className="text-xs bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-semibold">
+                          <span className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-0.5 rounded-full font-medium">
                             {item.category}
                           </span>
                           {isSelected ? (
-                            <CornerDownLeft className="w-4 h-4 text-[#990000]" />
+                            <CornerDownLeft className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                           ) : (
-                            <ArrowRight className="w-4 h-4 text-[#737373] group-hover:text-[#990000] transition-colors" />
+                            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-colors" />
                           )}
                         </div>
                       </button>
@@ -584,23 +581,23 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
             </div>
 
             {/* Bottom Keyboard Shortcut Hint Footer */}
-            <div className="p-3 bg-[#F5F5F5] border-t border-[#E5E5E5] flex items-center justify-between text-xs text-[#525252] px-4 font-medium">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 px-4 font-medium">
               <div className="flex items-center gap-3.5">
                 <span className="flex items-center gap-1.5">
-                  <kbd className="px-2 py-0.5 bg-white border border-[#E5E5E5] rounded text-xs font-mono font-semibold">↑↓</kbd>
+                  <kbd className="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-xs font-mono font-semibold">↑↓</kbd>
                   <span>navigate</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <kbd className="px-2 py-0.5 bg-white border border-[#E5E5E5] rounded text-xs font-mono font-semibold">↵</kbd>
+                  <kbd className="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-xs font-mono font-semibold">↵</kbd>
                   <span>select / launch</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <kbd className="px-2 py-0.5 bg-white border border-[#E5E5E5] rounded text-xs font-mono font-semibold">esc</kbd>
+                  <kbd className="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-xs font-mono font-semibold">esc</kbd>
                   <span>close</span>
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-[#990000] font-bold">
-                <Zap className="w-3.5 h-3.5 text-[#990000]" />
+              <div className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-semibold">
+                <Zap className="w-3.5 h-3.5 text-teal-600" />
                 <span>EdvoNest Instant Command</span>
               </div>
             </div>

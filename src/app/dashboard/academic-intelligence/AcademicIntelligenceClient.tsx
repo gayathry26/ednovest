@@ -178,7 +178,7 @@ export const AcademicIntelligenceClient: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <BrainCircuit className="w-6 h-6 text-[#990000]" />
+              <BrainCircuit className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
               <span>Advanced Academic Intelligence &amp; Intervention</span>
             </h2>
             <Badge variant="rose" size="sm">
@@ -196,7 +196,7 @@ export const AcademicIntelligenceClient: React.FC<{
           <select
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="text-xs bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 font-semibold text-slate-800 focus:outline-none focus:border-[#990000]"
+            className="text-xs bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 font-semibold text-slate-800 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
           >
             <option value="all">All School Classes</option>
             {classes.map((c) => (
@@ -273,7 +273,7 @@ export const AcademicIntelligenceClient: React.FC<{
                     <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          sub.average >= 85 ? 'bg-[#990000]' : sub.average >= 75 ? 'bg-[#C00000]' : 'bg-amber-600'
+                          sub.average >= 85 ? 'bg-indigo-700' : sub.average >= 75 ? 'bg-teal-600' : 'bg-amber-600'
                         }`}
                         style={{ width: `${sub.average}%` }}
                       />
@@ -287,13 +287,13 @@ export const AcademicIntelligenceClient: React.FC<{
             <Card>
               <CardHeader>
                 <CardTitle className="text-sm flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#990000]" />
+                  <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>Explainable Academic Risk Insights</span>
                 </CardTitle>
               </CardHeader>
               <div className="space-y-3">
                 <div className="p-3.5 bg-red-50/60 border border-red-100 rounded-xl space-y-1">
-                  <span className="text-xs font-bold text-[#990000] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
                     Core Correlation Discovered
                   </span>
                   <p className="text-xs text-neutral-800 leading-relaxed">
@@ -361,7 +361,7 @@ export const AcademicIntelligenceClient: React.FC<{
               </div>
               <div>
                 <h3 className="font-bold text-slate-900 text-sm">{ch.name}</h3>
-                <p className="text-xs text-[#990000] font-semibold mt-0.5">{ch.subject?.name}</p>
+                <p className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5">{ch.subject?.name}</p>
               </div>
               {ch.completedAt ? (
                 <p className="text-xs text-slate-400">
@@ -369,7 +369,7 @@ export const AcademicIntelligenceClient: React.FC<{
                 </p>
               ) : (
                 <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                  <div className="bg-[#990000] h-full rounded-full w-3/5" />
+                  <div className="bg-indigo-700 h-full rounded-full w-3/5" />
                 </div>
               )}
             </Card>
@@ -386,8 +386,8 @@ export const AcademicIntelligenceClient: React.FC<{
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4">
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center space-y-1">
               <span className="text-xs text-slate-500 font-bold uppercase">Class 10 - Section A</span>
-              <p className="text-2xl font-black text-[#990000]">86.4%</p>
-              <span className="text-xs text-[#990000] font-semibold">+3.1% over school avg</span>
+              <p className="text-2xl font-black text-indigo-600 dark:text-indigo-400">86.4%</p>
+              <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">+3.1% over school avg</span>
             </div>
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center space-y-1">
               <span className="text-xs text-slate-500 font-bold uppercase">Class 10 - Section B</span>
@@ -396,8 +396,8 @@ export const AcademicIntelligenceClient: React.FC<{
             </div>
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center space-y-1">
               <span className="text-xs text-slate-500 font-bold uppercase">Class 9 - Section A</span>
-              <p className="text-2xl font-black text-[#C00000]">84.8%</p>
-              <span className="text-xs text-[#990000] font-semibold">+1.5% over school avg</span>
+              <p className="text-2xl font-black text-teal-600 dark:text-teal-400">84.8%</p>
+              <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">+1.5% over school avg</span>
             </div>
           </div>
         </Card>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 
 export interface FeatureCardItem {
@@ -75,7 +75,7 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
   };
 
   return (
-    <div className={`grid ${colClasses} gap-4 sm:gap-5 ${className}`}>
+    <div className={`grid ${colClasses} gap-4 sm:gap-4.5 ${className}`}>
       {visibleItems.map((item, idx) => {
         const Icon = item.icon;
         return (
@@ -83,30 +83,35 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
             key={item.id || item.title || idx}
             href={item.href}
             onClick={() => handleCardClick(item.href)}
-            className="group bg-white border border-[#EAEAEA] hover:border-[#FECACA] hover:shadow-xs p-5 rounded-2xl transition-all flex flex-col justify-between min-h-[165px] relative overflow-hidden"
+            className="group bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700/70 hover-lift shadow-soft p-5 rounded-xl transition-all flex flex-col justify-between min-h-[160px] relative overflow-hidden"
           >
             <div>
               <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="w-11 h-11 rounded-xl bg-[#FFF1F1] border border-[#FECACA] text-[#990000] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#990000] group-hover:text-white">
-                  <Icon className="w-[22px] h-[22px]" />
+                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600">
+                  <Icon className="w-5 h-5" />
                 </div>
-                {item.badge && (
-                  <Badge variant="red" size="sm">
+                {item.badge ? (
+                  <Badge variant={item.badge.toLowerCase().includes('admin') ? 'amber' : 'indigo'} size="xs">
                     {item.badge}
                   </Badge>
+                ) : (
+                  <span className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>Active</span>
+                  </span>
                 )}
               </div>
-              <h4 className="text-[16.5px] font-semibold text-[#171717] group-hover:text-[#990000] transition-colors leading-snug">
+              <h4 className="text-[15px] font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug font-heading">
                 {item.title}
               </h4>
-              <p className="text-sm font-normal text-[#525252] mt-2 line-clamp-2 leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
                 {item.description}
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#EAEAEA] flex items-center justify-between text-[13.5px] font-semibold text-[#525252] group-hover:text-[#990000]">
+            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
               <span>Open Module</span>
-              <ChevronRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
         );

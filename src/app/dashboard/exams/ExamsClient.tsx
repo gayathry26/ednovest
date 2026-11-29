@@ -273,7 +273,7 @@ export const ExamsClient: React.FC<{
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#EAEAEA] rounded-xl p-5 shadow-2xs">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
-            <FileCheck2 className="w-5 h-5 text-[#990000]" />
+            <FileCheck2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             <span>Examinations &amp; Marks Entry</span>
           </h2>
           <p className="text-xs text-[#737373] mt-0.5">
@@ -310,12 +310,12 @@ export const ExamsClient: React.FC<{
                 key={ex.id}
                 onClick={() => setSelectedExam(ex)}
                 className={`cursor-pointer p-4 rounded-xl border transition-all ${isSelected
-                  ? 'bg-[#FEF2F2] border-[#990000] shadow-xs'
+                  ? 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-600 shadow-xs'
                   : 'bg-white border-[#E5E5E5] hover:border-[#E5E5E5]'
                   }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#990000] uppercase bg-[#FEF2F2] px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase bg-indigo-50 dark:bg-indigo-950/30 px-2 py-0.5 rounded">
                     {ex.term || 'TERM 1'}
                   </span>
                   <Badge variant={ex.isLocked ? 'rose' : 'green'} size="xs">
@@ -332,7 +332,7 @@ export const ExamsClient: React.FC<{
 
                 <div className="mt-3 pt-2 border-t border-[#E5E5E5] flex justify-between items-center text-xs">
                   <span className="text-[#737373]">{ex.schedules?.length || 0} Subjects</span>
-                  <span className="font-bold text-[#990000]">View &rarr;</span>
+                  <span className="font-bold text-indigo-600 dark:text-indigo-400">View &rarr;</span>
                 </div>
               </div>
             );
@@ -532,7 +532,7 @@ export const ExamsClient: React.FC<{
                                 [st.id]: { ...prev[st.id], theory: val },
                               }));
                             }}
-                            className="w-16 px-2 py-1 border border-[#E5E5E5] rounded font-mono font-bold text-[#171717] focus:outline-none focus:border-[#990000]"
+                            className="w-16 px-2 py-1 border border-[#E5E5E5] rounded font-mono font-bold text-[#171717] focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                           />
                         </td>
                         <td className="p-2.5">
@@ -549,7 +549,7 @@ export const ExamsClient: React.FC<{
                                 [st.id]: { ...prev[st.id], practical: val },
                               }));
                             }}
-                            className="w-16 px-2 py-1 border border-[#E5E5E5] rounded font-mono font-bold text-[#171717] focus:outline-none focus:border-[#990000]"
+                            className="w-16 px-2 py-1 border border-[#E5E5E5] rounded font-mono font-bold text-[#171717] focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                           />
                         </td>
                         <td className="p-2.5">
@@ -569,7 +569,7 @@ export const ExamsClient: React.FC<{
                                 [st.id]: { ...prev[st.id], remarks: val },
                               }));
                             }}
-                            className="w-full px-2 py-1 border border-[#E5E5E5] rounded text-xs focus:outline-none focus:border-[#990000]"
+                            className="w-full px-2 py-1 border border-[#E5E5E5] rounded text-xs focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                           />
                         </td>
                       </tr>
@@ -615,7 +615,7 @@ export const ExamsClient: React.FC<{
               placeholder="e.g. CBSE Term 2 Pre-Board Exam"
               value={newExamForm.name}
               onChange={(e) => setNewExamForm({ ...newExamForm, name: e.target.value })}
-              className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#990000]"
+              className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -627,7 +627,7 @@ export const ExamsClient: React.FC<{
               <select
                 value={newExamForm.term}
                 onChange={(e) => setNewExamForm({ ...newExamForm, term: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#990000]"
+                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
               >
                 <option value="TERM 1">TERM 1</option>
                 <option value="TERM 2">TERM 2</option>
@@ -644,7 +644,7 @@ export const ExamsClient: React.FC<{
               <select
                 value={newExamForm.subjectId}
                 onChange={(e) => setNewExamForm({ ...newExamForm, subjectId: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#990000]"
+                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
               >
                 {subjects.length === 0 && <option value="">No subjects found</option>}
                 {subjects.map((sub: any) => (
@@ -666,7 +666,7 @@ export const ExamsClient: React.FC<{
                 required
                 value={newExamForm.startDate}
                 onChange={(e) => setNewExamForm({ ...newExamForm, startDate: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#990000]"
+                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
               >
               </input>
             </div>
@@ -680,7 +680,7 @@ export const ExamsClient: React.FC<{
                 required
                 value={newExamForm.endDate}
                 onChange={(e) => setNewExamForm({ ...newExamForm, endDate: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#990000]"
+                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
               >
               </input>
             </div>
@@ -697,7 +697,7 @@ export const ExamsClient: React.FC<{
                 max={200}
                 value={newExamForm.maxMarks}
                 onChange={(e) => setNewExamForm({ ...newExamForm, maxMarks: Number(e.target.value) })}
-                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#990000]"
+                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
               />
             </div>
 
@@ -711,7 +711,7 @@ export const ExamsClient: React.FC<{
                 max={100}
                 value={newExamForm.passMarks}
                 onChange={(e) => setNewExamForm({ ...newExamForm, passMarks: Number(e.target.value) })}
-                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#990000]"
+                className="w-full px-3 py-2 text-xs border border-[#E5E5E5] rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
               />
             </div>
           </div>

@@ -22,7 +22,7 @@ export const HeroDashboardMockup: React.FC = () => {
   return (
     <div className="relative w-full max-w-2xl mx-auto lg:max-w-none">
       {/* Outer ambient glow */}
-      <div className="absolute -inset-1.5 bg-gradient-to-r from-[#990000] to-[#C00000] rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition duration-1000"></div>
+      <div className="absolute -inset-1.5 bg-gradient-to-r from-indigo-700 to-teal-700 rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition duration-1000"></div>
 
       {/* Main SaaS Browser Window Mockup */}
       <div className="relative bg-white rounded-2xl border border-[#E5E5E5] shadow-2xl overflow-hidden select-none">
@@ -50,10 +50,10 @@ export const HeroDashboardMockup: React.FC = () => {
           {/* Left Mini Rail Navigation */}
           <div className="w-14 sm:w-16 bg-white border-r border-[#E5E5E5] py-4 flex flex-col items-center justify-between shrink-0">
             <div className="space-y-3.5 flex flex-col items-center">
-              <div className="w-9 h-9 rounded-xl bg-[#FEF2F2] text-[#990000] flex items-center justify-center font-black shadow-2xs">
+              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold shadow-soft">
                 <EdvoNestLogo variant="icon-only" size="sm" />
               </div>
-              <div className="w-8 h-8 rounded-lg bg-[#990000] text-white flex items-center justify-center shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-indigo-700 text-white flex items-center justify-center shadow-xs">
                 <Layers className="w-4 h-4" />
               </div>
               <div className="w-8 h-8 rounded-lg text-slate-400 hover:text-[#171717] flex items-center justify-center">
@@ -70,7 +70,7 @@ export const HeroDashboardMockup: React.FC = () => {
               </div>
             </div>
 
-            <div className="w-7 h-7 rounded-full bg-red-50 text-[#990000] flex items-center justify-center text-xs font-bold border border-red-200">
+            <div className="w-7 h-7 rounded-full bg-red-50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold border border-red-200">
               ✓
             </div>
           </div>
@@ -84,7 +84,7 @@ export const HeroDashboardMockup: React.FC = () => {
                   <span className="font-bold text-[#171717] text-sm sm:text-base">
                     Principal Executive Cockpit
                   </span>
-                  <span className="text-xs bg-red-50 text-[#990000] font-bold px-2 py-0.5 rounded-md border border-red-200">
+                  <span className="text-xs bg-red-50 text-indigo-600 dark:text-indigo-400 font-bold px-2 py-0.5 rounded-md border border-red-200">
                     2026-27 CBSE
                   </span>
                 </div>
@@ -94,7 +94,7 @@ export const HeroDashboardMockup: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-[#990000] font-bold bg-[#FEF2F2] px-2.5 py-1 rounded-md border border-[#FECACA]">
+                <span className="text-indigo-700 font-bold bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
                   Term 2 Active
                 </span>
               </div>
@@ -106,14 +106,14 @@ export const HeroDashboardMockup: React.FC = () => {
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E5E5E5] shadow-2xs space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-[#525252] font-semibold">Daily Attendance</span>
-                  <span className="text-xs font-bold text-[#990000] bg-red-50 px-1.5 py-0.5 rounded border border-red-200">
+                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-red-50 px-1.5 py-0.5 rounded border border-red-200">
                     +2.4%
                   </span>
                 </div>
                 <div className="text-xl sm:text-2xl font-black text-[#171717]">94.8%</div>
                 <div className="text-xs text-[#525252] font-medium">1,184 / 1,248 Present</div>
                 <div className="w-full bg-[#E5E5E5] h-2 rounded-full overflow-hidden">
-                  <div className="bg-[#990000] h-full rounded-full" style={{ width: '94.8%' }} />
+                  <div className="bg-indigo-700 h-full rounded-full" style={{ width: '94.8%' }} />
                 </div>
               </div>
 
@@ -121,14 +121,14 @@ export const HeroDashboardMockup: React.FC = () => {
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E5E5E5] shadow-2xs space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-[#525252] font-semibold">Fee Collections</span>
-                  <span className="text-xs font-bold text-[#C00000] bg-red-50 px-1.5 py-0.5 rounded border border-red-200">
+                  <span className="text-xs font-bold text-teal-600 dark:text-teal-400 bg-red-50 px-1.5 py-0.5 rounded border border-red-200">
                     Q3 Cycle
                   </span>
                 </div>
                 <div className="text-xl sm:text-2xl font-black text-[#171717]">₹ 48,50,000</div>
                 <div className="text-xs text-[#525252] font-medium">82.5% Target Collected</div>
                 <div className="w-full bg-[#E5E5E5] h-2 rounded-full overflow-hidden">
-                  <div className="bg-[#C00000] h-full rounded-full" style={{ width: '82.5%' }} />
+                  <div className="bg-teal-600 h-full rounded-full" style={{ width: '82.5%' }} />
                 </div>
               </div>
 
@@ -154,7 +154,7 @@ export const HeroDashboardMockup: React.FC = () => {
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E5E5E5] space-y-2.5">
                 <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-[#171717]">
                   <span>Classroom Attendance</span>
-                  <span className="text-xs text-[#990000] font-semibold">1-Tap Fast Sync</span>
+                  <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">1-Tap Fast Sync</span>
                 </div>
 
                 <div className="space-y-2 text-xs sm:text-sm">
@@ -177,16 +177,16 @@ export const HeroDashboardMockup: React.FC = () => {
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E5E5E5] space-y-2.5">
                 <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-[#171717]">
                   <span>Live Campus Ticker</span>
-                  <span className="w-2 h-2 rounded-full bg-[#990000] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-indigo-700 animate-pulse" />
                 </div>
 
                 <div className="space-y-2 text-xs sm:text-sm text-[#525252]">
                   <div className="flex items-center gap-2 truncate">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#990000] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-700 shrink-0" />
                     <span className="truncate">Aarav Sharma (10-A) receipt #REC-8891 issued</span>
                   </div>
                   <div className="flex items-center gap-2 truncate">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C00000] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-600 shrink-0" />
                     <span className="truncate">Bus Route #4 North Express entered campus</span>
                   </div>
                   <div className="flex items-center gap-2 truncate">
@@ -202,7 +202,7 @@ export const HeroDashboardMockup: React.FC = () => {
 
       {/* Floating Layered UI Badge 1 (Top Right) */}
       <div className="hidden sm:flex absolute -top-5 -right-5 bg-white/95 backdrop-blur-md border border-red-200 p-3 rounded-2xl shadow-xl items-center gap-3 animate-float z-10">
-        <div className="w-9 h-9 rounded-xl bg-red-50 text-[#990000] flex items-center justify-center font-bold">
+        <div className="w-9 h-9 rounded-xl bg-red-50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
           <Zap className="w-5 h-5" />
         </div>
         <div>

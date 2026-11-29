@@ -37,7 +37,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           <Illustration variant={illustration} size={130} />
         </div>
       ) : icon ? (
-        <div className="p-3.5 bg-[#FEF2F2] text-[#990000] rounded-2xl mb-3 flex items-center justify-center">
+        <div className="p-3.5 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl mb-3 flex items-center justify-center">
           {icon}
         </div>
       ) : (
