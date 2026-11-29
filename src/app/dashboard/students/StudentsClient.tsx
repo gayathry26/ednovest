@@ -38,6 +38,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { parseCSV, exportToCSV } from '@/lib/export';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export interface StudentRow {
   id: string;
@@ -109,6 +110,43 @@ export const StudentsClient: React.FC<{
   const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(false);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [isPromoteModalOpen, setIsPromoteModalOpen] = useState(false);
+
+  // Connect Module Hub Feature Cards with interactive client states
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'new') {
+        setAddStep(1);
+        setIsAddDrawerOpen(true);
+      }
+      if (action === 'import') setIsImportModalOpen(true);
+      if (action === 'promote') setIsPromoteModalOpen(true);
+    },
+    onTab: (tab) => {
+      if (tab === 'default') {
+        setIsAddDrawerOpen(false);
+        setIsImportModalOpen(false);
+        setIsPromoteModalOpen(false);
+        setSelectedClass('');
+        setSelectedSection('');
+        setSelectedStatus('ACTIVE');
+      }
+      if (tab === 'parents') {
+        setAddStep(2);
+        setIsAddDrawerOpen(true);
+      }
+      if (tab === 'sections') {
+        if (students.length > 0) {
+          setTransferTargetStudent(students[0]);
+          setTransferSectionId(classes[0]?.sections[0]?.id || '');
+        }
+      }
+      if (tab === 'documents') {
+        if (students.length > 0) {
+          router.push(`/dashboard/students/${students[0].id}`);
+        }
+      }
+    },
+  });
 
   // Section Transfer Modal
   const [transferTargetStudent, setTransferTargetStudent] = useState<StudentRow | null>(null);

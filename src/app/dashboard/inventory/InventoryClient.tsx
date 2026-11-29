@@ -42,6 +42,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { DataTable, Column } from '@/components/ui/DataTable';
 import { formatDate, formatCurrency } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export interface InventoryClientProps {
   categories: any[];
@@ -106,6 +107,50 @@ export const InventoryClient: React.FC<InventoryClientProps> = ({
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [isBarcodeModalOpen, setIsBarcodeModalOpen] = useState(false);
   const [isDisposalModalOpen, setIsDisposalModalOpen] = useState(false);
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'new' || action === 'new_item') {
+        setActiveTab('items');
+        setIsItemModalOpen(true);
+      }
+      if (action === 'new_request' || action === 'request') {
+        setActiveTab('procurement');
+        setIsRequestModalOpen(true);
+      }
+      if (action === 'new_po' || action === 'po') {
+        setActiveTab('procurement');
+        setIsPoModalOpen(true);
+      }
+      if (action === 'new_vendor' || action === 'vendor') {
+        setActiveTab('vendors');
+        setIsVendorModalOpen(true);
+      }
+      if (action === 'audit' || action === 'new_audit') {
+        setActiveTab('audit');
+        setIsAuditModalOpen(true);
+      }
+    },
+    onTab: (tab) => {
+      if (tab === 'items' || tab === 'default') setActiveTab('items');
+      if (tab === 'stock' || tab === 'movements') setActiveTab('movements');
+      if (tab === 'purchases' || tab === 'procurement') setActiveTab('procurement');
+      if (tab === 'assets') setActiveTab('assets');
+      if (tab === 'audit') setActiveTab('audit');
+      if (tab === 'vendors') setActiveTab('vendors');
+      if (tab === 'alerts') {
+        setActiveTab('items');
+        setStockStatusFilter('LOW_STOCK');
+      }
+    },
+    onFilter: (filter) => {
+      if (filter === 'low' || filter === 'alerts') {
+        setActiveTab('items');
+        setStockStatusFilter('LOW_STOCK');
+      }
+    },
+  });
 
   // Active Selections for Action Modals
   const [selectedAsset, setSelectedAsset] = useState<any | null>(null);

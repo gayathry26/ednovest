@@ -21,6 +21,7 @@ import { Modal } from '@/components/ui/Modal';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const CommunicationClient: React.FC<{
   announcements: any[];
@@ -48,6 +49,20 @@ export const CommunicationClient: React.FC<{
     content: '',
     targetAudience: 'ALL',
     priority: 'NORMAL',
+  });
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'emergency' || action === 'new') {
+        setIsAnnModalOpen(true);
+      }
+    },
+    onTab: (tab) => {
+      if (tab === 'circulars' || tab === 'announcements' || tab === 'default') setActiveTab('announcements');
+      if (tab === 'parents' || tab === 'staff' || tab === 'chat') setActiveTab('chat');
+      if (tab === 'events') setActiveTab('events');
+    },
   });
 
   // Chat message state

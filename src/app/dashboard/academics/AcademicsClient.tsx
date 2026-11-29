@@ -20,6 +20,7 @@ import { Badge } from '@/components/ui/Badge';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { formatDate } from '@/lib/formatters';
 import { ClassSectionManagementStudio } from '@/components/academics/ClassSectionManagementStudio';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const AcademicsClient: React.FC<{
   academicYears: any[];
@@ -30,6 +31,18 @@ export const AcademicsClient: React.FC<{
   userRole?: string;
 }> = ({ academicYears, classes, subjects, studyMaterials, teachers = [], userRole = 'SCHOOL_ADMIN' }) => {
   const [activeTab, setActiveTab] = useState('classes');
+
+  // Connect Module Hub Feature Cards with interactive client states
+  useModuleAction({
+    onTab: (tab) => {
+      if (tab === 'classes' || tab === 'sections' || tab === 'faculty' || tab === 'default') {
+        setActiveTab('classes');
+      }
+      if (tab === 'subjects') setActiveTab('subjects');
+      if (tab === 'materials' || tab === 'syllabus') setActiveTab('materials');
+      if (tab === 'years') setActiveTab('years');
+    },
+  });
 
   const tabs: TabItem[] = [
     { id: 'classes', label: 'Classes & Sections', count: classes.length, icon: <Layers className="w-4 h-4" /> },

@@ -40,6 +40,40 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
     5: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
   }[columns];
 
+  const handleCardClick = (href: string) => {
+    if (typeof window === 'undefined') return;
+    const [targetPath, queryStr] = href.split('?');
+    const currentPath = window.location.pathname;
+
+    if (queryStr) {
+      const params = new URLSearchParams(queryStr);
+      const action = params.get('action');
+      const tab = params.get('tab');
+      const filter = params.get('filter');
+      const view = params.get('view');
+      const metric = params.get('metric');
+
+      window.dispatchEvent(
+        new CustomEvent('edvonest:module-action', {
+          detail: { href, targetPath, action, tab, filter, view, metric },
+        })
+      );
+    } else if (targetPath === currentPath || href === currentPath) {
+      window.dispatchEvent(
+        new CustomEvent('edvonest:module-action', {
+          detail: { href, targetPath, action: 'default', tab: 'default', filter: 'ALL', view: 'default', metric: 'default' },
+        })
+      );
+    }
+
+    if (targetPath === currentPath || href.startsWith('?')) {
+      const contentAnchor = document.getElementById('module-content-area');
+      if (contentAnchor) {
+        contentAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   return (
     <div className={`grid ${colClasses} gap-4 sm:gap-5 ${className}`}>
       {visibleItems.map((item, idx) => {
@@ -48,6 +82,7 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
           <Link
             key={item.id || item.title || idx}
             href={item.href}
+            onClick={() => handleCardClick(item.href)}
             className="group bg-white border border-[#EAEAEA] hover:border-[#FECACA] hover:shadow-xs p-5 rounded-2xl transition-all flex flex-col justify-between min-h-[165px] relative overflow-hidden"
           >
             <div>

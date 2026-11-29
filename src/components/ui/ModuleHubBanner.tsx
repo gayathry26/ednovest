@@ -50,6 +50,9 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
           className="animate-in fade-in duration-200"
         />
       )}
+
+      {/* Target anchor for smooth scrolling on card selection */}
+      <div id="module-content-area" className="scroll-mt-6" />
     </div>
   );
 };

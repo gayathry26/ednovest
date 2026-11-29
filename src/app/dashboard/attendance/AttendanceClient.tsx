@@ -21,6 +21,7 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
+import { useModuleAction } from '@/lib/useModuleAction';
 import {
   isOnline,
   queueOfflineAttendance,
@@ -89,6 +90,32 @@ export const AttendanceClient: React.FC<{
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [offlineNotice, setOfflineNotice] = useState(false);
   const [pendingSyncCount, setPendingSyncCount] = useState(0);
+
+  // Connect Module Hub Feature Cards with interactive client states
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'save') handleSave();
+    },
+    onView: (view) => {
+      if (view === 'daily' || view === 'default') {
+        setSelectedDate(new Date().toISOString().slice(0, 10));
+        setStudentFilter('');
+        showToast('Viewing Daily Morning Attendance Register', 'info');
+      }
+      if (view === 'history') {
+        showToast('Historical Attendance Register Active', 'info');
+      }
+    },
+    onFilter: (filter) => {
+      if (filter === 'absent') {
+        setStudentFilter('Absent');
+        showToast('Filtered Absentees Record', 'info');
+      }
+      if (filter === 'ALL') {
+        setStudentFilter('');
+      }
+    },
+  });
 
   // Filter students strictly by selectedSectionId (or class if unassigned)
   const sectionStudents = useMemo(() => {

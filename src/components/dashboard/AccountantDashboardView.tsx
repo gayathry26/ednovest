@@ -207,11 +207,10 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
                 <div className="text-right">
                   <p className="font-bold text-[#171717] text-base">{formatCurrency(inv.totalAmount)}</p>
                   <span
-                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full inline-block mt-0.5 ${
-                      inv.status === 'PAID'
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-amber-100 text-amber-800'
-                    }`}
+                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full inline-block mt-0.5 ${inv.status === 'PAID'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-amber-100 text-amber-800'
+                      }`}
                   >
                     {inv.status}
                   </span>

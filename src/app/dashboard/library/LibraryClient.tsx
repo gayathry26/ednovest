@@ -23,6 +23,7 @@ import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Avatar } from '@/components/ui/Avatar';
 import { formatCurrency, formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const LibraryClient: React.FC<{
   books: any[];
@@ -39,6 +40,22 @@ export const LibraryClient: React.FC<{
   const [isIssueBookOpen, setIsIssueBookOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'new') setIsAddBookOpen(true);
+      if (action === 'issue') setIsIssueBookOpen(true);
+      if (action === 'return') setActiveTab('issues');
+    },
+    onTab: (tab) => {
+      if (tab === 'catalog' || tab === 'search' || tab === 'default') setActiveTab('catalog');
+      if (tab === 'issues' || tab === 'fines') setActiveTab('issues');
+    },
+    onFilter: (filter) => {
+      if (filter === 'overdue') setActiveTab('issues');
+    },
+  });
 
   // Form states
   const [bookForm, setBookForm] = useState({

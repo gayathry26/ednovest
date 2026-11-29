@@ -40,6 +40,7 @@ import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
 import { showToast } from '@/components/ui/Toast';
 import { formatCurrency, formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 interface FeesClientProps {
   invoices: any[];
@@ -85,6 +86,28 @@ export const FeesClient: React.FC<FeesClientProps> = ({
   const [isConcessionModalOpen, setIsConcessionModalOpen] = useState(false);
   const [isStructureModalOpen, setIsStructureModalOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+
+  // Connect Module Hub Feature Cards with interactive client states
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'collect' || action === 'generate') setIsGenerateModalOpen(true);
+      if (action === 'structure') setIsStructureModalOpen(true);
+      if (action === 'concession') setIsConcessionModalOpen(true);
+    },
+    onTab: (tab) => {
+      if (tab === 'structure' || tab === 'structures') setActiveTab('structures');
+      if (tab === 'concession' || tab === 'concessions') setActiveTab('concessions');
+      if (tab === 'receipt' || tab === 'receipts') setActiveTab('receipts');
+      if (tab === 'analytics') setActiveTab('analytics');
+      if (tab === 'invoices' || tab === 'ledger' || tab === 'payments' || tab === 'default') setActiveTab('invoices');
+    },
+    onFilter: (filter) => {
+      if (filter === 'pending') {
+        setActiveTab('invoices');
+        setStatusFilter('PENDING');
+      }
+    },
+  });
 
   // Payment Form State
   const [payAmount, setPayAmount] = useState<number>(0);

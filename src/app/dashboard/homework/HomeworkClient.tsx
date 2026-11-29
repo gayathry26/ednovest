@@ -21,6 +21,7 @@ import { Modal } from '@/components/ui/Modal';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { showToast } from '@/components/ui/Toast';
 import { formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const HomeworkClient: React.FC<{
   homeworks: any[];
@@ -33,6 +34,13 @@ export const HomeworkClient: React.FC<{
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [selectedHw, setSelectedHw] = useState<any | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'new') setIsAddModalOpen(true);
+    },
+  });
 
   // Assignment Creation Form
   const [formData, setFormData] = useState({

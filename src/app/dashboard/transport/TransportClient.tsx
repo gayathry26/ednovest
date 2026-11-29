@@ -29,6 +29,7 @@ import { Modal } from '@/components/ui/Modal';
 import { Avatar } from '@/components/ui/Avatar';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { formatCurrency, formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const TransportClient: React.FC<{
   vehicles: any[];
@@ -60,6 +61,23 @@ export const TransportClient: React.FC<{
       cost: '4800',
       vendorName: 'Tata Motorcare Sector 62',
       status: 'COMPLETED',
+    });
+
+    // Synchronize feature card clicks & URL params
+    useModuleAction({
+      onAction: (action) => {
+        if (action === 'maintenance' || action === 'new') {
+          setActiveTab('maintenance');
+          setIsMaintenanceModalOpen(true);
+        }
+      },
+      onTab: (tab) => {
+        if (tab === 'vehicles' || tab === 'drivers') setActiveTab('vehicles');
+        if (tab === 'routes' || tab === 'stops') setActiveTab('routes');
+        if (tab === 'boarding' || tab === 'allocation' || tab === 'passes') setActiveTab('boarding');
+        if (tab === 'maintenance') setActiveTab('maintenance');
+        if (tab === 'live' || tab === 'default') setActiveTab('live');
+      },
     });
 
     const handleSimulateGps = async (tripId: string, alertDeviation: boolean = false) => {

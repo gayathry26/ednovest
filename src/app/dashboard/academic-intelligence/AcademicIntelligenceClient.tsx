@@ -24,6 +24,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { DataTable, Column } from '@/components/ui/DataTable';
 import { formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const AcademicIntelligenceClient: React.FC<{
   students: any[];
@@ -37,6 +38,19 @@ export const AcademicIntelligenceClient: React.FC<{
   const [alerts, setAlerts] = useState(initialAlerts);
   const [selectedClassId, setSelectedClassId] = useState<string>('all');
   const [resolvingId, setResolvingId] = useState<string | null>(null);
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onTab: (tab) => {
+      if (tab === 'overview' || tab === 'default') setActiveTab('overview');
+      if (tab === 'risk') setActiveTab('risk');
+      if (tab === 'syllabus') setActiveTab('syllabus');
+      if (tab === 'benchmarks' || tab === 'performance') setActiveTab('benchmarks');
+    },
+    onMetric: (metric) => {
+      if (metric === 'attendance') setActiveTab('overview');
+    },
+  });
 
   // Filter students based on selected class
   const filteredStudents = selectedClassId === 'all'

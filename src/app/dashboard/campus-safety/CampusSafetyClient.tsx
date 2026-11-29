@@ -26,6 +26,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { DataTable, Column } from '@/components/ui/DataTable';
 import { formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const CampusSafetyClient: React.FC<{
   gateLogs: any[];
@@ -70,6 +71,21 @@ export const CampusSafetyClient: React.FC<{
     category: 'PLAYGROUND',
     description: '',
     location: 'Junior Wing Sports Ground',
+  });
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'register') setIsVisitorModalOpen(true);
+      if (action === 'gatepass') setActiveTab('pickups');
+      if (action === 'incident') setIsIncidentModalOpen(true);
+    },
+    onTab: (tab) => {
+      if (tab === 'visitors') setActiveTab('visitors');
+      if (tab === 'gates' || tab === 'turnstile' || tab === 'default') setActiveTab('turnstile');
+      if (tab === 'pickups') setActiveTab('pickups');
+      if (tab === 'reports' || tab === 'incidents') setActiveTab('incidents');
+    },
   });
 
   const handleSimulateScan = async () => {

@@ -25,6 +25,7 @@ import { Modal } from '@/components/ui/Modal';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { formatDate, calculateGrade } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const ExamsClient: React.FC<{
   exams: any[];
@@ -42,6 +43,26 @@ export const ExamsClient: React.FC<{
   const [isPublishing, setIsPublishing] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isCreatingExam, setIsCreatingExam] = useState(false);
+
+  // Connect Module Hub Feature Cards with interactive client states
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'new') setIsCreateModalOpen(true);
+    },
+    onTab: (tab) => {
+      if (tab === 'schedules' || tab === 'drafts') setActiveTab('drafts');
+      if (tab === 'completed' || tab === 'grades' || tab === 'report-cards') setActiveTab('completed');
+      if (tab === 'upcoming' || tab === 'default') setActiveTab('upcoming');
+      if (tab === 'marks') {
+        const withSched = exams.find((e) => e.schedules && e.schedules.length > 0);
+        if (withSched && withSched.schedules[0]) {
+          handleOpenMarksEntry(withSched.schedules[0]);
+        } else {
+          setActiveTab('upcoming');
+        }
+      }
+    },
+  });
 
   // New Exam Form
   const [newExamForm, setNewExamForm] = useState({

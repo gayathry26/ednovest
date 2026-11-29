@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 interface HostelClientProps {
   initialBuildings: any[];
@@ -54,6 +55,30 @@ export const HostelClient: React.FC<HostelClientProps> = ({
   const [showRoomModal, setShowRoomModal] = useState(false);
   const [showAllocModal, setShowAllocModal] = useState(false);
   const [showOutpassModal, setShowOutpassModal] = useState(false);
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'new_room') {
+        setActiveTab('rooms');
+        setShowRoomModal(true);
+      }
+      if (action === 'alloc' || action === 'new_alloc') {
+        setActiveTab('allocations');
+        setShowAllocModal(true);
+      }
+      if (action === 'outpass' || action === 'new_outpass') {
+        setActiveTab('outpasses');
+        setShowOutpassModal(true);
+      }
+    },
+    onTab: (tab) => {
+      if (tab === 'buildings' || tab === 'rooms' || tab === 'default') setActiveTab('rooms');
+      if (tab === 'allocations' || tab === 'beds' || tab === 'students') setActiveTab('allocations');
+      if (tab === 'attendance') setActiveTab('attendance');
+      if (tab === 'outpasses' || tab === 'wardens') setActiveTab('outpasses');
+    },
+  });
 
   // Form states
   const [roomForm, setRoomForm] = useState({

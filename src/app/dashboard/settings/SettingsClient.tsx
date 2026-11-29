@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { Illustration } from '@/components/ui/Illustration';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
   const [activeTab, setActiveTab] = useState('school');
@@ -37,6 +38,24 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Synchronize feature card clicks & URL params
+  useModuleAction({
+    onTab: (tab) => {
+      if (tab === 'profile' || tab === 'branding' || tab === 'school' || tab === 'general' || tab === 'default') {
+        setActiveTab('school');
+      }
+      if (tab === 'academic' || tab === 'users' || tab === 'roles' || tab === 'permissions' || tab === 'data') {
+        setActiveTab('academic');
+      }
+      if (tab === 'financial') {
+        setActiveTab('financial');
+      }
+      if (tab === 'notifications') {
+        setActiveTab('notifications');
+      }
+    },
+  });
 
   const tabs: TabItem[] = [
     { id: 'school', label: 'School Profile', icon: <Building className="w-4 h-4" /> },

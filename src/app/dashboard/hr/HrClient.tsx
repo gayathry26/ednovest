@@ -44,6 +44,7 @@ import { Modal } from '@/components/ui/Modal';
 import { Avatar } from '@/components/ui/Avatar';
 import { showToast } from '@/components/ui/Toast';
 import { formatCurrency, formatDate } from '@/lib/formatters';
+import { useModuleAction } from '@/lib/useModuleAction';
 
 const getUserFullName = (u?: { firstName?: string; lastName?: string; name?: string } | null, fallback = 'Staff') => {
   if (!u) return fallback;
@@ -113,6 +114,28 @@ export const HrClient: React.FC<HrClientProps> = ({
   const [isDesignationModalOpen, setIsDesignationModalOpen] = useState(false);
   const [isSalaryModalOpen, setIsSalaryModalOpen] = useState(false);
   const [isAddTeacherModalOpen, setIsAddTeacherModalOpen] = useState(false);
+
+  // Connect Module Hub Feature Cards with interactive client states
+  useModuleAction({
+    onAction: (action) => {
+      if (action === 'new') setIsAddTeacherModalOpen(true);
+      if (action === 'dept' || action === 'departments') setIsDeptModalOpen(true);
+      if (action === 'substitute') setIsSubModalOpen(true);
+      if (action === 'appraisal') setIsAppraisalModalOpen(true);
+      if (action === 'allocate') setIsAllocateModalOpen(true);
+    },
+    onTab: (tab) => {
+      if (tab === 'directory' || tab === 'default') setActiveTab('directory');
+      if (tab === 'allocations' || tab === 'faculty') setActiveTab('allocations');
+      if (tab === 'departments') setIsDeptModalOpen(true);
+      if (tab === 'workload') setActiveTab('workload');
+      if (tab === 'substitutes') setActiveTab('substitutes');
+      if (tab === 'attendance') setActiveTab('attendance');
+      if (tab === 'appraisals') setActiveTab('appraisals');
+      if (tab === 'leaves') setActiveTab('leaves');
+      if (tab === 'payroll') setActiveTab('payroll');
+    },
+  });
 
   // Substitute Form
   const [subForm, setSubForm] = useState({

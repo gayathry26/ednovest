@@ -43,8 +43,8 @@ export const StepForm: React.FC<StepFormProps> = ({
                     isCompleted
                       ? 'bg-[#35B84A] text-white'
                       : isCurrent
-                      ? 'bg-[#990000] text-white ring-4 ring-[#990000]/15 shadow-xs'
-                      : 'bg-[#F1F5F7] text-[#737373] border border-[#E5E5E5]'
+                        ? 'bg-[#990000] text-white ring-4 ring-[#990000]/15 shadow-xs'
+                        : 'bg-[#F1F5F7] text-[#737373] border border-[#E5E5E5]'
                   )}
                 >
                   {isCompleted ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : step.id}
