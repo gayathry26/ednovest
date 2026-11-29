@@ -266,15 +266,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside
-      className={`bg-white border-r border-[#EAEAEA] h-screen flex flex-col fixed left-0 top-0 z-30 select-none transition-all duration-200 ${
-        isCollapsed ? 'w-[68px]' : 'w-64'
-      }`}
+      className={`bg-white border-r border-[#EAEAEA] h-screen flex flex-col fixed left-0 top-0 z-30 select-none transition-all duration-200 ${isCollapsed ? 'w-[68px]' : 'w-64'
+        }`}
     >
       {/* 1. TOP BRAND HEADER */}
       <div
-        className={`h-16 border-b border-[#EAEAEA] flex items-center shrink-0 ${
-          isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
-        }`}
+        className={`h-16 border-b border-[#EAEAEA] flex items-center shrink-0 ${isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+          }`}
       >
         <Link
           href="/dashboard"
@@ -342,11 +340,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
                 <Link
                   href={item.href}
-                  className={`w-11 h-11 flex items-center justify-center rounded-xl transition-all relative group cursor-pointer ${
-                    isActive
-                      ? 'bg-[#FFF1F1] text-[#990000] font-bold border border-[#FECACA] shadow-2xs'
-                      : 'text-[#525252] hover:bg-[#FFF1F1] hover:text-[#990000]'
-                  }`}
+                  className={`w-11 h-11 flex items-center justify-center rounded-xl transition-all relative group cursor-pointer ${isActive
+                    ? 'bg-[#FFF1F1] text-[#990000] font-bold border border-[#FECACA] shadow-2xs'
+                    : 'text-[#525252] hover:bg-[#FFF1F1] hover:text-[#990000]'
+                    }`}
                   aria-label={item.label}
                 >
                   {/* Active Indicator Bar on Left */}
@@ -386,28 +383,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <Link
               key={item.id}
               href={item.href}
-              className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all group ${
-                isActive
-                  ? 'bg-[#FFF1F1] text-[#990000] border border-[#FECACA] font-bold shadow-2xs'
-                  : 'text-[#171717] hover:bg-[#FFF1F1] hover:text-[#990000]'
-              }`}
+              className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all group ${isActive
+                ? 'bg-[#FFF1F1] text-[#990000] border border-[#FECACA] font-bold shadow-2xs'
+                : 'text-[#171717] hover:bg-[#FFF1F1] hover:text-[#990000]'
+                }`}
             >
               <div className="flex items-center gap-2.5 truncate">
                 <Icon
-                  className={`w-4 h-4 shrink-0 transition-colors ${
-                    isActive ? 'text-[#990000]' : 'text-[#525252] group-hover:text-[#990000]'
-                  }`}
+                  className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-[#990000]' : 'text-[#525252] group-hover:text-[#990000]'
+                    }`}
                 />
                 <span className="truncate">{item.label}</span>
               </div>
 
               {item.badge && (
                 <span
-                  className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${
-                    isActive
-                      ? 'bg-[#990000] text-white border-transparent'
-                      : 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]'
-                  }`}
+                  className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${isActive
+                    ? 'bg-[#990000] text-white border-transparent'
+                    : 'bg-[#FFF1F1] text-[#990000] border-[#FECACA]'
+                    }`}
                 >
                   {item.badge}
                 </span>
@@ -419,9 +413,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* 4. BOTTOM FOOTER CONTROLS & LOGOUT */}
       <div
-        className={`border-t border-[#EAEAEA] bg-white p-2 shrink-0 flex flex-col gap-1 ${
-          isCollapsed ? 'items-center' : ''
-        }`}
+        className={`border-t border-[#EAEAEA] bg-white p-2 shrink-0 flex flex-col gap-1 ${isCollapsed ? 'items-center' : ''
+          }`}
       >
         {/* Quick Action Button when Expanded */}
         {!isCollapsed && (
@@ -450,11 +443,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Logout Button */}
         <button
           onClick={handleLogout}
-          className={`flex items-center rounded-xl text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] transition-all cursor-pointer ${
-            isCollapsed
-              ? 'w-11 h-11 justify-center'
-              : 'w-full px-3 py-2 text-xs font-bold justify-between'
-          }`}
+          className={`flex items-center rounded-xl text-[#525252] hover:text-[#990000] hover:bg-[#FFF1F1] transition-all cursor-pointer ${isCollapsed
+            ? 'w-11 h-11 justify-center'
+            : 'w-full px-3 py-2 text-xs font-bold justify-between'
+            }`}
           title="Sign out of EdvoNest"
           aria-label="Sign out"
         >

@@ -24,29 +24,47 @@ export const PwaProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [syncedCount, setSyncedCount] = useState(0);
 
   useEffect(() => {
-    // 1. Service Worker Registration
-    if ('serviceWorker' in navigator && process.env.NODE_ENV !== 'test') {
-      navigator.serviceWorker
-        .register('/sw.js')
-        .then((reg) => {
-          console.log('[PWA] Service Worker registered successfully, scope:', reg.scope);
-        })
-        .catch((err) => {
-          console.warn('[PWA] Service Worker registration failed:', err);
-        });
-
-      // Listen for background sync triggers from SW
-      navigator.serviceWorker.addEventListener('message', async (event) => {
-        if (event.data?.type === 'TRIGGER_OFFLINE_SYNC') {
-          console.log('[PWA] Background sync message received, flushing offline drafts...');
-          const result = await flushOfflineAttendance();
-          if (result.synced > 0) {
-            setSyncedCount(result.synced);
-            setShowOnlineToast(true);
-            setTimeout(() => setShowOnlineToast(false), 5000);
+    // 1. Service Worker Handling:
+    // In development, explicitly unregister any active service worker and purge caches
+    // to prevent Turbopack/Fast Refresh hydration mismatches and stale chunks.
+    if ('serviceWorker' in navigator) {
+      if (process.env.NODE_ENV === 'development') {
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+          for (const registration of registrations) {
+            registration.unregister();
+            console.log('[PWA] Unregistered service worker in development mode');
           }
+        });
+        if ('caches' in window) {
+          caches.keys().then((names) => {
+            for (const name of names) {
+              caches.delete(name);
+            }
+          });
         }
-      });
+      } else if (process.env.NODE_ENV === 'production') {
+        navigator.serviceWorker
+          .register('/sw.js')
+          .then((reg) => {
+            console.log('[PWA] Service Worker registered successfully, scope:', reg.scope);
+          })
+          .catch((err) => {
+            console.warn('[PWA] Service Worker registration failed:', err);
+          });
+
+        // Listen for background sync triggers from SW
+        navigator.serviceWorker.addEventListener('message', async (event) => {
+          if (event.data?.type === 'TRIGGER_OFFLINE_SYNC') {
+            console.log('[PWA] Background sync message received, flushing offline drafts...');
+            const result = await flushOfflineAttendance();
+            if (result.synced > 0) {
+              setSyncedCount(result.synced);
+              setShowOnlineToast(true);
+              setTimeout(() => setShowOnlineToast(false), 5000);
+            }
+          }
+        });
+      }
     }
 
     // 2. Install Prompt Detection

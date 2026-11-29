@@ -35,14 +35,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className="h-full" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="EdvoNest" />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased font-sans">
+      <body className="min-h-full flex flex-col bg-white text-[#171717] antialiased font-sans" suppressHydrationWarning>
         <PwaProvider>
           {children}
         </PwaProvider>
