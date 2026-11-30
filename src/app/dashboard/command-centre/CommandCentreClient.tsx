@@ -65,18 +65,18 @@ export const CommandCentreClient: React.FC<{
   return (
     <div className="space-y-6">
       {/* Executive Command Banner */}
-      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white p-6 rounded-2xl shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
         <div className="flex items-center gap-5 z-10">
-          <div className="hidden sm:flex p-2 bg-white/10 rounded-2xl border border-white/15 backdrop-blur-xs shrink-0">
+          <div className="hidden sm:flex p-2 bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl border border-indigo-100 dark:border-indigo-800/50 shrink-0">
             <Illustration variant="campus-welcome" size={82} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-              <span className="text-xs uppercase font-mono tracking-widest text-cyan-300 font-semibold">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
+              <span className="text-xs uppercase font-mono tracking-widest text-[#4F46E5] dark:text-indigo-400 font-semibold">
                 Principal Executive Command Centre
               </span>
-              <Badge variant="blue" size="sm" className="bg-white/20 text-white border-0">
+              <Badge variant="indigo" size="sm">
                 CBSE Affiliation #2130094
               </Badge>
             </div>
@@ -227,7 +227,7 @@ export const CommandCentreClient: React.FC<{
                     </div>
                     <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#065F46]"
+                        className="h-full rounded-full bg-[#4F46E5]"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

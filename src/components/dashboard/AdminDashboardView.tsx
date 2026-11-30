@@ -75,7 +75,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={totalStudents.toLocaleString()}
           subtitle="LKG to Class 12 • Active Roster"
           icon={<GraduationCap className="w-5 h-5" />}
-          variant="emerald"
+          variant="indigo"
           trend={{ value: '+4.2% vs last mo', isPositive: true }}
           sparkline={[1120, 1150, 1180, 1205, 1220, 1238, 1248]}
         />
@@ -84,7 +84,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={totalTeachers.toLocaleString()}
           subtitle={`${totalStaff} total campus staff`}
           icon={<Users className="w-5 h-5" />}
-          variant="teal"
+          variant="blue"
           trend={{ value: '+2 new onboarded', isPositive: true }}
           sparkline={[38, 40, 41, 41, 42, 43, 44]}
         />
@@ -93,7 +93,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={`${attendanceRate}%`}
           subtitle={`${presentCount} Present • ${absentCount} Absent`}
           icon={<CalendarCheck className="w-5 h-5" />}
-          variant="emerald"
+          variant="mint"
           trend={{ value: '+1.8% vs yesterday', isPositive: true }}
           sparkline={[92, 93, 91, 95, 94, 96, 96.8]}
         />
@@ -102,7 +102,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={formatCurrency(totalCollected)}
           subtitle="Realized institutional receipts"
           icon={<DollarSign className="w-5 h-5" />}
-          variant="emerald"
+          variant="lavender"
           trend={{ value: '+8.4% target', isPositive: true }}
           sparkline={[320000, 380000, 420000, 460000, 490000, 560000]}
         />
@@ -111,7 +111,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={formatCurrency(totalPending)}
           subtitle="Outstanding term balances"
           icon={<Receipt className="w-5 h-5" />}
-          variant="amber"
+          variant="peach"
           trend={{ value: '-3.2% recovery', isPositive: false }}
           sparkline={[180000, 165000, 158000, 152000, 148000]}
         />
@@ -120,7 +120,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={recentExams.length.toString()}
           subtitle="Active term papers scheduled"
           icon={<FileCheck2 className="w-5 h-5" />}
-          variant="violet"
+          variant="yellow"
           trend={{ value: 'Term 2 Active', isPositive: true }}
           sparkline={[2, 3, 3, 4, 4, 4, 4]}
         />
@@ -129,7 +129,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value="18"
           subtitle="New student registrations"
           icon={<UserPlus className="w-5 h-5" />}
-          variant="sky"
+          variant="blue"
           trend={{ value: '+18 seats filled', isPositive: true }}
           sparkline={[4, 6, 9, 12, 15, 17, 18]}
         />
@@ -138,7 +138,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value="84.2%"
           subtitle="School Index (A1 Exemplary)"
           icon={<TrendingUp className="w-5 h-5" />}
-          variant="teal"
+          variant="indigo"
           trend={{ value: '+2.4% avg mark', isPositive: true }}
           sparkline={[78, 80, 81, 82, 83, 84.2]}
         />
@@ -158,7 +158,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
         <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
           <Link href="/dashboard/students?action=new">
-            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#065F46] hover:bg-[#044E39] text-white text-xs font-semibold shadow-xs transition-all whitespace-nowrap cursor-pointer active:scale-[0.99]">
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold shadow-xs transition-all whitespace-nowrap cursor-pointer active:scale-[0.99]">
               <UserPlus className="w-4 h-4" />
               <span>+ Enroll Student</span>
             </button>

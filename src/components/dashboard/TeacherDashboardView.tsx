@@ -40,34 +40,34 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Teacher Profile & Greeting Banner */}
-      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white rounded-2xl p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-emerald-800/40">
+      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center gap-4">
           <Avatar
             name="Teacher Faculty"
             size="xl"
             shape="rounded"
             status="online"
-            className="ring-2 ring-white/20 shadow-md shrink-0"
+            className="ring-2 ring-indigo-100 dark:ring-indigo-900/50 shadow-xs shrink-0"
           />
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold font-heading">Faculty Teaching Cockpit</h2>
-              <span className="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-400/30">
+              <h2 className="text-lg sm:text-xl font-bold font-heading text-slate-900 dark:text-white">Faculty Teaching Cockpit</h2>
+              <span className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 px-2.5 py-0.5 rounded-full font-semibold border border-indigo-200/80 dark:border-indigo-800/50">
                 Active Session
               </span>
             </div>
-            <p className="text-sm text-slate-300 mt-0.5">
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
               Form Tutor • Class 10-A • Mathematics &amp; Science Department
             </p>
-            <p className="text-xs text-emerald-200 mt-0.5 font-medium">
+            <p className="text-xs text-slate-500 mt-0.5 font-medium">
               Academic Session 2026–2027 • CBSE Curriculum Grounded
             </p>
           </div>
         </div>
 
         <div className="text-left sm:text-right">
-          <span className="text-xs uppercase tracking-wider text-teal-300 font-mono block">Today&apos;s Schedule</span>
-          <span className="text-base font-bold text-white">4 Teaching Periods Allocated</span>
+          <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold block">Today&apos;s Schedule</span>
+          <span className="text-base font-bold text-[#4F46E5] dark:text-indigo-400">4 Teaching Periods Allocated</span>
         </div>
       </div>
 

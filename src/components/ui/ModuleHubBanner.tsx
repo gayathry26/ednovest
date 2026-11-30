@@ -33,9 +33,9 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-800 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-lg transition-colors border border-slate-200 dark:border-emerald-950/60 cursor-pointer shadow-2xs"
+            className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-xl transition-colors border border-slate-200 dark:border-slate-800 cursor-pointer shadow-2xs"
           >
-            <LayoutGrid className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+            <LayoutGrid className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             <span>{isOpen ? 'Hide Cards' : 'Feature Cards'}</span>
             {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>

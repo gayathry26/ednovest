@@ -7,10 +7,10 @@ import { Button } from '@/components/ui/Button';
 
 export const FinalCtaSection: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28 bg-[#F5F5F5] relative overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#F8FAFC] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] rounded-3xl p-10 sm:p-16 text-white text-center shadow-xl relative overflow-hidden space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs sm:text-sm font-bold text-emerald-100">
+        <div className="bg-gradient-to-r from-[#312E81] via-[#4338CA] to-[#4F46E5] rounded-3xl p-10 sm:p-16 text-white text-center shadow-xl relative overflow-hidden space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs sm:text-sm font-bold text-indigo-100">
             <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
             <span>Transforming Institutional Operations • Session 2026–2027</span>
           </div>
@@ -19,7 +19,7 @@ export const FinalCtaSection: React.FC = () => {
             Your school&apos;s next chapter starts here.
           </h2>
 
-          <p className="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl mx-auto font-normal">
+          <p className="text-base sm:text-lg text-indigo-100/90 leading-relaxed max-w-2xl mx-auto font-normal">
             Empower your principals, educators, accountants, parents, and students with one intelligent, unified school operating system.
           </p>
 
@@ -28,7 +28,7 @@ export const FinalCtaSection: React.FC = () => {
               <Button
                 variant="primary"
                 size="lg"
-                className="text-base sm:text-lg font-bold px-8 py-3.5 bg-white text-emerald-700 dark:text-emerald-400 hover:bg-neutral-100 shadow-md cursor-pointer"
+                className="text-base sm:text-lg font-bold px-8 py-3.5 bg-white text-[#4F46E5] hover:bg-slate-50 shadow-md cursor-pointer rounded-xl"
                 rightIcon={<ArrowRight className="w-5 h-5 ml-1" />}
               >
                 Enter EdvoNest ERP
@@ -39,7 +39,7 @@ export const FinalCtaSection: React.FC = () => {
               <Button
                 variant="outline"
                 size="lg"
-                className="text-base sm:text-lg font-bold px-8 py-3.5 bg-transparent text-white border-white/40 hover:bg-white/10 cursor-pointer"
+                className="text-base sm:text-lg font-bold px-8 py-3.5 bg-transparent text-white border-white/40 hover:bg-white/10 cursor-pointer rounded-xl"
               >
                 Apply for Admission
               </Button>
@@ -47,7 +47,7 @@ export const FinalCtaSection: React.FC = () => {
           </div>
 
           {/* Guarantees */}
-          <div className="pt-8 border-t border-white/15 flex flex-wrap items-center justify-center gap-8 text-xs sm:text-sm text-red-100/80 font-medium">
+          <div className="pt-8 border-t border-white/15 flex flex-wrap items-center justify-center gap-8 text-xs sm:text-sm text-indigo-100/80 font-medium">
             <span className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-white" />
               <span>Zero Server Maintenance</span>

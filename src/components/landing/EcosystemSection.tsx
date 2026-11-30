@@ -126,11 +126,10 @@ export const EcosystemSection: React.FC = () => {
                 key={pillar.id}
                 type="button"
                 onClick={() => setActivePillarId(pillar.id)}
-                className={`text-left p-6 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
-                  isSelected
-                    ? 'bg-white border-[#065F46] shadow-md ring-2 ring-emerald-100'
-                    : 'bg-white border-[#E5E5E5] hover:border-emerald-200 hover:shadow-xs'
-                }`}
+                className={`text-left p-6 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${isSelected
+                  ? 'bg-white border-[#065F46] shadow-md ring-2 ring-emerald-100'
+                  : 'bg-white border-[#E5E5E5] hover:border-emerald-200 hover:shadow-xs'
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">

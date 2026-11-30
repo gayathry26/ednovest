@@ -110,22 +110,22 @@ export const ParentPortalClient: React.FC<{
   return (
     <div className="space-y-6">
       {/* Student Banner */}
-      <div className="bg-gradient-to-r from-[#062E25] to-[#0B3D32] text-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white text-2xl font-bold">
+          <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-800/50 flex items-center justify-center text-[#4F46E5] dark:text-indigo-400 text-2xl font-bold">
             {primaryStudent?.user?.firstName?.charAt(0) || 'S'}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs uppercase font-mono tracking-wider bg-white/15 px-2 py-0.5 rounded text-white/90">
+              <span className="text-xs uppercase font-mono tracking-wider bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded text-[#4F46E5] dark:text-indigo-300 font-semibold border border-indigo-100 dark:border-indigo-800/50">
                 Ward Profile
               </span>
-              <span className="text-xs text-white/80 font-mono">Adm #{primaryStudent?.admissionNumber || 'EDV-1002'}</span>
+              <span className="text-xs text-slate-500 font-mono">Adm #{primaryStudent?.admissionNumber || 'EDV-1002'}</span>
             </div>
-            <h2 className="text-2xl font-bold mt-0.5 tracking-tight">
+            <h2 className="text-2xl font-bold mt-0.5 tracking-tight text-slate-900 dark:text-white">
               {primaryStudent?.user?.firstName || 'Aarav'} {primaryStudent?.user?.lastName || 'Sharma'}
             </h2>
-            <p className="text-xs text-white/80 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {primaryStudent?.enrollments?.[0]?.class?.name || 'Class 10'} - {primaryStudent?.enrollments?.[0]?.section?.name || 'A'} • CBSE Board Curriculum
             </p>
           </div>

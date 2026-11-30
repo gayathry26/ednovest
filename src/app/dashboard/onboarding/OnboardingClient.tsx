@@ -607,22 +607,22 @@ export const OnboardingClient: React.FC<{
       )}
 
       {/* Main Header Banner */}
-      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white p-6 rounded-2xl shadow-sm relative overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800 relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
+              <span className="text-xs font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 border border-indigo-200/80 dark:border-indigo-800/50">
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                 Institutional Setup Wizard
               </span>
-              <Badge variant="emerald" size="sm">
+              <Badge variant="indigo" size="sm">
                 Session {academicForm.name}
               </Badge>
             </div>
-            <h2 className="text-2xl font-black tracking-tight mt-2 text-white">
+            <h2 className="text-2xl font-black tracking-tight mt-2 text-slate-900 dark:text-white">
               EdvoNest Guided School Onboarding
             </h2>
-            <p className="text-xs text-white/80 mt-1 max-w-2xl leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
               Configure your school profile, academic calendar, grades, subjects, faculty roster, student cohort, fee structures, and timetable bells in 10 seamless steps.
             </p>
           </div>

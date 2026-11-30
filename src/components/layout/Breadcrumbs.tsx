@@ -204,9 +204,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
             <li className="flex items-center gap-1.5">
               <Link
                 href="/dashboard"
-                className="flex items-center gap-1.5 text-slate-500 hover:text-emerald-700 font-medium transition-colors"
+                className="flex items-center gap-1.5 text-slate-500 hover:text-indigo-600 font-medium transition-colors"
               >
-                <Home className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                <Home className="w-4 h-4 text-[#4F46E5] dark:text-indigo-400" />
                 <span className="hidden sm:inline">Home</span>
               </Link>
             </li>
@@ -218,7 +218,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                   {item.href && !isLast ? (
                     <Link
                       href={item.href}
-                      className="text-slate-500 hover:text-emerald-700 font-medium transition-colors"
+                      className="text-slate-500 hover:text-indigo-600 font-medium transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -238,7 +238,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
           {contextualAction && (
             <button
               onClick={contextualAction.onClick}
-              className="flex items-center gap-2 px-3 py-1.5 bg-[#065F46] hover:bg-[#044E39] text-white rounded-lg text-[13px] font-semibold transition-all shadow-soft cursor-pointer"
+              className="flex items-center gap-2 px-3.5 py-1.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-xl text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
             >
               <contextualAction.icon className="w-4 h-4" />
               <span>{contextualAction.label}</span>
@@ -247,9 +247,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
           <button
             onClick={togglePinCurrentPage}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[13px] font-semibold transition-all cursor-pointer ${isPinned
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[13px] font-semibold transition-all cursor-pointer ${isPinned
               ? 'bg-amber-50 text-amber-800 border-amber-200'
-              : 'bg-white dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700 hover:text-emerald-700'
+              : 'bg-white dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700 hover:text-indigo-600'
               }`}
             title={isPinned ? 'Remove from Pinned Modules' : 'Pin module to navigation sidebar'}
           >
@@ -270,7 +270,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
       <div className={`flex items-center justify-between text-xs py-1 gap-3 flex-wrap ${className}`}>
         <nav aria-label="Breadcrumb" className="flex items-center text-slate-500">
           <div className="flex items-center gap-1.5 text-xs text-slate-500">
-            <span className="flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+            <span className="flex items-center gap-1 font-semibold text-[#4F46E5] dark:text-indigo-400">
               <Home className="w-3.5 h-3.5" />
               <span>Dashboard</span>
             </span>
@@ -282,7 +282,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => triggerQuickAction('LAUNCHER')}
-            className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 hover:bg-[#065F46] text-emerald-800 hover:text-white rounded-lg text-xs font-semibold transition-all shadow-soft border border-emerald-200 dark:border-emerald-800 cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1 bg-indigo-50 hover:bg-[#4F46E5] text-indigo-700 hover:text-white rounded-xl text-xs font-semibold transition-all shadow-2xs border border-indigo-200/80 dark:border-indigo-800 cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 text-amber-600" />
             <span>Quick Actions</span>
@@ -310,9 +310,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
           <li className="flex items-center gap-1.5">
             <Link
               href="/dashboard"
-              className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 font-medium transition-colors"
+              className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors"
             >
-              <Home className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+              <Home className="w-3.5 h-3.5 text-[#4F46E5] dark:text-indigo-400" />
               <span className="hidden sm:inline">Home</span>
             </Link>
           </li>
@@ -326,7 +326,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
               ) : (
                 <Link
                   href={b.href}
-                  className="text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 font-medium transition-colors truncate max-w-[170px] sm:max-w-none"
+                  className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors truncate max-w-[170px] sm:max-w-none"
                 >
                   {b.label}
                 </Link>
@@ -341,7 +341,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
         {contextualAction && (
           <button
             onClick={contextualAction.onClick}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#065F46] hover:bg-[#044E39] text-white rounded-lg text-xs font-semibold transition-all shadow-xs cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-xl text-xs font-semibold transition-all shadow-xs cursor-pointer"
           >
             <contextualAction.icon className="w-3.5 h-3.5" />
             <span>{contextualAction.label}</span>
@@ -350,9 +350,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
         <button
           onClick={togglePinCurrentPage}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${isPinned
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer ${isPinned
             ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
-            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400'
+            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400'
             }`}
           title={isPinned ? 'Remove from Pinned Modules' : 'Pin module to navigation sidebar'}
         >

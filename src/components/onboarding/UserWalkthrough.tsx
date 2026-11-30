@@ -274,7 +274,7 @@ export const UserWalkthrough: React.FC<{ userRole: string }> = ({ userRole }) =>
     <div className="fixed bottom-6 right-6 z-50 max-w-sm sm:max-w-md w-full animate-in fade-in slide-in-from-bottom-5 duration-300">
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200/90 overflow-hidden ring-1 ring-black/5">
         {/* Top Header Banner */}
-        <div className="bg-gradient-to-r from-[#062E25] to-[#0B3D32] p-4 text-white flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#312E81] to-[#4F46E5] p-4 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Compass className="w-5 h-5 text-cyan-300 animate-spin-slow" />
             <div>

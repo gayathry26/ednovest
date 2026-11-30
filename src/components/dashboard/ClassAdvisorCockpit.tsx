@@ -70,18 +70,18 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
   return (
     <div className="space-y-6">
       {/* Advisor Header Banner */}
-      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white p-6 rounded-2xl shadow-soft border border-emerald-800/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-semibold uppercase tracking-wider backdrop-blur-xs border border-emerald-400/30">
+            <span className="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 text-xs font-semibold uppercase tracking-wider border border-indigo-200/80 dark:border-indigo-800/50">
               Class Advisor Cockpit
             </span>
-            <span className="text-xs text-emerald-300 font-mono">• Room: {section.roomNo || 'Room 101'}</span>
+            <span className="text-xs text-slate-500 font-mono">• Room: {section.roomNo || 'Room 101'}</span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight font-heading">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight font-heading">
             {section.className} — Section {section.name}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl">
             You are the designated Form Tutor for this class. You have administrative jurisdiction to mark morning registers, publish section notices, verify parent communication, and track student marks.
           </p>
         </div>
@@ -89,9 +89,9 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
         <div className="flex items-center gap-2.5 flex-wrap">
           <Link href={`/dashboard/attendance?sectionId=${section.id}`}>
             <Button
-              variant="outline"
+              variant="primary"
               size="md"
-              className="bg-white text-emerald-800 hover:bg-slate-100 font-semibold border-transparent text-xs sm:text-sm shadow-xs"
+              className="bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-xs sm:text-sm shadow-xs rounded-xl"
               leftIcon={<CalendarCheck className="w-4 h-4" />}
             >
               Mark Morning Register

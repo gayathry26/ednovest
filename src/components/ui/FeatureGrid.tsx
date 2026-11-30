@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 
 export interface FeatureCardItem {
@@ -22,6 +22,46 @@ export interface FeatureGridProps {
   columns?: 2 | 3 | 4 | 5;
   className?: string;
 }
+
+// Cycling pastel palette for feature cards
+const PASTEL_STYLES = [
+  {
+    bg: 'bg-indigo-50 dark:bg-indigo-950/40',
+    text: 'text-[#4F46E5] dark:text-indigo-400',
+    border: 'border-indigo-100 dark:border-indigo-900/50',
+    hoverBg: 'group-hover:bg-[#4F46E5] group-hover:text-white group-hover:border-[#4F46E5]',
+  },
+  {
+    bg: 'bg-sky-50 dark:bg-sky-950/40',
+    text: 'text-sky-700 dark:text-sky-300',
+    border: 'border-sky-100 dark:border-sky-900/50',
+    hoverBg: 'group-hover:bg-sky-600 group-hover:text-white group-hover:border-sky-600',
+  },
+  {
+    bg: 'bg-purple-50 dark:bg-purple-950/40',
+    text: 'text-purple-700 dark:text-purple-300',
+    border: 'border-purple-100 dark:border-purple-900/50',
+    hoverBg: 'group-hover:bg-purple-600 group-hover:text-white group-hover:border-purple-600',
+  },
+  {
+    bg: 'bg-emerald-50 dark:bg-emerald-950/40',
+    text: 'text-emerald-700 dark:text-emerald-300',
+    border: 'border-emerald-100 dark:border-emerald-900/50',
+    hoverBg: 'group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600',
+  },
+  {
+    bg: 'bg-orange-50 dark:bg-orange-950/40',
+    text: 'text-orange-700 dark:text-orange-300',
+    border: 'border-orange-100 dark:border-orange-900/50',
+    hoverBg: 'group-hover:bg-orange-600 group-hover:text-white group-hover:border-orange-600',
+  },
+  {
+    bg: 'bg-amber-50 dark:bg-amber-950/40',
+    text: 'text-amber-800 dark:text-amber-300',
+    border: 'border-amber-100 dark:border-amber-900/50',
+    hoverBg: 'group-hover:bg-amber-600 group-hover:text-white group-hover:border-amber-600',
+  },
+];
 
 export const FeatureGrid: React.FC<FeatureGridProps> = ({
   items,
@@ -78,20 +118,24 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
     <div className={`grid ${colClasses} gap-4 sm:gap-4.5 ${className}`}>
       {visibleItems.map((item, idx) => {
         const Icon = item.icon;
+        const pastel = PASTEL_STYLES[idx % PASTEL_STYLES.length];
+
         return (
           <Link
             key={item.id || item.title || idx}
             href={item.href}
             onClick={() => handleCardClick(item.href)}
-            className="group bg-white dark:bg-[#082820] border border-slate-200 dark:border-emerald-950/60 hover:border-emerald-400 dark:hover:border-emerald-600/70 hover-lift shadow-soft p-5 rounded-xl transition-all flex flex-col justify-between min-h-[160px] relative overflow-hidden"
+            className="group bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-600/70 shadow-2xs hover:shadow-md p-5 rounded-2xl transition-all flex flex-col justify-between min-h-[168px] relative overflow-hidden"
           >
             <div>
               <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-[#065F46] group-hover:text-white group-hover:border-[#065F46]">
+                <div
+                  className={`w-10 h-10 rounded-xl ${pastel.bg} border ${pastel.border} ${pastel.text} flex items-center justify-center shrink-0 transition-all duration-200 ${pastel.hoverBg}`}
+                >
                   <Icon className="w-5 h-5" />
                 </div>
                 {item.badge ? (
-                  <Badge variant={item.badge.toLowerCase().includes('admin') ? 'amber' : 'emerald'} size="xs">
+                  <Badge variant={item.badge.toLowerCase().includes('admin') ? 'yellow' : 'indigo'} size="xs">
                     {item.badge}
                   </Badge>
                 ) : (
@@ -101,15 +145,15 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
                   </span>
                 )}
               </div>
-              <h4 className="text-[15px] font-semibold text-slate-900 dark:text-white group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors leading-snug font-heading">
+              <h4 className="text-[16px] font-semibold text-slate-900 dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-indigo-400 transition-colors leading-snug font-heading">
                 {item.title}
               </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
                 {item.description}
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-emerald-950/40 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors">
+            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-[#4F46E5] dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">
               <span>Open Module</span>
               <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
             </div>

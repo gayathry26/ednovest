@@ -47,28 +47,28 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Student Profile Card */}
-      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white rounded-2xl p-5 sm:p-6 shadow-soft border border-emerald-800/40 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-5 sm:p-6 shadow-2xs border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
         <div className="flex items-center gap-3.5 md:col-span-2">
           <Avatar
             name={`${studentData?.user?.firstName || 'Student'} ${studentData?.user?.lastName || ''}`}
             size="xl"
             shape="rounded"
             status="online"
-            className="ring-2 ring-white/20 shadow-md shrink-0"
+            className="ring-2 ring-indigo-100 dark:ring-indigo-900/50 shadow-xs shrink-0"
           />
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold font-heading">
+              <h2 className="text-lg sm:text-xl font-bold font-heading text-slate-900 dark:text-white">
                 {studentData?.user?.firstName || 'Student'} {studentData?.user?.lastName || ''}
               </h2>
-              <span className="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-400/30">
+              <span className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 px-2.5 py-0.5 rounded-full font-semibold border border-indigo-200/80 dark:border-indigo-800/50">
                 Active
               </span>
             </div>
-            <p className="text-[13px] text-slate-300 mt-0.5">
+            <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
               Admission #{studentData?.admissionNumber || 'EDV-2025-0101'} • Roll No: {studentData?.rollNumber || '01'}
             </p>
-            <p className="text-sm text-emerald-200 font-semibold mt-0.5">
+            <p className="text-sm text-[#4F46E5] dark:text-indigo-400 font-semibold mt-0.5">
               Class 10 - Section A • House: {studentData?.house || 'Emerald'}
             </p>
           </div>

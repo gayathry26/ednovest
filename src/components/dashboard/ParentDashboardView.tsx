@@ -57,26 +57,26 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Child Ward Switcher & Profile Card */}
-      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white rounded-2xl p-5 sm:p-6 shadow-soft border border-emerald-800/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-5 sm:p-6 shadow-2xs border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar
             name={currentChild.name}
             size="xl"
             shape="rounded"
             status="online"
-            className="ring-2 ring-white/20 shadow-md shrink-0"
+            className="ring-2 ring-indigo-100 dark:ring-indigo-900/50 shadow-xs shrink-0"
           />
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading">{currentChild.name}</h2>
-              <span className="text-xs bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-400/30">
+              <h2 className="text-xl sm:text-2xl font-bold font-heading text-slate-900 dark:text-white">{currentChild.name}</h2>
+              <span className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 px-2.5 py-0.5 rounded-full font-semibold border border-indigo-200/80 dark:border-indigo-800/50">
                 Student Ward
               </span>
             </div>
-            <p className="text-sm text-slate-300 mt-0.5">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
               {currentChild.class} • Admission #{currentChild.admissionNo} • Roll #{currentChild.rollNo}
             </p>
-            <p className="text-xs text-emerald-300 font-semibold mt-1">
+            <p className="text-xs text-[#4F46E5] dark:text-indigo-400 font-semibold mt-1">
               Attendance: {currentChild.attendance}% (Eligible for Board Exams)
             </p>
           </div>

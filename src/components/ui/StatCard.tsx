@@ -13,15 +13,29 @@ export interface StatCardProps {
   icon?: React.ReactNode;
   change?: string | { value: string; isPositive: boolean };
   trend?:
-  | {
-    value: string;
-    isPositive: boolean;
-  }
-  | 'up'
-  | 'down'
-  | 'neutral'
-  | string;
-  variant?: 'emerald' | 'teal' | 'amber' | 'sky' | 'violet' | 'danger' | 'slate' | 'indigo' | string;
+    | {
+        value: string;
+        isPositive: boolean;
+      }
+    | 'up'
+    | 'down'
+    | 'neutral'
+    | string;
+  variant?:
+    | 'indigo'
+    | 'blue'
+    | 'lavender'
+    | 'mint'
+    | 'peach'
+    | 'yellow'
+    | 'emerald'
+    | 'teal'
+    | 'amber'
+    | 'sky'
+    | 'violet'
+    | 'danger'
+    | 'slate'
+    | string;
   sparkline?: number[];
   className?: string;
 }
@@ -33,7 +47,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   change,
   icon,
   trend,
-  variant = 'emerald',
+  variant = 'indigo',
   sparkline,
   className,
 }) => {
@@ -48,37 +62,62 @@ export const StatCard: React.FC<StatCardProps> = ({
   const isUp = trendObj ? trendObj.isPositive : trend === 'up';
   const isDown = trendObj ? !trendObj.isPositive : trend === 'down';
 
-  // Professional Soft Tint Icon Chips - Emerald & Forest Academy
+  // Professional Soft Pastel Tint Icon Chips matching Design System
   const iconVariants: Record<string, { bg: string; text: string; border: string }> = {
+    indigo: {
+      bg: 'bg-indigo-50 dark:bg-indigo-950/40',
+      text: 'text-[#4F46E5] dark:text-indigo-400',
+      border: 'border-indigo-100 dark:border-indigo-800/50',
+    },
+    blue: {
+      bg: 'bg-sky-50 dark:bg-sky-950/40',
+      text: 'text-sky-700 dark:text-sky-300',
+      border: 'border-sky-100 dark:border-sky-800/50',
+    },
+    lavender: {
+      bg: 'bg-purple-50 dark:bg-purple-950/40',
+      text: 'text-purple-700 dark:text-purple-300',
+      border: 'border-purple-100 dark:border-purple-800/50',
+    },
+    mint: {
+      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
+      text: 'text-emerald-700 dark:text-emerald-300',
+      border: 'border-emerald-100 dark:border-emerald-800/50',
+    },
+    peach: {
+      bg: 'bg-orange-50 dark:bg-orange-950/40',
+      text: 'text-orange-700 dark:text-orange-300',
+      border: 'border-orange-100 dark:border-orange-800/50',
+    },
+    yellow: {
+      bg: 'bg-amber-50 dark:bg-amber-950/40',
+      text: 'text-amber-800 dark:text-amber-300',
+      border: 'border-amber-100 dark:border-amber-800/50',
+    },
     emerald: {
       bg: 'bg-emerald-50 dark:bg-emerald-950/40',
       text: 'text-emerald-700 dark:text-emerald-300',
-      border: 'border-emerald-200/80 dark:border-emerald-800/50',
-    },
-    indigo: {
-      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-      text: 'text-emerald-700 dark:text-emerald-300',
-      border: 'border-emerald-200/80 dark:border-emerald-800/50',
+      border: 'border-emerald-100 dark:border-emerald-800/50',
     },
     teal: {
       bg: 'bg-teal-50 dark:bg-teal-950/40',
       text: 'text-teal-700 dark:text-teal-300',
-      border: 'border-teal-200/80 dark:border-teal-800/50',
+      border: 'border-teal-100 dark:border-teal-800/50',
     },
     amber: {
       bg: 'bg-amber-50 dark:bg-amber-950/40',
       text: 'text-amber-700 dark:text-amber-300',
-      border: 'border-amber-200/80 dark:border-amber-800/50',
+      border: 'border-amber-100 dark:border-amber-800/50',
     },
     sky: {
-      bg: 'bg-teal-50 dark:bg-teal-950/40',
-      text: 'text-teal-700 dark:text-teal-300',
-      border: 'border-teal-200/80 dark:border-teal-800/50',
+      bg: 'bg-sky-50 dark:bg-sky-950/40',
+      text: 'text-sky-700 dark:text-sky-300',
+      border: 'border-sky-100 dark:border-sky-800/50',
     },
     violet: {
-      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-      text: 'text-emerald-800 dark:text-emerald-300',
-      border: 'border-emerald-200/80 dark:border-emerald-800/50',
+      bg: 'bg-purple-50 dark:bg-purple-950/40',
+      text: 'text-purple-700 dark:text-purple-300',
+      border: 'border-purple-100 dark:border-purple-800/50',
     },
     danger: {
       bg: 'bg-rose-50 dark:bg-rose-950/40',
@@ -92,7 +131,7 @@ export const StatCard: React.FC<StatCardProps> = ({
     },
   };
 
-  const currentTheme = iconVariants[variant] || iconVariants.emerald;
+  const currentTheme = iconVariants[variant] || iconVariants.indigo;
 
   // Render SVG mini sparkline
   const renderSparkline = () => {
@@ -116,7 +155,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       })
       .join(' ');
 
-    const strokeColor = isDown ? '#DC2626' : '#16A34A';
+    const strokeColor = isDown ? '#DC2626' : '#10B981';
 
     return (
       <svg width={width} height={height} className="overflow-visible shrink-0 opacity-80">
@@ -133,7 +172,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   };
 
   return (
-    <Card hoverEffect className={twMerge('relative p-5 flex flex-col justify-between h-[152px]', className)}>
+    <Card hoverEffect className={twMerge('relative p-5 flex flex-col justify-between h-[152px] rounded-2xl border-slate-200/80 dark:border-slate-800 shadow-2xs hover:shadow-md transition-all', className)}>
       {/* Top Header: Label & Icon Chip */}
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-medium text-slate-500 dark:text-slate-400 truncate">
@@ -154,7 +193,7 @@ export const StatCard: React.FC<StatCardProps> = ({
         )}
       </div>
 
-      {/* Middle Value: Big 32px bold tabular numbers */}
+      {/* Middle Value: Big 30-32px bold tabular numbers */}
       <div className="flex items-baseline justify-between gap-2 mt-1">
         <div className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
           {value}
@@ -169,10 +208,10 @@ export const StatCard: React.FC<StatCardProps> = ({
         {trendObj && (
           <span
             className={clsx(
-              'inline-flex items-center gap-1 font-semibold px-1.5 py-0.5 rounded text-xs shrink-0',
+              'inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-xs shrink-0',
               trendObj.isPositive
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
+                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800/50'
+                : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-100 dark:border-rose-900/50'
             )}
           >
             {trendObj.isPositive ? (

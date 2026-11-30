@@ -4,86 +4,113 @@
 
 @layer base {
   :root {
-    /* 1. Brand Tokens - Light Theme (Emerald & Forest Green Prestige Academy) */
-    --color-primary: #065F46;        /* Deep Forest Green */
-    --color-primary-hover: #044E39;  /* Forest Hover */
-    --color-primary-light: #34D399;  /* Emerald Indicator */
-    --color-primary-tint: #ECFDF5;   /* Soft Sage Tint */
+    /* 1. Brand Tokens - Premium Modern Light Theme */
+    --color-primary: #4F46E5;        /* Indigo 600 */
+    --color-primary-hover: #4338CA;  /* Indigo 700 */
+    --color-primary-light: #6366F1;  /* Indigo 500 */
+    --color-primary-tint: #EEF2FF;   /* Soft Indigo Tint */
+    --color-primary-border: #C7D2FE; /* Indigo 200 */
 
-    --color-secondary: #D97706;      /* Warm Gold / Amber Accent */
-    --color-secondary-hover: #B45309;
-    --color-secondary-tint: #FEF3C7;
-
-    --color-bg-app: #F8FAF9;         /* Soft warm stone / sage canvas */
-    --color-bg-surface: #FFFFFF;     /* White card surface */
-    --color-border: #E5E7EB;         /* Subtle border */
+    --color-bg-app: #F8FAFC;         /* Soft clean slate canvas */
+    --color-bg-surface: #FFFFFF;     /* Pure white card surface */
+    --color-border: #E2E8F0;         /* Slate 200 border */
+    --color-border-subtle: #F1F5F9;  /* Slate 100 border */
 
     /* Typography & Hierarchy */
     --color-text-heading: #0F172A;   /* Slate 900 */
-    --color-text-body: #374151;      /* Slate 700 */
-    --color-text-muted: #6B7280;     /* Slate 500 */
+    --color-text-body: #334155;      /* Slate 700 */
+    --color-text-muted: #64748B;     /* Slate 500 */
+    --color-text-subtle: #94A3B8;    /* Slate 400 */
 
-    /* Sidebar - Deep Forest Slate */
-    --color-sidebar-bg: #062E25;
-    --color-sidebar-text: #D1FAE5;
-    --color-sidebar-active: #0B3D32;
-    --color-sidebar-indicator: #34D399;
+    /* Sidebar - Crisp Clean Modern Light */
+    --color-sidebar-bg: #FFFFFF;
+    --color-sidebar-border: #E2E8F0;
+    --color-sidebar-text: #64748B;
+    --color-sidebar-hover-bg: #F8FAFC;
+    --color-sidebar-hover-text: #0F172A;
+    --color-sidebar-active: #EEF2FF;
+    --color-sidebar-active-text: #4F46E5;
+    --color-sidebar-indicator: #4F46E5;
+
+    /* 5 Signature Soft Pastel Accents */
+    --color-pastel-blue-bg: #F0F9FF;
+    --color-pastel-blue-border: #BAE6FD;
+    --color-pastel-blue-text: #0284C7;
+
+    --color-pastel-lavender-bg: #FAF5FF;
+    --color-pastel-lavender-border: #E9D5FF;
+    --color-pastel-lavender-text: #7E22CE;
+
+    --color-pastel-mint-bg: #F0FDF4;
+    --color-pastel-mint-border: #BBF7D0;
+    --color-pastel-mint-text: #15803D;
+
+    --color-pastel-peach-bg: #FFF7ED;
+    --color-pastel-peach-border: #FED7AA;
+    --color-pastel-peach-text: #C2410C;
+
+    --color-pastel-yellow-bg: #FEFCE8;
+    --color-pastel-yellow-border: #FEF08A;
+    --color-pastel-yellow-text: #A16207;
 
     /* Semantic Feedback */
-    --color-success: #059669;
-    --color-success-tint: #DCFCE7;
+    --color-success: #16A34A;
+    --color-success-tint: #F0FDF4;
     --color-warning: #D97706;
-    --color-warning-tint: #FEF3C7;
+    --color-warning-tint: #FEFCE8;
     --color-danger: #DC2626;
-    --color-danger-tint: #FEE2E2;
-    --color-info: #0D9488;
-    --color-info-tint: #CCFBF1;
+    --color-danger-tint: #FEF2F2;
+    --color-info: #0284C7;
+    --color-info-tint: #F0F9FF;
 
     /* Typography Scale */
     --font-heading-main: 24px;
     --font-heading-section: 20px;
-    --font-card-title: 14px;
-    --font-card-desc: 14px;
+    --font-card-title: 15px;
+    --font-card-desc: 13.5px;
     --font-body: 14px;
-    --font-table-header: 13px;
+    --font-table-header: 12.5px;
     --font-table-cell: 14px;
     --font-input: 14px;
-    --font-label: 14px;
+    --font-label: 13.5px;
     --font-badge: 12px;
-    --font-meta: 12px;
+    --font-meta: 11.5px;
   }
 
   .dark {
-    --color-primary: #34D399;
-    --color-primary-hover: #6EE7B7;
-    --color-primary-light: #A7F3D0;
-    --color-primary-tint: rgba(52, 211, 153, 0.15);
+    --color-primary: #818CF8;
+    --color-primary-hover: #A5B4FC;
+    --color-primary-light: #C7D2FE;
+    --color-primary-tint: rgba(99, 102, 241, 0.15);
+    --color-primary-border: rgba(99, 102, 241, 0.3);
 
-    --color-secondary: #FBBF24;
-    --color-secondary-hover: #FCD34D;
-    --color-secondary-tint: rgba(251, 191, 36, 0.15);
+    --color-bg-app: #0B1120;
+    --color-bg-surface: #111827;
+    --color-border: #1F2937;
+    --color-border-subtle: #1E293B;
 
-    --color-bg-app: #041A14;
-    --color-bg-surface: #082820;
-    --color-border: #0F3A2E;
+    --color-text-heading: #F8FAFC;
+    --color-text-body: #E2E8F0;
+    --color-text-muted: #94A3B8;
+    --color-text-subtle: #64748B;
 
-    --color-text-heading: #F9FAFB;
-    --color-text-body: #E5E7EB;
-    --color-text-muted: #9CA3AF;
+    --color-sidebar-bg: #0F172A;
+    --color-sidebar-border: #1E293B;
+    --color-sidebar-text: #94A3B8;
+    --color-sidebar-hover-bg: #1E293B;
+    --color-sidebar-hover-text: #F8FAFC;
+    --color-sidebar-active: #1E293B;
+    --color-sidebar-active-text: #818CF8;
+    --color-sidebar-indicator: #818CF8;
 
-    --color-sidebar-bg: #03140F;
-    --color-sidebar-text: #9CA3AF;
-    --color-sidebar-active: #082820;
-    --color-sidebar-indicator: #34D399;
-
-    --color-success: #10B981;
-    --color-success-tint: rgba(16, 185, 129, 0.15);
-    --color-warning: #FBBF24;
-    --color-warning-tint: rgba(251, 191, 36, 0.15);
+    --color-success: #22C55E;
+    --color-success-tint: rgba(34, 197, 94, 0.15);
+    --color-warning: #F59E0B;
+    --color-warning-tint: rgba(245, 158, 11, 0.15);
     --color-danger: #EF4444;
     --color-danger-tint: rgba(239, 68, 68, 0.15);
-    --color-info: #14B8A6;
-    --color-info-tint: rgba(20, 184, 166, 0.15);
+    --color-info: #38BDF8;
+    --color-info-tint: rgba(56, 189, 248, 0.15);
   }
 
   html {
@@ -158,9 +185,9 @@
   }
 }
 
-/* Selection Color: Deep Forest Green */
+/* Selection Color: Soft Indigo */
 ::selection {
-  background-color: #065F46;
+  background-color: #4F46E5;
   color: #FFFFFF;
 }
 
@@ -210,6 +237,6 @@
   outline: none;
 }
 .focus-ring:focus-visible {
-  outline: 2px solid rgba(5, 150, 105, 0.5);
+  outline: 2px solid rgba(79, 70, 229, 0.4);
   outline-offset: 1px;
 }

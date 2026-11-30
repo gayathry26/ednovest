@@ -16,7 +16,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#065F46',
+  themeColor: '#4F46E5',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -74,7 +74,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F8FAF9] dark:bg-[#041A14] text-[#1E293B] dark:text-[#E2E8F0] antialiased font-sans" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#E2E8F0] antialiased font-sans" suppressHydrationWarning>
         <PwaProvider>
           {children}
         </PwaProvider>

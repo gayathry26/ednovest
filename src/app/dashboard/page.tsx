@@ -121,33 +121,33 @@ export default async function DashboardPage() {
 
     return (
     <div className="space-y-6">
-      {/* Top Welcome Header Banner: Deep Forest Green & Emerald Academy */}
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white p-5 sm:p-6 shadow-soft border border-emerald-800/40">
+      {/* Top Welcome Header Banner: Modern Light Theme with Indigo Accents */}
+      <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-5 sm:p-6 shadow-2xs border border-slate-200/80 dark:border-slate-800">
         {/* Subtle decorative glow */}
-        <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -left-10 -top-10 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-50/60 dark:bg-indigo-950/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -left-10 -top-10 w-64 h-64 bg-purple-50/50 dark:bg-purple-950/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white font-heading">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
                 Good morning, {user.firstName}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/15 text-emerald-200 border border-white/20 backdrop-blur-xs">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/50">
                 {user.role.replace(/_/g, ' ')}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-emerald-100/80 mt-1 max-w-2xl font-normal">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl font-normal">
               {getRoleGreetingSubtitle()}
             </p>
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap self-stretch sm:self-auto justify-end text-xs">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-100 backdrop-blur-xs">
-              <span className="text-emerald-200">Session:</span>
-              <span className="font-semibold text-amber-300">2026–2027 (Term 2)</span>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+              <span className="text-slate-500">Session:</span>
+              <span className="font-semibold text-slate-900 dark:text-white">2026–2027 (Term 2)</span>
             </div>
-            <div className="hidden sm:flex items-center px-3 py-1.5 rounded-lg bg-white/5 text-emerald-200 border border-white/10">
+            <div className="hidden sm:flex items-center px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
               {new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
             </div>
           </div>

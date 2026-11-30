@@ -174,10 +174,10 @@ export const LibraryClient: React.FC<{
   const getBookCoverTheme = (category: string) => {
     const cat = (category || '').toLowerCase();
     if (cat.includes('sci') || cat.includes('phy') || cat.includes('chem')) {
-      return { gradient: 'from-[#062E25] to-[#065F46]', badge: 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800', icon: '🧪' };
+      return { gradient: 'from-[#312E81] to-[#4F46E5]', badge: 'bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800', icon: '🧪' };
     }
     if (cat.includes('math')) {
-      return { gradient: 'from-[#062E25] to-[#065F46]', badge: 'bg-red-50 text-emerald-700 dark:text-emerald-400 border-red-200', icon: '📐' };
+      return { gradient: 'from-[#1E1B4B] to-[#3730A3]', badge: 'bg-purple-50 text-purple-700 dark:text-purple-400 border-purple-200', icon: '📐' };
     }
     if (cat.includes('comp') || cat.includes('tech') || cat.includes('ai')) {
       return { gradient: 'from-[#065F46] to-teal-700', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200', icon: '💻' };

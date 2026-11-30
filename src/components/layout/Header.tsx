@@ -60,7 +60,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         {/* Mobile Hamburger Drawer Trigger */}
         <button
           onClick={onOpenDrawer}
-          className="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-emerald-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          className="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           title="Open Menu Drawer"
           aria-label="Open navigation menu"
         >
@@ -73,11 +73,11 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         </div>
 
         {/* Active Academic Session Badge */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300">
-          <Calendar className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300">
+          <Calendar className="w-3.5 h-3.5 text-[#4F46E5] dark:text-indigo-400" />
           <span className="text-slate-500">Session:</span>
-          <span className="font-semibold text-emerald-900 dark:text-emerald-200">2026–2027 (CBSE)</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="font-semibold text-indigo-950 dark:text-indigo-200">2026–2027 (CBSE)</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] animate-pulse" />
         </div>
       </div>
 
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         {/* Role Walkthrough Trigger */}
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('start-walkthrough'))}
-          className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
+          className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
           title="Restart guided tour for your role"
         >
           <Compass className="w-3.5 h-3.5 text-amber-600" />
@@ -103,11 +103,10 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
 
         {/* Real-time Network Indicator */}
         <div
-          className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${
-            online
+          className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${online
               ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50'
               : 'bg-rose-50 text-rose-700 border border-rose-200'
-          }`}
+            }`}
           title={online ? 'Connected to Institutional Cloud OS' : 'Offline mode active (Local Queue)'}
         >
           {online ? <Wifi className="w-3 h-3 text-emerald-600" /> : <WifiOff className="w-3 h-3 text-rose-600" />}
@@ -130,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
             className="flex items-center gap-2 cursor-pointer rounded-lg hover:opacity-90 transition-opacity"
             title="User Profile Menu"
           >
-            <div className="w-8 h-8 rounded-full bg-[#065F46] text-white flex items-center justify-center text-xs font-bold shadow-xs">
+            <div className="w-8 h-8 rounded-full bg-[#4F46E5] text-white flex items-center justify-center text-xs font-bold shadow-xs">
               {user.firstName[0]}
               {user.lastName[0]}
             </div>

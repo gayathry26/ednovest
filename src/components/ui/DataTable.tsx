@@ -154,7 +154,7 @@ export function DataTable<T extends Record<string, any>>({
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
             />
           </div>
         </div>
@@ -184,7 +184,7 @@ export function DataTable<T extends Record<string, any>>({
                     type="checkbox"
                     onChange={handleSelectAll}
                     checked={paginatedData.length > 0 && selectedIds.size >= paginatedData.length}
-                    className="rounded border-slate-300 dark:border-slate-600 text-emerald-700 focus:ring-emerald-500 cursor-pointer"
+                    className="rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
                   />
                 </th>
               )}
@@ -224,7 +224,7 @@ export function DataTable<T extends Record<string, any>>({
                   <tr
                     key={rowId}
                     className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${
-                      isSelected ? 'bg-emerald-50/50 dark:bg-emerald-950/20' : ''
+                      isSelected ? 'bg-indigo-50/50 dark:bg-indigo-950/20' : ''
                     }`}
                   >
                     {selectable && (
@@ -233,7 +233,7 @@ export function DataTable<T extends Record<string, any>>({
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => handleSelectRow(row, rowId)}
-                          className="rounded border-slate-300 dark:border-slate-600 text-emerald-700 focus:ring-emerald-500 cursor-pointer"
+                          className="rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
                         />
                       </td>
                     )}
@@ -260,7 +260,7 @@ export function DataTable<T extends Record<string, any>>({
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
           >
             <option value={10}>10</option>
             <option value={25}>25</option>
