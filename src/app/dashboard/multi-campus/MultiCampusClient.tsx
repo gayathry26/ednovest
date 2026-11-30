@@ -71,7 +71,7 @@ export const MultiCampusClient: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Building2 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+              <Building2 className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
               <span>Multi-Campus Architecture &amp; Group Network</span>
             </h2>
             <Badge variant="purple" size="sm">
@@ -87,7 +87,7 @@ export const MultiCampusClient: React.FC<{
           <Button
             size="sm"
             variant="primary"
-            className="bg-indigo-700 hover:bg-indigo-800 text-white flex items-center gap-1.5"
+            className="bg-[#065F46] hover:bg-[#044E39] text-white flex items-center gap-1.5"
             onClick={() => setIsAddModalOpen(true)}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -103,14 +103,14 @@ export const MultiCampusClient: React.FC<{
           value={`${branches.length} Campuses`}
           change="Delhi NCR Region"
           trend="neutral"
-          icon={<Building2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />}
+          icon={<Building2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
         />
         <StatCard
           title="Consolidated Student Strength"
           value={totalStudents}
           change={`Max Capacity: ${totalCapacity}`}
           trend="up"
-          icon={<GraduationCap className="w-5 h-5 text-indigo-600" />}
+          icon={<GraduationCap className="w-5 h-5 text-emerald-700" />}
         />
         <StatCard
           title="Group Teaching Faculty"
@@ -154,7 +154,7 @@ export const MultiCampusClient: React.FC<{
                 key={b.id}
                 className={`p-5 rounded-2xl border transition-all ${
                   isSelected
-                    ? 'border-indigo-600 ring-2 ring-indigo-600/20 bg-sky-50/20'
+                    ? 'border-emerald-600 ring-2 ring-emerald-600/20 bg-sky-50/20'
                     : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}
               >
@@ -187,7 +187,7 @@ export const MultiCampusClient: React.FC<{
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>CBSE Board Average:</span>
-                    <strong className="text-indigo-600 dark:text-indigo-400 font-mono font-bold">{cbseAverage}</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{cbseAverage}</strong>
                   </div>
                 </div>
 
@@ -195,7 +195,7 @@ export const MultiCampusClient: React.FC<{
                   <Button
                     size="xs"
                     variant={isSelected ? 'primary' : 'outline'}
-                    className={isSelected ? 'bg-indigo-700 text-white' : 'text-indigo-600 dark:text-indigo-400'}
+                    className={isSelected ? 'bg-[#065F46] text-white' : 'text-emerald-700 dark:text-emerald-400'}
                     onClick={() => setActiveBranchId(b.id)}
                   >
                     {isSelected ? 'Active Context' : 'Switch Context'}
@@ -223,7 +223,7 @@ export const MultiCampusClient: React.FC<{
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+              className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
             />
           </div>
 
@@ -235,7 +235,7 @@ export const MultiCampusClient: React.FC<{
                 required
                 value={form.branchCode}
                 onChange={(e) => setForm({ ...form, branchCode: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
               />
             </div>
             <div>
@@ -244,7 +244,7 @@ export const MultiCampusClient: React.FC<{
                 type="number"
                 value={form.studentCapacity}
                 onChange={(e) => setForm({ ...form, studentCapacity: parseInt(e.target.value) || 1500 })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
               />
             </div>
           </div>
@@ -257,7 +257,7 @@ export const MultiCampusClient: React.FC<{
                 required
                 value={form.principalName}
                 onChange={(e) => setForm({ ...form, principalName: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
               />
             </div>
             <div>
@@ -267,7 +267,7 @@ export const MultiCampusClient: React.FC<{
                 required
                 value={form.contactPhone}
                 onChange={(e) => setForm({ ...form, contactPhone: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
               />
             </div>
           </div>
@@ -278,7 +278,7 @@ export const MultiCampusClient: React.FC<{
               type="text"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
-              className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+              className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
             />
           </div>
 
@@ -289,7 +289,7 @@ export const MultiCampusClient: React.FC<{
                 type="text"
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
               />
             </div>
             <div>
@@ -298,7 +298,7 @@ export const MultiCampusClient: React.FC<{
                 type="text"
                 value={form.state}
                 onChange={(e) => setForm({ ...form, state: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
               />
             </div>
           </div>
@@ -307,7 +307,7 @@ export const MultiCampusClient: React.FC<{
             <Button size="sm" variant="outline" type="button" onClick={() => setIsAddModalOpen(false)}>
               Cancel
             </Button>
-            <Button size="sm" variant="primary" type="submit" className="bg-indigo-700 text-white">
+            <Button size="sm" variant="primary" type="submit" className="bg-[#065F46] text-white">
               Save Campus Branch
             </Button>
           </div>

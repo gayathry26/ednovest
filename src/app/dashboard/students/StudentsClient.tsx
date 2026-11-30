@@ -238,7 +238,7 @@ export const StudentsClient: React.FC<{
       key: 'admissionNumber',
       header: 'Admission No',
       render: (row) => (
-        <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{row.admissionNumber}</span>
+        <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">{row.admissionNumber}</span>
       ),
     },
     {
@@ -250,7 +250,7 @@ export const StudentsClient: React.FC<{
           <div>
             <Link
               href={`/dashboard/students/${row.id}`}
-              className="font-bold text-[#171717] hover:text-indigo-600 transition-colors"
+              className="font-bold text-[#171717] hover:text-emerald-700 transition-colors"
             >
               {row.name}
             </Link>
@@ -315,7 +315,7 @@ export const StudentsClient: React.FC<{
       render: (row) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/dashboard/students/${row.id}`}>
-            <Button variant="outline" size="xs" leftIcon={<Eye className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />}>
+            <Button variant="outline" size="xs" leftIcon={<Eye className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />}>
               Profile
             </Button>
           </Link>
@@ -329,7 +329,7 @@ export const StudentsClient: React.FC<{
                   setTransferSectionId(otherSec?.id || '');
                 }}
                 title="Transfer Section"
-                className="p-1.5 rounded-lg border border-[#E5E5E5] hover:bg-neutral-50 text-neutral-700 hover:text-indigo-600 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#E5E5E5] hover:bg-neutral-50 text-neutral-700 hover:text-emerald-700 cursor-pointer"
               >
                 <Shuffle className="w-3.5 h-3.5" />
               </button>
@@ -339,7 +339,7 @@ export const StudentsClient: React.FC<{
                   setIssuedTc(null);
                 }}
                 title="Issue Transfer Certificate"
-                className="p-1.5 rounded-lg border border-[#E5E5E5] hover:bg-neutral-50 text-neutral-700 hover:text-indigo-600 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#E5E5E5] hover:bg-neutral-50 text-neutral-700 hover:text-emerald-700 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
               </button>
@@ -587,7 +587,7 @@ export const StudentsClient: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
-              <GraduationCap className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+              <GraduationCap className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
               <span>Student Information System (SIS)</span>
             </h2>
             <Badge variant="rose" size="sm">
@@ -605,7 +605,7 @@ export const StudentsClient: React.FC<{
               variant="outline"
               size="sm"
               onClick={() => setIsPromoteModalOpen(true)}
-              leftIcon={<ArrowRightLeft className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
+              leftIcon={<ArrowRightLeft className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />}
             >
               Promote ({selectedStudents.length})
             </Button>
@@ -653,7 +653,7 @@ export const StudentsClient: React.FC<{
           title="Total Students"
           value={analytics.totalStudents}
           subtitle={`${analytics.activeStudents} active enrollments`}
-          icon={<Users className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />}
+          icon={<Users className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
           variant="red"
         />
         <StatCard
@@ -682,7 +682,7 @@ export const StudentsClient: React.FC<{
       {/* 3. MULTI-FILTER PIPELINE */}
       <div className="bg-white p-4 rounded-xl border border-[#E5E5E5] shadow-2xs flex flex-wrap items-center gap-3 text-xs">
         <div className="flex items-center gap-1.5 text-[#171717] font-bold">
-          <Filter className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+          <Filter className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
           <span>Filters:</span>
         </div>
 
@@ -693,7 +693,7 @@ export const StudentsClient: React.FC<{
             setSelectedClass(e.target.value);
             setSelectedSection('');
           }}
-          className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+          className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
         >
           <option value="">All Classes ({classes.length})</option>
           {classes.map((c) => (
@@ -708,7 +708,7 @@ export const StudentsClient: React.FC<{
           <select
             value={selectedSection}
             onChange={(e) => setSelectedSection(e.target.value)}
-            className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+            className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
           >
             <option value="">All Sections</option>
             {classes
@@ -725,7 +725,7 @@ export const StudentsClient: React.FC<{
         <select
           value={selectedStatus}
           onChange={(e) => setSelectedStatus(e.target.value)}
-          className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+          className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
         >
           <option value="ACTIVE">Active Students</option>
           <option value="ALL">All Records</option>
@@ -741,7 +741,7 @@ export const StudentsClient: React.FC<{
               setSelectedSection('');
               setSelectedStatus('ACTIVE');
             }}
-            className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline cursor-pointer"
+            className="text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
           >
             Reset Filters
           </button>
@@ -794,7 +794,7 @@ export const StudentsClient: React.FC<{
                       required
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       placeholder="e.g. Aarav"
                     />
                   </div>
@@ -805,7 +805,7 @@ export const StudentsClient: React.FC<{
                       required
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       placeholder="e.g. Verma"
                     />
                   </div>
@@ -819,7 +819,7 @@ export const StudentsClient: React.FC<{
                       required
                       value={formData.dob}
                       onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
@@ -827,7 +827,7 @@ export const StudentsClient: React.FC<{
                     <select
                       value={formData.gender}
                       onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     >
                       <option value="MALE">Male</option>
                       <option value="FEMALE">Female</option>
@@ -839,7 +839,7 @@ export const StudentsClient: React.FC<{
                     <select
                       value={formData.bloodGroup}
                       onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     >
                       {['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'].map((bg) => (
                         <option key={bg} value={bg}>{bg}</option>
@@ -855,7 +855,7 @@ export const StudentsClient: React.FC<{
                       type="date"
                       value={formData.admissionDate}
                       onChange={(e) => setFormData({ ...formData, admissionDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
@@ -865,7 +865,7 @@ export const StudentsClient: React.FC<{
                       value={formData.previousSchool}
                       onChange={(e) => setFormData({ ...formData, previousSchool: e.target.value })}
                       placeholder="e.g. Greenwood International School"
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                 </div>
@@ -886,7 +886,7 @@ export const StudentsClient: React.FC<{
                 </h4>
 
                 <div className="p-3 bg-[#F5F5F5] rounded-xl space-y-2 border border-[#E5E5E5]">
-                  <span className="font-bold text-indigo-600 dark:text-indigo-400 block">Father Details</span>
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400 block">Father Details</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label className="block text-xs font-semibold text-[#171717] mb-1">Full Name</label>
@@ -895,7 +895,7 @@ export const StudentsClient: React.FC<{
                         value={formData.fatherName}
                         onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
                         placeholder="Father's full name"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                     <div>
@@ -905,7 +905,7 @@ export const StudentsClient: React.FC<{
                         value={formData.fatherPhone}
                         onChange={(e) => setFormData({ ...formData, fatherPhone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                   </div>
@@ -917,7 +917,7 @@ export const StudentsClient: React.FC<{
                         value={formData.fatherEmail}
                         onChange={(e) => setFormData({ ...formData, fatherEmail: e.target.value })}
                         placeholder="father@example.com"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                     <div>
@@ -927,7 +927,7 @@ export const StudentsClient: React.FC<{
                         value={formData.fatherOccupation}
                         onChange={(e) => setFormData({ ...formData, fatherOccupation: e.target.value })}
                         placeholder="e.g. Chartered Accountant"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                   </div>
@@ -943,7 +943,7 @@ export const StudentsClient: React.FC<{
                         value={formData.motherName}
                         onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
                         placeholder="Mother's full name"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                     <div>
@@ -953,7 +953,7 @@ export const StudentsClient: React.FC<{
                         value={formData.motherPhone}
                         onChange={(e) => setFormData({ ...formData, motherPhone: e.target.value })}
                         placeholder="+91 98765 00000"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                   </div>
@@ -991,7 +991,7 @@ export const StudentsClient: React.FC<{
                           sectionId: c?.sections[0]?.id || '',
                         });
                       }}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-semibold"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-semibold"
                     >
                       {classes.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -1004,7 +1004,7 @@ export const StudentsClient: React.FC<{
                   <div>
                     <div className="flex items-center justify-between mb-1">
                       <label className="block font-bold text-[#171717]">Section Allocation *</label>
-                      <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
                         Admin Only
                       </span>
                     </div>
@@ -1012,7 +1012,7 @@ export const StudentsClient: React.FC<{
                       disabled={!isAdmin}
                       value={formData.sectionId}
                       onChange={(e) => setFormData({ ...formData, sectionId: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-semibold disabled:bg-neutral-100 disabled:text-neutral-500 text-sm"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-semibold disabled:bg-neutral-100 disabled:text-neutral-500 text-sm"
                     >
                       {classes
                         .find((c) => c.id === formData.classId)
@@ -1038,7 +1038,7 @@ export const StudentsClient: React.FC<{
                       value={formData.rollNumber}
                       onChange={(e) => setFormData({ ...formData, rollNumber: e.target.value })}
                       placeholder="e.g. 10A21"
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
@@ -1046,7 +1046,7 @@ export const StudentsClient: React.FC<{
                     <select
                       value={formData.house}
                       onChange={(e) => setFormData({ ...formData, house: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     >
                       {['Ruby', 'Emerald', 'Sapphire', 'Topaz'].map((h) => (
                         <option key={h} value={h}>{h} House</option>
@@ -1078,7 +1078,7 @@ export const StudentsClient: React.FC<{
                     rows={2}
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
 
@@ -1089,7 +1089,7 @@ export const StudentsClient: React.FC<{
                       type="text"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
@@ -1098,7 +1098,7 @@ export const StudentsClient: React.FC<{
                       type="text"
                       value={formData.state}
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
@@ -1107,7 +1107,7 @@ export const StudentsClient: React.FC<{
                       type="text"
                       value={formData.pincode}
                       onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                 </div>
@@ -1118,7 +1118,7 @@ export const StudentsClient: React.FC<{
                     type="tel"
                     value={formData.emergencyContact}
                     onChange={(e) => setFormData({ ...formData, emergencyContact: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
 
@@ -1146,7 +1146,7 @@ export const StudentsClient: React.FC<{
                   </div>
                   <div className="flex justify-between border-b border-[#E5E5E5] pb-1.5">
                     <span className="text-[#737373]">Allocated Class &amp; Section:</span>
-                    <span className="font-bold text-indigo-600 dark:text-indigo-400">{selectedClassName} - Section {selectedSectionName}</span>
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400">{selectedClassName} - Section {selectedSectionName}</span>
                   </div>
                   <div className="flex justify-between border-b border-[#E5E5E5] pb-1.5">
                     <span className="text-[#737373]">Date of Birth / Gender:</span>
@@ -1200,7 +1200,7 @@ export const StudentsClient: React.FC<{
               <select
                 value={transferSectionId}
                 onChange={(e) => setTransferSectionId(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-semibold"
+                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-semibold"
               >
                 {classes
                   .find((c) => c.id === transferTargetStudent.classId)
@@ -1218,7 +1218,7 @@ export const StudentsClient: React.FC<{
                 type="text"
                 value={transferReason}
                 onChange={(e) => setTransferReason(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 placeholder="e.g. Balance section strength, language elective adjustment"
               />
             </div>
@@ -1254,8 +1254,8 @@ export const StudentsClient: React.FC<{
           {issuedTc ? (
             <div className="space-y-4 text-xs">
               <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-center space-y-1">
-                <CheckCircle2 className="w-8 h-8 text-indigo-600 dark:text-indigo-400 mx-auto" />
-                <h3 className="font-bold text-indigo-600 dark:text-indigo-400 text-sm">Transfer Certificate Issued!</h3>
+                <CheckCircle2 className="w-8 h-8 text-emerald-700 dark:text-emerald-400 mx-auto" />
+                <h3 className="font-bold text-emerald-700 dark:text-emerald-400 text-sm">Transfer Certificate Issued!</h3>
                 <p className="font-mono font-bold text-[#171717] text-base">{issuedTc.tcNumber}</p>
                 <p className="text-[#737373] text-xs">
                   Student record has been archived and marked as TC_ISSUED.
@@ -1269,7 +1269,7 @@ export const StudentsClient: React.FC<{
                 </div>
                 <div className="flex justify-between border-b pb-1">
                   <span className="text-[#737373]">Admission No:</span>
-                  <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{issuedTc.admissionNumber}</span>
+                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">{issuedTc.admissionNumber}</span>
                 </div>
                 <div className="flex justify-between border-b pb-1">
                   <span className="text-[#737373]">Class Leaving:</span>
@@ -1316,7 +1316,7 @@ export const StudentsClient: React.FC<{
                   value={tcReason}
                   onChange={(e) => setTcReason(e.target.value)}
                   placeholder="e.g. Parent Relocation, Course Completed"
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -1326,7 +1326,7 @@ export const StudentsClient: React.FC<{
                   <select
                     value={tcConduct}
                     onChange={(e) => setTcConduct(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="EXCELLENT">Excellent</option>
                     <option value="VERY_GOOD">Very Good</option>
@@ -1340,7 +1340,7 @@ export const StudentsClient: React.FC<{
                       type="checkbox"
                       checked={tcDuesCleared}
                       onChange={(e) => setTcDuesCleared(e.target.checked)}
-                      className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded focus:ring-indigo-600"
+                      className="w-4 h-4 text-emerald-700 dark:text-emerald-400 rounded focus:ring-emerald-600"
                     />
                     <span>All School Dues Cleared</span>
                   </label>
@@ -1353,7 +1353,7 @@ export const StudentsClient: React.FC<{
                   rows={2}
                   value={tcRemarks}
                   onChange={(e) => setTcRemarks(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -1392,7 +1392,7 @@ export const StudentsClient: React.FC<{
               <select
                 value={targetYearId}
                 onChange={(e) => setTargetYearId(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 bg-white font-semibold"
+                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
               >
                 {academicYears.map((ay) => (
                   <option key={ay.id} value={ay.id}>
@@ -1413,7 +1413,7 @@ export const StudentsClient: React.FC<{
                     setTargetClassId(cId);
                     setTargetSectionId(c?.sections[0]?.id || '');
                   }}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 bg-white font-semibold"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
                 >
                   {classes.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -1428,7 +1428,7 @@ export const StudentsClient: React.FC<{
                 <select
                   value={targetSectionId}
                   onChange={(e) => setTargetSectionId(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 bg-white font-semibold"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
                 >
                   {classes
                     .find((c) => c.id === targetClassId)
@@ -1470,13 +1470,13 @@ export const StudentsClient: React.FC<{
       >
         <div className="space-y-4 text-xs">
           <div className="p-4 border-2 border-dashed border-[#E5E5E5] rounded-xl text-center bg-[#F5F5F5] space-y-2">
-            <Upload className="w-8 h-8 text-indigo-600 dark:text-indigo-400 mx-auto" />
+            <Upload className="w-8 h-8 text-emerald-700 dark:text-emerald-400 mx-auto" />
             <p className="font-semibold text-[#171717]">Drag &amp; Drop CSV file here, or click to browse</p>
             <input
               type="file"
               accept=".csv"
               onChange={handleFileUpload}
-              className="text-xs text-[#737373] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-700 file:text-white file:font-semibold hover:file:bg-indigo-800"
+              className="text-xs text-[#737373] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#065F46] file:text-white file:font-semibold hover:file:bg-[#044E39]"
             />
           </div>
 

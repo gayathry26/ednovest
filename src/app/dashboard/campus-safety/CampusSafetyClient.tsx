@@ -172,7 +172,7 @@ export const CampusSafetyClient: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Shield className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+              <Shield className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
               <span>Smart Campus Safety &amp; Access Control</span>
             </h2>
             <Badge variant="blue" size="sm">
@@ -246,7 +246,7 @@ export const CampusSafetyClient: React.FC<{
           <Card className="lg:col-span-1 space-y-4">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-sm">
-                <QrCode className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <QrCode className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Simulate Turnstile / RFID Scan</span>
               </CardTitle>
             </CardHeader>
@@ -371,7 +371,7 @@ export const CampusSafetyClient: React.FC<{
           {passes.map((vp) => (
             <Card key={vp.id} className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono font-bold text-xs text-indigo-600 dark:text-indigo-400">{vp.passNumber}</span>
+                <span className="font-mono font-bold text-xs text-emerald-700 dark:text-emerald-400">{vp.passNumber}</span>
                 <Badge variant={vp.status === 'ACTIVE' ? 'green' : 'slate'} size="xs">
                   {vp.status}
                 </Badge>
@@ -412,7 +412,7 @@ export const CampusSafetyClient: React.FC<{
                   <span className="text-xs font-bold text-slate-900">{pick.guardianName}</span>
                 </div>
                 <p className="text-xs text-slate-500 font-mono">{pick.phone}</p>
-                <p className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mt-1">
+                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-1">
                   Ward: {pick.student?.user?.firstName} {pick.student?.user?.lastName} (Adm #{pick.student?.admissionNumber})
                 </p>
                 <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block font-bold">

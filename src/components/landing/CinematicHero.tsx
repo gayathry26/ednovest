@@ -22,23 +22,23 @@ export const CinematicHero: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-white text-[#171717] py-16 sm:py-20 lg:py-24 border-b border-[#E5E5E5]">
       {/* Background Soft Red Ambient Glows */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-red-50/60 rounded-full filter blur-3xl opacity-80 pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-red-50/40 rounded-full filter blur-3xl opacity-75 pointer-events-none -z-10" />
+      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-emerald-50/60 rounded-full filter blur-3xl opacity-80 pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-emerald-50/40 rounded-full filter blur-3xl opacity-75 pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Column: High-Contrast Value Proposition */}
           <div className="lg:col-span-6 space-y-6 text-left">
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-red-50 border border-red-200 rounded-full text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 shadow-2xs">
-              <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-full text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-2xs">
+              <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Next-Gen School Operating System • Session 2026–27</span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-[3.8rem] font-black text-[#171717] tracking-tight leading-[1.12]">
               One Campus.{' '}
-              <span className="bg-gradient-to-r from-indigo-700 via-indigo-800 to-teal-700 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#065F46] via-emerald-800 to-teal-800 bg-clip-text text-transparent">
                 Infinite Possibilities.
               </span>
             </h1>
@@ -54,7 +54,7 @@ export const CinematicHero: React.FC = () => {
                 <Button
                   variant="primary"
                   size="lg"
-                  className="text-base font-bold px-7 py-3.5 shadow-sm bg-indigo-700 hover:bg-indigo-800 text-white cursor-pointer"
+                  className="text-base font-bold px-7 py-3.5 shadow-sm bg-[#065F46] hover:bg-[#044E39] text-white cursor-pointer"
                   rightIcon={<ArrowRight className="w-5 h-5 ml-1" />}
                 >
                   Explore EdvoNest
@@ -75,13 +75,13 @@ export const CinematicHero: React.FC = () => {
             {/* Trust Metrics Bar */}
             <div className="pt-6 border-t border-[#E5E5E5] grid grid-cols-3 gap-6">
               <div>
-                <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-600 dark:text-indigo-400">96.8%</p>
+                <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#065F46] dark:text-[#34D399]">96.8%</p>
                 <p className="text-xs sm:text-sm text-[#525252] font-semibold mt-1">
                   Daily Attendance
                 </p>
               </div>
               <div>
-                <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-teal-600 dark:text-teal-400">100%</p>
+                <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-amber-600 dark:text-amber-400">100%</p>
                 <p className="text-xs sm:text-sm text-[#525252] font-semibold mt-1">
                   CBSE Pass Rate
                 </p>
@@ -97,15 +97,15 @@ export const CinematicHero: React.FC = () => {
             {/* Quick Guarantees */}
             <div className="flex flex-wrap items-center gap-5 text-sm sm:text-base text-[#171717] font-semibold pt-1">
               <span className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 <span>Zero IT Setup</span>
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 <span>AES-256 Backups</span>
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 <span>Offline-First PWA</span>
               </span>
             </div>
@@ -126,15 +126,15 @@ export const CinematicHero: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 text-red-300 font-bold text-xs border border-red-500/30">
-                    <span className="w-2 h-2 rounded-full bg-red-400 animate-ping" />
+                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs border border-emerald-500/30">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                     <span>Live Synced</span>
                   </span>
                 </div>
               </div>
 
               {/* Interior Canvas */}
-              <div className="p-5 sm:p-6 space-y-4 bg-[#F5F5F5]">
+              <div className="p-5 sm:p-6 space-y-4 bg-[#F8FAF9]">
                 {/* Cockpit Title Header */}
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <div>
@@ -142,7 +142,7 @@ export const CinematicHero: React.FC = () => {
                       <h3 className="text-base sm:text-lg font-bold text-[#171717]">
                         Principal Executive Cockpit
                       </h3>
-                      <span className="text-xs bg-red-50 text-indigo-600 dark:text-indigo-400 font-bold px-2 py-0.5 rounded-md border border-red-200">
+                      <span className="text-xs bg-emerald-50 text-emerald-800 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-md border border-emerald-200">
                         2026–27 CBSE
                       </span>
                     </div>
@@ -151,7 +151,7 @@ export const CinematicHero: React.FC = () => {
                     </p>
                   </div>
 
-                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-red-50 px-2.5 py-1 rounded-md border border-red-200">
+                  <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
                     Term 2 Active
                   </span>
                 </div>
@@ -161,18 +161,18 @@ export const CinematicHero: React.FC = () => {
                   <div className="p-3.5 bg-white rounded-xl border border-[#E5E5E5] shadow-2xs">
                     <div className="flex items-center justify-between text-xs text-[#525252] font-semibold">
                       <span>Daily Attendance</span>
-                      <span className="text-indigo-600 dark:text-indigo-400 font-bold">+2.4%</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-bold">+2.4%</span>
                     </div>
-                    <div className="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">96.8%</div>
+                    <div className="text-xl sm:text-2xl font-black text-[#065F46] dark:text-[#34D399] mt-1">96.8%</div>
                     <div className="text-xs text-[#525252] mt-0.5 font-medium">1,208/1,248 Present</div>
                   </div>
 
                   <div className="p-3.5 bg-white rounded-xl border border-[#E5E5E5] shadow-2xs">
                     <div className="flex items-center justify-between text-xs text-[#525252] font-semibold">
                       <span>Fee Realization</span>
-                      <span className="text-teal-600 dark:text-teal-400 font-bold">Q3 Cycle</span>
+                      <span className="text-amber-600 dark:text-amber-400 font-bold">Q3 Cycle</span>
                     </div>
-                    <div className="text-xl sm:text-2xl font-black text-teal-600 dark:text-teal-400 mt-1">
+                    <div className="text-xl sm:text-2xl font-black text-amber-700 dark:text-amber-400 mt-1">
                       ₹ 48,50,000
                     </div>
                     <div className="text-xs text-[#525252] mt-0.5 font-medium">82.5% Target Collected</div>
@@ -181,7 +181,7 @@ export const CinematicHero: React.FC = () => {
                   <div className="p-3.5 bg-white rounded-xl border border-[#E5E5E5] shadow-2xs">
                     <div className="flex items-center justify-between text-xs text-[#525252] font-semibold">
                       <span>CBSE Average</span>
-                      <span className="text-indigo-600 dark:text-indigo-400 font-bold">Grade A1</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-bold">Grade A1</span>
                     </div>
                     <div className="text-xl sm:text-2xl font-black text-[#171717] mt-1">88.4%</div>
                     <div className="text-xs text-[#525252] mt-0.5 font-medium">Pass Trajectory: 100%</div>
@@ -194,7 +194,7 @@ export const CinematicHero: React.FC = () => {
                   <div className="p-3.5 bg-white rounded-xl border border-[#E5E5E5] space-y-2 shadow-2xs">
                     <div className="flex items-center justify-between font-bold text-[#171717] pb-1.5 border-b border-[#E5E5E5]">
                       <span>Classroom Attendance</span>
-                      <span className="text-indigo-600 dark:text-indigo-400 font-mono text-xs font-bold">1-Tap Synced</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold">1-Tap Synced</span>
                     </div>
                     <div className="space-y-1.5 text-[#171717] text-xs">
                       <div className="flex justify-between">
@@ -216,7 +216,7 @@ export const CinematicHero: React.FC = () => {
                   <div className="p-3.5 bg-white rounded-xl border border-[#E5E5E5] space-y-2 shadow-2xs">
                     <div className="flex items-center justify-between font-bold text-[#171717] pb-1.5 border-b border-[#E5E5E5]">
                       <span>Live Campus Ticker</span>
-                      <span className="w-2 h-2 rounded-full bg-indigo-700 animate-ping" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
                     </div>
                     <div className="space-y-1.5 text-[#525252] text-xs">
                       <p className="truncate">• Aarav Sharma (10-A) receipt #REC-8891 issued</p>
@@ -228,8 +228,8 @@ export const CinematicHero: React.FC = () => {
               </div>
 
               {/* Floating Pill Accent Badges */}
-              <div className="absolute -top-3 -right-3 hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-red-200 shadow-lg text-xs text-[#171717]">
-                <span className="p-1.5 rounded-lg bg-red-50 text-indigo-600 dark:text-indigo-400">
+              <div className="absolute -top-3 -right-3 hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-emerald-200 shadow-lg text-xs text-[#171717]">
+                <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-800 dark:text-emerald-400">
                   <CalendarCheck className="w-4 h-4" />
                 </span>
                 <div>
@@ -238,13 +238,13 @@ export const CinematicHero: React.FC = () => {
                 </div>
               </div>
 
-              <div className="absolute -bottom-3 -left-3 hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#171717] border border-neutral-700 shadow-lg text-xs text-white">
-                <span className="p-1.5 rounded-lg bg-white/10 text-red-300">
+              <div className="absolute -bottom-3 -left-3 hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#062E25] border border-emerald-900 shadow-lg text-xs text-white">
+                <span className="p-1.5 rounded-lg bg-white/10 text-emerald-300">
                   <ShieldCheck className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="font-bold">AES-256 Cloud Backup Verified</div>
-                  <div className="text-xs text-slate-300">CBSE Affiliation #89410 Compliant</div>
+                  <div className="font-bold text-white">AES-256 Cloud Backup Verified</div>
+                  <div className="text-xs text-emerald-200">CBSE Affiliation #89410 Compliant</div>
                 </div>
               </div>
             </div>

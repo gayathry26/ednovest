@@ -10,7 +10,7 @@ export interface TimelineItem {
   description?: string;
   date: Date | string;
   category?: string;
-  badgeVariant?: 'slate' | 'green' | 'emerald' | 'teal' | 'blue' | 'amber' | 'rose' | 'indigo' | 'purple';
+  badgeVariant?: 'slate' | 'green' | 'emerald' | 'teal' | 'blue' | 'amber' | 'rose' | 'emerald' | 'purple';
   icon?: React.ReactNode;
   iconBgColor?: string;
   authorName?: string;
@@ -47,7 +47,7 @@ export const Timeline: React.FC<TimelineProps> = ({
           {/* Timeline node icon / bullet */}
           <div
             className="absolute -left-6 top-0.5 w-5 h-5 rounded-full border-2 border-white shadow-xs flex items-center justify-center text-white"
-            style={{ backgroundColor: item.iconBgColor || '#3730A3' }}
+            style={{ backgroundColor: item.iconBgColor || '#065F46' }}
           >
             {item.icon ? (
               <span className="w-2.5 h-2.5 flex items-center justify-center">{item.icon}</span>
@@ -57,12 +57,12 @@ export const Timeline: React.FC<TimelineProps> = ({
           </div>
 
           {/* Timeline item card */}
-          <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 hover:shadow-soft transition-all text-xs sm:text-sm space-y-1.5">
+          <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-500 hover:shadow-soft transition-all text-xs sm:text-sm space-y-1.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">{item.title}</span>
                 {item.category && (
-                  <Badge variant={item.badgeVariant || 'indigo'} size="xs">
+                  <Badge variant={item.badgeVariant || 'emerald'} size="xs">
                     {item.category}
                   </Badge>
                 )}
@@ -87,7 +87,7 @@ export const Timeline: React.FC<TimelineProps> = ({
                 {item.action && (
                   <button
                     onClick={item.action.onClick}
-                    className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
+                    className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
                   >
                     {item.action.label}
                   </button>

@@ -39,12 +39,12 @@ export const ProblemSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider bg-red-50 px-4 py-1.5 rounded-full border border-red-200 inline-block">
+          <span className="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider bg-emerald-50 px-4 py-1.5 rounded-full border border-emerald-200 inline-block">
             The Fundamental Shift
           </span>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#171717] tracking-tight leading-[1.12]">
             Schools deserve better than{' '}
-            <span className="bg-gradient-to-r from-indigo-700 via-indigo-800 to-teal-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#065F46] via-emerald-800 to-teal-800 bg-clip-text text-transparent">
               disconnected systems.
             </span>
           </h2>
@@ -83,10 +83,10 @@ export const ProblemSection: React.FC = () => {
           </div>
 
           {/* EdvoNest Unified Operating System */}
-          <div className="bg-red-50/50 rounded-3xl p-6 sm:p-8 border border-red-200 shadow-md flex flex-col justify-between space-y-6 relative overflow-hidden">
+          <div className="bg-emerald-50/50 rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-md flex flex-col justify-between space-y-6 relative overflow-hidden">
             <div className="space-y-4 relative z-10">
-              <div className="flex items-center gap-2.5 text-indigo-600 dark:text-indigo-400 font-bold text-sm sm:text-base">
-                <CheckCircle2 className="w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+              <div className="flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 font-bold text-sm sm:text-base">
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
                 <span>The EdvoNest Connected Standard</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#171717]">
@@ -97,7 +97,7 @@ export const ProblemSection: React.FC = () => {
                 {solutions.map((sol, i) => (
                   <div key={i} className="p-4 rounded-2xl bg-white border border-red-100 shadow-2xs space-y-1">
                     <h4 className="text-sm sm:text-base font-bold text-[#171717] flex items-center gap-2">
-                      <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                      <Zap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                       <span>{sol.title}</span>
                     </h4>
                     <p className="text-xs sm:text-sm text-[#525252] leading-relaxed">{sol.desc}</p>
@@ -106,9 +106,9 @@ export const ProblemSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-red-200 flex items-center justify-between text-xs text-indigo-600 dark:text-indigo-400 font-mono font-bold">
+            <div className="pt-4 border-t border-emerald-200 flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 font-mono font-bold">
               <span>Automated real-time processing: Instant</span>
-              <span className="bg-red-100 px-2 py-0.5 rounded text-indigo-600 dark:text-indigo-400">Zero Redundancy</span>
+              <span className="bg-red-100 px-2 py-0.5 rounded text-emerald-700 dark:text-emerald-400">Zero Redundancy</span>
             </div>
           </div>
         </div>

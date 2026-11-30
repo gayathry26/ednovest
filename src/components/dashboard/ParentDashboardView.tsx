@@ -57,7 +57,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Child Ward Switcher & Profile Card */}
-      <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-soft border border-indigo-800/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white rounded-2xl p-5 sm:p-6 shadow-soft border border-emerald-800/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar
             name={currentChild.name}
@@ -69,7 +69,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-xl sm:text-2xl font-bold font-heading">{currentChild.name}</h2>
-              <span className="text-xs bg-indigo-500/20 text-indigo-200 px-2.5 py-0.5 rounded-full font-semibold border border-indigo-400/30">
+              <span className="text-xs bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-400/30">
                 Student Ward
               </span>
             </div>
@@ -117,7 +117,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
           value="3 Tasks"
           subtitle="Math, Science, English"
           icon={<ClipboardList className="w-5 h-5" />}
-          variant="indigo"
+          variant="emerald"
         />
         <StatCard
           title="Exam Results"
@@ -142,7 +142,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                <BookOpen className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 <span>Homework &amp; Assignments</span>
               </CardTitle>
               <Link href="/dashboard/homework">
@@ -157,7 +157,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
                     <Badge variant="amber" size="sm">Due Tomorrow</Badge>
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">Mathematics • Class 10-A • Assigned by Mr. Verma</p>
-                  <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-1">Teacher Remark: Submit completed notebook in period 1</p>
+                  <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-1">Teacher Remark: Submit completed notebook in period 1</p>
                 </div>
                 <Badge variant="amber" size="sm">Pending</Badge>
               </div>
@@ -204,7 +204,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
                 <span>Driver: {currentChild.driverName}</span>
                 <a
                   href={`tel:${currentChild.driverPhone}`}
-                  className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
+                  className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Driver</span>
@@ -214,8 +214,8 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
           </Card>
 
           {/* Quick Notice Pill */}
-          <div className="p-4 bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 rounded-2xl flex items-center gap-3.5">
-            <HeartHandshake className="w-6 h-6 text-indigo-600 dark:text-indigo-400 shrink-0" />
+          <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-2xl flex items-center gap-3.5">
+            <HeartHandshake className="w-6 h-6 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <div className="text-sm">
               <p className="font-semibold text-slate-900 dark:text-slate-100">Parent-Teacher Meeting</p>
               <p className="text-xs text-slate-500 mt-0.5">Upcoming PTM on Saturday, 23 Nov, 09:00 AM.</p>
@@ -228,7 +228,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BellRing className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <BellRing className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             <span>School Circulars &amp; Announcements</span>
           </CardTitle>
           <Link href="/dashboard/communication">
@@ -239,7 +239,7 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
           {announcements.slice(0, 2).map((ann) => (
             <div key={ann.id} className="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-sm">
               <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-indigo-600 dark:text-indigo-400">{ann.targetAudience}</span>
+                <span className="font-semibold text-emerald-700 dark:text-emerald-400">{ann.targetAudience}</span>
                 <span className="font-medium">{formatDate(ann.publishedAt, 'dd MMM')}</span>
               </div>
               <p className="font-semibold text-slate-900 dark:text-slate-100 mt-1">{ann.title}</p>

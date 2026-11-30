@@ -81,7 +81,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentRole, o
               <button
                 key={tab.label}
                 onClick={onOpenDrawer}
-                className="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                className="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors cursor-pointer"
               >
                 <Icon className="w-5 h-5" />
                 <span className="text-xs font-semibold tracking-tight mt-0.5">{tab.label}</span>
@@ -95,14 +95,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentRole, o
               href={tab.href}
               className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors ${
                 isActive
-                  ? 'text-indigo-600 dark:text-indigo-400 font-bold'
+                  ? 'text-emerald-700 dark:text-emerald-400 font-bold'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
               <div className="relative">
                 <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} />
                 {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-indigo-600 dark:bg-indigo-400" />
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#065F46] dark:bg-emerald-400" />
                 )}
               </div>
               <span className={`text-xs tracking-tight mt-0.5 ${isActive ? 'font-bold' : 'font-medium'}`}>

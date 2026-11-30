@@ -127,7 +127,7 @@ export const LessonPlansClient: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <FileCheck2 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+              <FileCheck2 className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
               <span>Lesson Planning &amp; Syllabus Progress Tracker</span>
             </h2>
             <Badge variant="blue" size="sm">
@@ -191,7 +191,7 @@ export const LessonPlansClient: React.FC<{
               onClick={() => setStatusFilter(s)}
               className={`px-3 py-1 rounded-lg transition-colors cursor-pointer ${
                 statusFilter === s
-                  ? 'bg-indigo-700 text-white font-bold'
+                  ? 'bg-[#065F46] text-white font-bold'
                   : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
               }`}
             >
@@ -229,7 +229,7 @@ export const LessonPlansClient: React.FC<{
 
             <div>
               <h3 className="font-bold text-slate-900 text-sm leading-snug">{plan.topicTitle}</h3>
-              <p className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5">
+              <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">
                 {plan.class?.name} - {plan.section?.name} • {plan.subject?.name}
                 {plan.chapter && <span className="text-slate-500 font-normal"> ({plan.chapter.name})</span>}
               </p>

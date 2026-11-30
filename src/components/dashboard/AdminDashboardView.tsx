@@ -75,7 +75,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={totalStudents.toLocaleString()}
           subtitle="LKG to Class 12 • Active Roster"
           icon={<GraduationCap className="w-5 h-5" />}
-          variant="indigo"
+          variant="emerald"
           trend={{ value: '+4.2% vs last mo', isPositive: true }}
           sparkline={[1120, 1150, 1180, 1205, 1220, 1238, 1248]}
         />
@@ -102,7 +102,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           value={formatCurrency(totalCollected)}
           subtitle="Realized institutional receipts"
           icon={<DollarSign className="w-5 h-5" />}
-          variant="indigo"
+          variant="emerald"
           trend={{ value: '+8.4% target', isPositive: true }}
           sparkline={[320000, 380000, 420000, 460000, 490000, 560000]}
         />
@@ -144,7 +144,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
         />
       </div>
 
-      {/* 2. Fast Actions Bar: Pill buttons, first one solid primary indigo */}
+      {/* 2. Fast Actions Bar: Pill buttons, first one solid primary forest green */}
       <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-soft">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
@@ -158,7 +158,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
         <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
           <Link href="/dashboard/students?action=new">
-            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold shadow-xs transition-all whitespace-nowrap cursor-pointer active:scale-[0.99]">
+            <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#065F46] hover:bg-[#044E39] text-white text-xs font-semibold shadow-xs transition-all whitespace-nowrap cursor-pointer active:scale-[0.99]">
               <UserPlus className="w-4 h-4" />
               <span>+ Enroll Student</span>
             </button>
@@ -171,7 +171,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           </Link>
           <Link href="/dashboard/fees?action=collect">
             <button className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all whitespace-nowrap cursor-pointer shadow-2xs">
-              <DollarSign className="w-4 h-4 text-indigo-600" />
+              <DollarSign className="w-4 h-4 text-emerald-700" />
               <span>Collect Fee</span>
             </button>
           </Link>
@@ -254,7 +254,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   </Link>
                 </div>
 
-                <div className="p-3 bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-900/40 rounded-lg flex items-center justify-between gap-3">
+                <div className="p-3 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/40 rounded-lg flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">2 exam papers this week</p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Mathematics & Physics Mocks</p>
@@ -274,7 +274,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <Clock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                   <span>Recent Activity</span>
                 </CardTitle>
                 <Link href="/dashboard/audit-logs">
@@ -295,7 +295,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 <div className="flex items-start gap-3 text-xs">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-slate-900 dark:text-white truncate">Fee counter payment receipt</p>
                     <p className="text-slate-500 mt-0.5 truncate">₹18,500 paid by cash for Diya Sharma (10-A)</p>
@@ -322,7 +322,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 <div className="flex items-start gap-3 text-xs">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-slate-900 dark:text-white truncate">Exam schedule published</p>
                     <p className="text-slate-500 mt-0.5 truncate">Term 2 Assessment Routine circulated to parents</p>
@@ -367,7 +367,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 ) : (
                   <>
                     <div className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/50 flex flex-col items-center justify-center shrink-0 leading-none">
+                      <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 flex flex-col items-center justify-center shrink-0 leading-none">
                         <span className="text-[10px] font-semibold uppercase">Dec</span>
                         <span className="text-sm font-bold mt-0.5">04</span>
                       </div>

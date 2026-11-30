@@ -43,7 +43,7 @@ export const StepForm: React.FC<StepFormProps> = ({
                     isCompleted
                       ? 'bg-emerald-600 text-white'
                       : isCurrent
-                        ? 'bg-indigo-600 text-white ring-4 ring-indigo-500/20 shadow-xs'
+                        ? 'bg-[#065F46] text-white ring-4 ring-emerald-500/20 shadow-xs'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
                   )}
                 >
@@ -53,7 +53,7 @@ export const StepForm: React.FC<StepFormProps> = ({
                   <p
                     className={clsx(
                       'text-sm font-medium leading-tight font-heading',
-                      isCurrent ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : isCompleted ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'
+                      isCurrent ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : isCompleted ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'
                     )}
                   >
                     {step.title}

@@ -281,12 +281,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside
-      className={`fixed top-0 bottom-0 left-0 z-30 flex flex-col bg-[#0F172A] border-r border-[#1E293B] text-[#CBD5E1] transition-all duration-300 select-none ${
+      className={`fixed top-0 bottom-0 left-0 z-30 flex flex-col bg-[#062E25] border-r border-[#0B3D32] text-[#D1FAE5] transition-all duration-300 select-none ${
         isCollapsed ? 'w-[72px]' : 'w-[260px]'
       }`}
     >
       {/* 1. Header with Logo & Collapse Toggle */}
-      <div className="h-16 px-4 border-b border-[#1E293B] flex items-center justify-between shrink-0">
+      <div className="h-16 px-4 border-b border-[#0B3D32] flex items-center justify-between shrink-0">
         <Link href="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
           {isCollapsed ? (
             <EdvoNestLogo variant="icon-only" size="sm" />
@@ -295,9 +295,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <EdvoNestLogo variant="icon-only" size="sm" />
               <div className="flex flex-col">
                 <span className="text-base font-bold text-white tracking-tight font-heading leading-none">
-                  Edvo<span className="text-indigo-400">Nest</span>
+                  Edvo<span className="text-[#34D399]">Nest</span>
                 </span>
-                <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase mt-0.5">
+                <span className="text-[10px] text-emerald-200/70 font-medium tracking-wider uppercase mt-0.5">
                   School ERP
                 </span>
               </div>
@@ -308,7 +308,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {onToggleCollapse && (
           <button
             onClick={onToggleCollapse}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E293B] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-emerald-200/70 hover:text-white hover:bg-[#0B3D32] transition-colors cursor-pointer"
             title={isCollapsed ? 'Expand sidebar (260px)' : 'Collapse sidebar (72px)'}
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -330,7 +330,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           return (
             <div key={sectionName} className="space-y-1">
               {!isCollapsed && (
-                <div className="px-2.5 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                <div className="px-2.5 py-1 text-[11px] font-semibold text-emerald-300/60 uppercase tracking-wider">
                   {sectionName}
                 </div>
               )}
@@ -350,11 +350,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       title={item.label}
                       className={`w-11 h-11 mx-auto flex items-center justify-center rounded-xl transition-all relative group ${
                         isActive
-                          ? 'bg-[#1E293B] text-white shadow-xs before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:bg-[#818CF8] before:rounded-r'
-                          : 'text-slate-400 hover:text-white hover:bg-[#1E293B]/70'
+                          ? 'bg-[#0B3D32] text-white shadow-xs before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:bg-[#34D399] before:rounded-r'
+                          : 'text-emerald-100/70 hover:text-white hover:bg-[#0B3D32]/70'
                       }`}
                     >
-                      <Icon className={`w-5 h-5 ${isActive ? 'text-[#818CF8]' : 'text-slate-400 group-hover:text-white'}`} />
+                      <Icon className={`w-5 h-5 ${isActive ? 'text-[#34D399]' : 'text-emerald-200/70 group-hover:text-white'}`} />
                     </Link>
                   );
                 }
@@ -365,21 +365,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     href={item.href}
                     className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all group relative ${
                       isActive
-                        ? 'bg-[#1E293B] text-white font-semibold shadow-xs before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[3px] before:bg-[#818CF8] before:rounded-r'
-                        : 'text-slate-300 hover:text-white hover:bg-[#1E293B]/60'
+                        ? 'bg-[#0B3D32] text-white font-semibold shadow-xs before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[3px] before:bg-[#34D399] before:rounded-r'
+                        : 'text-emerald-100/80 hover:text-white hover:bg-[#0B3D32]/60'
                     }`}
                   >
                     <div className="flex items-center gap-3 truncate">
                       <Icon
                         className={`w-4.5 h-4.5 shrink-0 transition-colors ${
-                          isActive ? 'text-[#818CF8]' : 'text-slate-400 group-hover:text-slate-200'
+                          isActive ? 'text-[#34D399]' : 'text-emerald-200/70 group-hover:text-emerald-100'
                         }`}
                       />
                       <span className="truncate">{item.label}</span>
                     </div>
 
                     {item.badge && (
-                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                         {item.badge}
                       </span>
                     )}
@@ -392,10 +392,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* 3. Sticky Bottom Area: Profile & Logout */}
-      <div className="p-3 border-t border-[#1E293B] bg-[#0B1324] shrink-0 space-y-2">
+      <div className="p-3 border-t border-[#0B3D32] bg-[#04241D] shrink-0 space-y-2">
         {!isCollapsed && user && (
-          <div className="flex items-center gap-3 px-2 py-1.5 rounded-lg bg-[#1E293B]/60 border border-slate-800">
-            <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 px-2 py-1.5 rounded-lg bg-[#0B3D32]/70 border border-[#0F4C3E]">
+            <div className="w-8 h-8 rounded-full bg-[#059669] text-white font-bold text-xs flex items-center justify-center shrink-0">
               {user.firstName[0]}
               {user.lastName[0]}
             </div>
@@ -403,7 +403,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <p className="text-xs font-semibold text-white truncate">
                 {user.firstName} {user.lastName}
               </p>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-emerald-200/60 truncate">
                 {currentRole.replace(/_/g, ' ')}
               </p>
             </div>
@@ -413,7 +413,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Sign Out Button */}
         <button
           onClick={handleLogout}
-          className={`flex items-center rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800/80 transition-colors cursor-pointer ${
+          className={`flex items-center rounded-lg text-emerald-200/70 hover:text-rose-300 hover:bg-[#0B3D32] transition-colors cursor-pointer ${
             isCollapsed
               ? 'w-11 h-11 mx-auto justify-center'
               : 'w-full px-3 py-2 text-xs font-medium justify-between'

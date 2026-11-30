@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
         adminLastName,
         adminEmail,
         adminPassword = 'password123',
-        themeColor = '#3730A3',
+        themeColor = '#065F46',
       } = body;
 
       if (!name || !tenantCode || !adminEmail) {
@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
           city: city || 'New Delhi',
           state: state || 'Delhi',
           pincode: pincode || '110001',
-          themeColor: themeColor || '#3730A3',
+          themeColor: themeColor || '#065F46',
           status: 'ACTIVE',
           subscriptionPlan,
           subscriptionStatus: 'ACTIVE',

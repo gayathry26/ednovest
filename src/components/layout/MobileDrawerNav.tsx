@@ -177,14 +177,14 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
         </div>
 
         {/* User Card */}
-        <div className="p-3.5 bg-indigo-50/50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-3.5 bg-emerald-50/50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Avatar name={`${user.firstName} ${user.lastName}`} size="md" shape="circle" />
             <div>
               <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">
                 {user.firstName} {user.lastName}
               </p>
-              <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">{user.role.replace(/_/g, ' ')}</span>
+              <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">{user.role.replace(/_/g, ' ')}</span>
             </div>
           </div>
           <Badge variant="teal" size="sm">Online</Badge>
@@ -197,13 +197,13 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
               onClose();
               triggerQuickAction('LAUNCHER');
             }}
-            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-900 text-indigo-700 dark:text-indigo-300 font-semibold text-sm shadow-soft hover:bg-indigo-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 font-semibold text-sm shadow-soft hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-teal-600 dark:text-teal-400" />
               <span>⚡ Quick Actions</span>
             </div>
-            <ArrowRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <ArrowRight className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           </button>
         </div>
 
@@ -225,8 +225,8 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
                       href={item.href}
                       onClick={onClose}
                       className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-colors ${isActive
-                        ? 'bg-indigo-700 text-white font-semibold shadow-xs'
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 hover:text-indigo-600'
+                        ? 'bg-[#065F46] text-white font-semibold shadow-xs'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-700'
                         }`}
                     >
                       <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
@@ -243,7 +243,7 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
         <div className="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 space-y-2">
           <button
             onClick={handlePushEnable}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl hover:bg-indigo-100 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl hover:bg-emerald-100 transition-colors cursor-pointer"
           >
             <BellRing className="w-4 h-4" />
             Enable Push Notifications

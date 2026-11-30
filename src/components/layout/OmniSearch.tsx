@@ -377,9 +377,9 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case 'ERP Modules':
-        return <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+        return <Layers className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />;
       case 'Students':
-        return <GraduationCap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+        return <GraduationCap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />;
       case 'Teachers & Staff':
         return <Users className="w-4 h-4 text-teal-600 dark:text-teal-400" />;
       case 'Classes & Wings':
@@ -389,7 +389,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       case 'Fee Invoices':
         return <DollarSign className="w-4 h-4 text-amber-600" />;
       case 'Quick Action':
-        return <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+        return <Zap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />;
       case 'AI Assistant':
       case 'AI Tool':
         return <Sparkles className="w-4 h-4 text-teal-600 dark:text-teal-400" />;
@@ -398,7 +398,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       case 'Recent':
         return <Clock className="w-4 h-4 text-slate-400" />;
       default:
-        return <ArrowRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+        return <ArrowRight className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />;
     }
   };
 
@@ -407,11 +407,11 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       {/* Desktop Search Trigger Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-600 rounded-lg text-xs text-slate-500 dark:text-slate-400 transition-all w-60 sm:w-72 justify-between select-none cursor-pointer shadow-2xs group"
+        className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-600 rounded-lg text-xs text-slate-500 dark:text-slate-400 transition-all w-60 sm:w-72 justify-between select-none cursor-pointer shadow-2xs group"
         aria-label="Search or Quick Command"
       >
         <span className="flex items-center gap-2">
-          <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
+          <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors" />
           <span className="group-hover:text-slate-900 dark:group-hover:text-white transition-colors text-xs font-medium">Search or Command...</span>
         </span>
         <div className="flex items-center gap-1.5">
@@ -424,7 +424,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       {/* Mobile Search Trigger Icon Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="md:hidden p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+        className="md:hidden p-2 text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
         aria-label="Search or Quick Command"
         title="Search or Quick Command (Ctrl+K)"
       >
@@ -446,7 +446,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
           >
             {/* Top Search Input Bar */}
             <div className="p-3.5 border-b border-[#E5E5E5] flex items-center gap-2.5 bg-[#F5F5F5]">
-              <Search className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <Search className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -456,7 +456,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                 placeholder="Search students, faculty, classes, modules, or launch actions..."
                 className="w-full text-xs sm:text-sm bg-transparent border-none text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
               />
-              {loading && <Loader2 className="w-4 h-4 animate-spin text-indigo-600 dark:text-indigo-400 shrink-0" />}
+              {loading && <Loader2 className="w-4 h-4 animate-spin text-emerald-700 dark:text-emerald-400 shrink-0" />}
               {query && (
                 <button
                   onClick={() => setQuery('')}
@@ -481,7 +481,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                     setSelectedIndex(0);
                   }}
                   className={`px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap cursor-pointer text-xs ${activeTab === tab
-                      ? 'bg-indigo-700 text-white shadow-soft'
+                      ? 'bg-[#065F46] text-white shadow-soft'
                       : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                     }`}
                 >
@@ -532,13 +532,13 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                         key={`${('id' in item && item.id) ? item.id : item.url}-${idx}`}
                         onClick={() => handleSelect(item)}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between transition-all group cursor-pointer ${isSelected ? 'bg-indigo-50 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300' : 'hover:bg-slate-50 dark:hover:bg-slate-850'
+                        className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between transition-all group cursor-pointer ${isSelected ? 'bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300' : 'hover:bg-slate-50 dark:hover:bg-slate-850'
                           }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div
                             className={`p-2 rounded-lg transition-colors shrink-0 ${isSelected
-                                ? 'bg-white dark:bg-slate-700 shadow-2xs text-indigo-600 dark:text-indigo-400'
+                                ? 'bg-white dark:bg-slate-700 shadow-2xs text-emerald-700 dark:text-emerald-400'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                               }`}
                           >
@@ -568,9 +568,9 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                             {item.category}
                           </span>
                           {isSelected ? (
-                            <CornerDownLeft className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                            <CornerDownLeft className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                           ) : (
-                            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-colors" />
+                            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 transition-colors" />
                           )}
                         </div>
                       </button>
@@ -596,7 +596,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                   <span>close</span>
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-semibold">
+              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
                 <Zap className="w-3.5 h-3.5 text-teal-600" />
                 <span>EdvoNest Instant Command</span>
               </div>

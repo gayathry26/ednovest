@@ -26,19 +26,19 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variants = {
     primary:
-      'bg-indigo-700 hover:bg-indigo-800 text-white focus:ring-indigo-500/40 shadow-xs active:scale-[0.99] dark:bg-indigo-600 dark:hover:bg-indigo-700',
+      'bg-[#065F46] hover:bg-[#044E39] text-white focus:ring-emerald-500/40 shadow-xs active:scale-[0.99] dark:bg-[#059669] dark:hover:bg-[#047857]',
     secondary:
-      'bg-slate-100 hover:bg-slate-200 text-slate-800 focus:ring-slate-400/30 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700',
+      'bg-amber-600 hover:bg-amber-700 text-white focus:ring-amber-500/40 shadow-xs active:scale-[0.99]',
     teal:
-      'bg-teal-600 hover:bg-teal-700 text-white focus:ring-teal-500/40 shadow-xs active:scale-[0.99]',
+      'bg-emerald-700 hover:bg-emerald-800 text-white focus:ring-emerald-500/40 shadow-xs active:scale-[0.99]',
     success:
       'bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-500/40 shadow-xs active:scale-[0.99]',
     outline:
-      'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 focus:ring-indigo-500/30 shadow-xs',
+      'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-emerald-50/50 dark:hover:bg-slate-800 focus:ring-emerald-500/30 shadow-xs',
     danger:
       'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-500/40 shadow-xs',
     ghost:
-      'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white focus:ring-indigo-500/20',
+      'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white focus:ring-emerald-500/20',
   };
 
   const sizes = {

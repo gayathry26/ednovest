@@ -31,7 +31,7 @@ export const NotificationCenter: React.FC<{ initialNotifications?: NotificationI
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'FEE':
-        return <DollarSign className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />;
+        return <DollarSign className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />;
       case 'ATTENDANCE':
         return <AlertTriangle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />;
       case 'EXAM':
@@ -45,13 +45,13 @@ export const NotificationCenter: React.FC<{ initialNotifications?: NotificationI
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+        className="relative p-2 text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
         title="Notifications"
         aria-label="View notifications"
       >
         <Bell className="w-4.5 h-4.5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-indigo-600 rounded-full ring-2 ring-white dark:ring-slate-900" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#065F46] rounded-full ring-2 ring-white dark:ring-slate-900" />
         )}
       </button>
 
@@ -70,7 +70,7 @@ export const NotificationCenter: React.FC<{ initialNotifications?: NotificationI
                 Notifications
               </span>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 text-xs font-medium rounded-full">
+                <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-medium rounded-full">
                   {unreadCount} new
                 </span>
               )}
@@ -78,7 +78,7 @@ export const NotificationCenter: React.FC<{ initialNotifications?: NotificationI
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 font-medium cursor-pointer"
+                className="text-xs text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1 font-medium cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" /> Mark all read
               </button>
@@ -96,7 +96,7 @@ export const NotificationCenter: React.FC<{ initialNotifications?: NotificationI
               notifications.map((n) => (
                 <div
                   key={n.id}
-                  className={`p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex items-start gap-3 ${!n.isRead ? 'bg-indigo-50/40 dark:bg-indigo-950/20' : ''
+                  className={`p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex items-start gap-3 ${!n.isRead ? 'bg-emerald-50/40 dark:bg-emerald-950/20' : ''
                     }`}
                 >
                   <div className="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg shrink-0 mt-0.5">

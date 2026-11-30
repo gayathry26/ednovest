@@ -223,9 +223,9 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/50 hover:bg-indigo-50/40 rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer transition-colors space-y-3"
+            className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 bg-slate-50 dark:bg-slate-800/50 hover:bg-emerald-50/40 rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer transition-colors space-y-3"
           >
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shadow-2xs">
               <Upload className="w-6 h-6" />
             </div>
             <div>
@@ -276,7 +276,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
             <div className="bg-[#F5F5F5] p-3.5 rounded-xl border border-[#E5E5E5] space-y-3">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                  <ZoomIn className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <ZoomIn className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                   <span>Zoom Level ({Math.round(zoom * 100)}%)</span>
                 </span>
                 <div className="flex items-center gap-2">
@@ -295,7 +295,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
                     step="0.05"
                     value={zoom}
                     onChange={(e) => setZoom(parseFloat(e.target.value))}
-                    className="w-32 accent-indigo-600 cursor-pointer"
+                    className="w-32 accent-[#065F46] cursor-pointer"
                   />
                   <button
                     type="button"
@@ -322,7 +322,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold flex items-center gap-1.5 cursor-pointer"
+                className="text-emerald-700 dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <ImageIcon className="w-3.5 h-3.5" />
                 <span>Choose Different Photo</span>
@@ -354,7 +354,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
         {/* Upload Progress Bar (when saving) */}
         {isUploading && (
           <div className="space-y-1.5">
-            <div className="flex justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+            <div className="flex justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400">
               <span>Uploading &amp; Securing Photo...</span>
               <span>{uploadProgress}%</span>
             </div>

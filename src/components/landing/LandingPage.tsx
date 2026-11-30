@@ -15,7 +15,7 @@ import { GraduationCap, ShieldCheck, Award } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-white text-[#171717] flex flex-col font-sans selection:bg-indigo-700 selection:text-white">
+    <div className="min-h-screen bg-white text-[#171717] flex flex-col font-sans selection:bg-[#065F46] selection:text-white">
       {/* 1. Translucent Sticky Glass Navbar */}
       <LandingNavbar />
 
@@ -44,7 +44,7 @@ export const LandingPage: React.FC = () => {
             {/* Left side: Institutional Overview */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <span className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider bg-red-50 px-3.5 py-1.5 rounded-full border border-red-200 inline-block">
+                <span className="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200 inline-block">
                   About Our Institution
                 </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#171717] tracking-tight leading-[1.12]">
@@ -57,7 +57,7 @@ export const LandingPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-2xl space-y-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-red-50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 dark:text-emerald-400 flex items-center justify-center">
                     <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
                   <h4 className="font-bold text-[#171717] text-lg">Academic Distinction</h4>
@@ -67,7 +67,7 @@ export const LandingPage: React.FC = () => {
                 </div>
 
                 <div className="p-5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-2xl space-y-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-red-50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 dark:text-emerald-400 flex items-center justify-center">
                     <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
                   <h4 className="font-bold text-[#171717] text-lg">Safe Campus &amp; Fleet</h4>
@@ -79,7 +79,7 @@ export const LandingPage: React.FC = () => {
 
               <div className="p-5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-2xl space-y-3">
                 <div className="flex items-center gap-2">
-                  <Award className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <Award className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                   <span className="font-bold text-[#171717] text-sm sm:text-base">Campus Infrastructure Highlights:</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 text-[#525252] text-sm sm:text-base font-semibold">

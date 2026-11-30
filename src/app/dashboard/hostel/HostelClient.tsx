@@ -320,7 +320,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E5E5E5]">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <Building2 className="w-5 h-5" />
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
@@ -347,7 +347,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
             variant="primary"
             size="sm"
             onClick={() => setShowAllocModal(true)}
-            className="text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white shadow-sm"
+            className="text-xs font-bold bg-[#065F46] hover:bg-[#044E39] text-white shadow-sm"
           >
             <BedDouble className="w-4 h-4 mr-1.5" />
             <span>Allocate Bed</span>
@@ -360,7 +360,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
         <div className="p-5 bg-white border border-[#E5E5E5] rounded-2xl shadow-2xs space-y-1">
           <div className="flex items-center justify-between text-xs text-[#525252] font-semibold">
             <span>Total Bed Capacity</span>
-            <Building2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <Building2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           </div>
           <div className="text-2xl font-black text-[#171717]">{totalBeds} Beds</div>
           <p className="text-xs text-slate-500">Across {buildings.length} Residential Blocks</p>
@@ -400,7 +400,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
           onClick={() => setActiveTab('rooms')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'rooms'
-              ? 'bg-indigo-700 text-white shadow-xs'
+              ? 'bg-[#065F46] text-white shadow-xs'
               : 'bg-white text-[#525252] hover:text-[#171717] border border-[#E5E5E5]'
           }`}
         >
@@ -411,7 +411,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
           onClick={() => setActiveTab('allocations')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'allocations'
-              ? 'bg-indigo-700 text-white shadow-xs'
+              ? 'bg-[#065F46] text-white shadow-xs'
               : 'bg-white text-[#525252] hover:text-[#171717] border border-[#E5E5E5]'
           }`}
         >
@@ -422,7 +422,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
           onClick={() => setActiveTab('attendance')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'attendance'
-              ? 'bg-indigo-700 text-white shadow-xs'
+              ? 'bg-[#065F46] text-white shadow-xs'
               : 'bg-white text-[#525252] hover:text-[#171717] border border-[#E5E5E5]'
           }`}
         >
@@ -433,7 +433,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
           onClick={() => setActiveTab('outpasses')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'outpasses'
-              ? 'bg-indigo-700 text-white shadow-xs'
+              ? 'bg-[#065F46] text-white shadow-xs'
               : 'bg-white text-[#525252] hover:text-[#171717] border border-[#E5E5E5]'
           }`}
         >
@@ -470,7 +470,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
             {activeBuilding && (
               <div className="text-xs text-slate-600 flex items-center gap-4">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <Phone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <Phone className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                   <span>Warden: {activeBuilding.wardenName} ({activeBuilding.wardenPhone})</span>
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
@@ -516,7 +516,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Monthly Fee:</span>
-                      <span className="font-bold text-indigo-600 dark:text-indigo-400">₹ {room.monthlyFee.toLocaleString()}</span>
+                      <span className="font-bold text-emerald-700 dark:text-emerald-400">₹ {room.monthlyFee.toLocaleString()}</span>
                     </div>
                   </div>
 
@@ -531,7 +531,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
                     <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          isFull ? 'bg-rose-500' : 'bg-indigo-700'
+                          isFull ? 'bg-rose-500' : 'bg-[#065F46]'
                         }`}
                         style={{ width: `${(room.occupiedBeds / room.capacity) * 100}%` }}
                       />
@@ -595,7 +595,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
                       </span>{' '}
                       <span className="text-xs text-slate-500">({alloc.bedNumber})</span>
                     </td>
-                    <td className="py-3 px-4 font-bold text-indigo-600 dark:text-indigo-400">
+                    <td className="py-3 px-4 font-bold text-emerald-700 dark:text-emerald-400">
                       ₹ {alloc.monthlyRent.toLocaleString()}
                     </td>
                     <td className="py-3 px-4 text-xs text-slate-600 font-medium">
@@ -709,7 +709,7 @@ export const HostelClient: React.FC<HostelClientProps> = ({
               variant="primary"
               size="sm"
               onClick={() => setShowOutpassModal(true)}
-              className="text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white"
+              className="text-xs font-bold bg-[#065F46] hover:bg-[#044E39] text-white"
             >
               <Plus className="w-4 h-4 mr-1.5" />
               <span>Issue Outpass</span>

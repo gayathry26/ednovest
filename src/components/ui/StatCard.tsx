@@ -21,7 +21,7 @@ export interface StatCardProps {
   | 'down'
   | 'neutral'
   | string;
-  variant?: 'indigo' | 'teal' | 'emerald' | 'amber' | 'sky' | 'violet' | 'danger' | 'slate' | string;
+  variant?: 'emerald' | 'teal' | 'amber' | 'sky' | 'violet' | 'danger' | 'slate' | 'indigo' | string;
   sparkline?: number[];
   className?: string;
 }
@@ -33,7 +33,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   change,
   icon,
   trend,
-  variant = 'indigo',
+  variant = 'emerald',
   sparkline,
   className,
 }) => {
@@ -48,37 +48,37 @@ export const StatCard: React.FC<StatCardProps> = ({
   const isUp = trendObj ? trendObj.isPositive : trend === 'up';
   const isDown = trendObj ? !trendObj.isPositive : trend === 'down';
 
-  // Professional Soft Tint Icon Chips - No loud red/pink
+  // Professional Soft Tint Icon Chips - Emerald & Forest Academy
   const iconVariants: Record<string, { bg: string; text: string; border: string }> = {
+    emerald: {
+      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
+      text: 'text-emerald-700 dark:text-emerald-300',
+      border: 'border-emerald-200/80 dark:border-emerald-800/50',
+    },
     indigo: {
-      bg: 'bg-indigo-50 dark:bg-indigo-950/40',
-      text: 'text-indigo-600 dark:text-indigo-400',
-      border: 'border-indigo-100 dark:border-indigo-900/50',
+      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
+      text: 'text-emerald-700 dark:text-emerald-300',
+      border: 'border-emerald-200/80 dark:border-emerald-800/50',
     },
     teal: {
       bg: 'bg-teal-50 dark:bg-teal-950/40',
-      text: 'text-teal-600 dark:text-teal-400',
-      border: 'border-teal-100 dark:border-teal-900/50',
-    },
-    emerald: {
-      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-      text: 'text-emerald-600 dark:text-emerald-400',
-      border: 'border-emerald-100 dark:border-emerald-900/50',
+      text: 'text-teal-700 dark:text-teal-300',
+      border: 'border-teal-200/80 dark:border-teal-800/50',
     },
     amber: {
       bg: 'bg-amber-50 dark:bg-amber-950/40',
-      text: 'text-amber-600 dark:text-amber-400',
-      border: 'border-amber-100 dark:border-amber-900/50',
+      text: 'text-amber-700 dark:text-amber-300',
+      border: 'border-amber-200/80 dark:border-amber-800/50',
     },
     sky: {
-      bg: 'bg-sky-50 dark:bg-sky-950/40',
-      text: 'text-sky-600 dark:text-sky-400',
-      border: 'border-sky-100 dark:border-sky-900/50',
+      bg: 'bg-teal-50 dark:bg-teal-950/40',
+      text: 'text-teal-700 dark:text-teal-300',
+      border: 'border-teal-200/80 dark:border-teal-800/50',
     },
     violet: {
-      bg: 'bg-violet-50 dark:bg-violet-950/40',
-      text: 'text-violet-600 dark:text-violet-400',
-      border: 'border-violet-100 dark:border-violet-900/50',
+      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
+      text: 'text-emerald-800 dark:text-emerald-300',
+      border: 'border-emerald-200/80 dark:border-emerald-800/50',
     },
     danger: {
       bg: 'bg-rose-50 dark:bg-rose-950/40',
@@ -92,7 +92,7 @@ export const StatCard: React.FC<StatCardProps> = ({
     },
   };
 
-  const currentTheme = iconVariants[variant] || iconVariants.indigo;
+  const currentTheme = iconVariants[variant] || iconVariants.emerald;
 
   // Render SVG mini sparkline
   const renderSparkline = () => {

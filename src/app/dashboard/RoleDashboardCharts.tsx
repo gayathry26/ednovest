@@ -54,10 +54,10 @@ const ACADEMIC_PERFORMANCE_DATA = [
 
 // 4. Admissions Funnel Data
 const ADMISSIONS_FUNNEL_DATA = [
-  { stage: 'Initial Inquiries', count: 480, pct: '100%', fill: '#3730A3' },
-  { stage: 'Applications Submitted', count: 320, pct: '66.7%', fill: '#4F46E5' },
+  { stage: 'Initial Inquiries', count: 480, pct: '100%', fill: '#065F46' },
+  { stage: 'Applications Submitted', count: 320, pct: '66.7%', fill: '#059669' },
   { stage: 'Documents Verified', count: 210, pct: '43.8%', fill: '#0D9488' },
-  { stage: 'Seats Confirmed & Paid', count: 165, pct: '34.4%', fill: '#14B8A6' },
+  { stage: 'Seats Confirmed & Paid', count: 165, pct: '34.4%', fill: '#D97706' },
 ];
 
 export const RoleDashboardCharts: React.FC<ChartsProps> = ({
@@ -105,9 +105,9 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
                 <Line
                   type="monotone"
                   dataKey="attendance"
-                  stroke="#3730A3"
+                  stroke="#065F46"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#3730A3', strokeWidth: 2, stroke: '#FFFFFF' }}
+                  dot={{ r: 4, fill: '#065F46', strokeWidth: 2, stroke: '#FFFFFF' }}
                   activeDot={{ r: 6 }}
                 />
               </LineChart>
@@ -128,7 +128,7 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
                 Quarterly tuition realization and outstanding recovery balances
               </p>
             </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               FY 2026–27
             </span>
           </CardHeader>
@@ -149,13 +149,13 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px' }} />
-                <Bar dataKey="Collected" stackId="a" fill="#3730A3" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="Pending" stackId="a" fill="#F59E0B" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Collected" stackId="a" fill="#065F46" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="Pending" stackId="a" fill="#D97706" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
-            <span>Total Realized: <strong className="text-indigo-700 dark:text-indigo-400 font-semibold">{formatCurrency(totalCollected)}</strong></span>
+            <span>Total Realized: <strong className="text-emerald-800 dark:text-emerald-300 font-semibold">{formatCurrency(totalCollected)}</strong></span>
             <span>Total Outstanding: <strong className="text-amber-600 font-semibold">{formatCurrency(totalPending)}</strong></span>
           </div>
         </Card>
@@ -194,13 +194,13 @@ export const RoleDashboardCharts: React.FC<ChartsProps> = ({
                 />
                 <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px' }} />
                 <Bar dataKey="Distinction" fill="#0D9488" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Average" fill="#3730A3" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Average" fill="#065F46" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
             <span>Overall School Index: <strong className="text-teal-700 dark:text-teal-400 font-semibold">84.8% (Exemplary A1)</strong></span>
-            <span>Board Mock Readiness: <strong className="text-indigo-700 dark:text-indigo-400 font-semibold">98.5%</strong></span>
+            <span>Board Mock Readiness: <strong className="text-emerald-800 dark:text-emerald-300 font-semibold">98.5%</strong></span>
           </div>
         </Card>
 

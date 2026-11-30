@@ -113,14 +113,14 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <CreditCard className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Payment Mode Breakdown</span>
               </CardTitle>
               <Badge variant="blue" size="sm">This Month</Badge>
             </CardHeader>
             <div className="space-y-3 text-sm">
               {[
-                { mode: 'UPI & QR Terminal', amount: 285000, share: 51, color: 'bg-indigo-600' },
+                { mode: 'UPI & QR Terminal', amount: 285000, share: 51, color: 'bg-[#065F46]' },
                 { mode: 'Net Banking / NEFT / IMPS', amount: 142000, share: 25, color: 'bg-teal-600' },
                 { mode: 'Credit / Debit Cards', amount: 80000, share: 14, color: 'bg-sky-600' },
                 { mode: 'Cash Counter Deposits', amount: 53000, share: 10, color: 'bg-amber-500' },
@@ -180,7 +180,7 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <Receipt className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span>Recent Invoices &amp; Receipts Ledger</span>
           </CardTitle>
           <Link href="/dashboard/fees">

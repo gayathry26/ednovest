@@ -308,7 +308,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: UserPlus,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'],
       badge: 'Admissions',
-      color: 'text-indigo-600',
+      color: 'text-emerald-700',
     },
     {
       key: 'MARK_ATTENDANCE' as QuickActionKey,
@@ -362,7 +362,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       icon: FileDown,
       roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT', 'HR_MANAGER'],
       badge: 'Analytics',
-      color: 'text-indigo-600',
+      color: 'text-emerald-700',
     },
     {
       key: 'ADD_TEACHER' as QuickActionKey,
@@ -402,14 +402,14 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                       setActiveAction(action.key);
                     }
                   }}
-                  className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 transition-all text-left group cursor-pointer"
+                  className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-left group cursor-pointer"
                 >
                   <div className="p-2.5 rounded-lg bg-slate-100 group-hover:bg-white text-slate-900 shadow-2xs shrink-0">
                     <Icon className={`w-5 h-5 ${action.color}`} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1.5">
-                      <h4 className="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">
+                      <h4 className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
                         {action.title}
                       </h4>
                       <Badge variant="slate" size="xs">
@@ -454,7 +454,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     value={studentForm.firstName}
                     onChange={(e) => setStudentForm({ ...studentForm, firstName: e.target.value })}
                     placeholder="e.g. Aarav"
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
                 <div>
@@ -465,7 +465,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     value={studentForm.lastName}
                     onChange={(e) => setStudentForm({ ...studentForm, lastName: e.target.value })}
                     placeholder="e.g. Verma"
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -481,7 +481,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                       const firstSec = targetCls?.sections?.[0]?.name || 'A';
                       setStudentForm({ ...studentForm, className: newClassName, sectionName: firstSec });
                     }}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-medium"
                   >
                     {(classesList.length > 0
                       ? classesList.map((c) => ({
@@ -516,7 +516,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={studentForm.gender}
                     onChange={(e) => setStudentForm({ ...studentForm, gender: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="MALE">Male</option>
                     <option value="FEMALE">Female</option>
@@ -529,7 +529,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="block font-semibold text-slate-800">Section Allocation *</label>
-                  <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                     Admin Only
                   </span>
                 </div>
@@ -537,7 +537,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={studentForm.sectionName}
                     onChange={(e) => setStudentForm({ ...studentForm, sectionName: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-medium"
                   >
                     {(() => {
                       const selectedClassObj = classesList.find(
@@ -569,7 +569,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     value={studentForm.parentName}
                     onChange={(e) => setStudentForm({ ...studentForm, parentName: e.target.value })}
                     placeholder="e.g. Ramesh Verma"
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
                 <div>
@@ -580,7 +580,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     value={studentForm.parentPhone}
                     onChange={(e) => setStudentForm({ ...studentForm, parentPhone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -617,7 +617,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   required
                   value={paymentForm.studentSearch}
                   onChange={(e) => setPaymentForm({ ...paymentForm, studentSearch: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -627,7 +627,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={paymentForm.feeHead}
                     onChange={(e) => setPaymentForm({ ...paymentForm, feeHead: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="Term 2 Tuition Fee">Term 2 Tuition Fee</option>
                     <option value="Transport Bus Pass">Transport Bus Pass</option>
@@ -642,7 +642,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     required
                     value={paymentForm.amount}
                     onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono font-bold text-emerald-600 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono font-bold text-emerald-600 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -653,7 +653,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={paymentForm.paymentMode}
                     onChange={(e) => setPaymentForm({ ...paymentForm, paymentMode: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="CASH">Cash (Counter)</option>
                     <option value="UPI">UPI / QR Scan</option>
@@ -668,7 +668,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     type="text"
                     value={paymentForm.transactionRef}
                     onChange={(e) => setPaymentForm({ ...paymentForm, transactionRef: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg font-mono focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg font-mono focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -704,7 +704,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={homeworkForm.className}
                     onChange={(e) => setHomeworkForm({ ...homeworkForm, className: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-medium"
                   >
                     {[
                       'LKG-A', 'LKG-B',
@@ -731,7 +731,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={homeworkForm.subject}
                     onChange={(e) => setHomeworkForm({ ...homeworkForm, subject: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="Mathematics">Mathematics</option>
                     <option value="Science">Science (Physics & Chem)</option>
@@ -750,7 +750,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   value={homeworkForm.title}
                   onChange={(e) => setHomeworkForm({ ...homeworkForm, title: e.target.value })}
                   placeholder="e.g. Chapter 4: Quadratic Equations Problem Set 4.2"
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -762,7 +762,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     required
                     value={homeworkForm.dueDate}
                     onChange={(e) => setHomeworkForm({ ...homeworkForm, dueDate: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
                 <div>
@@ -771,7 +771,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     type="number"
                     value={homeworkForm.maxMarks}
                     onChange={(e) => setHomeworkForm({ ...homeworkForm, maxMarks: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -809,7 +809,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   value={examForm.examName}
                   onChange={(e) => setExamForm({ ...examForm, examName: e.target.value })}
                   placeholder="e.g. Term 2 Periodic Assessment - Mathematics"
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -819,7 +819,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={examForm.className}
                     onChange={(e) => setExamForm({ ...examForm, className: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 font-medium"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-medium"
                   >
                     {[
                       'LKG',
@@ -846,7 +846,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={examForm.subject}
                     onChange={(e) => setExamForm({ ...examForm, subject: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="Science">Science</option>
                     <option value="Mathematics">Mathematics</option>
@@ -864,7 +864,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     required
                     value={examForm.examDate}
                     onChange={(e) => setExamForm({ ...examForm, examDate: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
                 <div>
@@ -873,7 +873,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     type="number"
                     value={examForm.totalMarks}
                     onChange={(e) => setExamForm({ ...examForm, totalMarks: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
                 <div>
@@ -882,7 +882,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     type="number"
                     value={examForm.passingMarks}
                     onChange={(e) => setExamForm({ ...examForm, passingMarks: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -920,7 +920,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   value={announcementForm.title}
                   onChange={(e) => setAnnouncementForm({ ...announcementForm, title: e.target.value })}
                   placeholder="e.g. Annual Sports Meet Scheduled for Dec 15"
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -930,7 +930,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={announcementForm.targetAudience}
                     onChange={(e) => setAnnouncementForm({ ...announcementForm, targetAudience: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="ALL">Entire Campus Community</option>
                     <option value="PARENTS">Parents Only</option>
@@ -943,7 +943,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={announcementForm.priority}
                     onChange={(e) => setAnnouncementForm({ ...announcementForm, priority: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="NORMAL">Standard Notice</option>
                     <option value="URGENT">High Priority Alert</option>
@@ -959,7 +959,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   value={announcementForm.content}
                   onChange={(e) => setAnnouncementForm({ ...announcementForm, content: e.target.value })}
                   placeholder="Compose official circular details, timing, venue, instructions..."
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -997,7 +997,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     value={teacherForm.firstName}
                     onChange={(e) => setTeacherForm({ ...teacherForm, firstName: e.target.value })}
                     placeholder="e.g. Shalini"
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
                 <div>
@@ -1008,7 +1008,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     value={teacherForm.lastName}
                     onChange={(e) => setTeacherForm({ ...teacherForm, lastName: e.target.value })}
                     placeholder="e.g. Nair"
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -1019,7 +1019,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={teacherForm.department}
                     onChange={(e) => setTeacherForm({ ...teacherForm, department: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="Mathematics">Mathematics</option>
                     <option value="Physics & Science">Physics &amp; Science</option>
@@ -1035,7 +1035,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                     value={teacherForm.designation}
                     onChange={(e) => setTeacherForm({ ...teacherForm, designation: e.target.value })}
                     placeholder="e.g. Senior PGT Teacher"
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
               </div>
@@ -1047,7 +1047,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   value={teacherForm.email}
                   onChange={(e) => setTeacherForm({ ...teacherForm, email: e.target.value })}
                   placeholder="e.g. s.nair@edvonest-academy.edu.in"
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -1081,7 +1081,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                 <select
                   value={reportForm.reportType}
                   onChange={(e) => setReportForm({ ...reportForm, reportType: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 >
                   <option value="CBSE_COMPLIANCE">CBSE Annual Regulatory Compliance Report</option>
                   <option value="FEE_COLLECTION">Daily &amp; Monthly Fee Reconciliation Ledger</option>
@@ -1096,7 +1096,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={reportForm.format}
                     onChange={(e) => setReportForm({ ...reportForm, format: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="PDF">Standard Signed PDF (.pdf)</option>
                     <option value="CSV">Data Spreadsheet (.csv)</option>
@@ -1107,7 +1107,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
                   <select
                     value={reportForm.timeframe}
                     onChange={(e) => setReportForm({ ...reportForm, timeframe: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="CURRENT_TERM">Current Term (2025–2026)</option>
                     <option value="YEAR_TO_DATE">Full Academic Year</option>

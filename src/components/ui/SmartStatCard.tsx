@@ -30,10 +30,10 @@ const THEME_STYLES: Record<
   { iconBg: string; iconColor: string; barBg: string; borderHover: string }
 > = {
   ocean: {
-    iconBg: 'bg-indigo-50 dark:bg-indigo-950/40',
-    iconColor: 'text-indigo-600 dark:text-indigo-400',
-    barBg: 'bg-indigo-600',
-    borderHover: 'hover:border-indigo-500',
+    iconBg: 'bg-emerald-50 dark:bg-emerald-950/40',
+    iconColor: 'text-emerald-700 dark:text-emerald-400',
+    barBg: 'bg-[#065F46]',
+    borderHover: 'hover:border-emerald-500',
   },
   emerald: {
     iconBg: 'bg-emerald-50',
@@ -83,9 +83,8 @@ export const SmartStatCard: React.FC<SmartStatCardProps> = ({
   return (
     <Card
       hoverEffect={Boolean(onClick)}
-      className={`p-4 sm:p-5 flex flex-col justify-between transition-all relative overflow-hidden ${
-        onClick ? `cursor-pointer ${theme.borderHover}` : ''
-      } ${className}`}
+      className={`p-4 sm:p-5 flex flex-col justify-between transition-all relative overflow-hidden ${onClick ? `cursor-pointer ${theme.borderHover}` : ''
+        } ${className}`}
       onClick={onClick}
     >
       <div>
@@ -135,13 +134,12 @@ export const SmartStatCard: React.FC<SmartStatCardProps> = ({
 
           {trend && (
             <div
-              className={`inline-flex items-center gap-1 font-bold text-xs px-2 py-0.5 rounded-md shrink-0 ${
-                trend.isNeutral
-                  ? 'bg-slate-100 text-slate-600'
-                  : trend.isPositive
+              className={`inline-flex items-center gap-1 font-bold text-xs px-2 py-0.5 rounded-md shrink-0 ${trend.isNeutral
+                ? 'bg-slate-100 text-slate-600'
+                : trend.isPositive
                   ? 'bg-emerald-50 text-emerald-700'
                   : 'bg-rose-50 text-rose-700'
-              }`}
+                }`}
             >
               {trend.isNeutral ? (
                 <Minus className="w-3.5 h-3.5" />

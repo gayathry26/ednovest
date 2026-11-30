@@ -47,7 +47,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Student Profile Card */}
-      <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-soft border border-indigo-800/40 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white rounded-2xl p-5 sm:p-6 shadow-soft border border-emerald-800/40 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
         <div className="flex items-center gap-3.5 md:col-span-2">
           <Avatar
             name={`${studentData?.user?.firstName || 'Student'} ${studentData?.user?.lastName || ''}`}
@@ -68,7 +68,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
             <p className="text-[13px] text-slate-300 mt-0.5">
               Admission #{studentData?.admissionNumber || 'EDV-2025-0101'} • Roll No: {studentData?.rollNumber || '01'}
             </p>
-            <p className="text-sm text-indigo-200 font-semibold mt-0.5">
+            <p className="text-sm text-emerald-200 font-semibold mt-0.5">
               Class 10 - Section A • House: {studentData?.house || 'Emerald'}
             </p>
           </div>
@@ -90,15 +90,15 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
       </div>
 
       {/* AI Study Assistant Quick Doubt Bar */}
-      <div className="bg-gradient-to-r from-indigo-50/70 via-teal-50/40 to-indigo-50/70 dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900/40 rounded-2xl p-4 sm:p-5 shadow-soft">
+      <div className="bg-gradient-to-r from-emerald-50/70 via-teal-50/40 to-emerald-50/70 dark:bg-slate-900 border border-emerald-100 dark:border-emerald-900/40 rounded-2xl p-4 sm:p-5 shadow-soft">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <Sparkles className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 font-heading">
               AI Study Assistant — Instant Doubt Solver
             </h3>
           </div>
-          <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
+          <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
             Powered by Gemini
           </span>
         </div>
@@ -108,7 +108,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
             value={aiDoubtQuery}
             onChange={(e) => setAiDoubtQuery(e.target.value)}
             placeholder="Ask any math formula, physics theorem, English grammar question..."
-            className="flex-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+            className="flex-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
           />
           <Button variant="primary" size="sm" type="submit" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
             Explain
@@ -123,7 +123,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
           value="4 Periods"
           subtitle="Next: Algebra (08:30 AM)"
           icon={<Clock className="w-5 h-5" />}
-          variant="indigo"
+          variant="emerald"
         />
         <StatCard
           title="Attendance"
@@ -169,7 +169,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <Clock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Today&apos;s Class Schedule</span>
               </CardTitle>
               <Link href="/dashboard/timetable">
@@ -177,9 +177,9 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
               </Link>
             </CardHeader>
             <div className="space-y-3">
-              <div className="p-3.5 bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 rounded-xl flex items-center justify-between text-sm">
+              <div className="p-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-xl flex items-center justify-between text-sm">
                 <div>
-                  <span className="text-xs bg-indigo-600 text-white font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs bg-[#065F46] text-white font-bold px-2.5 py-0.5 rounded-full">
                     08:30 – 09:15 AM
                   </span>
                   <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1.5">Mathematics (Algebra)</h4>
@@ -260,7 +260,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BellRing className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <BellRing className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span>School Announcements</span>
           </CardTitle>
           <Link href="/dashboard/communication">
@@ -271,7 +271,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
           {announcements.slice(0, 2).map((ann) => (
             <div key={ann.id} className="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-sm">
               <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-indigo-600 dark:text-indigo-400">{ann.targetAudience}</span>
+                <span className="font-semibold text-emerald-700 dark:text-emerald-400">{ann.targetAudience}</span>
                 <span>{formatDate(ann.publishedAt, 'dd MMM')}</span>
               </div>
               <p className="font-semibold text-slate-900 dark:text-slate-100 mt-1 text-sm">{ann.title}</p>

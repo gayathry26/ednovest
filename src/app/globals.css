@@ -4,40 +4,40 @@
 
 @layer base {
   :root {
-    /* 1. Brand Tokens - Light Theme */
-    --color-primary: #3730A3;        /* Deep Indigo */
-    --color-primary-hover: #312E81;  /* Indigo Hover */
-    --color-primary-light: #818CF8;  /* Primary Accent / Sidebar indicator */
-    --color-primary-tint: #EEF2FF;   /* Soft Tint */
+    /* 1. Brand Tokens - Light Theme (Emerald & Forest Green Prestige Academy) */
+    --color-primary: #065F46;        /* Deep Forest Green */
+    --color-primary-hover: #044E39;  /* Forest Hover */
+    --color-primary-light: #34D399;  /* Emerald Indicator */
+    --color-primary-tint: #ECFDF5;   /* Soft Sage Tint */
 
-    --color-secondary: #0D9488;      /* Teal */
-    --color-secondary-hover: #0F766E;
-    --color-secondary-tint: #CCFBF1;
+    --color-secondary: #D97706;      /* Warm Gold / Amber Accent */
+    --color-secondary-hover: #B45309;
+    --color-secondary-tint: #FEF3C7;
 
-    --color-bg-app: #F8FAFC;         /* Soft slate background */
+    --color-bg-app: #F8FAF9;         /* Soft warm stone / sage canvas */
     --color-bg-surface: #FFFFFF;     /* White card surface */
-    --color-border: #E2E8F0;         /* Slate border */
+    --color-border: #E5E7EB;         /* Subtle border */
 
     /* Typography & Hierarchy */
     --color-text-heading: #0F172A;   /* Slate 900 */
-    --color-text-body: #334155;      /* Slate 700 */
-    --color-text-muted: #64748B;     /* Slate 500 */
+    --color-text-body: #374151;      /* Slate 700 */
+    --color-text-muted: #6B7280;     /* Slate 500 */
 
-    /* Sidebar - Dark Navy */
-    --color-sidebar-bg: #0F172A;
-    --color-sidebar-text: #CBD5E1;
-    --color-sidebar-active: #1E293B;
-    --color-sidebar-indicator: #818CF8;
+    /* Sidebar - Deep Forest Slate */
+    --color-sidebar-bg: #062E25;
+    --color-sidebar-text: #D1FAE5;
+    --color-sidebar-active: #0B3D32;
+    --color-sidebar-indicator: #34D399;
 
     /* Semantic Feedback */
-    --color-success: #16A34A;
+    --color-success: #059669;
     --color-success-tint: #DCFCE7;
-    --color-warning: #F59E0B;
+    --color-warning: #D97706;
     --color-warning-tint: #FEF3C7;
     --color-danger: #DC2626;
     --color-danger-tint: #FEE2E2;
-    --color-info: #0284C7;
-    --color-info-tint: #E0F2FE;
+    --color-info: #0D9488;
+    --color-info-tint: #CCFBF1;
 
     /* Typography Scale */
     --font-heading-main: 24px;
@@ -54,36 +54,36 @@
   }
 
   .dark {
-    --color-primary: #818CF8;
-    --color-primary-hover: #A5B4FC;
-    --color-primary-light: #C7D2FE;
-    --color-primary-tint: rgba(129, 140, 248, 0.15);
+    --color-primary: #34D399;
+    --color-primary-hover: #6EE7B7;
+    --color-primary-light: #A7F3D0;
+    --color-primary-tint: rgba(52, 211, 153, 0.15);
 
-    --color-secondary: #2DD4BF;
-    --color-secondary-hover: #5EEAD4;
-    --color-secondary-tint: rgba(45, 212, 191, 0.15);
+    --color-secondary: #FBBF24;
+    --color-secondary-hover: #FCD34D;
+    --color-secondary-tint: rgba(251, 191, 36, 0.15);
 
-    --color-bg-app: #0B1120;
-    --color-bg-surface: #111827;
-    --color-border: #1F2937;
+    --color-bg-app: #041A14;
+    --color-bg-surface: #082820;
+    --color-border: #0F3A2E;
 
-    --color-text-heading: #F8FAFC;
-    --color-text-body: #E2E8F0;
-    --color-text-muted: #94A3B8;
+    --color-text-heading: #F9FAFB;
+    --color-text-body: #E5E7EB;
+    --color-text-muted: #9CA3AF;
 
-    --color-sidebar-bg: #070D18;
-    --color-sidebar-text: #94A3B8;
-    --color-sidebar-active: #111827;
-    --color-sidebar-indicator: #818CF8;
+    --color-sidebar-bg: #03140F;
+    --color-sidebar-text: #9CA3AF;
+    --color-sidebar-active: #082820;
+    --color-sidebar-indicator: #34D399;
 
-    --color-success: #22C55E;
-    --color-success-tint: rgba(34, 197, 94, 0.15);
+    --color-success: #10B981;
+    --color-success-tint: rgba(16, 185, 129, 0.15);
     --color-warning: #FBBF24;
     --color-warning-tint: rgba(251, 191, 36, 0.15);
     --color-danger: #EF4444;
     --color-danger-tint: rgba(239, 68, 68, 0.15);
-    --color-info: #38BDF8;
-    --color-info-tint: rgba(56, 189, 248, 0.15);
+    --color-info: #14B8A6;
+    --color-info-tint: rgba(20, 184, 166, 0.15);
   }
 
   html {
@@ -158,9 +158,9 @@
   }
 }
 
-/* Selection Color: Calm Deep Indigo */
+/* Selection Color: Deep Forest Green */
 ::selection {
-  background-color: #3730A3;
+  background-color: #065F46;
   color: #FFFFFF;
 }
 
@@ -210,6 +210,6 @@
   outline: none;
 }
 .focus-ring:focus-visible {
-  outline: 2px solid rgba(129, 140, 248, 0.5);
+  outline: 2px solid rgba(5, 150, 105, 0.5);
   outline-offset: 1px;
 }

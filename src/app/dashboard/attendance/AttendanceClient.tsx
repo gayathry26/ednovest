@@ -262,7 +262,7 @@ export const AttendanceClient: React.FC<{
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#EAEAEA] rounded-xl p-5 shadow-2xs">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#171717] tracking-tight flex items-center gap-2.5">
-            <CalendarCheck className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+            <CalendarCheck className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
             <span>Mobile-First Class Attendance</span>
           </h2>
           <p className="text-sm text-[#737373] mt-1 font-normal">
@@ -279,7 +279,7 @@ export const AttendanceClient: React.FC<{
           )}
 
           {saveSuccess && (
-            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 flex items-center gap-1.5 animate-in fade-in">
+            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 flex items-center gap-1.5 animate-in fade-in">
               <Check className="w-4 h-4" />
               {offlineNotice ? 'Saved Locally (Offline Queue)' : 'Saved & Registered'}
             </span>
@@ -312,7 +312,7 @@ export const AttendanceClient: React.FC<{
                 setSelectedClassId(cId);
                 setSelectedSectionId(c?.sections[0]?.id || '');
               }}
-              className="h-10 px-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm font-semibold text-[#171717] focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="h-10 px-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm font-semibold text-[#171717] focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -328,7 +328,7 @@ export const AttendanceClient: React.FC<{
             <select
               value={selectedSectionId}
               onChange={(e) => setSelectedSectionId(e.target.value)}
-              className="h-10 px-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm font-semibold text-[#171717] focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="h-10 px-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm font-semibold text-[#171717] focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             >
               {currentClass?.sections && currentClass.sections.length > 0 ? (
                 currentClass.sections.map((s) => (
@@ -349,7 +349,7 @@ export const AttendanceClient: React.FC<{
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="h-10 px-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm font-semibold text-[#171717] focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="h-10 px-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm font-semibold text-[#171717] focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             />
           </div>
         </div>
@@ -392,7 +392,7 @@ export const AttendanceClient: React.FC<{
         </div>
         <div className="bg-white p-4 rounded-xl border border-[#E5E5E5] shadow-2xs">
           <span className="text-sm text-[#737373] font-semibold">Realized Attendance</span>
-          <div className="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400 mt-1.5">{presentPercentage}%</div>
+          <div className="text-2xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-400 mt-1.5">{presentPercentage}%</div>
         </div>
       </div>
 
@@ -404,7 +404,7 @@ export const AttendanceClient: React.FC<{
           value={studentFilter}
           onChange={(e) => setStudentFilter(e.target.value)}
           placeholder={`Fast search ${sectionStudents.length} students enrolled in ${currentClass?.name} - Section ${currentSection?.name || 'A'}...`}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-sm text-[#171717] placeholder:text-[#737373] focus:outline-none focus:ring-1 focus:ring-indigo-600 shadow-2xs"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E5E5E5] rounded-xl text-sm text-[#171717] placeholder:text-[#737373] focus:outline-none focus:ring-1 focus:ring-emerald-600 shadow-2xs"
         />
         {studentFilter && (
           <button
@@ -477,7 +477,7 @@ export const AttendanceClient: React.FC<{
                           onClick={() => handleStatusChange(s.id, 'PRESENT')}
                           className={`h-11 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                             currentStatus === 'PRESENT'
-                              ? 'bg-indigo-700 text-white shadow-xs'
+                              ? 'bg-[#065F46] text-white shadow-xs'
                               : 'bg-[#F5F5F5] text-[#525252]'
                           }`}
                         >
@@ -561,8 +561,8 @@ export const AttendanceClient: React.FC<{
                                 onClick={() => handleStatusChange(s.id, 'PRESENT')}
                                 className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                                   currentStatus === 'PRESENT'
-                                    ? 'bg-indigo-700 text-white shadow-2xs'
-                                    : 'bg-[#F5F5F5] text-[#525252] hover:bg-red-50 hover:text-indigo-600'
+                                    ? 'bg-[#065F46] text-white shadow-2xs'
+                                    : 'bg-[#F5F5F5] text-[#525252] hover:bg-red-50 hover:text-emerald-700'
                                 }`}
                               >
                                 Present
@@ -613,7 +613,7 @@ export const AttendanceClient: React.FC<{
                                 }))
                               }
                               placeholder="Optional remarks..."
-                              className="w-full px-3 py-1.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm text-[#171717] focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                              className="w-full px-3 py-1.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-sm text-[#171717] focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                             />
                           </td>
                         </tr>

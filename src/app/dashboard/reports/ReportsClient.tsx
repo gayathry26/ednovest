@@ -100,7 +100,7 @@ export const ReportsClient: React.FC<{
       title: 'Student Reports',
       desc: 'Enrollment registers, demographic distributions, and house listings',
       icon: GraduationCap,
-      color: 'bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400',
+      color: 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400',
       count: `${students.length} Students`,
       onExport: exportStudentsReport,
     },
@@ -124,7 +124,7 @@ export const ReportsClient: React.FC<{
       title: 'Academic & Exam Reports',
       desc: 'Marksheets, subject performance averages, and term rankings',
       icon: FileCheck2,
-      color: 'bg-indigo-50 dark:bg-indigo-950/30 text-teal-600 dark:text-teal-400',
+      color: 'bg-emerald-50 dark:bg-emerald-950/30 text-teal-600 dark:text-teal-400',
       count: `${marks.length} Records`,
       onExport: exportExamsReport,
     },
@@ -144,7 +144,7 @@ export const ReportsClient: React.FC<{
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#E5E5E5] rounded-xl p-5 shadow-2xs">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <BarChart3 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             <span>Categorized School Reports Hub</span>
           </h2>
           <p className="text-xs text-[#737373] mt-0.5">

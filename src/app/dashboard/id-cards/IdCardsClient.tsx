@@ -106,34 +106,34 @@ export const IdCardsClient: React.FC<{
           {teachers.map((t) => (
             <div
               key={t.id}
-              className="bg-gradient-to-br from-indigo-950 to-slate-900 text-white rounded-2xl p-5 shadow-xl space-y-4 border border-indigo-800 relative overflow-hidden"
+              className="bg-gradient-to-br from-[#062E25] to-[#041A14] text-white rounded-2xl p-5 shadow-xl space-y-4 border border-emerald-800 relative overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-indigo-800 pb-3">
+              <div className="flex items-center justify-between border-b border-emerald-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded bg-indigo-400 text-slate-900 font-black text-xs flex items-center justify-center">
+                  <div className="w-6 h-6 rounded bg-emerald-400 text-slate-900 font-black text-xs flex items-center justify-center">
                     E
                   </div>
                   <span className="text-xs font-bold tracking-wider uppercase">STAFF IDENTITY CARD</span>
                 </div>
-                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-1.5 py-0.2 rounded font-mono">
+                <span className="text-xs bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded font-mono">
                   FACULTY
                 </span>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-xl bg-indigo-900 text-white font-black text-2xl flex items-center justify-center border border-indigo-700 shrink-0">
+                <div className="w-16 h-16 rounded-xl bg-[#062E25] text-white font-black text-2xl flex items-center justify-center border border-emerald-700 shrink-0">
                   {t.user.firstName[0]}
                 </div>
                 <div className="space-y-0.5 text-xs truncate">
                   <p className="font-bold text-sm text-white truncate">
                     {t.user.firstName} {t.user.lastName}
                   </p>
-                  <p className="text-indigo-300">{t.specialization || 'Senior Faculty'}</p>
+                  <p className="text-emerald-300">{t.specialization || 'Senior Faculty'}</p>
                   <p className="text-slate-400 font-mono">Emp Code: {t.employeeCode}</p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-indigo-800 text-xs text-slate-400">
+              <div className="flex items-center justify-between pt-2 border-t border-emerald-800 text-xs text-slate-400">
                 <div>
                   <p>Dept: Academics</p>
                   <p>Phone: {t.user.phone || '+91 98XXX XXXXX'}</p>

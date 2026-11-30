@@ -40,7 +40,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Teacher Profile & Greeting Banner */}
-      <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-indigo-800/40">
+      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white rounded-2xl p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-emerald-800/40">
         <div className="flex items-center gap-4">
           <Avatar
             name="Teacher Faculty"
@@ -59,7 +59,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
             <p className="text-sm text-slate-300 mt-0.5">
               Form Tutor • Class 10-A • Mathematics &amp; Science Department
             </p>
-            <p className="text-xs text-indigo-200 mt-0.5 font-medium">
+            <p className="text-xs text-emerald-200 mt-0.5 font-medium">
               Academic Session 2026–2027 • CBSE Curriculum Grounded
             </p>
           </div>
@@ -81,7 +81,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
           value="4 Classes"
           subtitle="10-A, 9-B, 10-B, 11-A"
           icon={<BookOpen className="w-5 h-5" />}
-          variant="indigo"
+          variant="emerald"
         />
         <StatCard
           title="Today's Timetable"
@@ -159,7 +159,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <Clock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Today&apos;s Class Periods</span>
               </CardTitle>
               <Link href="/dashboard/timetable">
@@ -167,10 +167,10 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
               </Link>
             </CardHeader>
             <div className="space-y-3">
-              <div className="p-3.5 bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 rounded-xl flex items-center justify-between text-sm">
+              <div className="p-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-xl flex items-center justify-between text-sm">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs bg-indigo-600 text-white font-bold px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs bg-[#065F46] text-white font-bold px-2.5 py-0.5 rounded-full">
                       08:30 – 09:15 AM
                     </span>
                     <Badge variant="green" size="sm">Current / Active</Badge>
@@ -227,7 +227,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
                   <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">85% Complete</span>
                 </div>
                 <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                  <div className="bg-indigo-600 h-full rounded-full" style={{ width: '85%' }} />
+                  <div className="bg-[#065F46] h-full rounded-full" style={{ width: '85%' }} />
                 </div>
                 <p className="text-xs text-slate-500">Next: Section Formula &amp; Distance Problems</p>
               </div>
@@ -282,7 +282,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <FileCheck2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <FileCheck2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
               <span>Upcoming Exams &amp; Marks Entry</span>
             </CardTitle>
             <Link href="/dashboard/exams">
@@ -320,7 +320,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
             {announcements.slice(0, 3).map((ann) => (
               <div key={ann.id} className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-sm">
                 <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-semibold text-indigo-600 dark:text-indigo-400">{ann.targetAudience}</span>
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">{ann.targetAudience}</span>
                   <span className="font-medium">{formatDate(ann.publishedAt, 'dd MMM')}</span>
                 </div>
                 <p className="font-semibold text-slate-900 dark:text-slate-100 mt-1">{ann.title}</p>

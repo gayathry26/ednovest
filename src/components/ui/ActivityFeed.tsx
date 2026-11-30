@@ -15,7 +15,7 @@ export interface ActivityFeedItem {
   description?: string;
   timestamp: Date | string;
   category?: string;
-  badgeVariant?: 'slate' | 'green' | 'emerald' | 'teal' | 'blue' | 'amber' | 'rose' | 'indigo' | 'purple';
+  badgeVariant?: 'slate' | 'green' | 'emerald' | 'teal' | 'blue' | 'amber' | 'rose' | 'emerald' | 'purple';
   icon?: React.ReactNode;
   link?: string;
 }

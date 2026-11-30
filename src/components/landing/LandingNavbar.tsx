@@ -37,24 +37,24 @@ export const LandingNavbar: React.FC = () => {
   return (
     <>
       {/* Top Notification Strip */}
-      <div className="bg-indigo-700 text-white text-xs sm:text-sm py-2 px-4 border-b border-[#800000] relative z-40">
+      <div className="bg-[#062E25] text-emerald-100 text-xs sm:text-sm py-2 px-4 border-b border-[#0B3D32] relative z-40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-5 text-xs sm:text-sm">
-            <span className="flex items-center gap-2 font-medium">
-              <Phone className="w-3.5 h-3.5 text-white" /> +91 11 4982 3000
+            <span className="flex items-center gap-2 font-medium text-emerald-200">
+              <Phone className="w-3.5 h-3.5 text-amber-400" /> +91 11 4982 3000
             </span>
-            <span className="hidden md:flex items-center gap-2 font-medium">
-              <Mail className="w-3.5 h-3.5 text-white" /> admissions@edvonest-academy.edu.in
+            <span className="hidden md:flex items-center gap-2 font-medium text-emerald-200">
+              <Mail className="w-3.5 h-3.5 text-amber-400" /> admissions@edvonest-academy.edu.in
             </span>
           </div>
 
           <div className="flex items-center gap-3 text-xs sm:text-sm">
-            <span className="bg-white/15 px-2.5 py-0.5 rounded-md text-white font-bold border border-white/20">
+            <span className="bg-emerald-900/60 px-2.5 py-0.5 rounded-md text-emerald-200 font-bold border border-emerald-700/50">
               CBSE Affiliation #89410
             </span>
             <Link
               href="/login"
-              className="bg-white text-indigo-600 dark:text-indigo-400 hover:bg-slate-100 font-bold px-3 py-1 rounded-md text-xs sm:text-sm transition-colors shadow-2xs"
+              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1 rounded-md text-xs sm:text-sm transition-colors shadow-2xs"
             >
               Staff &amp; Parent Portal &rarr;
             </Link>
@@ -82,10 +82,10 @@ export const LandingNavbar: React.FC = () => {
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:text-indigo-600 transition-colors py-1 relative group"
+                className="hover:text-emerald-700 transition-colors py-1 relative group"
               >
                 <span>{link.label}</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-700 transition-all duration-200 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#065F46] transition-all duration-200 group-hover:w-full" />
               </a>
             ))}
           </nav>
@@ -105,7 +105,7 @@ export const LandingNavbar: React.FC = () => {
               <Button
                 variant="primary"
                 size="md"
-                className="text-sm font-bold bg-indigo-700 hover:bg-indigo-800 text-white shadow-sm cursor-pointer"
+                className="text-sm font-bold bg-[#065F46] hover:bg-[#044E39] text-white shadow-sm cursor-pointer"
                 rightIcon={<ArrowRight className="w-4 h-4" />}
               >
                 ERP Login
@@ -132,7 +132,7 @@ export const LandingNavbar: React.FC = () => {
                   key={link.label}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-lg hover:bg-red-50 hover:text-indigo-600 transition-colors"
+                  className="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
                 >
                   {link.label}
                 </a>
@@ -146,7 +146,7 @@ export const LandingNavbar: React.FC = () => {
                 </Button>
               </a>
               <Link href="/login" className="w-full">
-                <Button variant="primary" size="md" className="w-full justify-center bg-indigo-700 text-white">
+                <Button variant="primary" size="md" className="w-full justify-center bg-[#065F46] hover:bg-[#044E39] text-white">
                   ERP Login
                 </Button>
               </Link>

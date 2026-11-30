@@ -126,7 +126,7 @@ export default async function StudentProfilePage({
     width: 200,
     margin: 1,
     color: {
-      dark: '#3730A3',
+      dark: '#065F46',
       light: '#ffffff',
     },
   });

@@ -24,8 +24,8 @@ export const FeaturesSection: React.FC = () => {
       title: 'Student 360° Directory',
       category: 'Enrollment & Records',
       icon: GraduationCap,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bg: 'bg-red-50',
+      color: 'text-emerald-700 dark:text-emerald-400',
+      bg: 'bg-emerald-50',
       description:
         'Complete centralized student dossiers: academic trajectories, verified admission documents, medical history, house tags, and gate verification QR codes.',
       points: ['CBSE Roll & Admission Tracking', 'Document Vault & TC Issuance', 'Parent Contact Linkage'],
@@ -35,8 +35,8 @@ export const FeaturesSection: React.FC = () => {
       title: 'Digital 1-Tap Attendance',
       category: 'Classroom Daily',
       icon: CalendarCheck,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bg: 'bg-red-50',
+      color: 'text-emerald-700 dark:text-emerald-400',
+      bg: 'bg-emerald-50',
       description:
         'Fast classroom register marking in under 60 seconds with "All Present" quick-toggle, instant parent SMS notifications, and offline queue auto-sync.',
       points: ['Offline-First Background Queue', 'Instant Parent Absence Alerts', 'Biometric Staff Integration'],
@@ -46,8 +46,8 @@ export const FeaturesSection: React.FC = () => {
       title: 'Fee Ledger & Instant Receipts',
       category: 'Finance Counter',
       icon: CreditCard,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bg: 'bg-red-50',
+      color: 'text-emerald-700 dark:text-emerald-400',
+      bg: 'bg-emerald-50',
       description:
         'Counter collection via cash, cheque, or UPI with idempotency protection. Generates print-ready formal receipts and automates late fee computations.',
       points: ['Printable Formal Receipts', 'Sibling & Merit Concessions', 'Automated SMS Reminders'],
@@ -57,8 +57,8 @@ export const FeaturesSection: React.FC = () => {
       title: 'Examinations & Report Cards',
       category: 'Academic Assessment',
       icon: FileCheck2,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bg: 'bg-red-50',
+      color: 'text-emerald-700 dark:text-emerald-400',
+      bg: 'bg-emerald-50',
       description:
         'Schedule term exams, enter subject marks with automatic grade calculations, lock records securely, and generate regulatory CBSE report cards in seconds.',
       points: ['Keyboard-Fast Marks Drawer', 'Auto-Grade Calculation (A1-E)', '1-Click Parent Result Publishing'],
@@ -68,8 +68,8 @@ export const FeaturesSection: React.FC = () => {
       title: 'Live School Bus GPS Tracking',
       category: 'Campus Safety',
       icon: Bus,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bg: 'bg-red-50',
+      color: 'text-emerald-700 dark:text-emerald-400',
+      bg: 'bg-emerald-50',
       description:
         'Real-time bus route tracking with driver credentials, stop manifest verification, live arrival ETAs, and geofence alerts directly on parents’ mobile phones.',
       points: ['Real-Time GPS En Route Tracking', 'Driver & Attendant Manifests', 'Parent Mobile ETA Notifications'],
@@ -79,8 +79,8 @@ export const FeaturesSection: React.FC = () => {
       title: 'AI Curriculum Study Assistant',
       category: 'Next-Gen Learning',
       icon: Sparkles,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bg: 'bg-red-50',
+      color: 'text-emerald-700 dark:text-emerald-400',
+      bg: 'bg-emerald-50',
       description:
         'Curriculum study assistant grounded in CBSE syllabi: resolves complex STEM doubts, provides chapter summaries, and paces homework.',
       points: ['Curriculum-Grounded Doubts', 'Step-by-Step Problem Solving', 'Instant Student Guidance'],
@@ -93,7 +93,7 @@ export const FeaturesSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
-          <span className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider bg-red-50 px-3.5 py-1.5 rounded-full border border-red-200">
+          <span className="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">
             Integrated School Operations
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-[#171717] tracking-tight">
@@ -111,7 +111,7 @@ export const FeaturesSection: React.FC = () => {
             return (
               <div
                 key={i}
-                className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-2xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-2xs hover:shadow-md hover:border-emerald-200 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div className="space-y-4">
                   {/* Card Header */}
@@ -119,7 +119,7 @@ export const FeaturesSection: React.FC = () => {
                     <div className={`w-12 h-12 rounded-xl ${f.bg} ${f.color} flex items-center justify-center shrink-0`}>
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-red-50 px-2.5 py-1 rounded-full border border-red-200">
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                       {f.badge}
                     </span>
                   </div>
@@ -128,7 +128,7 @@ export const FeaturesSection: React.FC = () => {
                     <span className="text-xs uppercase tracking-wider text-[#525252] font-mono font-semibold block">
                       {f.category}
                     </span>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#171717] mt-1 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#171717] mt-1 group-hover:text-emerald-700 transition-colors">
                       {f.title}
                     </h3>
                     <p className="text-sm sm:text-base text-[#525252] leading-relaxed mt-2">
@@ -140,7 +140,7 @@ export const FeaturesSection: React.FC = () => {
                   <ul className="space-y-2 pt-3 border-t border-[#E5E5E5] text-sm">
                     {f.points.map((pt, idx) => (
                       <li key={idx} className="flex items-center gap-2.5 text-[#171717] font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -148,7 +148,7 @@ export const FeaturesSection: React.FC = () => {
                 </div>
 
                 <div className="pt-5 mt-4 border-t border-[#E5E5E5] flex items-center justify-between text-sm">
-                  <span className="text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
                     <span>Explore Workflow</span>
                     <ArrowRight className="w-4 h-4" />
                   </span>

@@ -366,7 +366,7 @@ export const StudentProfileClient: React.FC<{
         date: cert.issueDate,
         category: 'AWARDS',
         icon: Sparkles,
-        color: '#3730A3',
+        color: '#065F46',
       });
     });
 
@@ -531,7 +531,7 @@ export const StudentProfileClient: React.FC<{
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
         <Link
           href="/dashboard/students"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Students Directory</span>
@@ -543,7 +543,7 @@ export const StudentProfileClient: React.FC<{
             variant="outline"
             size="sm"
             onClick={() => setIsQrModalOpen(true)}
-            leftIcon={<QrIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
+            leftIcon={<QrIcon className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />}
           >
             Digital Gate QR
           </Button>
@@ -596,7 +596,7 @@ export const StudentProfileClient: React.FC<{
               <button
                 type="button"
                 onClick={() => setIsPhotoModalOpen(true)}
-                className="absolute -bottom-1.5 -right-1.5 p-1.5 bg-indigo-700 text-white rounded-full shadow-md hover:bg-indigo-800 transition-transform hover:scale-110 cursor-pointer border-2 border-white"
+                className="absolute -bottom-1.5 -right-1.5 p-1.5 bg-[#065F46] text-white rounded-full shadow-md hover:bg-[#044E39] transition-transform hover:scale-110 cursor-pointer border-2 border-white"
                 title="Update profile photo"
               >
                 <Camera className="w-3.5 h-3.5" />
@@ -611,7 +611,7 @@ export const StudentProfileClient: React.FC<{
                 <Badge variant="emerald" size="xs">
                   Active Enrollment
                 </Badge>
-                <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/30 px-2.5 py-0.5 rounded-lg border border-indigo-200 dark:border-indigo-800">
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-2.5 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
                   {student.admissionNumber}
                 </span>
               </div>
@@ -630,7 +630,7 @@ export const StudentProfileClient: React.FC<{
 
               <div className="flex items-center gap-4 text-xs text-slate-500 pt-1 flex-wrap">
                 <span className="flex items-center gap-1">
-                  <Mail className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" /> {student.user.email}
+                  <Mail className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> {student.user.email}
                 </span>
                 <span className="flex items-center gap-1">
                   <Phone className="w-3.5 h-3.5 text-[#16A34A]" /> {student.emergencyContact || '+91 98765 43210'}
@@ -651,7 +651,7 @@ export const StudentProfileClient: React.FC<{
               <p className="text-xs font-bold text-slate-900 mt-0.5">Encrypted Gate Access</p>
               <button
                 onClick={() => setIsQrModalOpen(true)}
-                className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline mt-0.5 inline-block"
+                className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold hover:underline mt-0.5 inline-block"
               >
                 Scan &amp; Verify Code
               </button>
@@ -661,7 +661,7 @@ export const StudentProfileClient: React.FC<{
                 src={qrDataUrl}
                 alt="Institutional Gate Verification QR"
                 onClick={() => setIsQrModalOpen(true)}
-                className="w-16 h-16 rounded-xl border border-slate-200 p-1 bg-white shadow-2xs cursor-pointer hover:border-indigo-500 transition"
+                className="w-16 h-16 rounded-xl border border-slate-200 p-1 bg-white shadow-2xs cursor-pointer hover:border-emerald-500 transition"
               />
             )}
           </div>
@@ -692,7 +692,7 @@ export const StudentProfileClient: React.FC<{
               value={`${gpaPercentage}%`}
               change={`Grade ${overallGrade} • Top 5%`}
               trend="up"
-              icon={<TrendingUp className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />}
+              icon={<TrendingUp className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
             />
             <StatCard
               title="Tuition Dues"
@@ -724,7 +724,7 @@ export const StudentProfileClient: React.FC<{
               <Card className="p-5">
                 <CardHeader className="p-0 pb-3 border-b border-slate-100 flex items-center justify-between">
                   <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <User className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                    <User className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                     <span>Primary Biographical &amp; Enrollment Records</span>
                   </CardTitle>
                   <Button size="xs" variant="outline" onClick={() => setActiveTab('personal')}>
@@ -801,12 +801,12 @@ export const StudentProfileClient: React.FC<{
               <Card className="p-5">
                 <CardHeader className="p-0 pb-3 border-b border-slate-100 flex items-center justify-between">
                   <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <History className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                    <History className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                     <span>Recent 360° Activity</span>
                   </CardTitle>
                   <button
                     onClick={() => setActiveTab('timeline')}
-                    className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
+                    className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
                   >
                     View All
                   </button>
@@ -883,7 +883,7 @@ export const StudentProfileClient: React.FC<{
             </div>
             <div>
               <span className="text-slate-400 block font-semibold">Admission Number</span>
-              <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{student.admissionNumber}</span>
+              <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">{student.admissionNumber}</span>
             </div>
             <div>
               <span className="text-slate-400 block font-semibold">Roll Number</span>
@@ -949,7 +949,7 @@ export const StudentProfileClient: React.FC<{
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
               <div>
                 <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <TrendingUp className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                   <span>Academic Trajectory &amp; Term GPA Progression</span>
                 </h4>
                 <p className="text-xs text-slate-500">
@@ -986,7 +986,7 @@ export const StudentProfileClient: React.FC<{
                   <path
                     d="M 80 110 L 200 90 L 320 60 L 440 50 L 540 40"
                     fill="none"
-                    stroke="#3730A3"
+                    stroke="#065F46"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                   />
@@ -994,7 +994,7 @@ export const StudentProfileClient: React.FC<{
                   {/* Linear Gradient Definition */}
                   <defs>
                     <linearGradient id="blueGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#3730A3" />
+                      <stop offset="0%" stopColor="#065F46" />
                       <stop offset="100%" stopColor="#ffffff" />
                     </linearGradient>
                   </defs>
@@ -1008,8 +1008,8 @@ export const StudentProfileClient: React.FC<{
                     { cx: 540, cy: 40, label: 'Pre-Board 2 (92%)' },
                   ].map((pt, i) => (
                     <g key={i}>
-                      <circle cx={pt.cx} cy={pt.cy} r="5.5" fill="#ffffff" stroke="#3730A3" strokeWidth="3" />
-                      <text x={pt.cx} y={pt.cy - 12} fill="#3730A3" fontSize="10" fontWeight="bold" textAnchor="middle">
+                      <circle cx={pt.cx} cy={pt.cy} r="5.5" fill="#ffffff" stroke="#065F46" strokeWidth="3" />
+                      <text x={pt.cx} y={pt.cy - 12} fill="#065F46" fontSize="10" fontWeight="bold" textAnchor="middle">
                         {pt.label.split(' ')[2]?.replace(/[()]/g, '') || ''}
                       </text>
                       <text x={pt.cx} y={195} fill="#64748b" fontSize="10" textAnchor="middle">
@@ -1030,7 +1030,7 @@ export const StudentProfileClient: React.FC<{
 
             <div className="space-y-4 pt-4">
               {[
-                { subject: 'Mathematics (041)', student: 94, average: 74, color: '#3730A3' },
+                { subject: 'Mathematics (041)', student: 94, average: 74, color: '#065F46' },
                 { subject: 'Science & Physics (086)', student: 88, average: 71, color: '#16A34A' },
                 { subject: 'English Core (184)', student: 82, average: 78, color: '#7C3AED' },
                 { subject: 'Social Science (087)', student: 89, average: 70, color: '#D97706' },
@@ -1160,7 +1160,7 @@ export const StudentProfileClient: React.FC<{
                   placeholder="Filter by status or remarks..."
                   value={attendanceSearch}
                   onChange={(e) => setAttendanceSearch(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
             </div>
@@ -1245,7 +1245,7 @@ export const StudentProfileClient: React.FC<{
                       <td className="py-3 px-3 text-center font-semibold text-slate-800">
                         {practical} / {m.examSchedule?.maxPracticalMarks || 20}
                       </td>
-                      <td className="py-3 px-3 text-center font-bold text-indigo-600 dark:text-indigo-400">
+                      <td className="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">
                         {total} / {m.examSchedule?.maxMarks || 100}
                       </td>
                       <td className="py-3 px-3 text-center">
@@ -1302,7 +1302,7 @@ export const StudentProfileClient: React.FC<{
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto">
-                  <span className="font-bold text-indigo-600 dark:text-indigo-400 text-sm">
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400 text-sm">
                     {sub.marksScored || 18} / {sub.homework?.maxMarks || 20} Marks
                   </span>
                   <Badge variant="emerald">{sub.status || 'GRADED'}</Badge>
@@ -1326,7 +1326,7 @@ export const StudentProfileClient: React.FC<{
                 value={formatCurrency(totalBilled)}
                 change="Annual Fee Schedule"
                 trend="neutral"
-                icon={<CreditCard className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />}
+                icon={<CreditCard className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
               />
               <StatCard
                 title="Total Collected"
@@ -1369,7 +1369,7 @@ export const StudentProfileClient: React.FC<{
                       <span className="font-bold text-slate-800">
                         Paid: {formatCurrency(inv.paidAmount)}
                       </span>
-                      <Button size="xs" variant="outline" className="text-indigo-600 dark:text-indigo-400">
+                      <Button size="xs" variant="outline" className="text-emerald-700 dark:text-emerald-400">
                         <Download className="w-3 h-3 mr-1" /> Receipt
                       </Button>
                     </div>
@@ -1421,7 +1421,7 @@ export const StudentProfileClient: React.FC<{
               return (
                 <div
                   key={doc.id}
-                  className="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 hover:shadow-xs transition space-y-3 flex flex-col justify-between"
+                  className="p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xs transition space-y-3 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -1449,7 +1449,7 @@ export const StudentProfileClient: React.FC<{
                       <Button
                         size="xs"
                         variant="outline"
-                        className="flex-1 text-indigo-600 dark:text-indigo-400"
+                        className="flex-1 text-emerald-700 dark:text-emerald-400"
                         onClick={() => setPreviewDoc(doc)}
                       >
                         <Eye className="w-3 h-3 mr-1" /> Preview
@@ -1463,7 +1463,7 @@ export const StudentProfileClient: React.FC<{
                         {!isVerified && (
                           <button
                             onClick={() => handleVerifyDocument(doc.id, 'VERIFIED')}
-                            className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                            className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
                           >
                             Mark Verified
                           </button>
@@ -1517,7 +1517,7 @@ export const StudentProfileClient: React.FC<{
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-slate-400 block font-semibold">Vision (L / R)</span>
-                <span className="text-lg font-black text-indigo-600 dark:text-indigo-400">
+                <span className="text-lg font-black text-emerald-700 dark:text-emerald-400">
                   {student.healthProfile?.visionLeft || '6/6'} • {student.healthProfile?.visionRight || '6/6'}
                 </span>
               </div>
@@ -1575,7 +1575,7 @@ export const StudentProfileClient: React.FC<{
             {(student.achievements || []).map((ach: any) => (
               <div
                 key={ach.id}
-                className="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 hover:shadow-xs transition space-y-2.5"
+                className="p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xs transition space-y-2.5"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
@@ -1606,7 +1606,7 @@ export const StudentProfileClient: React.FC<{
           <Card className="p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Users className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                <Users className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 <span>Parents &amp; Guardian Profile Records</span>
               </h4>
               {isAdminOrPrincipal && (
@@ -1634,7 +1634,7 @@ export const StudentProfileClient: React.FC<{
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Phone Number:</span>
-                    <strong className="text-indigo-600 dark:text-indigo-400 font-mono">{parentState.fatherPhone || 'Not recorded'}</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-400 font-mono">{parentState.fatherPhone || 'Not recorded'}</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Email Address:</span>
@@ -1678,7 +1678,7 @@ export const StudentProfileClient: React.FC<{
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs pt-4 border-t border-slate-100 mt-4">
               <div className="p-3 bg-white rounded-xl border border-slate-200">
                 <span className="text-slate-400 block font-semibold text-xs">Emergency Contact</span>
-                <span className="font-bold text-indigo-600 dark:text-indigo-400 text-sm font-mono mt-0.5 block">
+                <span className="font-bold text-emerald-700 dark:text-emerald-400 text-sm font-mono mt-0.5 block">
                   {student.emergencyContact || parentState.fatherPhone || '-'}
                 </span>
               </div>
@@ -1730,7 +1730,7 @@ export const StudentProfileClient: React.FC<{
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
                 <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <History className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <History className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                   <span>Student Lifecycle &amp; Academic Progression</span>
                 </h4>
                 <p className="text-xs text-slate-500">Audit trail of admissions, annual promotions, section transfers, and exit credentials.</p>
@@ -1754,7 +1754,7 @@ export const StudentProfileClient: React.FC<{
                     size="xs"
                     variant="outline"
                     onClick={() => setIsPrintTcModalOpen(true)}
-                    leftIcon={<Printer className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
+                    leftIcon={<Printer className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />}
                   >
                     Print Official TC
                   </Button>
@@ -1775,13 +1775,13 @@ export const StudentProfileClient: React.FC<{
                   key={idx}
                   className={`p-3 rounded-xl border ${
                     step.done
-                      ? 'bg-red-50/50 border-red-200 text-indigo-600 dark:text-indigo-400'
+                      ? 'bg-red-50/50 border-red-200 text-emerald-700 dark:text-emerald-400'
                       : 'bg-[#F5F5F5] border-[#E5E5E5] text-neutral-400'
                   }`}
                 >
                   <div className="flex items-center justify-between font-bold text-xs">
                     <span>{step.label}</span>
-                    {step.done && <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
+                    {step.done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />}
                   </div>
                   <span className="text-xs block mt-1 opacity-80">{step.date}</span>
                 </div>
@@ -1791,11 +1791,11 @@ export const StudentProfileClient: React.FC<{
 
           {/* 2. Official Transfer Certificate (TC) Card (if issued) */}
           {activeTc && (
-            <Card className="p-6 border-indigo-600/30 bg-white shadow-xs">
+            <Card className="p-6 border-emerald-600/30 bg-white shadow-xs">
               <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                 <div>
-                  <h4 className="text-base font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <h4 className="text-base font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                     <span>Official Transfer Certificate Record</span>
                   </h4>
                   <p className="text-xs text-[#737373]">Legally validated school leaving certificate.</p>
@@ -1823,7 +1823,7 @@ export const StudentProfileClient: React.FC<{
                 </div>
                 <div className="p-3 bg-[#F5F5F5] rounded-xl border border-[#E5E5E5]">
                   <span className="text-[#737373] block text-xs">Fee Dues Clearance</span>
-                  <strong className="text-indigo-600 dark:text-indigo-400 text-sm">{activeTc.duesCleared ? 'Full Cleared' : 'Pending'}</strong>
+                  <strong className="text-emerald-700 dark:text-emerald-400 text-sm">{activeTc.duesCleared ? 'Full Cleared' : 'Pending'}</strong>
                 </div>
               </div>
             </Card>
@@ -1850,7 +1850,7 @@ export const StudentProfileClient: React.FC<{
                   {(student.enrollments || []).map((enr: any) => (
                     <tr key={enr.id} className="hover:bg-slate-50/50">
                       <td className="p-3 font-semibold text-[#171717]">{enr.academicYear?.name || 'Session'}</td>
-                      <td className="p-3 font-bold text-indigo-600 dark:text-indigo-400">{enr.class?.name || 'Class'}</td>
+                      <td className="p-3 font-bold text-emerald-700 dark:text-emerald-400">{enr.class?.name || 'Class'}</td>
                       <td className="p-3 font-semibold text-slate-700">Section {enr.section?.name || '-'}</td>
                       <td className="p-3 font-mono font-semibold text-slate-800">{enr.rollNumber || '-'}</td>
                       <td className="p-3">
@@ -1904,7 +1904,7 @@ export const StudentProfileClient: React.FC<{
                   (student.promotionLogs || []).map((pl: any) => (
                     <div key={pl.id} className="p-3 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] space-y-1">
                       <div className="flex justify-between font-semibold">
-                        <span className="text-indigo-600 dark:text-indigo-400">Status: {pl.status}</span>
+                        <span className="text-emerald-700 dark:text-emerald-400">Status: {pl.status}</span>
                         <span className="text-xs text-slate-400">{formatDate(pl.createdAt)}</span>
                       </div>
                       <p className="text-slate-600 text-xs">{pl.eligibilityNotes || 'Annual academic clearance'}</p>
@@ -1936,7 +1936,7 @@ export const StudentProfileClient: React.FC<{
                   onClick={() => setTimelineFilter(cat)}
                   className={`px-2.5 py-1 rounded-full font-medium transition ${
                     timelineFilter === cat
-                      ? 'bg-indigo-700 text-white shadow-2xs'
+                      ? 'bg-[#065F46] text-white shadow-2xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -1960,7 +1960,7 @@ export const StudentProfileClient: React.FC<{
                     <Icon className="w-2.5 h-2.5" />
                   </div>
 
-                  <div className="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 transition text-xs space-y-1">
+                  <div className="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-500 transition text-xs space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 text-sm">{item.title}</span>
                       <span className="text-xs text-slate-400 font-mono">{formatDate(item.date)}</span>
@@ -1979,7 +1979,7 @@ export const StudentProfileClient: React.FC<{
       {/* ==================================================== */}
       <Modal isOpen={isQrModalOpen} onClose={() => setIsQrModalOpen(false)} title="Institutional Gate Pass & QR Code">
         <div className="text-center p-4 space-y-4">
-          <div className="w-48 h-48 mx-auto p-2 bg-white rounded-2xl border-2 border-indigo-600 shadow-sm flex items-center justify-center">
+          <div className="w-48 h-48 mx-auto p-2 bg-white rounded-2xl border-2 border-emerald-600 shadow-sm flex items-center justify-center">
             {qrDataUrl && <img src={qrDataUrl} alt="Institutional QR" className="w-full h-full object-contain" />}
           </div>
 
@@ -1987,7 +1987,7 @@ export const StudentProfileClient: React.FC<{
             <h4 className="font-bold text-slate-900 text-base">
               {student.user.firstName} {student.user.lastName}
             </h4>
-            <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">
+            <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
               {student.admissionNumber} • {currentEnrollment?.class?.name}-{currentEnrollment?.section?.name}
             </span>
           </div>
@@ -2032,7 +2032,7 @@ export const StudentProfileClient: React.FC<{
             </div>
 
             <div className="p-12 border-2 border-dashed border-slate-200 rounded-xl text-center space-y-2">
-              <FileText className="w-10 h-10 text-indigo-600 dark:text-indigo-400 mx-auto" />
+              <FileText className="w-10 h-10 text-emerald-700 dark:text-emerald-400 mx-auto" />
               <p className="font-bold text-slate-800">Secure PDF Preview Verified</p>
               <p className="text-xs text-slate-400">Digitally signed encrypted document stored on institutional S3.</p>
             </div>
@@ -2041,7 +2041,7 @@ export const StudentProfileClient: React.FC<{
               <Button size="sm" variant="outline" onClick={() => setPreviewDoc(null)}>
                 Close
               </Button>
-              <Button size="sm" variant="primary" className="bg-indigo-700 text-white">
+              <Button size="sm" variant="primary" className="bg-[#065F46] text-white">
                 <Download className="w-3.5 h-3.5 mr-1" /> Download Copy
               </Button>
             </div>
@@ -2083,7 +2083,7 @@ export const StudentProfileClient: React.FC<{
             <input
               type="text"
               defaultValue={`Academic Update regarding ${student.user.firstName}`}
-              className="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -2092,7 +2092,7 @@ export const StudentProfileClient: React.FC<{
             <textarea
               rows={3}
               placeholder="Enter your message or circular notice..."
-              className="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -2103,7 +2103,7 @@ export const StudentProfileClient: React.FC<{
             <Button
               size="sm"
               variant="primary"
-              className="bg-indigo-700 text-white hover:bg-teal-600"
+              className="bg-[#065F46] text-white hover:bg-teal-600"
               onClick={() => {
                 setIsMessageModalOpen(false);
                 alert('Notice dispatched to guardian!');
@@ -2133,7 +2133,7 @@ export const StudentProfileClient: React.FC<{
               value={newDocForm.title}
               onChange={(e) => setNewDocForm({ ...newDocForm, title: e.target.value })}
               placeholder="e.g. CBSE Class 10 Board Marksheet"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -2143,7 +2143,7 @@ export const StudentProfileClient: React.FC<{
               <select
                 value={newDocForm.documentType}
                 onChange={(e) => setNewDocForm({ ...newDocForm, documentType: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
               >
                 <option value="BIRTH_CERTIFICATE">Birth Certificate</option>
                 <option value="TRANSFER_CERTIFICATE">Transfer Certificate (TC)</option>
@@ -2163,7 +2163,7 @@ export const StudentProfileClient: React.FC<{
                 value={newDocForm.fileUrl}
                 onChange={(e) => setNewDocForm({ ...newDocForm, fileUrl: e.target.value })}
                 placeholder="/docs/student_doc.pdf"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
               />
             </div>
           </div>
@@ -2175,7 +2175,7 @@ export const StudentProfileClient: React.FC<{
               value={newDocForm.notes}
               onChange={(e) => setNewDocForm({ ...newDocForm, notes: e.target.value })}
               placeholder="e.g. Original physically inspected and attested by registrar"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -2202,7 +2202,7 @@ export const StudentProfileClient: React.FC<{
       >
         <form onSubmit={handleSaveParent} className="space-y-4 text-xs">
           <div className="p-3 bg-[#F5F5F5] rounded-xl border border-slate-200 space-y-2">
-            <span className="font-bold text-indigo-600 dark:text-indigo-400 text-sm block">Father Details</span>
+            <span className="font-bold text-emerald-700 dark:text-emerald-400 text-sm block">Father Details</span>
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="block text-slate-600 mb-0.5">Full Name</label>
@@ -2210,7 +2210,7 @@ export const StudentProfileClient: React.FC<{
                   type="text"
                   value={parentState.fatherName}
                   onChange={(e) => setParentState({ ...parentState, fatherName: e.target.value })}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
               <div>
@@ -2219,7 +2219,7 @@ export const StudentProfileClient: React.FC<{
                   type="tel"
                   value={parentState.fatherPhone}
                   onChange={(e) => setParentState({ ...parentState, fatherPhone: e.target.value })}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
             </div>
@@ -2230,7 +2230,7 @@ export const StudentProfileClient: React.FC<{
                   type="email"
                   value={parentState.fatherEmail}
                   onChange={(e) => setParentState({ ...parentState, fatherEmail: e.target.value })}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
               <div>
@@ -2239,7 +2239,7 @@ export const StudentProfileClient: React.FC<{
                   type="text"
                   value={parentState.fatherOccupation}
                   onChange={(e) => setParentState({ ...parentState, fatherOccupation: e.target.value })}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
             </div>
@@ -2254,7 +2254,7 @@ export const StudentProfileClient: React.FC<{
                   type="text"
                   value={parentState.motherName}
                   onChange={(e) => setParentState({ ...parentState, motherName: e.target.value })}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
               <div>
@@ -2263,7 +2263,7 @@ export const StudentProfileClient: React.FC<{
                   type="tel"
                   value={parentState.motherPhone}
                   onChange={(e) => setParentState({ ...parentState, motherPhone: e.target.value })}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-2.5 py-1.5 border border-slate-300 bg-white rounded-md focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
             </div>
@@ -2290,7 +2290,7 @@ export const StudentProfileClient: React.FC<{
         subtitle={`Generate school leaving credentials for ${student.user.firstName}`}
       >
         <form onSubmit={handleIssueTc} className="space-y-4 text-xs">
-          <div className="p-3 bg-red-50 border border-red-200 text-indigo-600 dark:text-indigo-400 rounded-xl space-y-1">
+          <div className="p-3 bg-red-50 border border-red-200 text-emerald-700 dark:text-emerald-400 rounded-xl space-y-1">
             <span className="font-bold block">Permanent Withdrawal Notice</span>
             <p className="text-xs leading-relaxed">
               Generating an official TC permanently marks this student as <strong>TC_ISSUED</strong> and archives their active session enrollment.
@@ -2305,7 +2305,7 @@ export const StudentProfileClient: React.FC<{
               value={tcFormData.reasonForLeaving}
               onChange={(e) => setTcFormData({ ...tcFormData, reasonForLeaving: e.target.value })}
               placeholder="e.g. Parent Relocation, Completed Studies"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -2315,7 +2315,7 @@ export const StudentProfileClient: React.FC<{
               <select
                 value={tcFormData.conduct}
                 onChange={(e) => setTcFormData({ ...tcFormData, conduct: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
               >
                 <option value="EXCELLENT">Excellent</option>
                 <option value="VERY_GOOD">Very Good</option>
@@ -2329,7 +2329,7 @@ export const StudentProfileClient: React.FC<{
                   type="checkbox"
                   checked={tcFormData.duesCleared}
                   onChange={(e) => setTcFormData({ ...tcFormData, duesCleared: e.target.checked })}
-                  className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded focus:ring-indigo-600"
+                  className="w-4 h-4 text-emerald-700 dark:text-emerald-400 rounded focus:ring-emerald-600"
                 />
                 <span>All School Dues Cleared</span>
               </label>
@@ -2342,7 +2342,7 @@ export const StudentProfileClient: React.FC<{
               rows={2}
               value={tcFormData.remarks}
               onChange={(e) => setTcFormData({ ...tcFormData, remarks: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -2369,10 +2369,10 @@ export const StudentProfileClient: React.FC<{
         >
           <div className="space-y-5 text-xs text-slate-800">
             {/* Printable Certificate Template */}
-            <div className="p-8 border-4 border-double border-indigo-600 rounded-xl bg-white space-y-5 shadow-xs">
+            <div className="p-8 border-4 border-double border-emerald-600 rounded-xl bg-white space-y-5 shadow-xs">
               {/* Header */}
-              <div className="text-center space-y-1 border-b-2 border-indigo-600 pb-4">
-                <h2 className="text-xl font-black text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">
+              <div className="text-center space-y-1 border-b-2 border-emerald-600 pb-4">
+                <h2 className="text-xl font-black text-emerald-700 dark:text-emerald-400 tracking-wider uppercase">
                   EDVONEST ACADEMY
                 </h2>
                 <p className="text-xs text-slate-600 uppercase font-semibold">
@@ -2381,14 +2381,14 @@ export const StudentProfileClient: React.FC<{
                 <p className="text-xs text-slate-400 font-mono">
                   Affiliation No. 2130892 • School Code: 71029 • Institutional Reg. #EDV-9921
                 </p>
-                <div className="inline-block px-3 py-1 bg-red-50 border border-red-200 text-indigo-600 dark:text-indigo-400 font-black rounded-md text-xs mt-2 uppercase">
+                <div className="inline-block px-3 py-1 bg-red-50 border border-red-200 text-emerald-700 dark:text-emerald-400 font-black rounded-md text-xs mt-2 uppercase">
                   TRANSFER CERTIFICATE
                 </div>
               </div>
 
               {/* Certificate Metadata */}
               <div className="flex justify-between font-mono text-xs border-b pb-2">
-                <span>TC Number: <strong className="text-indigo-600 dark:text-indigo-400">{activeTc.tcNumber}</strong></span>
+                <span>TC Number: <strong className="text-emerald-700 dark:text-emerald-400">{activeTc.tcNumber}</strong></span>
                 <span>Admission No: <strong className="text-slate-900">{student.admissionNumber}</strong></span>
                 <span>Date: <strong>{formatDate(activeTc.leavingDate || new Date())}</strong></span>
               </div>
@@ -2419,7 +2419,7 @@ export const StudentProfileClient: React.FC<{
                   <span>Checked by (Registrar)</span>
                 </div>
                 <div className="border-t border-slate-300 pt-2">
-                  <span className="text-indigo-600 dark:text-indigo-400">Principal (Seal &amp; Sign)</span>
+                  <span className="text-emerald-700 dark:text-emerald-400">Principal (Seal &amp; Sign)</span>
                 </div>
               </div>
             </div>

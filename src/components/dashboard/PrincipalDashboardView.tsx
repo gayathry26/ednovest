@@ -49,30 +49,30 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Principal Executive Briefing Banner */}
-      <div className="bg-gradient-to-r from-indigo-950 via-indigo-900 to-teal-900 text-white p-5 sm:p-6 rounded-xl shadow-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-indigo-900/60">
+      <div className="bg-gradient-to-r from-[#062E25] via-[#065F46] to-[#0B3D32] text-white p-5 sm:p-6 rounded-xl shadow-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-emerald-900/60">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-semibold uppercase tracking-wider backdrop-blur-xs text-indigo-200 border border-white/15">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-semibold uppercase tracking-wider backdrop-blur-xs text-emerald-200 border border-white/15">
               Executive Briefing
             </span>
-            <span className="text-xs text-indigo-200/90">• Session 2026–2027 • CBSE Affiliated</span>
+            <span className="text-xs text-emerald-200/90">• Session 2026–2027 • CBSE Affiliated</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-white font-heading tracking-tight">
             Institutional Academics &amp; Campus Oversight
           </h2>
-          <p className="text-xs sm:text-sm text-indigo-200/90 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-emerald-200/90 max-w-xl leading-relaxed">
             Campus morning attendance is holding strong at <strong className="text-teal-300 font-semibold">{attendanceRate}%</strong> with 45 active class registers verified and automated backups synced.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
           <Link href="/dashboard/academic-intelligence">
-            <Button variant="secondary" size="sm" className="bg-white text-indigo-900 hover:bg-slate-100 border-transparent font-semibold text-xs shadow-xs">
+            <Button variant="secondary" size="sm" className="bg-white text-emerald-950 hover:bg-slate-100 border-transparent font-semibold text-xs shadow-xs">
               Academic Intelligence
             </Button>
           </Link>
           <Link href="/dashboard/command-centre">
-            <Button variant="outline" size="sm" className="bg-indigo-950/60 text-white hover:bg-indigo-950 border-white/20 font-semibold text-xs">
+            <Button variant="outline" size="sm" className="bg-emerald-950/60 text-white hover:bg-emerald-950 border-white/20 font-semibold text-xs">
               Command HQ
             </Button>
           </Link>
@@ -94,7 +94,7 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
           value="82.4%"
           subtitle="Term 2 mid-point milestone"
           icon={<BookOpen className="w-5 h-5" />}
-          variant="indigo"
+          variant="emerald"
           trend={{ value: 'On schedule', isPositive: true }}
         />
         <StatCard
@@ -122,7 +122,7 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <BarChart2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <BarChart2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Class Attendance &amp; Academic Health</span>
               </CardTitle>
               <Link href="/dashboard/attendance">
@@ -157,7 +157,7 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
                     </div>
                     <div className="text-right">
                       <span className="text-slate-400 text-[11px]">Syllabus</span>
-                      <p className="font-semibold text-indigo-600 dark:text-indigo-400">{item.syllabus}%</p>
+                      <p className="font-semibold text-emerald-700 dark:text-emerald-400">{item.syllabus}%</p>
                     </div>
                     <Link href="/dashboard/academic-intelligence">
                       <Button variant="outline" size="xs">Audit</Button>

@@ -29,7 +29,7 @@ async function testPwaFeatures() {
   const manifestContent = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
   assert(manifestContent.name && manifestContent.short_name === 'EdvoNest', 'Manifest has valid EdvoNest brand name');
   assert(manifestContent.display === 'standalone', 'Manifest display mode is set to standalone');
-  assert(manifestContent.theme_color === '#3730A3', 'Manifest theme_color matches official Deep Indigo brand color #3730A3');
+  assert(manifestContent.theme_color === '#065F46', 'Manifest theme_color matches official Deep Forest brand color #065F46');
   assert(Array.isArray(manifestContent.icons) && manifestContent.icons.length >= 3, 'Manifest defines required icon sizes');
   assert(Array.isArray(manifestContent.shortcuts) && manifestContent.shortcuts.length >= 4, 'Manifest defines quick mobile shortcuts');
 

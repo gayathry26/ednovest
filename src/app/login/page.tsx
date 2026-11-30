@@ -133,11 +133,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#0A0A0A] font-sans selection:bg-indigo-700 selection:text-white">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#062E25] font-sans selection:bg-[#065F46] selection:text-white">
       {/* =========================================================================
-          LEFT SIDE: Solid Dark / Pitch Black Presentation (Exact CampusCorpo Style)
+          LEFT SIDE: Solid Forest Slate Presentation (Prestige Academy Theme)
           ========================================================================= */}
-      <div className="bg-[#0A0A0A] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-[#262626] relative overflow-hidden">
+      <div className="bg-[#062E25] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-[#0B3D32] relative overflow-hidden">
         {/* Top: Logo & Institution Meta */}
         <div className="flex items-center gap-3.5">
           <div className="w-11 h-11 bg-white rounded-xl flex items-center justify-center p-2 shadow-sm shrink-0">
@@ -146,20 +146,20 @@ export default function LoginPage() {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold text-white tracking-tight">EdvoNest</span>
-              <span className="bg-[#262626] text-white text-xs font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider border border-[#333333]">
-                HUB
+              <span className="bg-[#0B3D32] text-emerald-200 text-xs font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider border border-[#105344]">
+                ACADEMY
               </span>
             </div>
-            <p className="text-xs text-[#A3A3A3] mt-0.5 font-normal">
-              Next-Gen School Operating System • CBSE #89410
+            <p className="text-xs text-emerald-200/70 mt-0.5 font-normal">
+              Prestige Institutional School ERP • CBSE Affiliation #89410
             </p>
           </div>
         </div>
 
         {/* Center: Core Value Proposition & Minimal Cards */}
         <div className="my-12 lg:my-0 max-w-lg space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#262626] text-xs font-semibold text-white">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#04241D] border border-[#0B3D32] text-xs font-semibold text-emerald-200">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>Unified Campus &amp; Academic Ecosystem</span>
           </div>
 
@@ -167,45 +167,45 @@ export default function LoginPage() {
             Empowering Campus Careers &amp; Academics
           </h1>
 
-          <p className="text-sm sm:text-base text-[#A3A3A3] leading-relaxed font-normal">
+          <p className="text-sm sm:text-base text-emerald-100/70 leading-relaxed font-normal">
             Unified platform for school administration, faculty coordinators, accountants, and parents connecting academics, classroom registers, fees, and safety pipelines.
           </p>
 
           {/* 2 Minimal Cards on Solid Dark Background */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-            <div className="p-4 rounded-xl bg-[#141414] border border-[#262626] flex items-center gap-3 text-white">
-              <Layers className="w-5 h-5 text-white/80 shrink-0" />
+            <div className="p-4 rounded-xl bg-[#04241D] border border-[#0B3D32] flex items-center gap-3 text-white">
+              <Layers className="w-5 h-5 text-emerald-400 shrink-0" />
               <span className="text-sm font-semibold tracking-tight">16+ Core ERP Modules</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#141414] border border-[#262626] flex items-center gap-3 text-white">
-              <FileCheck2 className="w-5 h-5 text-white/80 shrink-0" />
+            <div className="p-4 rounded-xl bg-[#04241D] border border-[#0B3D32] flex items-center gap-3 text-white">
+              <FileCheck2 className="w-5 h-5 text-amber-400 shrink-0" />
               <span className="text-sm font-semibold tracking-tight">CBSE Examination &amp; Gradebooks</span>
             </div>
           </div>
         </div>
 
         {/* Bottom Metadata */}
-        <div className="flex items-center justify-between text-xs text-[#737373] pt-6 border-t border-[#262626]">
-          <span className="flex items-center gap-1.5 font-medium text-[#A3A3A3]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
+        <div className="flex items-center justify-between text-xs text-emerald-300/60 pt-6 border-t border-[#0B3D32]">
+          <span className="flex items-center gap-1.5 font-medium text-emerald-200">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block" />
             <span>Secure TLS 1.3 Enterprise Gateway</span>
           </span>
-          <span className="text-[#A3A3A3] font-medium">
+          <span className="text-emerald-200/80 font-medium">
             EdvoNest v2.4 Active
           </span>
         </div>
       </div>
 
       {/* =========================================================================
-          RIGHT SIDE: Pure White Minimalist Login Form (50% Split - Exact CampusCorpo Style)
+          RIGHT SIDE: Pure White Minimalist Login Form
           ========================================================================= */}
       <div className="bg-white text-[#171717] min-h-full flex flex-col justify-center px-8 sm:px-14 lg:px-16 xl:px-24 py-12">
         <div className="w-full max-w-md mx-auto space-y-6">
           {/* Top Brand Tag */}
           <div className="flex items-center justify-between pb-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
-              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
               Official School ERP Login
             </span>
             <span className="text-xs text-[#737373] font-medium">Session 2026–2027</span>
@@ -228,7 +228,7 @@ export default function LoginPage() {
                     onClick={() => selectDemoAccount(acc, false)}
                     className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#0A0A0A] text-white shadow-xs'
+                        ? 'bg-[#065F46] text-white shadow-xs font-bold'
                         : 'text-[#525252] hover:text-[#171717] hover:bg-white'
                     }`}
                   >
@@ -252,11 +252,11 @@ export default function LoginPage() {
 
           {/* Error Message */}
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm flex items-start gap-2.5">
+            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs sm:text-sm flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="flex-1">
                 <p className="font-semibold">{error}</p>
-                <p className="text-xs text-red-700/80 mt-0.5">
+                <p className="text-xs text-rose-600 mt-0.5">
                   Click any role button above to reset to verified credentials.
                 </p>
               </div>
@@ -277,7 +277,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-12 pl-11 pr-4 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#171717] placeholder-slate-400 font-medium focus:border-[#171717] focus:ring-1 focus:ring-[#171717] focus:outline-none transition-all"
+                  className="w-full h-12 pl-11 pr-4 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#171717] placeholder-slate-400 font-medium focus:border-[#065F46] focus:ring-1 focus:ring-[#065F46] focus:outline-none transition-all"
                   placeholder="admin@edvonest.com"
                 />
               </div>
@@ -295,7 +295,7 @@ export default function LoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full h-12 pl-11 pr-11 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#171717] placeholder-slate-400 font-medium focus:border-[#171717] focus:ring-1 focus:ring-[#171717] focus:outline-none transition-all"
+                  className="w-full h-12 pl-11 pr-11 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#171717] placeholder-slate-400 font-medium focus:border-[#065F46] focus:ring-1 focus:ring-[#065F46] focus:outline-none transition-all"
                   placeholder="••••••••••••"
                 />
                 <button
@@ -315,7 +315,7 @@ export default function LoginPage() {
                 <input
                   type="checkbox"
                   defaultChecked
-                  className="w-4 h-4 rounded border-[#E5E5E5] text-[#0A0A0A] focus:ring-[#0A0A0A] cursor-pointer"
+                  className="w-4 h-4 rounded border-[#E5E5E5] text-[#065F46] focus:ring-[#065F46] cursor-pointer"
                 />
                 <span>Remember me</span>
               </label>
@@ -327,17 +327,17 @@ export default function LoginPage() {
                   setPassword('password123');
                   setSelectedRole('Admin');
                 }}
-                className="text-xs font-semibold text-[#525252] hover:text-[#171717] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#525252] hover:text-[#065F46] hover:underline cursor-pointer"
               >
                 Need help?
               </button>
             </div>
 
-            {/* Sign In Button - Solid Black matching CampusCorpo */}
+            {/* Sign In Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-12 bg-[#0A0A0A] hover:bg-[#171717] text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+              className="w-full h-12 bg-[#065F46] hover:bg-[#044E39] text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-2"
             >
               {loading ? (
                 <span className="inline-flex items-center gap-2">
@@ -355,7 +355,7 @@ export default function LoginPage() {
 
           {/* Institutional Compliance Tagline */}
           <div className="pt-4 text-center text-xs text-[#737373] flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
             <span>Institutional Cloud OS • CBSE Affiliation #89410</span>
           </div>
         </div>

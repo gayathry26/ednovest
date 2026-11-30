@@ -62,7 +62,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               <button
                 type="button"
                 onClick={onPhotoEdit}
-                className="absolute -bottom-1.5 -right-1.5 p-1.5 bg-indigo-600 text-white rounded-full shadow-md hover:bg-indigo-700 transition-transform hover:scale-110 cursor-pointer border-2 border-white"
+                className="absolute -bottom-1.5 -right-1.5 p-1.5 bg-[#065F46] text-white rounded-full shadow-md hover:bg-[#065F46] transition-transform hover:scale-110 cursor-pointer border-2 border-white"
                 title="Change photo"
               >
                 <Camera className="w-3.5 h-3.5" />
@@ -81,7 +81,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 </Badge>
               )}
               {idCode && (
-                <span className="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200">
+                <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">
                   {idLabel}: {idCode}
                 </span>
               )}
@@ -123,7 +123,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 src={qrDataUrl}
                 alt="Verification QR"
                 onClick={onQrClick}
-                className="w-14 h-14 rounded-xl border border-slate-200 p-1 bg-white shadow-2xs cursor-pointer hover:border-indigo-500 transition"
+                className="w-14 h-14 rounded-xl border border-slate-200 p-1 bg-white shadow-2xs cursor-pointer hover:border-emerald-500 transition"
               />
             </div>
           )}
