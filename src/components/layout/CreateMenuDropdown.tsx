@@ -43,12 +43,13 @@ export const CreateMenuDropdown: React.FC = () => {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#FFF0F1] text-[#14142B] hover:text-[#F2545B] rounded-full text-xs font-semibold shadow-[0_2px_10px_rgba(20,20,43,0.05)] transition-all cursor-pointer active:scale-[0.98]"
+        aria-label="Create new record"
+        className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#F2545B] hover:bg-[#E0434A] text-white rounded-full text-[13px] font-semibold shadow-[0_6px_16px_rgba(242,84,91,0.28)] transition-all duration-150 cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B] focus-visible:ring-offset-2"
         title="Create new record"
       >
-        <Plus className="w-3.5 h-3.5 text-[#F2545B] stroke-[2.5]" />
+        <Plus className="w-4 h-4 stroke-[2.5]" />
         <span>Create</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-[#A0A4B0] transition-transform ${isOpen ? 'rotate-180 text-[#F2545B]' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-white/80 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (

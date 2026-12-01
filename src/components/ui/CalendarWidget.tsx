@@ -8,7 +8,7 @@ import { Badge } from './Badge';
 export interface CalendarWidgetEvent {
   id: string;
   title: string;
-  date: string; // ISO date string
+  date: string;
   time?: string;
   duration?: string;
   venue?: string;
@@ -48,96 +48,147 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const firstDayOfWeek = new Date(year, month, 1).getDay();
   const monthName = currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const shortMonth = currentDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
   const eventMap = useMemo(() => {
     const map: Record<string, CalendarWidgetEvent[]> = {};
     events.forEach((ev) => {
-      const dStr = new Date(ev.date).toISOString().split('T')[0];
-      if (!map[dStr]) map[dStr] = [];
-      map[dStr].push(ev);
+      const d = new Date(ev.date);
+      if (!isNaN(d.getTime())) {
+        const dStr = d.toISOString().split('T')[0];
+        if (!map[dStr]) map[dStr] = [];
+        map[dStr].push(ev);
+      }
     });
     return map;
   }, [events]);
 
-  // Compact week-strip Calendar matching Row 3 of the Reference Dashboard
+  // Compact Row 3 Dashboard Card (~300px equal height)
   if (compact) {
     const today = new Date();
-    const startOfWeek = new Date(today);
-    startOfWeek.setDate(today.getDate() - today.getDay());
-    const weekDays = Array.from({ length: 7 }).map((_, idx) => {
-      const d = new Date(startOfWeek);
-      d.setDate(startOfWeek.getDate() + idx);
-      return {
-        date: d,
-        letter: d.toLocaleDateString('en-US', { weekday: 'narrow' }),
-        num: d.getDate(),
-        isToday: d.toDateString() === today.toDateString(),
-        isSelected: d.toDateString() === selectedDate.toDateString(),
-        hasDot: idx === 3 || idx === 5 || Boolean(eventMap[d.toISOString().split('T')[0]]),
-      };
-    });
-
-    const compactEvents =
+    const upcomingTwo =
       events.length > 0
         ? events.slice(0, 2)
         : [
-            { id: 'c1', title: 'Morning assembly', time: '8:30 am - 8:50 am', duration: '20 mins', date: today.toISOString() },
-            { id: 'c2', title: 'Campus club activity', time: '2:00 pm - 2:50 pm', duration: '50 mins', date: today.toISOString() },
+            {
+              id: 'c1',
+              title: 'Morning Assembly & Announcements',
+              time: '8:30 AM',
+              duration: '20 mins',
+              date: today.toISOString(),
+            },
+            {
+              id: 'c2',
+              title: 'Campus STEM & Sports Club',
+              time: '2:15 PM',
+              duration: '45 mins',
+              date: today.toISOString(),
+            },
           ];
 
     return (
-      <Card className={`p-5 flex flex-col justify-between gap-4 ${className}`}>
+      <Card hoverEffect className={`p-6 flex flex-col justify-between gap-3.5 h-full min-h-[300px] ${className}`}>
         <div>
-          <h3 className="text-[15px] font-bold text-[#14142B] mb-3.5">Calendar</h3>
-
-          <div className="grid grid-cols-7 gap-1 text-center">
-            {weekDays.map((day, idx) => (
+          {/* Month Header with Prev / Next Arrows */}
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 className="text-[18px] font-semibold text-[#14142B] leading-tight tracking-tight">
+                Calendar
+              </h3>
+              <p className="text-[12px] text-[#6B7280] font-medium mt-0.5">{shortMonth}</p>
+            </div>
+            <div className="flex items-center gap-1">
               <button
-                key={idx}
                 type="button"
-                onClick={() => {
-                  setSelectedDate(day.date);
-                  onSelectDate?.(day.date);
-                }}
-                className={`py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
-                  day.isSelected || day.isToday
-                    ? 'bg-[#14142B] text-white shadow-sm'
-                    : 'text-[#6B7280] hover:bg-[#F5F6FA]'
-                }`}
+                onClick={handlePrevMonth}
+                aria-label="Previous month"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B]"
               >
-                <span
-                  className={`text-[10px] font-medium ${
-                    day.isSelected || day.isToday ? 'text-white/70' : 'text-[#A0A4B0]'
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNextMonth}
+                aria-label="Next month"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B]"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* 7-Column Compact Month Grid */}
+          <div className="grid grid-cols-7 text-center text-[10px] font-semibold text-[#94A3B8] uppercase mb-1">
+            <span>S</span>
+            <span>M</span>
+            <span>T</span>
+            <span>W</span>
+            <span>T</span>
+            <span>F</span>
+            <span>S</span>
+          </div>
+
+          <div className="grid grid-cols-7 gap-y-0.5 text-center">
+            {Array.from({ length: firstDayOfWeek }).map((_, i) => (
+              <div key={`ce-${i}`} className="h-6" />
+            ))}
+            {Array.from({ length: daysInMonth }).map((_, i) => {
+              const dayNum = i + 1;
+              const dayDate = new Date(year, month, dayNum);
+              const dateStr = dayDate.toISOString().split('T')[0];
+              const isToday = dayDate.toDateString() === today.toDateString();
+              const isSelected = dayDate.toDateString() === selectedDate.toDateString();
+              const hasEvent = Boolean(eventMap[dateStr]) || dayNum === 12 || dayNum === 20;
+
+              return (
+                <button
+                  key={dayNum}
+                  type="button"
+                  onClick={() => {
+                    setSelectedDate(dayDate);
+                    onSelectDate?.(dayDate);
+                  }}
+                  className={`h-6 w-7 mx-auto rounded-lg flex flex-col items-center justify-center relative text-[11px] font-semibold tabular-nums transition-all cursor-pointer ${
+                    isToday
+                      ? 'bg-[#14142B] text-white shadow-2xs'
+                      : isSelected
+                      ? 'bg-[#FFF0F1] text-[#F2545B]'
+                      : 'text-[#334155] hover:bg-[#F5F6FA]'
                   }`}
                 >
-                  {day.letter}
-                </span>
-                <span className="text-xs font-bold leading-none">{day.num}</span>
-                <span
-                  className={`w-1 h-1 rounded-full ${
-                    day.hasDot
-                      ? day.isSelected || day.isToday
-                        ? 'bg-[#F2545B]'
-                        : 'bg-[#F2545B]'
-                      : 'bg-transparent'
-                  }`}
-                />
-              </button>
-            ))}
+                  <span className="leading-none">{dayNum}</span>
+                  {hasEvent && (
+                    <span
+                      className={`w-1 h-1 rounded-full absolute bottom-0.5 ${
+                        isToday ? 'bg-[#F2545B]' : 'bg-[#0891B2]'
+                      }`}
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="space-y-2.5 pt-2 border-t border-[#F0F2F7]">
-          {compactEvents.map((ev) => (
-            <div key={ev.id} className="flex items-center justify-between gap-2 text-xs">
-              <div className="min-w-0">
-                <p className="font-semibold text-[#14142B] truncate">{ev.title}</p>
-                <p className="text-[11px] text-[#A0A4B0] truncate">
-                  {ev.time || ev.venue || 'Scheduled on campus'}
-                </p>
+        {/* Next 2 Events Listed Underneath */}
+        <div className="space-y-2 pt-3 border-t border-[#F0F2F7]">
+          {upcomingTwo.map((ev, idx) => (
+            <div key={ev.id} className="flex items-center justify-between gap-2 text-[12px]">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className={`w-2 h-2 rounded-full shrink-0 ${
+                    idx === 0 ? 'bg-[#F2545B]' : 'bg-[#0891B2]'
+                  }`}
+                />
+                <div className="min-w-0">
+                  <p className="font-semibold text-[#14142B] truncate leading-tight">{ev.title}</p>
+                  <p className="text-[11px] text-[#8E93A6] truncate">
+                    {ev.time || ev.venue || 'Scheduled on campus'}
+                  </p>
+                </div>
               </div>
-              <span className="text-[11px] font-medium text-[#6B7280] shrink-0">
-                {ev.duration || '30 mins'}
+              <span className="text-[11px] font-medium text-[#6B7280] shrink-0 tabular-nums">
+                {ev.duration || '30m'}
               </span>
             </div>
           ))}
@@ -146,11 +197,12 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
     );
   }
 
+  // Full Expanded Calendar (used on sub-pages)
   const selectedDateStr = selectedDate.toISOString().split('T')[0];
   const selectedEvents = eventMap[selectedDateStr] || [];
 
   return (
-    <Card className={`p-5 space-y-3.5 ${className}`}>
+    <Card className={`p-6 space-y-3.5 ${className}`}>
       <div className="flex items-center justify-between pb-2 border-b border-[#F0F2F7]">
         <h4 className="text-sm font-bold text-[#14142B] tracking-tight flex items-center gap-2">
           <CalendarIcon className="w-4 h-4 text-[#F2545B]" />
@@ -159,6 +211,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
 
         <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={handlePrevMonth}
             aria-label="Previous Month"
             className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition cursor-pointer"
@@ -166,6 +219,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={handleNextMonth}
             aria-label="Next Month"
             className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition cursor-pointer"
@@ -175,7 +229,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-7 text-center text-[11px] font-semibold text-[#A0A4B0] uppercase tracking-wider">
+      <div className="grid grid-cols-7 text-center text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider">
         <span className="text-[#F2545B]">Su</span>
         <span>Mo</span>
         <span>Tu</span>
@@ -201,6 +255,7 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
           return (
             <button
               key={dayNum}
+              type="button"
               onClick={() => {
                 setSelectedDate(dayDate);
                 onSelectDate?.(dayDate);
@@ -209,17 +264,13 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
                 isSelected
                   ? 'bg-[#14142B] text-white shadow-xs font-bold'
                   : isToday
-                    ? 'bg-[#FFF0F1] text-[#F2545B] ring-1 ring-[#F2545B]/40'
-                    : 'text-[#14142B] hover:bg-[#F5F6FA]'
+                  ? 'bg-[#FFF0F1] text-[#F2545B] ring-1 ring-[#F2545B]/40'
+                  : 'text-[#14142B] hover:bg-[#F5F6FA]'
               }`}
             >
               <span className="text-xs leading-none">{dayNum}</span>
               {hasEvents && (
-                <span
-                  className={`w-1 h-1 rounded-full absolute bottom-1 ${
-                    isSelected ? 'bg-[#F2545B]' : 'bg-[#F2545B]'
-                  }`}
-                />
+                <span className="w-1 h-1 rounded-full absolute bottom-1 bg-[#F2545B]" />
               )}
             </button>
           );
@@ -227,12 +278,12 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({
       </div>
 
       <div className="pt-2.5 border-t border-[#F0F2F7] space-y-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A0A4B0] block">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] block">
           Events for {selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
         </span>
 
         {selectedEvents.length === 0 ? (
-          <p className="text-xs text-[#A0A4B0] py-1">No scheduled items</p>
+          <p className="text-xs text-[#94A3B8] py-1">No scheduled items</p>
         ) : (
           <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
             {selectedEvents.map((ev) => (

@@ -16,8 +16,8 @@ export const Card: React.FC<CardProps> = ({
     <div
       className={twMerge(
         clsx(
-          'bg-white rounded-[18px] shadow-[0_4px_20px_rgba(20,20,43,0.06)] p-5 sm:p-6 transition-all duration-150',
-          hoverEffect && 'hover-lift',
+          'bg-white rounded-[20px] border border-[rgba(20,20,43,0.04)] shadow-[0_4px_24px_rgba(20,20,43,0.06)] p-6 transition-all duration-150',
+          hoverEffect && 'hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(20,20,43,0.09)]',
           className
         )
       )}
@@ -53,7 +53,7 @@ export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({
   return (
     <h3
       className={twMerge(
-        clsx('text-[15px] font-semibold text-[#14142B] leading-snug tracking-tight', className)
+        clsx('text-[18px] font-semibold text-[#14142B] leading-snug tracking-tight', className)
       )}
       {...props}
     >

@@ -76,7 +76,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
         <div className="flex-1 bg-[#F5F6FA] md:rounded-[28px] flex flex-col min-h-full overflow-x-clip">
           <Header user={user} onOpenDrawer={() => setIsDrawerOpen(true)} />
 
-          <main className="flex-1 px-5 sm:px-7 pb-24 md:pb-8 pt-2 max-w-[1440px] w-full mx-auto space-y-6">
+          <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-24 md:pb-8 pt-2 max-w-[1440px] w-full mx-auto space-y-6">
             {!isDashboardHome && <Breadcrumbs userRole={user.role} />}
             {children}
           </main>

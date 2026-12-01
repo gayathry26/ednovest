@@ -6,20 +6,13 @@ import {
   DollarSign,
   Receipt,
   CreditCard,
-  TrendingUp,
   Download,
   PlusCircle,
-  FileCheck2,
-  CalendarCheck,
-  Building,
-  CheckCircle2,
   Clock,
-  ArrowRight,
-  ShieldCheck,
   AlertCircle,
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
-import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { formatCurrency, formatDate } from '@/lib/formatters';
@@ -37,183 +30,187 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
   totalExpenses,
   recentInvoices,
 }) => {
-  const todayCollection = 48500;
   const netOperatingSurplus = totalCollected - totalExpenses;
 
   return (
     <div className="space-y-6">
-      {/* 4 Financial KPI Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Row 1: 3 Clean Financial KPI Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatCard
-          title="Today's Counter Inflow"
-          value={formatCurrency(todayCollection)}
-          subtitle="14 Transactions recorded"
-          icon={<DollarSign className="w-5 h-5" />}
-          variant="green"
-        />
-        <StatCard
-          title="Total Fee Collections (YTD)"
+          compact
+          title="Total Collections (YTD)"
           value={formatCurrency(totalCollected)}
-          subtitle="84% of expected collection"
-          icon={<Receipt className="w-5 h-5" />}
-          variant="blue"
+          subtitle="84% of term target collected"
+          trend={{ value: '+12%', isPositive: true }}
+          sparkline={[22, 30, 35, 41, 48, 56]}
+          icon={<Receipt className="w-6 h-6" strokeWidth={1.75} />}
+          variant="cyan"
         />
         <StatCard
-          title="Outstanding Fee Dues"
+          compact
+          title="Outstanding Dues"
           value={formatCurrency(totalPending)}
-          subtitle="28 student accounts overdue"
-          icon={<Clock className="w-5 h-5" />}
-          variant="amber"
+          subtitle="Open student fee accounts"
+          icon={<Clock className="w-6 h-6" strokeWidth={1.75} />}
+          variant="coral"
         />
         <StatCard
-          title="Campus Operational Expenses"
+          compact
+          title="Campus Expenses"
           value={formatCurrency(totalExpenses)}
-          subtitle={`Surplus: ${formatCurrency(netOperatingSurplus)}`}
-          icon={<CreditCard className="w-5 h-5" />}
-          variant="teal"
+          subtitle={`Net surplus: ${formatCurrency(netOperatingSurplus)}`}
+          icon={<CreditCard className="w-6 h-6" strokeWidth={1.75} />}
+          variant="lavender"
         />
       </div>
 
-      {/* Accountant Fast Operations Bar */}
-      <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-5 shadow-2xs">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-bold text-[#171717]">
-            Finance &amp; Counter Operations
-          </h3>
-          <span className="text-xs text-[#737373]">Accounting Fast Bar</span>
+      {/* Fast Operations Strip */}
+      <Card className="p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-[16px] font-semibold text-[#14142B]">Finance &amp; Counter Operations</h3>
+          <p className="text-[12px] text-[#6B7280]">Quick links for fee desk, vouchers &amp; Tally exports</p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <Link href="/dashboard/fees">
-            <Button variant="primary" size="md" className="w-full text-sm font-semibold" leftIcon={<DollarSign className="w-4 h-4" />}>
-              Collect Student Fee
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link href="/dashboard/fees-v2">
+            <Button variant="primary" size="sm" leftIcon={<DollarSign className="w-3.5 h-3.5" />}>
+              Collect Fee (Fees 2.0)
             </Button>
           </Link>
           <Link href="/dashboard/finance">
-            <Button variant="outline" size="md" className="w-full text-sm font-semibold" leftIcon={<Receipt className="w-4 h-4" />}>
-              Record Expense Voucher
+            <Button variant="secondary" size="sm" leftIcon={<Receipt className="w-3.5 h-3.5" />}>
+              Expense Voucher
             </Button>
           </Link>
           <Link href="/dashboard/fees">
-            <Button variant="outline" size="md" className="w-full text-sm font-semibold" leftIcon={<PlusCircle className="w-4 h-4" />}>
-              Create Fee Invoice
+            <Button variant="secondary" size="sm" leftIcon={<PlusCircle className="w-3.5 h-3.5" />}>
+              Fee Invoices
             </Button>
           </Link>
           <Link href="/dashboard/reports">
-            <Button variant="outline" size="md" className="w-full text-sm font-semibold" leftIcon={<Download className="w-4 h-4" />}>
-              Financial Statement
+            <Button variant="outline" size="sm" leftIcon={<Download className="w-3.5 h-3.5" />}>
+              Statements
             </Button>
           </Link>
         </div>
-      </div>
+      </Card>
 
-      {/* Payment Modes & Collection Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Payment Mode Distribution */}
-        <div className="lg:col-span-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                <span>Payment Mode Breakdown</span>
-              </CardTitle>
-              <Badge variant="blue" size="sm">This Month</Badge>
-            </CardHeader>
-            <div className="space-y-3 text-sm">
-              {[
-                { mode: 'UPI & QR Terminal', amount: 285000, share: 51, color: 'bg-[#F2545B]' },
-                { mode: 'Net Banking / NEFT / IMPS', amount: 142000, share: 25, color: 'bg-teal-600' },
-                { mode: 'Credit / Debit Cards', amount: 80000, share: 14, color: 'bg-sky-600' },
-                { mode: 'Cash Counter Deposits', amount: 53000, share: 10, color: 'bg-amber-500' },
-              ].map((item, idx) => (
-                <div key={idx} className="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-lg space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">{item.mode}</span>
-                    <span className="font-semibold text-slate-900 dark:text-white tabular-nums">{formatCurrency(item.amount)} ({item.share}%)</span>
-                  </div>
-                  <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                    <div className={`${item.color} h-full rounded-full`} style={{ width: `${item.share}%` }} />
-                  </div>
-                </div>
-              ))}
+      {/* Row 2: Payment Modes & High-Value Dues */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <Card hoverEffect className="lg:col-span-6 p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-[18px] font-semibold text-[#14142B]">Payment Mode Breakdown</h3>
+              <p className="text-[12px] text-[#6B7280] mt-0.5">Distribution across collection channels</p>
             </div>
-          </Card>
-        </div>
+            <Badge variant="info" size="xs">This Month</Badge>
+          </div>
+          <div className="space-y-3">
+            {[
+              { mode: 'UPI & QR Terminal', amount: 285000, share: 51, color: 'bg-[#F2545B]' },
+              { mode: 'Net Banking / NEFT / IMPS', amount: 142000, share: 25, color: 'bg-[#4DC9D6]' },
+              { mode: 'Credit / Debit Cards', amount: 80000, share: 14, color: 'bg-[#7C3AED]' },
+              { mode: 'Cash Counter Deposits', amount: 53000, share: 10, color: 'bg-[#F59E0B]' },
+            ].map((item) => (
+              <div key={item.mode} className="p-3 rounded-2xl bg-[#F8F9FC] space-y-1.5">
+                <div className="flex items-center justify-between text-[12px]">
+                  <span className="font-semibold text-[#14142B]">{item.mode}</span>
+                  <span className="font-bold text-[#14142B] tabular-nums">
+                    {formatCurrency(item.amount)} ({item.share}%)
+                  </span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-[#ECEEF4] overflow-hidden">
+                  <div className={`${item.color} h-full rounded-full`} style={{ width: `${item.share}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
 
-        {/* Overdue Accounts & Collection Reminders */}
-        <div className="lg:col-span-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-600" />
-                <span>High-Value Pending Fee Dues</span>
-              </CardTitle>
-              <Link href="/dashboard/fees">
-                <Button variant="ghost" size="sm">Send Reminders</Button>
-              </Link>
-            </CardHeader>
-            <div className="space-y-3 text-sm">
-              {[
-                { student: 'Vivaan Saxena', class: 'Class 10-A', amount: 24500, days: '25 Days Overdue' },
-                { student: 'Tanvi Joshi', class: 'Class 12-Science', amount: 28000, days: '18 Days Overdue' },
-                { student: 'Kabir Malhotra', class: 'Class 8-B', amount: 16500, days: '12 Days Overdue' },
-                { student: 'Ananya Sharma', class: 'Class 9-A', amount: 18500, days: '8 Days Overdue' },
-              ].map((item, idx) => (
-                <div key={idx} className="p-3.5 bg-amber-50/40 border border-amber-100 rounded-xl flex items-center justify-between">
-                  <div>
-                    <p className="font-bold text-[#171717] text-sm">{item.student}</p>
-                    <p className="text-xs text-[#737373] mt-0.5">{item.class} • <span className="text-amber-800 font-semibold">{item.days}</span></p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-bold text-[#171717] text-base">{formatCurrency(item.amount)}</p>
-                    <Link href="/dashboard/fees">
-                      <Button variant="outline" size="sm">Collect</Button>
-                    </Link>
-                  </div>
-                </div>
-              ))}
+        <Card hoverEffect className="lg:col-span-6 p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-[18px] font-semibold text-[#14142B] flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-[#F59E0B]" />
+                <span>High-Value Pending Dues</span>
+              </h3>
+              <p className="text-[12px] text-[#6B7280] mt-0.5">Priority overdue follow-ups</p>
             </div>
-          </Card>
-        </div>
+            <Link
+              href="/dashboard/fees"
+              className="px-3 py-1 rounded-full bg-[#F5F6FA] hover:bg-[#FFF0F1] text-[12px] font-semibold text-[#6B7280] hover:text-[#F2545B]"
+            >
+              Send reminders
+            </Link>
+          </div>
+
+          <div className="divide-y divide-[#F0F2F7]">
+            {[
+              { student: 'Vivaan Saxena', class: 'Class 10-A', amount: 24500, days: '25 Days Overdue' },
+              { student: 'Tanvi Joshi', class: 'Class 12-Science', amount: 28000, days: '18 Days Overdue' },
+              { student: 'Kabir Malhotra', class: 'Class 8-B', amount: 16500, days: '12 Days Overdue' },
+              { student: 'Ananya Sharma', class: 'Class 9-A', amount: 18500, days: '8 Days Overdue' },
+            ].map((item) => (
+              <div key={item.student} className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[13.5px] font-semibold text-[#14142B] truncate">{item.student}</p>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5">
+                    {item.class} · <span className="text-[#F2545B] font-semibold">{item.days}</span>
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="font-bold text-[#14142B] text-[14px] tabular-nums">
+                    {formatCurrency(item.amount)}
+                  </span>
+                  <Link href="/dashboard/fees-v2">
+                    <Button variant="outline" size="sm">Collect</Button>
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
 
       {/* Recent Invoices Ledger */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-            <span>Recent Invoices &amp; Receipts Ledger</span>
-          </CardTitle>
-          <Link href="/dashboard/fees">
-            <Button variant="ghost" size="sm">Complete Ledger</Button>
+      <Card className="p-6">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h3 className="text-[18px] font-semibold text-[#14142B]">Recent Invoices &amp; Receipts</h3>
+            <p className="text-[12px] text-[#6B7280] mt-0.5">Latest recorded billing entries</p>
+          </div>
+          <Link
+            href="/dashboard/fees"
+            className="px-3.5 py-1.5 rounded-full bg-[#F5F6FA] hover:bg-[#FFF0F1] text-xs font-semibold text-[#6B7280] hover:text-[#F2545B]"
+          >
+            Complete Ledger
           </Link>
-        </CardHeader>
-        <div className="divide-y divide-[#E5E5E5]">
+        </div>
+        <div className="divide-y divide-[#F0F2F7]">
           {recentInvoices.length === 0 ? (
-            <p className="text-sm text-[#737373] py-6 text-center">No fee invoices recorded yet.</p>
+            <p className="text-sm text-[#6B7280] py-6 text-center">No fee invoices recorded yet.</p>
           ) : (
             recentInvoices.map((inv) => (
-              <div key={inv.id} className="py-3.5 flex items-center justify-between text-sm">
-                <div>
+              <div key={inv.id} className="py-3 flex items-center justify-between text-sm gap-4">
+                <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="font-bold text-[#171717] text-sm">
-                      {inv.student.user.firstName} {inv.student.user.lastName}
+                    <p className="font-semibold text-[#14142B] truncate">
+                      {inv.student?.user?.firstName} {inv.student?.user?.lastName}
                     </p>
-                    <span className="text-xs text-[#737373]">#{inv.invoiceNumber}</span>
+                    <span className="text-xs text-[#8E93A6] font-mono">
+                      #{inv.invoiceNumber || inv.id.slice(0, 8)}
+                    </span>
                   </div>
-                  <p className="text-xs text-[#737373] mt-0.5">
-                    Created: {formatDate(inv.createdAt)} • Due: {formatDate(inv.dueDate)}
+                  <p className="text-xs text-[#6B7280] mt-0.5">
+                    Created {formatDate(inv.createdAt)} · Due {formatDate(inv.dueDate)}
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="font-bold text-[#171717] text-base">{formatCurrency(inv.totalAmount)}</p>
-                  <span
-                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full inline-block mt-0.5 ${inv.status === 'PAID'
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-amber-100 text-amber-800'
-                      }`}
-                  >
+                <div className="text-right shrink-0">
+                  <p className="font-bold text-[#14142B] tabular-nums">
+                    {formatCurrency(inv.totalAmount)}
+                  </p>
+                  <Badge variant={inv.status === 'PAID' ? 'success' : 'pending'} size="xs">
                     {inv.status}
-                  </span>
+                  </Badge>
                 </div>
               </div>
             ))
@@ -223,4 +220,3 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
     </div>
   );
 };
-

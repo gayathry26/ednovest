@@ -35,20 +35,28 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
   const [profileOpen, setProfileOpen] = useState(false);
   const [rolesExpanded, setRolesExpanded] = useState(false);
   const [isSwitching, setIsSwitching] = useState(false);
+  const [dateSubtitle, setDateSubtitle] = useState('');
 
   useEffect(() => {
     setOnline(navigator.onLine);
+    setDateSubtitle(
+      new Date().toLocaleDateString(locale === 'ta' ? 'ta-IN' : 'en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    );
     const handleOnline = () => setOnline(true);
     const handleOffline = () => setOnline(false);
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
-
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, []);
+  }, [locale]);
 
   const handleLogout = async () => {
     try {
@@ -84,12 +92,12 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
     ROLES_LIST.find((r) => r.id === user.role)?.label || user.role.replace(/_/g, ' ');
 
   return (
-    <header className="px-5 sm:px-7 pt-5 pb-3 flex items-center justify-between gap-4">
-      {/* Left: Mobile Menu + Greeting "Welcome back <UserName>!" */}
+    <header className="h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 max-w-[1440px] w-full mx-auto shrink-0">
+      {/* Left: Mobile Menu + Page Greeting + Date Subtitle */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenDrawer}
-          className="md:hidden p-2 rounded-xl bg-white text-[#14142B] hover:text-[#F2545B] shadow-2xs transition-colors cursor-pointer shrink-0"
+          className="md:hidden p-2 rounded-xl bg-white text-[#14142B] hover:text-[#F2545B] shadow-2xs transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B]"
           title="Open navigation menu"
           aria-label="Open navigation menu"
         >
@@ -100,61 +108,47 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
           <EdvoNestLogo variant="icon-only" size="sm" />
         </div>
 
-        <h2 className="text-[18px] sm:text-[21px] font-medium text-[#14142B] tracking-tight truncate">
-          {t('greeting.welcomeBack', 'Welcome back')}{' '}
-          <strong className="font-bold text-[#14142B]">{user.firstName}!</strong>
-        </h2>
+        <div className="min-w-0">
+          <h1 className="text-[20px] sm:text-[24px] leading-tight font-medium text-[#14142B] tracking-tight truncate">
+            {t('greeting.welcomeBack', 'Welcome back')}{' '}
+            <strong className="font-bold text-[#14142B]">{user.firstName}!</strong>
+          </h1>
+          <p className="text-[12px] text-[#6B7280] font-medium truncate mt-0.5">
+            {dateSubtitle || 'Academic Session 2026–27'}
+          </p>
+        </div>
       </div>
 
-      {/* Right: Clean uncluttered controls matching reference */}
+      {/* Right: Uncluttered 4-item toolbar (Create + Search + Bell + Avatar Dropdown) */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        {/* Language Toggle Pill (English / தமிழ்) */}
-        <button
-          type="button"
-          onClick={() => setLocale(locale === 'en' ? 'ta' : 'en')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF0F1] text-xs font-semibold text-[#14142B] hover:text-[#F2545B] shadow-[0_2px_10px_rgba(20,20,43,0.04)] transition-all cursor-pointer"
-          title="Switch UI language (English / Tamil)"
-          aria-label="Toggle language"
-        >
-          <Languages className="w-3.5 h-3.5 text-[#F2545B]" strokeWidth={1.75} />
-          <span>{locale === 'en' ? 'தமிழ்' : 'EN'}</span>
-        </button>
-
-        {/* Subtle Session Pill on wide desktop */}
-        <div className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-xs font-medium text-[#6B7280] shadow-[0_2px_10px_rgba(20,20,43,0.04)]">
-          <Calendar className="w-3.5 h-3.5 text-[#F2545B]" strokeWidth={1.75} />
-          <span>2026–27</span>
-        </div>
-
-        {/* Clean Ghost Quick Create Button */}
-        <div className="hidden lg:block">
+        {/* Primary Coral Create Button */}
+        <div className="hidden sm:block">
           <CreateMenuDropdown />
         </div>
 
-        {/* Minimal Search Trigger Icon (opens Ctrl+K OmniSearch) */}
+        {/* Search Trigger Icon (opens Ctrl+K OmniSearch) */}
         <OmniSearch userRole={user.role} compact />
 
-        {/* Bell Icon with small Coral Badge */}
+        {/* Notification Bell with Badge */}
         <NotificationCenter userRole={user.role} />
 
-        {/* User Avatar + Name + Chevron Dropdown (Role Switch, Tour, Sync, Logout live here) */}
+        {/* Single Avatar Dropdown (Language, Session, Role Switch, Settings, Sign Out) */}
         <div className="relative">
           <button
             onClick={() => setProfileOpen(!profileOpen)}
-            className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-full hover:bg-white transition-all cursor-pointer"
-            title="Account & Role Menu"
+            aria-label="Open account menu"
+            aria-expanded={profileOpen}
+            className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-white/80 hover:bg-white border border-[rgba(20,20,43,0.05)] shadow-[0_2px_10px_rgba(20,20,43,0.04)] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B]"
+            title="Account, Language & Session"
           >
-            <Avatar
-              name={`${user.firstName} ${user.lastName}`}
-              size="sm"
-              shape="circle"
-            />
-            <span className="hidden sm:inline text-sm font-semibold text-[#14142B] max-w-[120px] truncate">
+            <Avatar name={`${user.firstName} ${user.lastName}`} size="sm" shape="circle" />
+            <span className="hidden sm:inline text-[13px] font-semibold text-[#14142B] max-w-[110px] truncate">
               {user.firstName}
             </span>
             <ChevronDown
-              className={`w-4 h-4 text-[#6B7280] transition-transform duration-150 ${profileOpen ? 'rotate-180 text-[#F2545B]' : ''
-                }`}
+              className={`w-3.5 h-3.5 text-[#6B7280] transition-transform duration-150 ${
+                profileOpen ? 'rotate-180 text-[#F2545B]' : ''
+              }`}
               strokeWidth={1.75}
             />
           </button>
@@ -170,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
           )}
 
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-72 bg-white rounded-[20px] shadow-[0_14px_40px_rgba(20,20,43,0.14)] p-2 z-50 animate-in fade-in-50 zoom-in-95 border border-[#F0F2F7]">
+            <div className="absolute right-0 mt-2 w-72 bg-white rounded-[20px] shadow-[0_14px_40px_rgba(20,20,43,0.14)] p-2 z-50 border border-[rgba(20,20,43,0.06)]">
               {/* Profile Summary */}
               <div className="px-3 py-2.5 border-b border-[#F0F2F7] flex items-center gap-3">
                 <Avatar name={`${user.firstName} ${user.lastName}`} size="md" shape="circle" />
@@ -181,12 +175,53 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                   <p className="text-xs text-[#6B7280] truncate">{activeRoleLabel}</p>
                 </div>
                 <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${online ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FFE4E6] text-[#E0434A]'
-                    }`}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
+                    online ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FFE4E6] text-[#E0434A]'
+                  }`}
                 >
                   {online ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
                   {online ? 'Synced' : 'Offline'}
                 </span>
+              </div>
+
+              {/* Compact Session + Language Preferences */}
+              <div className="px-3 py-2.5 border-b border-[#F0F2F7] space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-[#6B7280] font-medium">
+                    <Calendar className="w-3.5 h-3.5 text-[#F2545B]" />
+                    Academic Session
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#F5F6FA] text-[#14142B] font-semibold text-[11px]">
+                    2026–27
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-[#6B7280] font-medium">
+                    <Languages className="w-3.5 h-3.5 text-[#F2545B]" />
+                    Language
+                  </span>
+                  <div className="inline-flex items-center p-0.5 rounded-full bg-[#F5F6FA]">
+                    <button
+                      type="button"
+                      onClick={() => setLocale('en')}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                        locale === 'en' ? 'bg-[#14142B] text-white' : 'text-[#6B7280] hover:text-[#14142B]'
+                      }`}
+                    >
+                      EN
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLocale('ta')}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                        locale === 'ta' ? 'bg-[#14142B] text-white' : 'text-[#6B7280] hover:text-[#14142B]'
+                      }`}
+                    >
+                      தமிழ்
+                    </button>
+                  </div>
+                </div>
               </div>
 
               {/* Switch Role Accordion */}
@@ -199,13 +234,14 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                 >
                   <span>Switch Role View</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 text-[#6B7280] transition-transform ${rolesExpanded ? 'rotate-180 text-[#F2545B]' : ''
-                      }`}
+                    className={`w-3.5 h-3.5 text-[#6B7280] transition-transform ${
+                      rolesExpanded ? 'rotate-180 text-[#F2545B]' : ''
+                    }`}
                   />
                 </button>
 
                 {rolesExpanded && (
-                  <div className="mt-1 max-h-52 overflow-y-auto space-y-0.5 px-1">
+                  <div className="mt-1 max-h-48 overflow-y-auto space-y-0.5 px-1">
                     {ROLES_LIST.map((role) => {
                       const isSelected = role.id === user.role;
                       return (
@@ -213,10 +249,11 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                           key={role.id}
                           type="button"
                           onClick={() => handleSwitchRole(role.id)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${isSelected
-                            ? 'bg-[#FFF0F1] text-[#F2545B] font-semibold'
-                            : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
-                            }`}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#FFF0F1] text-[#F2545B] font-semibold'
+                              : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
+                          }`}
                         >
                           <span className="truncate">{role.label}</span>
                           {isSelected && <Check className="w-3.5 h-3.5 text-[#F2545B] shrink-0" />}

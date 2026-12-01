@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -10,22 +9,16 @@ import {
   BookOpen,
   FileCheck2,
   AlertTriangle,
-  ArrowRight,
   BookMarked,
-  Sparkles,
-  Users,
-  CheckCircle2,
-  PlusCircle,
-  MessageSquare,
-  GraduationCap,
-  TrendingUp,
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
-import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Avatar } from '@/components/ui/Avatar';
 import { TimetableGrid } from '@/components/ui/TimetableGrid';
+import { CalendarWidget } from '@/components/ui/CalendarWidget';
+import { DonutChart } from '@/components/ui/DonutChart';
+import { AnnouncementsCard } from '@/components/dashboard/AnnouncementsCard';
 import { ClassAdvisorCockpit } from '@/components/dashboard/ClassAdvisorCockpit';
 import { formatDate } from '@/lib/formatters';
 
@@ -40,243 +33,197 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
 }) => {
   return (
     <div className="space-y-6">
-      {/* Teacher Profile & Greeting Card */}
-      <div className="bg-white rounded-[18px] p-5 sm:p-6 shadow-[0_4px_20px_rgba(20,20,43,0.06)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Avatar
-            name="Teacher Faculty"
-            size="xl"
-            shape="rounded"
-            status="online"
-            className="shrink-0"
-          />
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold text-[#14142B]">Faculty Teaching Schedule</h2>
-              <span className="text-xs bg-[#DCFCE7] text-[#15803D] px-2.5 py-0.5 rounded-full font-semibold">
-                Active Session
-              </span>
-            </div>
-            <p className="text-sm text-[#6B7280] mt-0.5">
-              Form Tutor • Class 10-A • Mathematics &amp; Science Department
-            </p>
-            <p className="text-xs text-[#A0A4B0] mt-0.5 font-medium">
-              Academic Session 2026–2027 • CBSE Curriculum
-            </p>
-          </div>
-        </div>
-
-        <div className="text-left sm:text-right">
-          <span className="text-xs uppercase tracking-wider text-[#A0A4B0] font-semibold block">Today&apos;s Schedule</span>
-          <span className="text-base font-bold text-[#F2545B]">4 Teaching Periods Allocated</span>
-        </div>
-      </div>
-
-      {/* Class Advisor Cockpit: Displays personalized student roster, attendance rate, pending homework, and exams */}
-      <ClassAdvisorCockpit />
-
-      {/* 6 Teacher Core Metric KPI Cards as specified in ERP Directive */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+      {/* Row 1: 3 Core Faculty Stat Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatCard
-          title="My Classes"
+          compact
+          title="Teaching Classes"
           value="4 Classes"
-          subtitle="10-A, 9-B, 10-B, 11-A"
-          icon={<BookOpen className="w-5 h-5" />}
-          variant="emerald"
+          subtitle="Assigned active sections"
+          icon={<BookOpen className="w-6 h-6" strokeWidth={1.75} />}
+          variant="coral"
         />
         <StatCard
-          title="Today's Timetable"
-          value="4 Periods"
-          subtitle="Next: 10:45 AM (Lab)"
-          icon={<Clock className="w-5 h-5" />}
-          variant="teal"
+          compact
+          title="Today's Attendance"
+          value="93.3%"
+          subtitle="42 of 45 students present"
+          trend={{ value: '+1.2%', isPositive: true }}
+          icon={<CalendarCheck className="w-6 h-6" strokeWidth={1.75} />}
+          variant="cyan"
         />
         <StatCard
-          title="Attendance"
-          value="42 / 45"
-          subtitle="93.3% Present Today"
-          icon={<CalendarCheck className="w-5 h-5" />}
-          variant="emerald"
-        />
-        <StatCard
-          title="Homework"
-          value="8 Tasks"
-          subtitle="3 Active Assignments"
-          icon={<BookMarked className="w-5 h-5" />}
-          variant="sky"
-        />
-        <StatCard
+          compact
           title="Pending Evaluations"
           value="18"
-          subtitle="Assignments to grade"
-          icon={<ClipboardList className="w-5 h-5" />}
-          variant="amber"
-        />
-        <StatCard
-          title="Student Performance"
-          value="82.4%"
-          subtitle="Class 10-A Term Avg"
-          icon={<TrendingUp className="w-5 h-5" />}
-          variant="violet"
+          subtitle="8 homework tasks active"
+          icon={<ClipboardList className="w-6 h-6" strokeWidth={1.75} />}
+          variant="lavender"
         />
       </div>
 
-      {/* Teacher Quick Action Bar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
-        <div className="flex items-center justify-between mb-3.5">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wider font-heading">
-            Teacher Everyday Workflows
-          </h3>
-          <span className="text-xs text-slate-500 font-medium">Fast Action Bar</span>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <Link href="/dashboard/attendance">
-            <Button variant="primary" size="md" className="w-full" leftIcon={<CalendarCheck className="w-4 h-4" />}>
-              Mark Class Attendance
-            </Button>
-          </Link>
-          <Link href="/dashboard/homework">
-            <Button variant="outline" size="md" className="w-full" leftIcon={<BookMarked className="w-4 h-4" />}>
-              Assign Homework
-            </Button>
-          </Link>
-          <Link href="/dashboard/exams">
-            <Button variant="outline" size="md" className="w-full" leftIcon={<FileCheck2 className="w-4 h-4" />}>
-              Enter Exam Marks
-            </Button>
-          </Link>
-          <Link href="/dashboard/lesson-plans">
-            <Button variant="outline" size="md" className="w-full" leftIcon={<ClipboardList className="w-4 h-4" />}>
-              Update Lesson Plan
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* Schedule Grid & Lesson Progress */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Live Published Teaching / Class Advisor Timetable */}
-        <div className="lg:col-span-7">
-          <TimetableGrid />
+      {/* Row 2: 8-Col Live Teaching / Advisor Timetable + 4-Col Lesson Plans & Watchlist */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="xl:col-span-8">
+          <TimetableGrid actionHref="/dashboard/timetable" />
         </div>
 
-        {/* Lesson Plan Progress & Syllabus Tracker */}
-        <div className="lg:col-span-5 space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ClipboardList className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-                <span>Active Lesson Plans</span>
-              </CardTitle>
-              <Link href="/dashboard/lesson-plans">
-                <Button variant="ghost" size="sm">All Plans</Button>
+        <div className="xl:col-span-4 flex flex-col gap-6">
+          <Card hoverEffect className="p-6 space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-[18px] font-semibold text-[#14142B] leading-tight">
+                  Lesson Plans
+                </h3>
+                <p className="text-[12px] text-[#6B7280] mt-0.5">Active chapter progress</p>
+              </div>
+              <Link
+                href="/dashboard/lesson-plans"
+                className="px-3 py-1 rounded-full bg-[#F5F6FA] hover:bg-[#FFF0F1] text-[12px] font-semibold text-[#6B7280] hover:text-[#F2545B] transition-colors"
+              >
+                View all
               </Link>
-            </CardHeader>
-            <div className="space-y-3.5 text-sm">
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">Class 10-A: Coordinate Geometry</span>
-                  <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">85% Complete</span>
-                </div>
-                <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                  <div className="bg-[#F2545B] h-full rounded-full" style={{ width: '85%' }} />
-                </div>
-                <p className="text-xs text-slate-500">Next: Section Formula &amp; Distance Problems</p>
-              </div>
+            </div>
 
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">Class 9-B: Polynomials</span>
-                  <span className="text-xs text-teal-600 dark:text-teal-400 font-semibold">70% Complete</span>
+            <div className="space-y-3">
+              {[
+                { label: 'Class 10-A: Coordinate Geometry', pct: 85, next: 'Section Formula' },
+                { label: 'Class 9-B: Polynomials', pct: 70, next: 'Remainder Theorem' },
+              ].map((lp) => (
+                <div key={lp.label} className="p-3 rounded-2xl bg-[#F8F9FC] space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[12px]">
+                    <span className="font-semibold text-[#14142B] truncate">{lp.label}</span>
+                    <span className="font-bold text-[#16A34A] tabular-nums shrink-0">{lp.pct}%</span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-full bg-[#ECEEF4] overflow-hidden">
+                    <div className="h-full rounded-full bg-[#F2545B]" style={{ width: `${lp.pct}%` }} />
+                  </div>
+                  <p className="text-[11px] text-[#8E93A6] truncate">Next: {lp.next}</p>
                 </div>
-                <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                  <div className="bg-teal-600 h-full rounded-full" style={{ width: '70%' }} />
-                </div>
-                <p className="text-xs text-slate-500">Next: Remainder Theorem &amp; Factorization</p>
-              </div>
+              ))}
             </div>
           </Card>
 
-          {/* Student Alerts for Class 10-A */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-600" />
-                <span>Student Watchlist (Class 10-A)</span>
-              </CardTitle>
-            </CardHeader>
-            <div className="space-y-2.5 text-sm">
-              <div className="p-3 bg-amber-50/50 border border-amber-100 rounded-xl flex items-center justify-between">
-                <div>
-                  <p className="font-bold text-[#171717]">Rohan Joshi (Roll #14)</p>
-                  <p className="text-xs text-amber-800 mt-0.5">Missed 3 consecutive days without leave letter</p>
-                </div>
-                <Link href="/dashboard/students">
-                  <Button variant="outline" size="sm">Call Parent</Button>
-                </Link>
+          <Card hoverEffect className="p-6 flex-1 flex flex-col justify-between gap-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-[18px] font-semibold text-[#14142B] leading-tight">
+                  Quick Actions
+                </h3>
+                <p className="text-[12px] text-[#6B7280] mt-0.5">Everyday classroom tasks</p>
               </div>
-              <div className="p-3 bg-amber-50/50 border border-amber-100 rounded-xl flex items-center justify-between">
-                <div>
-                  <p className="font-bold text-[#171717]">Sneha Patel (Roll #22)</p>
-                  <p className="text-xs text-amber-800 mt-0.5">2 Homework assignments unsubmitted</p>
-                </div>
-                <Link href="/dashboard/homework">
-                  <Button variant="outline" size="sm">Remind</Button>
-                </Link>
-              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <Link href="/dashboard/attendance">
+                <Button variant="primary" size="sm" className="w-full" leftIcon={<CalendarCheck className="w-3.5 h-3.5" />}>
+                  Attendance
+                </Button>
+              </Link>
+              <Link href="/dashboard/homework">
+                <Button variant="secondary" size="sm" className="w-full" leftIcon={<BookMarked className="w-3.5 h-3.5" />}>
+                  Homework
+                </Button>
+              </Link>
+              <Link href="/dashboard/exams">
+                <Button variant="secondary" size="sm" className="w-full" leftIcon={<FileCheck2 className="w-3.5 h-3.5" />}>
+                  Marks Entry
+                </Button>
+              </Link>
+              <Link href="/dashboard/lesson-plans">
+                <Button variant="secondary" size="sm" className="w-full" leftIcon={<Clock className="w-3.5 h-3.5" />}>
+                  Syllabus
+                </Button>
+              </Link>
             </div>
           </Card>
         </div>
       </div>
 
-      {/* Upcoming Exams & School Notices */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <FileCheck2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
-              <span>Upcoming Exams &amp; Marks Entry</span>
-            </CardTitle>
-            <Link href="/dashboard/exams">
-              <Button variant="ghost" size="sm">All Exams</Button>
+      {/* Row 3: Calendar | Class Attendance Donut | Announcements */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="xl:col-span-4">
+          <CalendarWidget compact />
+        </div>
+        <div className="xl:col-span-4">
+          <DonutChart
+            title="Class Attendance"
+            subtitle="Today's homeroom roll call"
+            presentPct={93}
+            absentPct={7}
+            presentCount={42}
+            absentCount={3}
+          />
+        </div>
+        <div className="md:col-span-2 xl:col-span-4">
+          <AnnouncementsCard announcements={announcements} />
+        </div>
+      </div>
+
+      {/* Class Advisor Cockpit */}
+      <ClassAdvisorCockpit />
+
+      {/* Upcoming Exams & Student Watchlist */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card className="p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-[18px] font-semibold text-[#14142B]">Upcoming Exams</h3>
+              <p className="text-[12px] text-[#6B7280] mt-0.5">Scheduled assessments &amp; mark entry</p>
+            </div>
+            <Link
+              href="/dashboard/exams"
+              className="px-3 py-1 rounded-full bg-[#F5F6FA] hover:bg-[#FFF0F1] text-[12px] font-semibold text-[#6B7280] hover:text-[#F2545B]"
+            >
+              View all
             </Link>
-          </CardHeader>
-          <div className="space-y-3">
-            {recentExams.map((ex) => (
-              <div key={ex.id} className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
-                <div>
-                  <h4 className="font-semibold text-slate-900 dark:text-slate-100">{ex.name}</h4>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {formatDate(ex.startDate)} to {formatDate(ex.endDate)}
+          </div>
+          <div className="divide-y divide-[#F0F2F7]">
+            {recentExams.slice(0, 3).map((ex) => (
+              <div key={ex.id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[13.5px] font-semibold text-[#14142B] truncate">{ex.name}</p>
+                  <p className="text-[11px] text-[#8E93A6] mt-0.5">
+                    {formatDate(ex.startDate)} – {formatDate(ex.endDate)}
                   </p>
                 </div>
-                <Badge variant={ex.isLocked ? 'rose' : 'green'} size="sm">
-                  {ex.isLocked ? 'Locked' : 'Marks Entry Open'}
+                <Badge variant={ex.isLocked ? 'danger' : 'success'} size="xs">
+                  {ex.isLocked ? 'Locked' : 'Open'}
                 </Badge>
               </div>
             ))}
           </div>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-              <span>Staff &amp; Campus Notices</span>
-            </CardTitle>
-            <Link href="/dashboard/communication">
-              <Button variant="ghost" size="sm">Notices</Button>
+        <Card className="p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-[18px] font-semibold text-[#14142B] flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />
+                <span>Student Watchlist</span>
+              </h3>
+              <p className="text-[12px] text-[#6B7280] mt-0.5">Attendance &amp; homework alerts</p>
+            </div>
+            <Link
+              href="/dashboard/students"
+              className="px-3 py-1 rounded-full bg-[#F5F6FA] hover:bg-[#FFF0F1] text-[12px] font-semibold text-[#6B7280] hover:text-[#F2545B]"
+            >
+              Roster
             </Link>
-          </CardHeader>
-          <div className="space-y-3">
-            {announcements.slice(0, 3).map((ann) => (
-              <div key={ann.id} className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-sm">
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">{ann.targetAudience}</span>
-                  <span className="font-medium">{formatDate(ann.publishedAt, 'dd MMM')}</span>
+          </div>
+          <div className="space-y-2.5">
+            {[
+              { name: 'Rohan Joshi (Roll #14)', note: 'Missed 3 consecutive days without leave note', href: '/dashboard/students', cta: 'Review' },
+              { name: 'Sneha Patel (Roll #22)', note: '2 homework assignments pending submission', href: '/dashboard/homework', cta: 'Remind' },
+            ].map((item) => (
+              <div key={item.name} className="p-3 rounded-2xl bg-[#FEF9C3]/40 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-[#14142B] truncate">{item.name}</p>
+                  <p className="text-[11px] text-[#854D0E] truncate mt-0.5">{item.note}</p>
                 </div>
-                <p className="font-semibold text-slate-900 dark:text-slate-100 mt-1">{ann.title}</p>
-                <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{ann.content}</p>
+                <Link href={item.href}>
+                  <Button variant="outline" size="sm">{item.cta}</Button>
+                </Link>
               </div>
             ))}
           </div>
@@ -285,4 +232,3 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
     </div>
   );
 };
-

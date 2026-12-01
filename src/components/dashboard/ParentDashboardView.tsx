@@ -1,31 +1,24 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import {
   CalendarCheck,
-  ClipboardList,
-  Clock,
-  BookOpen,
   DollarSign,
-  Bus,
-  CheckCircle2,
   Award,
-  CreditCard,
+  Bus,
   Phone,
-  BellRing,
-  HeartHandshake,
-  ArrowRight,
-  ShieldCheck,
-  ChevronDown,
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
-import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
 import { TimetableGrid } from '@/components/ui/TimetableGrid';
-import { formatCurrency, formatDate } from '@/lib/formatters';
+import { CalendarWidget } from '@/components/ui/CalendarWidget';
+import { DonutChart } from '@/components/ui/DonutChart';
+import { AssignmentsStatusPanel } from '@/components/dashboard/AssignmentsStatusPanel';
+import { AnnouncementsCard } from '@/components/dashboard/AnnouncementsCard';
+import { formatCurrency } from '@/lib/formatters';
 
 export interface ParentDashboardProps {
   studentData: any;
@@ -36,223 +29,120 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
   studentData,
   announcements,
 }) => {
-  const [selectedChildIndex, setSelectedChildIndex] = useState(0);
+  const enrollment = studentData?.enrollments?.[0];
+  const wardName = `${studentData?.user?.firstName || 'Aarav'} ${studentData?.user?.lastName || 'Verma'}`;
+  const classLabel = enrollment
+    ? `${enrollment.class?.name} – Section ${enrollment.section?.name}`
+    : 'Class 10 – Section A';
 
-  const childrenList = [
-    {
-      name: `${studentData?.user?.firstName || 'Aarav'} ${studentData?.user?.lastName || 'Verma'}`,
-      class: 'Class 10 - Section A',
-      admissionNo: studentData?.admissionNumber || 'EDV-2025-0101',
-      rollNo: studentData?.rollNumber || '01',
-      attendance: 94.2,
-      feeDue: 12500,
-      busRoute: 'Route #4 (North Campus Express)',
-      busEta: '10 Mins (En Route)',
-      driverName: 'Mr. Ramesh Yadav',
-      driverPhone: '+91 98765 43210',
-    },
-  ];
-
-  const currentChild = childrenList[selectedChildIndex];
+  const feeDue = 12500;
+  const attendancePct = 94;
 
   return (
     <div className="space-y-6">
-      {/* Child Ward Switcher & Profile Card */}
-      <div className="bg-white rounded-[18px] p-5 sm:p-6 shadow-[0_4px_20px_rgba(20,20,43,0.06)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Avatar
-            name={currentChild.name}
-            size="xl"
-            shape="rounded"
-            status="online"
-            className="shrink-0"
-          />
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#14142B]">{currentChild.name}</h2>
-              <span className="text-xs bg-[#E6F8FA] text-[#0E7490] px-2.5 py-0.5 rounded-full font-semibold">
-                Student Ward
-              </span>
-            </div>
-            <p className="text-sm text-[#6B7280] mt-0.5">
-              {currentChild.class} • Admission #{currentChild.admissionNo} • Roll #{currentChild.rollNo}
-            </p>
-            <p className="text-xs text-[#F2545B] font-semibold mt-1">
-              Attendance: {currentChild.attendance}% (Eligible for Board Exams)
-            </p>
-          </div>
-        </div>
+      {/* Row 1: 3 Core Parent Vital Stat Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StatCard
+          compact
+          title="Ward Attendance"
+          value={`${attendancePct}%`}
+          subtitle={`${wardName} · ${classLabel}`}
+          trend={{ value: 'Present', isPositive: true }}
+          icon={<CalendarCheck className="w-6 h-6" strokeWidth={1.75} />}
+          variant="cyan"
+        />
+        <StatCard
+          compact
+          title="Fee Balance"
+          value={formatCurrency(feeDue)}
+          subtitle="Term invoice due this week"
+          icon={<DollarSign className="w-6 h-6" strokeWidth={1.75} />}
+          variant="coral"
+        />
+        <StatCard
+          compact
+          title="Latest Grade"
+          value="A1 (92.4%)"
+          subtitle="Term 1 Assessment Summary"
+          icon={<Award className="w-6 h-6" strokeWidth={1.75} />}
+          variant="lavender"
+        />
+      </div>
 
-        {/* 1-Tap Fee Payment Action */}
-        <div className="flex items-center gap-3.5 bg-white/10 dark:bg-slate-800/60 p-3.5 rounded-xl border border-white/15">
-          <div>
-            <p className="text-xs text-slate-300 uppercase tracking-wider font-semibold">Term Fee Balance</p>
-            <p className="text-xl font-bold font-heading text-amber-300">{formatCurrency(currentChild.feeDue)}</p>
+      {/* Row 2: 8-Col Ward Finalized Timetable + 4-Col Assignments & Status */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="xl:col-span-8">
+          <TimetableGrid actionHref="/dashboard/parent-portal-v2" />
+        </div>
+        <div className="xl:col-span-4">
+          <AssignmentsStatusPanel />
+        </div>
+      </div>
+
+      {/* Row 3: Calendar | Attendance Donut | Announcements */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="xl:col-span-4">
+          <CalendarWidget compact />
+        </div>
+        <div className="xl:col-span-4">
+          <DonutChart
+            title="Ward Attendance"
+            subtitle="Current term attendance"
+            presentPct={attendancePct}
+            absentPct={100 - attendancePct}
+          />
+        </div>
+        <div className="md:col-span-2 xl:col-span-4">
+          <AnnouncementsCard announcements={announcements} />
+        </div>
+      </div>
+
+      {/* Bottom Row: Ward Fee Pay + School Bus Transport Strip */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card className="p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <Avatar name={wardName} size="md" shape="rounded" status="online" />
+            <div>
+              <p className="text-[15px] font-bold text-[#14142B]">{wardName}</p>
+              <p className="text-[12px] text-[#6B7280]">
+                {classLabel} · Admission #{studentData?.admissionNumber || 'EDV-2023-0101'}
+              </p>
+            </div>
           </div>
-          <Link href="/dashboard/fees">
-            <Button variant="secondary" size="sm" className="bg-teal-600 text-white hover:bg-teal-700 border-transparent font-semibold shadow-xs">
-              Pay Online
+          <Link href="/dashboard/parent-portal-v2">
+            <Button variant="primary" size="sm">
+              Pay Online ({formatCurrency(feeDue)})
             </Button>
           </Link>
-        </div>
-      </div>
+        </Card>
 
-      {/* Core Parent Vital Stat Cards as specified in ERP Directive */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
-        <StatCard
-          title="Attendance"
-          value={`${currentChild.attendance}%`}
-          subtitle="Present today in school"
-          icon={<CalendarCheck className="w-5 h-5" />}
-          variant="emerald"
-        />
-        <StatCard
-          title="Fee Status"
-          value={formatCurrency(currentChild.feeDue)}
-          subtitle="Q3 Due This Week"
-          icon={<DollarSign className="w-5 h-5" />}
-          variant="amber"
-        />
-        <StatCard
-          title="Homework"
-          value="3 Tasks"
-          subtitle="Math, Science, English"
-          icon={<ClipboardList className="w-5 h-5" />}
-          variant="emerald"
-        />
-        <StatCard
-          title="Exam Results"
-          value="A1 (92.4%)"
-          subtitle="Term 1 Board Mock"
-          icon={<Award className="w-5 h-5" />}
-          variant="violet"
-        />
-        <StatCard
-          title="Circulars"
-          value={`${announcements.length} New`}
-          subtitle="School circulars & consents"
-          icon={<BellRing className="w-5 h-5" />}
-          variant="sky"
-        />
-      </div>
-
-      {/* Ward Finalized Weekly Timetable */}
-      <TimetableGrid />
-
-      {/* 2-Column Section: Homework & Bus Tracking */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Child Homework & Status */}
-        <div className="lg:col-span-7">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
-                <span>Homework &amp; Assignments</span>
-              </CardTitle>
-              <Link href="/dashboard/homework">
-                <Button variant="ghost" size="sm">All Tasks</Button>
-              </Link>
-            </CardHeader>
-            <div className="space-y-3">
-              <div className="p-3.5 bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 rounded-xl flex items-center justify-between text-sm">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="font-semibold text-slate-900 dark:text-slate-100">Quadratic Formula Exercises 4.2</h4>
-                    <Badge variant="amber" size="sm">Due Tomorrow</Badge>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-0.5">Mathematics • Class 10-A • Assigned by Mr. Verma</p>
-                  <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-1">Teacher Remark: Submit completed notebook in period 1</p>
-                </div>
-                <Badge variant="amber" size="sm">Pending</Badge>
-              </div>
-
-              <div className="p-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/40 rounded-xl flex items-center justify-between text-sm">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="font-semibold text-slate-900 dark:text-slate-100">Light Ray Reflection Diagrams</h4>
-                    <Badge variant="green" size="sm">Submitted</Badge>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-0.5">Science Lab • Class 10-A • Submitted on 17 Nov</p>
-                  <p className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold mt-1">Teacher Grade: A+ (Well done)</p>
-                </div>
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
+        <Card className="p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-[#E6F8FA] text-[#0891B2] flex items-center justify-center shrink-0">
+              <Bus className="w-5 h-5" />
             </div>
-          </Card>
-        </div>
-
-        {/* Live School Bus ETA */}
-        <div className="lg:col-span-5 space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Bus className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-                <span>Live School Transport</span>
-              </CardTitle>
-              <Link href="/dashboard/transport">
-                <Button variant="ghost" size="sm">Live Map</Button>
-              </Link>
-            </CardHeader>
-            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-900 dark:text-slate-100">{currentChild.busRoute}</span>
-                <span className="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">
-                  GPS Active
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span>Current Status</span>
-                <span className="font-bold text-teal-600 dark:text-teal-400 text-sm">{currentChild.busEta}</span>
-              </div>
-              <div className="flex items-center justify-between text-xs text-slate-500 border-t border-slate-200 dark:border-slate-700 pt-2.5">
-                <span>Driver: {currentChild.driverName}</span>
-                <a
-                  href={`tel:${currentChild.driverPhone}`}
-                  className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>Call Driver</span>
-                </a>
-              </div>
-            </div>
-          </Card>
-
-          {/* Quick Notice Pill */}
-          <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-2xl flex items-center gap-3.5">
-            <HeartHandshake className="w-6 h-6 text-emerald-700 dark:text-emerald-400 shrink-0" />
-            <div className="text-sm">
-              <p className="font-semibold text-slate-900 dark:text-slate-100">Parent-Teacher Meeting</p>
-              <p className="text-xs text-slate-500 mt-0.5">Upcoming PTM on Saturday, 23 Nov, 09:00 AM.</p>
+            <div>
+              <p className="text-[14px] font-bold text-[#14142B]">Route #4 (North Campus Express)</p>
+              <p className="text-[12px] text-[#6B7280]">Driver: Mr. Ramesh Yadav · ETA 10 mins</p>
             </div>
           </div>
-        </div>
+          <div className="flex items-center gap-2">
+            <a
+              href="tel:+919876543210"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5F6FA] hover:bg-[#E6F8FA] text-xs font-semibold text-[#14142B] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#0891B2]" />
+              Call Driver
+            </a>
+            <Link
+              href="/dashboard/transport"
+              className="px-3.5 py-2 rounded-full bg-[#FFF0F1] text-[#F2545B] text-xs font-semibold hover:bg-[#FFE0E2] transition-colors"
+            >
+              Live Map
+            </Link>
+          </div>
+        </Card>
       </div>
-
-      {/* Announcements & Circulars */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BellRing className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
-            <span>School Circulars &amp; Announcements</span>
-          </CardTitle>
-          <Link href="/dashboard/communication">
-            <Button variant="ghost" size="sm">View All</Button>
-          </Link>
-        </CardHeader>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          {announcements.slice(0, 2).map((ann) => (
-            <div key={ann.id} className="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-sm">
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-emerald-700 dark:text-emerald-400">{ann.targetAudience}</span>
-                <span className="font-medium">{formatDate(ann.publishedAt, 'dd MMM')}</span>
-              </div>
-              <p className="font-semibold text-slate-900 dark:text-slate-100 mt-1">{ann.title}</p>
-              <p className="text-xs text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">{ann.content}</p>
-            </div>
-          ))}
-        </div>
-      </Card>
     </div>
   );
 };
-

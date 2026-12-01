@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Clock,
@@ -8,9 +9,8 @@ import {
   CalendarDays,
   User,
   MapPin,
-  Sparkles,
-  CheckCircle2,
-  BookOpen,
+  ArrowRight,
+  Radio,
 } from 'lucide-react';
 import { Card } from './Card';
 import { Badge } from './Badge';
@@ -40,14 +40,69 @@ const DAY_SHORT: Record<string, string> = {
   SATURDAY: 'Sat',
 };
 
-const PASTEL_STYLES = [
-  'bg-[#8EDDE6]/85 text-[#14142B]',
-  'bg-[#F3F28A]/90 text-[#14142B]',
-  'bg-[#C9B8F5]/85 text-[#14142B]',
-  'bg-[#BFEBD0]/90 text-[#14142B]',
-  'bg-[#FFD9C7]/90 text-[#14142B]',
-  'bg-[#FFD6DC]/90 text-[#14142B]',
-];
+interface SubjectStyle {
+  bg: string;
+  accent: string;
+  title: string;
+  meta: string;
+}
+
+const SUBJECT_PALETTE: Record<string, SubjectStyle> = {
+  lavender: {
+    bg: 'bg-[#F3EEFE]',
+    accent: 'border-l-[#7C3AED]',
+    title: 'text-[#2E1065]',
+    meta: 'text-[#5B21B6]/75',
+  },
+  cyan: {
+    bg: 'bg-[#E6F7FA]',
+    accent: 'border-l-[#0891B2]',
+    title: 'text-[#164E63]',
+    meta: 'text-[#0E7490]/80',
+  },
+  mint: {
+    bg: 'bg-[#E7F8EE]',
+    accent: 'border-l-[#16A34A]',
+    title: 'text-[#14532D]',
+    meta: 'text-[#15803D]/80',
+  },
+  yellow: {
+    bg: 'bg-[#FEF9DC]',
+    accent: 'border-l-[#CA8A04]',
+    title: 'text-[#713F12]',
+    meta: 'text-[#854D0E]/80',
+  },
+  peach: {
+    bg: 'bg-[#FFF1EB]',
+    accent: 'border-l-[#EA580C]',
+    title: 'text-[#7C2D12]',
+    meta: 'text-[#9A3412]/80',
+  },
+  pink: {
+    bg: 'bg-[#FFF0F3]',
+    accent: 'border-l-[#E11D48]',
+    title: 'text-[#881337]',
+    meta: 'text-[#9F1239]/80',
+  },
+};
+
+function getSubjectStyle(subjectName: string): SubjectStyle {
+  const n = (subjectName || '').toLowerCase();
+  if (n.includes('math') || n.includes('algebra') || n.includes('geom')) return SUBJECT_PALETTE.lavender;
+  if (n.includes('eng') || n.includes('phonics') || n.includes('lit')) return SUBJECT_PALETTE.cyan;
+  if (n.includes('sci') || n.includes('phys') || n.includes('chem') || n.includes('bio') || n.includes('evs'))
+    return SUBJECT_PALETTE.mint;
+  if (n.includes('soc') || n.includes('hist') || n.includes('geo') || n.includes('civ'))
+    return SUBJECT_PALETTE.yellow;
+  if (n.includes('tam') || n.includes('hin') || n.includes('lang') || n.includes('sans'))
+    return SUBJECT_PALETTE.peach;
+  if (n.includes('comp') || n.includes('art') || n.includes('music')) return SUBJECT_PALETTE.pink;
+
+  const keys = Object.keys(SUBJECT_PALETTE);
+  let hash = 0;
+  for (let i = 0; i < n.length; i++) hash = (hash * 31 + n.charCodeAt(i)) % keys.length;
+  return SUBJECT_PALETTE[keys[Math.abs(hash) % keys.length]];
+}
 
 function parseMinutes(t: string): number {
   if (!t) return 0;
@@ -56,21 +111,39 @@ function parseMinutes(t: string): number {
   return h * 60 + (isNaN(m) ? 0 : m);
 }
 
+function formatTimeShort(t: string): string {
+  if (!t) return '';
+  const mins = parseMinutes(t);
+  const h24 = Math.floor(mins / 60);
+  const m = mins % 60;
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${String(m).padStart(2, '0')}`;
+}
+
 function formatTime12(t: string): string {
   if (!t) return '';
   const mins = parseMinutes(t);
   const h24 = Math.floor(mins / 60);
   const m = mins % 60;
-  const suffix = h24 >= 12 ? 'pm' : 'am';
+  const suffix = h24 >= 12 ? 'PM' : 'AM';
   const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
   return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
 }
 
+function formatCountdown(diffMins: number): string {
+  if (diffMins <= 0) return 'Starting now';
+  if (diffMins < 60) return `Starts in ${diffMins} min`;
+  const h = Math.floor(diffMins / 60);
+  const m = diffMins % 60;
+  return m > 0 ? `Starts in ${h}h ${m}m` : `Starts in ${h}h`;
+}
+
 export const TimetableGrid: React.FC<TimetableGridProps> = ({
-  monthLabel,
+  actionHref = '/dashboard/timetable',
   className = '',
 }) => {
   const [viewMode, setViewMode] = useState<'day' | 'week'>('week');
+  const [density, setDensity] = useState<'compact' | 'detailed'>('compact');
   const [loading, setLoading] = useState(true);
   const [payload, setPayload] = useState<any>(null);
 
@@ -78,10 +151,16 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
   const [yearId, setYearId] = useState('');
   const [classId, setClassId] = useState('');
   const [sectionId, setSectionId] = useState('');
-  // Teacher mode toggle (teaching vs advisor)
   const [teacherMode, setTeacherMode] = useState<'teaching' | 'advisor' | ''>('');
 
-  // Live clock for current day, ongoing period, time indicator & next upcoming class
+  // Auto-switch to Day view on narrow mobile screens (<640px)
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+      setViewMode('day');
+    }
+  }, []);
+
+  // Live clock
   const [now, setNow] = useState<Date>(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60000);
@@ -104,18 +183,10 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
         const data = await res.json();
         setPayload(data);
 
-        if (data.selectedAcademicYearId && !opts?.yearId) {
-          setYearId(data.selectedAcademicYearId);
-        }
-        if (data.selectedClassId && !opts?.sectionId) {
-          setClassId(data.selectedClassId);
-        }
-        if (data.selectedSectionId && !opts?.sectionId) {
-          setSectionId(data.selectedSectionId);
-        }
-        if (data.teacherViewMode && !opts?.mode) {
-          setTeacherMode(data.teacherViewMode);
-        }
+        if (data.selectedAcademicYearId && !opts?.yearId) setYearId(data.selectedAcademicYearId);
+        if (data.selectedClassId && !opts?.sectionId) setClassId(data.selectedClassId);
+        if (data.selectedSectionId && !opts?.sectionId) setSectionId(data.selectedSectionId);
+        if (data.teacherViewMode && !opts?.mode) setTeacherMode(data.teacherViewMode);
       } catch (err) {
         console.error('Failed to fetch published timetable:', err);
       } finally {
@@ -129,8 +200,6 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
     fetchPublished();
   }, [fetchPublished]);
 
-  const displayMonth =
-    monthLabel || now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   const todayDayName = DAY_INDEX_TO_NAME[now.getDay()] || 'MONDAY';
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const formattedNow = now.toLocaleTimeString('en-US', {
@@ -140,13 +209,21 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
   });
 
   const timetable = payload?.timetable || null;
-  const workingDays: string[] = timetable?.workingDays || [
-    'MONDAY',
-    'TUESDAY',
-    'WEDNESDAY',
-    'THURSDAY',
-    'FRIDAY',
-  ];
+  const entries: any[] = timetable?.entries || [];
+
+  // Show Mon–Fri; include Saturday ONLY if Saturday actually has scheduled periods
+  const workingDays: string[] = useMemo(() => {
+    const base: string[] = timetable?.workingDays || [
+      'MONDAY',
+      'TUESDAY',
+      'WEDNESDAY',
+      'THURSDAY',
+      'FRIDAY',
+    ];
+    const hasSaturdayPeriods = entries.some((e) => e.dayOfWeek === 'SATURDAY');
+    return base.filter((d) => d !== 'SATURDAY' || hasSaturdayPeriods);
+  }, [timetable?.workingDays, entries]);
+
   const configuredPeriods: Array<{ index: number; label: string; start: string; end: string }> =
     timetable?.periods?.length
       ? timetable.periods
@@ -158,17 +235,33 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
           { index: 5, label: 'Period 5', start: '12:15', end: '13:00' },
           { index: 6, label: 'Period 6', start: '13:00', end: '13:45' },
         ];
+
   const breaks: Array<{ afterPeriod: number; label: string; startTime: string; endTime: string }> =
     timetable?.breaks || [];
-  const entries: any[] = timetable?.entries || [];
 
-  // Active day for Day view (today if a working day, otherwise Monday)
-  const activeDayName = workingDays.includes(todayDayName) ? todayDayName : workingDays[0] || 'MONDAY';
+  const displayPeriods = useMemo(() => {
+    const map = new Map<number, { index: number; label: string; start: string; end: string }>();
+    for (const p of configuredPeriods) map.set(p.index, p);
+    for (const e of entries) {
+      if (!map.has(e.periodIndex)) {
+        map.set(e.periodIndex, {
+          index: e.periodIndex,
+          label: `Period ${e.periodIndex}`,
+          start: e.startTime,
+          end: e.endTime,
+        });
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => a.index - b.index);
+  }, [configuredPeriods, entries]);
 
-  // Compute current week dates mapped to MONDAY..SATURDAY
+  const activeDayName = workingDays.includes(todayDayName)
+    ? todayDayName
+    : workingDays[0] || 'MONDAY';
+
   const weekDateMap = useMemo(() => {
     const map: Record<string, number> = {};
-    const currentDayIdx = now.getDay(); // 0 Sun..6 Sat
+    const currentDayIdx = now.getDay();
     const mondayOffset = currentDayIdx === 0 ? -6 : 1 - currentDayIdx;
     const monday = new Date(now);
     monday.setDate(now.getDate() + mondayOffset);
@@ -180,7 +273,6 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
     return map;
   }, [now]);
 
-  // Compute today's sorted entries, ongoing period & next upcoming class
   const todayEntries = useMemo(
     () =>
       entries
@@ -201,44 +293,37 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
   const nextUpcomingEntry = useMemo(() => {
     if (activeDayName === todayDayName) {
       const upcomingToday = todayEntries.find((e) => parseMinutes(e.startTime) > nowMinutes);
-      if (upcomingToday) return { ...upcomingToday, isToday: true };
+      if (upcomingToday) {
+        return {
+          ...upcomingToday,
+          isToday: true,
+          diffMins: parseMinutes(upcomingToday.startTime) - nowMinutes,
+        };
+      }
     }
-    // Fallback: first class of the active/next working day
-    if (todayEntries.length > 0) return { ...todayEntries[0], isToday: false };
+    if (todayEntries.length > 0) {
+      return { ...todayEntries[0], isToday: false, diffMins: 0 };
+    }
     return null;
   }, [todayEntries, activeDayName, todayDayName, nowMinutes]);
 
-  // Configured periods merged with any extra period index present in entries
-  const displayPeriods = useMemo(() => {
-    const map = new Map<number, { index: number; label: string; start: string; end: string }>();
-    for (const p of configuredPeriods) map.set(p.index, p);
-    for (const e of entries) {
-      if (!map.has(e.periodIndex)) {
-        map.set(e.periodIndex, {
-          index: e.periodIndex,
-          label: `Period ${e.periodIndex}`,
-          start: e.startTime,
-          end: e.endTime,
-        });
-      }
-    }
-    return Array.from(map.values()).sort((a, b) => a.index - b.index);
-  }, [configuredPeriods, entries]);
-
-  // Dynamic current-time line percentage across the timetable's actual [firstPeriodStart, lastPeriodEnd]
-  const timeIndicatorPct = useMemo(() => {
+  // Show "Now" indicator ONLY during school hours on a working day
+  const schoolWindow = useMemo(() => {
     const firstStart = displayPeriods[0] ? parseMinutes(displayPeriods[0].start) : 8 * 60 + 30;
     const lastEnd = displayPeriods[displayPeriods.length - 1]
       ? parseMinutes(displayPeriods[displayPeriods.length - 1].end)
       : 14 * 60;
-    const span = Math.max(60, lastEnd - firstStart);
-    const clamped = Math.max(firstStart, Math.min(lastEnd, nowMinutes));
-    return Math.round(((clamped - firstStart) / span) * 100);
-  }, [nowMinutes, displayPeriods]);
+    const inHours =
+      workingDays.includes(todayDayName) && nowMinutes >= firstStart && nowMinutes <= lastEnd;
+    const pct = Math.max(
+      4,
+      Math.min(94, Math.round(((nowMinutes - firstStart) / Math.max(60, lastEnd - firstStart)) * 100))
+    );
+    return { inHours, pct };
+  }, [displayPeriods, workingDays, todayDayName, nowMinutes]);
 
   const classesList: any[] = payload?.classes || [];
-  const selectedClassObj =
-    classesList.find((c) => c.id === classId) || classesList[0] || null;
+  const selectedClassObj = classesList.find((c) => c.id === classId) || classesList[0] || null;
 
   const handleAdminYearChange = (newYearId: string) => {
     setYearId(newYearId);
@@ -250,9 +335,7 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
     const cls = classesList.find((c) => c.id === newClassId);
     const firstSec = cls?.sections?.[0]?.id || '';
     setSectionId(firstSec);
-    if (firstSec) {
-      fetchPublished({ yearId, sectionId: firstSec });
-    }
+    if (firstSec) fetchPublished({ yearId, sectionId: firstSec });
   };
 
   const handleAdminSectionChange = (newSectionId: string) => {
@@ -265,14 +348,13 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
     fetchPublished({ yearId, mode });
   };
 
-  // Build Day view timeline combining periods + breaks in chronological order
   const dayTimelineItems = useMemo(() => {
     const items: Array<
-      | { kind: 'PERIOD'; entry: any; idx: number }
+      | { kind: 'PERIOD'; entry: any }
       | { kind: 'BREAK'; label: string; startTime: string; endTime: string }
     > = [];
-    todayEntries.forEach((entry, idx) => {
-      items.push({ kind: 'PERIOD', entry, idx });
+    todayEntries.forEach((entry) => {
+      items.push({ kind: 'PERIOD', entry });
       const brk = breaks.find((b) => b.afterPeriod === entry.periodIndex);
       if (brk) {
         items.push({
@@ -286,454 +368,498 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
     return items;
   }, [todayEntries, breaks]);
 
+  const featuredBanner = ongoingEntry
+    ? {
+        mode: 'live' as const,
+        entry: ongoingEntry,
+        statusText: `In progress · ${Math.max(1, parseMinutes(ongoingEntry.endTime) - nowMinutes)} min left`,
+        isToday: true,
+      }
+    : nextUpcomingEntry
+    ? {
+        mode: 'next' as const,
+        entry: nextUpcomingEntry,
+        statusText: nextUpcomingEntry.isToday
+          ? formatCountdown(nextUpcomingEntry.diffMins)
+          : `Next · ${DAY_SHORT[activeDayName]} ${formatTime12(nextUpcomingEntry.startTime)}`,
+        isToday: nextUpcomingEntry.isToday,
+      }
+    : null;
+
+  const subtitleText = [payload?.contextLabel, payload?.academicYearName]
+    .filter(Boolean)
+    .join(' | ');
+
   return (
-    <Card className={`p-5 sm:p-6 flex flex-col justify-between gap-4 ${className}`}>
-      {/* TOP ROW: Title + Role-appropriate Controls + Day/Week Toggle */}
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-[16px] font-bold text-[#14142B] tracking-tight">
-                {displayMonth}
-              </h3>
-              {timetable && (
-                <Badge variant="success" size="xs">
-                  Published v{timetable.version}
-                </Badge>
-              )}
-            </div>
-            <p className="text-xs text-[#6B7280] mt-0.5">
-              {payload?.contextLabel || 'Official Finalized Timetable'}
-              {payload?.academicYearName ? ` · ${payload.academicYearName}` : ''}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            {/* Teacher / Class Advisor mode toggle when applicable */}
-            {payload?.hasAdvisorSection && (
-              <div className="inline-flex items-center p-0.5 rounded-full bg-[#F5F6FA] border border-[#ECEEF4] text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => handleTeacherModeSwitch('teaching')}
-                  className={`px-2.5 py-1 rounded-full font-semibold transition-all cursor-pointer ${
-                    teacherMode === 'teaching'
-                      ? 'bg-[#F2545B] text-white'
-                      : 'text-[#6B7280] hover:text-[#14142B]'
-                  }`}
-                >
-                  My Teaching
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleTeacherModeSwitch('advisor')}
-                  className={`px-2.5 py-1 rounded-full font-semibold transition-all cursor-pointer ${
-                    teacherMode === 'advisor'
-                      ? 'bg-[#F2545B] text-white'
-                      : 'text-[#6B7280] hover:text-[#14142B]'
-                  }`}
-                >
-                  Advisor Class
-                </button>
-              </div>
-            )}
-
-            {/* Day / Week Toggle */}
-            <div className="inline-flex items-center p-1 rounded-full bg-[#F5F6FA] border border-[#ECEEF4]">
-              <button
-                type="button"
-                onClick={() => setViewMode('day')}
-                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  viewMode === 'day'
-                    ? 'bg-[#14142B] text-white shadow-xs'
-                    : 'text-[#6B7280] hover:text-[#14142B]'
-                }`}
-              >
-                Day
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('week')}
-                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  viewMode === 'week'
-                    ? 'bg-[#14142B] text-white shadow-xs'
-                    : 'text-[#6B7280] hover:text-[#14142B]'
-                }`}
-              >
-                Week
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Admin / Principal Selectors (Academic Year, Class, Section) — View Only */}
-        {payload?.canSelectSection && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F0F2F7] text-xs">
-            <select
-              aria-label="Dashboard Academic Year"
-              value={yearId}
-              onChange={(e) => handleAdminYearChange(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#F5F6FA] border border-[#E2E5EE] text-[#14142B] font-semibold focus:outline-none focus:border-[#F2545B]"
-            >
-              {(payload.academicYears || []).map((y: any) => (
-                <option key={y.id} value={y.id}>
-                  {y.name}
-                </option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Dashboard Class"
-              value={classId}
-              onChange={(e) => handleAdminClassChange(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#F5F6FA] border border-[#E2E5EE] text-[#14142B] font-semibold focus:outline-none focus:border-[#F2545B]"
-            >
-              {classesList.map((c: any) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Dashboard Section"
-              value={sectionId}
-              onChange={(e) => handleAdminSectionChange(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl bg-[#F5F6FA] border border-[#E2E5EE] text-[#14142B] font-semibold focus:outline-none focus:border-[#F2545B]"
-            >
-              {(selectedClassObj?.sections || []).map((s: any) => (
-                <option key={s.id} value={s.id}>
-                  Section {s.name} {s.hasPublished ? '●' : '(Unpublished)'}
-                </option>
-              ))}
-            </select>
-
-            {/* Live Status Pill: Ongoing OR Next Upcoming Class */}
-            <div className="ml-auto flex items-center gap-2">
-              {ongoingEntry ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F1] text-[#F2545B] text-[11px] font-bold">
-                  <span className="w-2 h-2 rounded-full bg-[#F2545B] animate-pulse" />
-                  Live: {ongoingEntry.subjectName} ({formatTime12(ongoingEntry.startTime)})
-                </span>
-              ) : nextUpcomingEntry ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F8FA] text-[#0E7490] text-[11px] font-semibold">
-                  <Clock className="w-3 h-3" />
-                  Next: {nextUpcomingEntry.subjectName} · {formatTime12(nextUpcomingEntry.startTime)}
-                </span>
-              ) : null}
-            </div>
-          </div>
-        )}
-
-        {/* Non-admin live/upcoming banner */}
-        {!payload?.canSelectSection && (ongoingEntry || nextUpcomingEntry) && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0F2F7] text-xs">
-            <span className="inline-flex items-center gap-1.5 text-[#6B7280] font-medium">
-              <Clock className="w-3.5 h-3.5 text-[#F2545B]" />
-              Current Time: <strong className="text-[#14142B]">{formattedNow}</strong>
-            </span>
-            {ongoingEntry ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F1] text-[#F2545B] text-[11px] font-bold">
-                <span className="w-2 h-2 rounded-full bg-[#F2545B] animate-pulse" />
-                Ongoing: {ongoingEntry.subjectName} ({ongoingEntry.roomNumber || 'Campus'})
-              </span>
-            ) : nextUpcomingEntry ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F8FA] text-[#0E7490] text-[11px] font-semibold">
-                Next Class: {nextUpcomingEntry.subjectName} at{' '}
-                {formatTime12(nextUpcomingEntry.startTime)}
-              </span>
-            ) : null}
-          </div>
-        )}
-      </div>
-
-      {/* BODY */}
-      {loading ? (
-        <div className="h-[260px] rounded-2xl bg-[#FAFBFD] animate-pulse flex items-center justify-center text-xs text-[#A0A4B0]">
-          Loading finalized timetable...
-        </div>
-      ) : !timetable || entries.length === 0 ? (
-        <div className="py-10 px-6 rounded-2xl bg-[#FAFBFD] border border-dashed border-[#E2E5EE] text-center space-y-2">
-          <div className="w-11 h-11 rounded-2xl bg-[#FFF0F1] text-[#F2545B] flex items-center justify-center mx-auto">
-            <CalendarDays className="w-5 h-5" />
-          </div>
-          <p className="text-sm font-bold text-[#14142B]">No Published Timetable Available</p>
-          <p className="text-xs text-[#6B7280] max-w-md mx-auto">
-            {payload?.message ||
-              'An official timetable has not been published for this class and section yet.'}
+    <Card className={`p-6 flex flex-col gap-3.5 h-full max-h-[500px] ${className}`}>
+      {/* HEADER ROW 1: Title + Subtitle | Right: Density + Day/Week Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="min-w-0">
+          <h3 className="text-[18px] font-semibold text-[#14142B] leading-tight tracking-tight">
+            Timetable
+          </h3>
+          <p className="text-[12px] text-[#6B7280] font-medium truncate mt-0.5">
+            {subtitleText || 'Official Finalized Schedule'}
           </p>
         </div>
-      ) : (
-        <AnimatePresence mode="wait">
-          {viewMode === 'day' ? (
-            /* DAY VIEW */
-            <motion.div
-              key={`day-${activeDayName}-${timetable.id}`}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-              className="space-y-2.5"
-            >
-              <div className="flex items-center justify-between text-xs text-[#6B7280] pb-2 border-b border-[#F0F2F7]">
-                <span className="font-bold text-[#14142B]">
-                  {DAY_SHORT[activeDayName]} {weekDateMap[activeDayName]} —{' '}
-                  {activeDayName === todayDayName ? "Today's Schedule" : `${activeDayName} Schedule`}
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#14142B] text-white text-[10px] font-semibold">
-                  <Clock className="w-3 h-3 text-[#F2545B]" /> {formattedNow}
-                </span>
-              </div>
 
-              {dayTimelineItems.length === 0 ? (
-                <p className="text-xs text-[#6B7280] py-6 text-center">
-                  No periods scheduled for {activeDayName}.
-                </p>
+        <div className="flex items-center gap-2 flex-wrap">
+          {/* Teacher / Class Advisor mode switch */}
+          {payload?.hasAdvisorSection && (
+            <div className="inline-flex items-center p-0.5 rounded-full bg-[#F5F6FA] border border-[#ECEEF4] text-[11px]">
+              <button
+                type="button"
+                onClick={() => handleTeacherModeSwitch('teaching')}
+                className={`px-2.5 py-1 rounded-full font-semibold transition-all cursor-pointer ${
+                  teacherMode === 'teaching'
+                    ? 'bg-[#F2545B] text-white'
+                    : 'text-[#6B7280] hover:text-[#14142B]'
+                }`}
+              >
+                My Teaching
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTeacherModeSwitch('advisor')}
+                className={`px-2.5 py-1 rounded-full font-semibold transition-all cursor-pointer ${
+                  teacherMode === 'advisor'
+                    ? 'bg-[#F2545B] text-white'
+                    : 'text-[#6B7280] hover:text-[#14142B]'
+                }`}
+              >
+                Advisor Class
+              </button>
+            </div>
+          )}
+
+          {/* Compact / Detailed Toggle (hidden on narrow mobile) */}
+          {viewMode === 'week' && (
+            <div className="hidden sm:inline-flex items-center p-0.5 rounded-full bg-[#F5F6FA] border border-[#ECEEF4] text-[11px]">
+              <button
+                type="button"
+                onClick={() => setDensity('compact')}
+                className={`px-2.5 py-1 rounded-full font-semibold transition-all cursor-pointer ${
+                  density === 'compact'
+                    ? 'bg-white text-[#14142B] shadow-2xs'
+                    : 'text-[#6B7280] hover:text-[#14142B]'
+                }`}
+              >
+                Compact
+              </button>
+              <button
+                type="button"
+                onClick={() => setDensity('detailed')}
+                className={`px-2.5 py-1 rounded-full font-semibold transition-all cursor-pointer ${
+                  density === 'detailed'
+                    ? 'bg-white text-[#14142B] shadow-2xs'
+                    : 'text-[#6B7280] hover:text-[#14142B]'
+                }`}
+              >
+                Detailed
+              </button>
+            </div>
+          )}
+
+          {/* Day / Week Segmented Toggle */}
+          <div className="inline-flex items-center p-0.5 rounded-full bg-[#F5F6FA] border border-[#ECEEF4]">
+            <button
+              type="button"
+              onClick={() => setViewMode('day')}
+              className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                viewMode === 'day'
+                  ? 'bg-[#14142B] text-white shadow-2xs'
+                  : 'text-[#6B7280] hover:text-[#14142B]'
+              }`}
+            >
+              Day
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('week')}
+              className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                viewMode === 'week'
+                  ? 'bg-[#14142B] text-white shadow-2xs'
+                  : 'text-[#6B7280] hover:text-[#14142B]'
+              }`}
+            >
+              Week
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* HEADER ROW 2 (Admin/Principal ONLY): Compact Pill Filters + Published Chip */}
+      {payload?.canSelectSection && (
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <select
+            aria-label="Academic Year"
+            value={yearId}
+            onChange={(e) => handleAdminYearChange(e.target.value)}
+            className="h-9 px-3 rounded-full bg-[#F5F6FA] border border-[rgba(20,20,43,0.06)] text-[13px] font-medium text-[#14142B] focus:outline-none focus:ring-2 focus:ring-[#F2545B]/30 cursor-pointer"
+          >
+            {(payload.academicYears || []).map((y: any) => (
+              <option key={y.id} value={y.id}>
+                {y.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Class"
+            value={classId}
+            onChange={(e) => handleAdminClassChange(e.target.value)}
+            className="h-9 px-3 rounded-full bg-[#F5F6FA] border border-[rgba(20,20,43,0.06)] text-[13px] font-medium text-[#14142B] focus:outline-none focus:ring-2 focus:ring-[#F2545B]/30 cursor-pointer"
+          >
+            {classesList.map((c: any) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Section"
+            value={sectionId}
+            onChange={(e) => handleAdminSectionChange(e.target.value)}
+            className="h-9 px-3 rounded-full bg-[#F5F6FA] border border-[rgba(20,20,43,0.06)] text-[13px] font-medium text-[#14142B] focus:outline-none focus:ring-2 focus:ring-[#F2545B]/30 cursor-pointer"
+          >
+            {(selectedClassObj?.sections || []).map((s: any) => (
+              <option key={s.id} value={s.id}>
+                Section {s.name} {s.hasPublished ? '●' : ''}
+              </option>
+            ))}
+          </select>
+
+          {timetable && (
+            <div className="ml-auto">
+              <Badge variant="success" size="xs">
+                Published v{timetable.version}
+              </Badge>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* HIGHLIGHTED NEXT CLASS / LIVE NOW BANNER STRIP */}
+      {!loading && featuredBanner && (
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-[#FFF4F5] border border-[#F2545B]/15">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <span className="w-7 h-7 rounded-xl bg-[#F2545B] text-white flex items-center justify-center shrink-0">
+              {featuredBanner.mode === 'live' ? (
+                <Radio className="w-3.5 h-3.5 animate-pulse" />
               ) : (
-                dayTimelineItems.map((item, i) => {
-                  if (item.kind === 'BREAK') {
+                <Clock className="w-3.5 h-3.5" />
+              )}
+            </span>
+            <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px]">
+              <span className="font-bold text-[#14142B] truncate max-w-[200px]">
+                {featuredBanner.entry.subjectName}
+              </span>
+              <span className="text-[#6B7280] truncate">
+                {payload?.roleScope === 'TEACHER'
+                  ? `${featuredBanner.entry.className} – Sec ${featuredBanner.entry.sectionName}`
+                  : featuredBanner.entry.teacherName}
+                {featuredBanner.entry.roomNumber ? ` · ${featuredBanner.entry.roomNumber}` : ''}
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-white text-[#F2545B] text-[11px] font-semibold border border-[#F2545B]/15 tabular-nums">
+                {featuredBanner.statusText}
+              </span>
+            </div>
+          </div>
+
+          {featuredBanner.isToday && (
+            <Link
+              href={actionHref}
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#14142B] hover:bg-[#232346] text-white text-[11px] font-semibold transition-colors shrink-0"
+            >
+              <span>Go to class</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
+          )}
+        </div>
+      )}
+
+      {/* BODY (Internal Scroll Container so Card Height Stays Balanced) */}
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-auto pr-0.5">
+        {loading ? (
+          <div className="space-y-2 py-2">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="h-12 rounded-xl bg-[#F5F6FA] animate-pulse" />
+            ))}
+          </div>
+        ) : !timetable || entries.length === 0 ? (
+          <div className="h-full min-h-[210px] rounded-2xl bg-[#FAFBFD] border border-dashed border-[#E2E5EE] flex flex-col items-center justify-center text-center p-6 space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFF0F1] text-[#F2545B] flex items-center justify-center">
+              <CalendarDays className="w-5 h-5" />
+            </div>
+            <p className="text-[14px] font-semibold text-[#14142B]">No Published Timetable</p>
+            <p className="text-[12px] text-[#6B7280] max-w-sm">
+              {payload?.message ||
+                'An official timetable has not been published for this class and section yet.'}
+            </p>
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            {viewMode === 'day' ? (
+              /* DAY VIEW — Vertical Timeline (Default on Mobile) */
+              <motion.div
+                key={`day-${activeDayName}-${timetable.id}`}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.15 }}
+                className="space-y-2"
+              >
+                <div className="flex items-center justify-between text-[12px] text-[#6B7280] pb-1.5 border-b border-[#F0F2F7]">
+                  <span className="font-semibold text-[#14142B]">
+                    {DAY_SHORT[activeDayName]} {weekDateMap[activeDayName]} —{' '}
+                    {activeDayName === todayDayName ? "Today's Periods" : `${activeDayName} Schedule`}
+                  </span>
+                  <span className="text-[11px] font-medium text-[#8E93A6] tabular-nums">
+                    {formattedNow}
+                  </span>
+                </div>
+
+                {dayTimelineItems.length === 0 ? (
+                  <p className="text-[12px] text-[#6B7280] py-8 text-center">
+                    No classes scheduled for {activeDayName.toLowerCase()}.
+                  </p>
+                ) : (
+                  dayTimelineItems.map((item, i) => {
+                    if (item.kind === 'BREAK') {
+                      return (
+                        <div
+                          key={`d-brk-${i}`}
+                          className="h-6 px-3 rounded-full bg-[#FAF8EE] text-[#8C7A3E] text-[11px] font-medium flex items-center justify-center gap-1.5"
+                        >
+                          <Coffee className="w-3 h-3 shrink-0" />
+                          <span>
+                            {item.label} | {formatTimeShort(item.startTime)} –{' '}
+                            {formatTimeShort(item.endTime)}
+                          </span>
+                        </div>
+                      );
+                    }
+
+                    const e = item.entry;
+                    const isNow = ongoingEntry?.id === e.id;
+                    const style = getSubjectStyle(e.subjectName);
                     return (
                       <div
-                        key={`d-brk-${i}`}
-                        className="px-4 py-2 rounded-xl bg-[#FEF9C3]/60 border border-[#FDE047]/60 flex items-center justify-between text-xs text-[#854D0E]"
+                        key={e.id}
+                        className={`px-3.5 py-2.5 rounded-xl border-l-[3px] flex items-center justify-between gap-3 ${style.bg} ${style.accent} ${
+                          isNow ? 'ring-1 ring-[#F2545B]' : ''
+                        }`}
                       >
-                        <span className="font-semibold flex items-center gap-1.5">
-                          <Coffee className="w-3.5 h-3.5" /> {item.label}
-                        </span>
-                        <span className="font-medium">
-                          {formatTime12(item.startTime)} – {formatTime12(item.endTime)}
-                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-semibold text-[#6B7280] tabular-nums">
+                              P{e.periodIndex} · {formatTimeShort(e.startTime)}–{formatTimeShort(e.endTime)}
+                            </span>
+                            {isNow && (
+                              <span className="px-1.5 py-0.5 rounded-full bg-[#F2545B] text-white text-[10px] font-bold">
+                                Live
+                              </span>
+                            )}
+                          </div>
+                          <p className={`text-[13px] font-semibold truncate mt-0.5 ${style.title}`}>
+                            {e.subjectName}
+                          </p>
+                          <p className={`text-[11px] truncate flex items-center gap-2 mt-0.5 ${style.meta}`}>
+                            <span className="inline-flex items-center gap-1 truncate">
+                              <User className="w-3 h-3 shrink-0" />
+                              {payload?.roleScope === 'TEACHER'
+                                ? `${e.className} – Sec ${e.sectionName}`
+                                : e.teacherName}
+                            </span>
+                            {e.roomNumber && (
+                              <span className="inline-flex items-center gap-1 truncate">
+                                <MapPin className="w-3 h-3 shrink-0" />
+                                {e.roomNumber}
+                              </span>
+                            )}
+                          </p>
+                        </div>
                       </div>
                     );
-                  }
-
-                  const e = item.entry;
-                  const isNow = ongoingEntry?.id === e.id;
-                  const tone = PASTEL_STYLES[item.idx % PASTEL_STYLES.length];
-                  return (
-                    <div
-                      key={e.id}
-                      className={`p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 transition-all ${tone} ${
-                        isNow ? 'ring-2 ring-[#F2545B] shadow-sm' : ''
-                      }`}
-                    >
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-white/70 text-[#14142B]">
-                            Period {e.periodIndex}
-                          </span>
-                          <p className="text-sm font-bold text-[#14142B]">{e.subjectName}</p>
-                          {isNow && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F2545B] text-white text-[10px] font-bold">
-                              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                              Ongoing
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-[#14142B]/75 flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="w-3 h-3" />
-                            {formatTime12(e.startTime)} – {formatTime12(e.endTime)}
-                          </span>
-                          <span className="inline-flex items-center gap-1">
-                            <User className="w-3 h-3" />
-                            {payload?.roleScope === 'TEACHER'
-                              ? `${e.className} – Sec ${e.sectionName}`
-                              : e.teacherName}
-                          </span>
-                          {e.roomNumber && (
-                            <span className="inline-flex items-center gap-1">
-                              <MapPin className="w-3 h-3" />
-                              {e.roomNumber}
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </motion.div>
-          ) : (
-            /* WEEK VIEW */
-            <motion.div
-              key={`week-${timetable.id}`}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-              className="overflow-x-auto pb-1"
-            >
-              <div className="min-w-[620px]">
-                {/* Day Headers */}
+                  })
+                )}
+              </motion.div>
+            ) : (
+              /* WEEK VIEW — Compact Grid with Sticky Time Axis & Subject Pastels */
+              <motion.div
+                key={`week-${timetable.id}-${density}`}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.15 }}
+                className="min-w-[580px]"
+              >
+                {/* Day Column Headers */}
                 <div
-                  className="grid items-center gap-1.5 mb-2"
+                  className="grid items-center gap-1.5 mb-2 sticky top-0 bg-white z-20 pb-1"
                   style={{
-                    gridTemplateColumns: `64px repeat(${workingDays.length}, minmax(0, 1fr))`,
+                    gridTemplateColumns: `66px repeat(${workingDays.length}, minmax(0, 1fr))`,
                   }}
                 >
-                  <div className="text-[10px] font-semibold text-[#A0A4B0] text-right pr-2">
-                    Period
+                  <div className="text-[11px] font-medium text-[#94A3B8] text-right pr-2 sticky left-0 bg-white">
+                    Time
                   </div>
                   {workingDays.map((day) => {
-                    const isToday = day === activeDayName;
+                    const isToday = day === todayDayName;
                     return (
                       <div
                         key={day}
-                        className={`py-2 px-1.5 text-center rounded-xl transition-all ${
+                        className={`py-1.5 px-2 text-center rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                           isToday
-                            ? 'bg-white border-2 border-[#C8E4F3] shadow-[0_4px_12px_rgba(20,20,43,0.06)] relative z-10'
-                            : 'bg-[#EFF5FA]/70'
+                            ? 'bg-[#FFF4F5] ring-1 ring-[#F2545B]/30 text-[#14142B]'
+                            : 'bg-[#F5F6FA] text-[#6B7280]'
                         }`}
                       >
-                        <div
-                          className={`text-[11px] font-bold ${
-                            isToday ? 'text-[#14142B]' : 'text-[#6B7280]'
-                          }`}
-                        >
+                        <span className="text-[12px] font-semibold">
                           {DAY_SHORT[day] || day.slice(0, 3)} {weekDateMap[day] || ''}
-                        </div>
-                        {day === todayDayName && (
-                          <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-[#14142B] text-white text-[9px] font-semibold leading-none">
-                            Today
-                          </span>
+                        </span>
+                        {isToday && (
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[#F2545B] shrink-0"
+                            title="Today"
+                          />
                         )}
                       </div>
                     );
                   })}
                 </div>
 
-                {/* Live Current Time Indicator */}
-                <div className="relative">
-                  <div
-                    className="absolute left-0 right-0 z-20 pointer-events-none flex items-center"
-                    style={{ top: `${Math.max(6, Math.min(92, timeIndicatorPct))}%` }}
-                  >
-                    <span className="px-1.5 py-0.5 rounded-full bg-[#14142B] text-white text-[9px] font-semibold leading-none shrink-0 shadow-xs">
-                      {formattedNow}
-                    </span>
-                    <div className="flex-1 h-[1.5px] bg-[#F2545B]/55 relative">
-                      <span className="w-2 h-2 rounded-full bg-[#F2545B] absolute left-[35%] -top-[3px] ring-2 ring-white" />
+                {/* Schedule Grid with Optional School-Hours "Now" Line */}
+                <div className="relative space-y-1.5">
+                  {schoolWindow.inHours && (
+                    <div
+                      className="absolute left-[66px] right-0 z-10 pointer-events-none flex items-center"
+                      style={{ top: `${schoolWindow.pct}%` }}
+                    >
+                      <span className="w-2 h-2 rounded-full bg-[#F2545B] -ml-1 ring-2 ring-white shrink-0" />
+                      <div className="flex-1 h-[1.5px] bg-[#F2545B]/55" />
                     </div>
-                  </div>
+                  )}
 
-                  {/* Period Rows + Break Rows */}
-                  <div className="space-y-1.5">
-                    {displayPeriods.map((pDef) => {
-                      const pIdx = pDef.index;
-                      const brk = breaks.find((b) => b.afterPeriod === pIdx);
-                      const sampleEntry = entries.find((e) => e.periodIndex === pIdx);
-                      const rowStart = sampleEntry?.startTime || pDef.start;
-                      return (
-                        <React.Fragment key={`row-p-${pIdx}`}>
-                          <div
-                            className="grid gap-1.5 items-stretch"
-                            style={{
-                              gridTemplateColumns: `64px repeat(${workingDays.length}, minmax(0, 1fr))`,
-                            }}
-                          >
-                            <div className="pr-2 py-2 text-right flex flex-col justify-center">
-                              <span className="text-[10.5px] font-bold text-[#14142B] truncate" title={pDef.label}>
-                                {pDef.label.replace(/^Period\s+/i, 'P')}
+                  {displayPeriods.map((pDef) => {
+                    const pIdx = pDef.index;
+                    const brk = breaks.find((b) => b.afterPeriod === pIdx);
+                    const rowEntries = workingDays.map((day) =>
+                      entries.find((e) => e.dayOfWeek === day && e.periodIndex === pIdx)
+                    );
+                    const isRowEmpty = rowEntries.every((e) => !e);
+
+                    return (
+                      <React.Fragment key={`row-p-${pIdx}`}>
+                        <div
+                          className="grid gap-1.5 items-stretch"
+                          style={{
+                            gridTemplateColumns: `66px repeat(${workingDays.length}, minmax(0, 1fr))`,
+                          }}
+                        >
+                          {/* Sticky Period & Time Range Axis */}
+                          <div className="pr-2 text-right flex flex-col justify-center sticky left-0 bg-white z-10">
+                            <span className="text-[11px] font-bold text-[#14142B] leading-tight tabular-nums">
+                              {pDef.label.replace(/^Period\s+/i, 'P')}
+                            </span>
+                            {!isRowEmpty && (
+                              <span className="text-[10px] text-[#94A3B8] leading-tight tabular-nums mt-0.5">
+                                {formatTimeShort(pDef.start)}–{formatTimeShort(pDef.end)}
                               </span>
-                              {rowStart && (
-                                <span className="text-[9px] text-[#A0A4B0] leading-tight">
-                                  {formatTime12(rowStart)}
-                                </span>
-                              )}
-                            </div>
+                            )}
+                          </div>
 
-                            {workingDays.map((day, dIdx) => {
-                              const entry = entries.find(
-                                (e) => e.dayOfWeek === day && e.periodIndex === pIdx
-                              );
-                              const isToday = day === activeDayName;
-                              const isLive = entry && ongoingEntry?.id === entry.id;
-                              const tone = isToday
-                                ? PASTEL_STYLES[(pIdx - 1) % PASTEL_STYLES.length]
-                                : 'bg-[#F2F3F7] text-[#14142B]';
+                          {/* Day Cells */}
+                          {workingDays.map((day, dIdx) => {
+                            const entry = rowEntries[dIdx];
+                            const isToday = day === todayDayName;
+                            const isLive = entry && ongoingEntry?.id === entry.id;
 
+                            if (!entry) {
                               return (
                                 <div
                                   key={`${day}-${pIdx}`}
-                                  className={`rounded-xl p-2 min-h-[60px] flex flex-col justify-between transition-all ${
-                                    entry
-                                      ? `${tone} ${
-                                          isLive
-                                            ? 'ring-2 ring-[#F2545B] shadow-sm'
-                                            : isToday
-                                            ? 'shadow-2xs'
-                                            : ''
-                                        }`
-                                      : 'bg-[#FAFBFD] border border-dashed border-[#ECEEF4]'
+                                  className={`group rounded-xl border border-dashed transition-colors flex items-center justify-center ${
+                                    isRowEmpty
+                                      ? 'h-7'
+                                      : density === 'compact'
+                                      ? 'h-[54px]'
+                                      : 'h-[66px]'
+                                  } ${
+                                    isToday
+                                      ? 'border-[#F2545B]/20 bg-[#FFFBFB]'
+                                      : 'border-[#ECEEF4] bg-[#FCFCFE]'
                                   }`}
                                 >
-                                  {entry ? (
-                                    <>
-                                      <div className="min-w-0">
-                                        <div className="flex items-center justify-between gap-1">
-                                          <p className="text-[11px] font-bold truncate leading-tight">
-                                            {entry.subjectName}
-                                          </p>
-                                          {isLive && (
-                                            <span className="w-2 h-2 rounded-full bg-[#F2545B] shrink-0 animate-pulse" />
-                                          )}
-                                        </div>
-                                        <p className="text-[9.5px] opacity-75 truncate mt-0.5">
-                                          {payload?.roleScope === 'TEACHER'
-                                            ? `${entry.className} · Sec ${entry.sectionName}`
-                                            : entry.teacherName}
-                                        </p>
-                                      </div>
-                                      <div className="flex items-center justify-between gap-1 text-[9px] opacity-65 pt-1">
-                                        <span className="truncate">{entry.roomNumber || '—'}</span>
-                                        <span className="shrink-0">
-                                          {formatTime12(entry.startTime)}
-                                        </span>
-                                      </div>
-                                    </>
-                                  ) : (
-                                    <span className="text-[9.5px] text-[#CBD5E1] my-auto text-center">
-                                      —
-                                    </span>
-                                  )}
+                                  <span className="text-[11px] text-[#94A3B8] opacity-0 group-hover:opacity-100 transition-opacity select-none">
+                                    Free
+                                  </span>
                                 </div>
                               );
-                            })}
-                          </div>
+                            }
 
-                          {/* Break / Lunch Strip */}
-                          {brk && (
-                            <div
-                              className="grid gap-1.5 items-center"
-                              style={{
-                                gridTemplateColumns: `64px repeat(${workingDays.length}, minmax(0, 1fr))`,
-                              }}
-                            >
-                              <div className="text-[9px] font-semibold text-[#A16207] text-right pr-2">
-                                {formatTime12(brk.startTime)}
-                              </div>
+                            const style = getSubjectStyle(entry.subjectName);
+                            const metaLine = [
+                              payload?.roleScope === 'TEACHER'
+                                ? `${entry.className} ${entry.sectionName}`
+                                : entry.teacherName,
+                              entry.roomNumber,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ');
+
+                            return (
                               <div
-                                className="px-3 py-1 rounded-lg bg-[#FEF9C3]/65 text-[#854D0E] text-[10px] font-semibold flex items-center justify-center gap-1.5"
-                                style={{ gridColumn: `2 / span ${workingDays.length}` }}
+                                key={`${day}-${pIdx}`}
+                                title={`${entry.subjectName} — ${metaLine}`}
+                                className={`rounded-xl border-l-[3px] px-2.5 py-1.5 flex flex-col justify-center transition-all duration-150 ${
+                                  density === 'compact' ? 'h-[54px]' : 'h-[66px]'
+                                } ${style.bg} ${style.accent} ${
+                                  isLive
+                                    ? 'ring-2 ring-[#F2545B] shadow-xs'
+                                    : isToday
+                                    ? 'ring-1 ring-[#F2545B]/25'
+                                    : 'hover:brightness-[0.98]'
+                                }`}
                               >
-                                <Coffee className="w-3 h-3" />
-                                <span>
-                                  {brk.label} ({formatTime12(brk.startTime)} –{' '}
-                                  {formatTime12(brk.endTime)})
-                                </span>
+                                <p
+                                  className={`text-[13px] font-semibold truncate leading-tight ${style.title}`}
+                                >
+                                  {entry.subjectName}
+                                </p>
+                                <p className={`text-[11px] truncate leading-tight mt-0.5 ${style.meta}`}>
+                                  {metaLine || 'Faculty'}
+                                </p>
+                                {density === 'detailed' && entry.subjectCode && (
+                                  <p className="text-[10px] opacity-65 truncate mt-0.5">
+                                    {entry.subjectCode}
+                                  </p>
+                                )}
                               </div>
-                            </div>
-                          )}
-                        </React.Fragment>
-                      );
-                    })}
-                  </div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Slim 24px Centered Break Pill */}
+                        {brk && (
+                          <div className="h-6 px-3 rounded-full bg-[#FAF8EE] text-[#8C7A3E] text-[11px] font-medium flex items-center justify-center gap-1.5">
+                            <Coffee className="w-3 h-3 shrink-0 opacity-75" />
+                            <span>
+                              {brk.label} | {formatTimeShort(brk.startTime)} –{' '}
+                              {formatTimeShort(brk.endTime)}
+                            </span>
+                          </div>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        )}
+      </div>
     </Card>
   );
 };
