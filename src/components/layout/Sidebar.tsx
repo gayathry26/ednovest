@@ -21,13 +21,21 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   LogOut,
+  BellRing,
+  CheckSquare,
+  Upload,
+  FileText,
+  Lock,
+  BarChart3,
 } from 'lucide-react';
 import { UserRole, SessionUser } from '@/lib/auth';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
 import { canAccessModule, AppModule } from '@/lib/permissions';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 export interface NavModuleItem {
   id: string;
+  labelKey: string;
   label: string;
   href: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
@@ -35,13 +43,14 @@ export interface NavModuleItem {
   roles?: UserRole[];
   description: string;
   subRoutes?: string[];
-  section: 'CORE' | 'ACADEMICS' | 'OPERATIONS' | 'CAMPUS' | 'ADMINISTRATION';
+  section: 'CORE' | 'ACADEMICS' | 'OPERATIONS' | 'CAMPUS' | 'PLATFORM' | 'ADMINISTRATION';
 }
 
 const PRIMARY_MODULES: NavModuleItem[] = [
   // 1. CORE
   {
     id: 'dashboard',
+    labelKey: 'nav.dashboard',
     label: 'Dashboard',
     href: '/dashboard',
     icon: LayoutGrid,
@@ -52,6 +61,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'students',
+    labelKey: 'nav.students',
     label: 'Students',
     href: '/dashboard/students',
     icon: Users,
@@ -69,6 +79,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'attendance',
+    labelKey: 'nav.attendance',
     label: 'Attendance',
     href: '/dashboard/attendance',
     icon: CalendarCheck,
@@ -79,6 +90,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'hr',
+    labelKey: 'nav.hr',
     label: 'Teachers & HR',
     href: '/dashboard/hr',
     icon: UsersRound,
@@ -92,6 +104,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   // 2. ACADEMICS
   {
     id: 'academics',
+    labelKey: 'nav.academics_mod',
     label: 'Academics',
     href: '/dashboard/academics',
     icon: BookOpen,
@@ -109,6 +122,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'exams',
+    labelKey: 'nav.exams',
     label: 'Examinations',
     href: '/dashboard/exams',
     icon: ClipboardList,
@@ -121,6 +135,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   // 3. OPERATIONS
   {
     id: 'fees',
+    labelKey: 'nav.fees',
     label: 'Finance & Fees',
     href: '/dashboard/fees',
     icon: Wallet,
@@ -131,6 +146,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'transport',
+    labelKey: 'nav.transport',
     label: 'Transport',
     href: '/dashboard/transport',
     icon: Bus,
@@ -141,6 +157,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'library',
+    labelKey: 'nav.library',
     label: 'Library',
     href: '/dashboard/library',
     icon: Library,
@@ -151,6 +168,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'inventory',
+    labelKey: 'nav.inventory',
     label: 'Inventory',
     href: '/dashboard/inventory',
     icon: Package,
@@ -163,6 +181,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   // 4. CAMPUS
   {
     id: 'hostel',
+    labelKey: 'nav.hostel',
     label: 'Hostel',
     href: '/dashboard/hostel',
     icon: Building2,
@@ -173,6 +192,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'safety',
+    labelKey: 'nav.safety',
     label: 'Campus Safety',
     href: '/dashboard/campus-safety',
     icon: ShieldCheck,
@@ -183,6 +203,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
   },
   {
     id: 'communication',
+    labelKey: 'nav.communication',
     label: 'Communication',
     href: '/dashboard/communication',
     icon: MessageSquare,
@@ -192,19 +213,87 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     section: 'CAMPUS',
   },
 
-  // 5. ADMINISTRATION
+  // 5. PLATFORM (Phase A Foundation)
+  {
+    id: 'approvals',
+    labelKey: 'nav.approvals',
+    label: 'Approvals',
+    href: '/dashboard/approvals',
+    icon: CheckSquare,
+    module: 'APPROVALS',
+    description: 'Multi-step approval workflows & inbox',
+    subRoutes: ['/dashboard/approvals'],
+    section: 'PLATFORM',
+  },
+  {
+    id: 'notifications',
+    labelKey: 'nav.notifications',
+    label: 'Notifications',
+    href: '/dashboard/notifications',
+    icon: BellRing,
+    module: 'NOTIFICATIONS_ENGINE',
+    description: 'Bilingual templates, channels, quiet hours & delivery logs',
+    subRoutes: ['/dashboard/notifications'],
+    section: 'PLATFORM',
+  },
+  {
+    id: 'documents',
+    labelKey: 'nav.documents',
+    label: 'Documents',
+    href: '/dashboard/documents',
+    icon: FileText,
+    module: 'DOCUMENT_TEMPLATES',
+    description: 'Board-wise letterheads, certificates, receipts & report cards',
+    subRoutes: ['/dashboard/documents'],
+    section: 'PLATFORM',
+  },
+  {
+    id: 'imports',
+    labelKey: 'nav.imports',
+    label: 'Import Wizard',
+    href: '/dashboard/imports',
+    icon: Upload,
+    module: 'IMPORT_WIZARD',
+    description: 'CSV bulk import with validation & preview for all masters',
+    subRoutes: ['/dashboard/imports'],
+    section: 'PLATFORM',
+  },
+  {
+    id: 'reports',
+    labelKey: 'nav.reports',
+    label: 'Reports & Alerts',
+    href: '/dashboard/reports',
+    icon: BarChart3,
+    module: 'REPORTS',
+    description: 'Custom report builder & rule-based management alerts',
+    subRoutes: ['/dashboard/reports'],
+    section: 'PLATFORM',
+  },
+
+  // 6. ADMINISTRATION
+  {
+    id: 'security',
+    labelKey: 'nav.security',
+    label: 'Security & DPDP',
+    href: '/dashboard/security',
+    icon: Lock,
+    module: 'SECURITY_PRIVACY',
+    description: 'DPDP consents, PII masking, retention, 2FA & sessions',
+    subRoutes: ['/dashboard/security'],
+    section: 'ADMINISTRATION',
+  },
   {
     id: 'settings',
+    labelKey: 'nav.settings',
     label: 'Settings',
     href: '/dashboard/settings',
     icon: Settings,
     module: 'SETTINGS',
     roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'],
-    description: 'School profile, academic years, roles & reports',
+    description: 'School profile, academic years, roles & audit logs',
     subRoutes: [
       '/dashboard/settings',
       '/dashboard/audit-logs',
-      '/dashboard/reports',
       '/dashboard/onboarding',
       '/dashboard/platform-admin',
       '/dashboard/components-showcase',
@@ -213,6 +302,15 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     section: 'ADMINISTRATION',
   },
 ];
+
+const SECTION_KEYS: Record<NavModuleItem['section'], string> = {
+  CORE: 'nav.core',
+  ACADEMICS: 'nav.academics',
+  OPERATIONS: 'nav.operations',
+  CAMPUS: 'nav.campus',
+  PLATFORM: 'nav.foundation',
+  ADMINISTRATION: 'nav.administration',
+};
 
 export interface SidebarProps {
   currentRole: UserRole;
@@ -228,6 +326,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useLanguage();
 
   const handleLogout = async () => {
     try {
@@ -247,11 +346,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
     });
   }, [currentRole]);
 
-  const sections: Array<'CORE' | 'ACADEMICS' | 'OPERATIONS' | 'CAMPUS' | 'ADMINISTRATION'> = [
+  const sections: Array<NavModuleItem['section']> = [
     'CORE',
     'ACADEMICS',
     'OPERATIONS',
     'CAMPUS',
+    'PLATFORM',
     'ADMINISTRATION',
   ];
 
@@ -297,12 +397,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div key={sectionName} className="space-y-1">
               {!isCollapsed && (
                 <div className="px-3 pb-1 text-[10.5px] font-semibold text-[#A0A4B0] uppercase tracking-wider">
-                  {sectionName}
+                  {t(SECTION_KEYS[sectionName], sectionName)}
                 </div>
               )}
 
               {sectionItems.map((item) => {
                 const Icon = item.icon;
+                const displayLabel = t(item.labelKey, item.label);
                 const isActive =
                   pathname === item.href ||
                   (item.href !== '/dashboard' && pathname.startsWith(item.href)) ||
@@ -313,7 +414,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <Link
                       key={item.id}
                       href={item.href}
-                      title={item.label}
+                      title={displayLabel}
                       className={`w-11 h-11 mx-auto flex items-center justify-center rounded-full transition-all duration-150 ${
                         isActive
                           ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
@@ -339,7 +440,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}
                       strokeWidth={1.75}
                     />
-                    <span className="truncate">{item.label}</span>
+                    <span className="truncate">{displayLabel}</span>
                   </Link>
                 );
               })}
@@ -357,11 +458,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               ? 'w-11 h-11 mx-auto justify-center'
               : 'w-full px-4 py-2.5 text-[13.5px] font-medium gap-3'
           }`}
-          title="Sign out"
+          title={t('nav.signOut', 'Sign Out')}
           aria-label="Sign out"
         >
           <LogOut className="w-[18px] h-[18px] shrink-0" strokeWidth={1.75} />
-          {!isCollapsed && <span>Sign Out</span>}
+          {!isCollapsed && <span>{t('nav.signOut', 'Sign Out')}</span>}
         </button>
       </div>
     </aside>

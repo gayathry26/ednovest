@@ -71,17 +71,17 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   const statusItems =
     recentHomeworks.length > 0
       ? recentHomeworks.slice(0, 4).map((hw, idx) => ({
-          id: hw.id,
-          subject: hw.subject?.name || hw.title,
-          dueLabel: `Last submission date: ${formatDate(hw.dueDate, 'dd MMM')}`,
-          status: idx < 2 ? 'Yet to submit' : 'Submitted',
-        }))
+        id: hw.id,
+        subject: hw.subject?.name || hw.title,
+        dueLabel: `Last submission date: ${formatDate(hw.dueDate, 'dd MMM')}`,
+        status: idx < 2 ? 'Yet to submit' : 'Submitted',
+      }))
       : [
-          { id: 's1', subject: 'Social Science', dueLabel: 'Last submission date: 25 Dec', status: 'Yet to submit' },
-          { id: 's2', subject: 'Science', dueLabel: 'Last submission date: 28 Dec', status: 'Yet to submit' },
-          { id: 's3', subject: 'History', dueLabel: 'Submitted on 10 Dec', status: 'Submitted' },
-          { id: 's4', subject: 'English', dueLabel: 'Submitted on 12 Dec', status: 'Submitted' },
-        ];
+        { id: 's1', subject: 'Social Science', dueLabel: 'Last submission date: 25 Dec', status: 'Yet to submit' },
+        { id: 's2', subject: 'Science', dueLabel: 'Last submission date: 28 Dec', status: 'Yet to submit' },
+        { id: 's3', subject: 'History', dueLabel: 'Submitted on 10 Dec', status: 'Submitted' },
+        { id: 's4', subject: 'English', dueLabel: 'Submitted on 12 Dec', status: 'Submitted' },
+      ];
 
   const featuredAnnouncement = announcements[0] || {
     title: 'Term 2 Academic Schedule & Winter Break Notice',

@@ -83,9 +83,8 @@ export const Avatar: React.FC<AvatarProps> = ({
   return (
     <div className={`relative inline-flex shrink-0 ${className}`}>
       <div
-        className={`${SIZE_MAP[size]} ${shapeClass} ${houseRing} overflow-hidden flex items-center justify-center font-bold select-none ${
-          !src || imgError ? toneClass : 'bg-[#F5F6FA]'
-        }`}
+        className={`${SIZE_MAP[size]} ${shapeClass} ${houseRing} overflow-hidden flex items-center justify-center font-bold select-none ${!src || imgError ? toneClass : 'bg-[#F5F6FA]'
+          }`}
       >
         {src && !imgError ? (
           <img
@@ -101,9 +100,8 @@ export const Avatar: React.FC<AvatarProps> = ({
 
       {status && (
         <span
-          className={`absolute bottom-0 right-0 block rounded-full border-2 ${STATUS_COLOR_MAP[status]} ${
-            size === 'xs' || size === 'sm' ? 'w-2.5 h-2.5' : 'w-3 h-3'
-          }`}
+          className={`absolute bottom-0 right-0 block rounded-full border-2 ${STATUS_COLOR_MAP[status]} ${size === 'xs' || size === 'sm' ? 'w-2.5 h-2.5' : 'w-3 h-3'
+            }`}
         />
       )}
 

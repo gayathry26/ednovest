@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
+import { Plus_Jakarta_Sans, Inter, Noto_Sans_Tamil } from 'next/font/google';
 import './globals.css';
 import { PwaProvider } from '@/components/pwa/PwaProvider';
 
@@ -14,6 +14,13 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const notoSansTamil = Noto_Sans_Tamil({
+  subsets: ['tamil'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-tamil',
   display: 'swap',
 });
 
@@ -53,7 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full ${plusJakartaSans.variable} ${inter.variable}`}
+      className={`h-full ${plusJakartaSans.variable} ${inter.variable} ${notoSansTamil.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

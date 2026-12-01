@@ -75,7 +75,7 @@
   body {
     background-color: var(--color-bg-app);
     color: var(--color-text-body);
-    font-family: var(--font-sans, "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif);
+    font-family: var(--font-sans, "Plus Jakarta Sans"), var(--font-tamil, "Noto Sans Tamil"), "Inter", system-ui, -apple-system, sans-serif;
     font-size: 14px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;

@@ -102,11 +102,10 @@ export const RoleSwitcher: React.FC<{ currentRole: string; currentUserName?: str
                 <button
                   key={role.id}
                   onClick={() => handleSwitch(role.id)}
-                  className={`w-full text-left p-2 rounded-xl flex items-start gap-2.5 transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#FFF0F1] text-[#F2545B]'
-                      : 'hover:bg-[#F5F6FA] text-[#14142B]'
-                  }`}
+                  className={`w-full text-left p-2 rounded-xl flex items-start gap-2.5 transition-colors cursor-pointer ${isSelected
+                    ? 'bg-[#FFF0F1] text-[#F2545B]'
+                    : 'hover:bg-[#F5F6FA] text-[#14142B]'
+                    }`}
                 >
                   <div className={`p-1.5 rounded-lg ${isSelected ? 'bg-[#F2545B] text-white' : 'bg-[#F5F6FA] text-[#6B7280]'}`}>
                     <RoleIcon className="w-3.5 h-3.5" />

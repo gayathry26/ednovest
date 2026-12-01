@@ -50,7 +50,12 @@ const ROUTE_LABELS: Record<string, string> = {
   'platform-admin': 'Platform Admin',
   'audit-logs': 'System Audit Trail',
   'command-centre': 'Principal Overview',
-  reports: 'School Reports',
+  reports: 'Reports & Alerts',
+  notifications: 'Notification Engine',
+  approvals: 'Approval Workflows',
+  imports: 'CSV Import Wizard',
+  documents: 'Document Templates',
+  security: 'Security & DPDP Privacy',
   'ai-assistant': 'Help Assistant',
   'multi-campus': 'Multi-Campus Network',
 };

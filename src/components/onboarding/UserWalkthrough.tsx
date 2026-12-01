@@ -38,7 +38,7 @@ const ROLE_WALKTHROUGHS: Record<string, { roleTitle: string; steps: WalkthroughS
         description: 'Your real-time executive dashboard tracks daily student attendance rates, faculty presence, and key campus operations at a glance.',
         tip: 'Click Command Centre in the sidebar for live biometric radar and transport tracking.',
         icon: Compass,
-        accentColor: '#F2545B',
+        accentColor: '#065F46',
       },
       {
         title: 'Academic Performance & Board Results',
@@ -78,7 +78,7 @@ const ROLE_WALKTHROUGHS: Record<string, { roleTitle: string; steps: WalkthroughS
         description: 'Create daily assignments, attach reference worksheets, set strict submission deadlines, and review student digital submissions.',
         tip: 'Students and parents receive instant in-app alerts when new homework is published.',
         icon: BookOpen,
-        accentColor: '#F2545B',
+        accentColor: '#065F46',
       },
       {
         title: 'Examination Marks Entry',
@@ -118,7 +118,7 @@ const ROLE_WALKTHROUGHS: Record<string, { roleTitle: string; steps: WalkthroughS
         description: 'Reconcile cash-in-hand, bank deposits, and online payment gateway transactions with complete audit trail integrity.',
         tip: 'Check Finance Vouchers to log vendor expenses, petty cash, and purchase orders.',
         icon: ShieldCheck,
-        accentColor: '#F2545B',
+        accentColor: '#065F46',
       },
       {
         title: 'Financial Statements & Audits',
@@ -137,7 +137,7 @@ const ROLE_WALKTHROUGHS: Record<string, { roleTitle: string; steps: WalkthroughS
         description: 'Monitor your ward’s daily attendance, morning punch-in times, and classroom remarks from home or while on the go.',
         tip: 'You will receive immediate notifications if your child is marked absent.',
         icon: Users,
-        accentColor: '#F2545B',
+        accentColor: '#065F46',
       },
       {
         title: 'Hassle-Free Online Fee Payments',
@@ -170,7 +170,7 @@ const ROLE_WALKTHROUGHS: Record<string, { roleTitle: string; steps: WalkthroughS
         description: 'Welcome to EdvoNest! See your daily class timetable, subject periods, classroom room numbers, and attendance streak all in one place.',
         tip: 'Keep your attendance above 75% to stay in the green zone for CBSE board clearance.',
         icon: GraduationCap,
-        accentColor: '#F2545B',
+        accentColor: '#065F46',
       },
       {
         title: 'Homework & Assignment Submissions',
@@ -247,7 +247,7 @@ export const UserWalkthrough: React.FC<{ userRole: string }> = ({ userRole }) =>
     setIsOpen(false);
     try {
       localStorage.setItem(storageKey, 'true');
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const handleNext = () => {
@@ -341,13 +341,12 @@ export const UserWalkthrough: React.FC<{ userRole: string }> = ({ userRole }) =>
                 <button
                   key={i}
                   onClick={() => setCurrentStepIndex(i)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    i === currentStepIndex
-                      ? 'w-5 bg-[#F2545B]'
-                      : i < currentStepIndex
+                  className={`w-2 h-2 rounded-full transition-all ${i === currentStepIndex
+                    ? 'w-5 bg-[#065F46]'
+                    : i < currentStepIndex
                       ? 'bg-[#35B84A]'
                       : 'bg-slate-200'
-                  }`}
+                    }`}
                   aria-label={`Jump to step ${i + 1}`}
                 />
               ))}
@@ -372,7 +371,7 @@ export const UserWalkthrough: React.FC<{ userRole: string }> = ({ userRole }) =>
                 size="xs"
                 variant="primary"
                 onClick={handleNext}
-                className="bg-[#F2545B] hover:bg-[#E0434A] text-white flex items-center gap-1"
+                className="bg-[#065F46] hover:bg-[#044E39] text-white flex items-center gap-1"
               >
                 <span>{isLastStep ? 'Got it, Finish!' : 'Next'}</span>
                 {!isLastStep && <ChevronRight className="w-3.5 h-3.5" />}

@@ -1696,7 +1696,11 @@ async function main() {
     },
   });
 
-  console.log('✅ EDVONEST Next-Gen Database seeded successfully with all new modules (A through P)!');
+  // Phase A: Platform Foundation (Notification Engine, Approvals, Documents, DPDP, Custom Reports)
+  const { seedPhaseA } = await import('./seed-phase-a');
+  await seedPhaseA();
+
+  console.log('✅ EDVONEST Database seeded successfully with all modules + Phase A!');
 }
 
 main()

@@ -53,3 +53,4 @@ export const FORM_STYLES = {
   label: 'block text-[13px] font-semibold text-[#14142B] mb-1.5',
   card: 'bg-white rounded-[18px] shadow-[0_4px_20px_rgba(20,20,43,0.06)] p-5 sm:p-6',
 } as const;
+

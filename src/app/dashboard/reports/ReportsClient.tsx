@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BarChart3,
   Download,
@@ -9,14 +9,15 @@ import {
   DollarSign,
   FileCheck2,
   Users,
-  Bus,
-  Library,
+  SlidersHorizontal,
+  AlertTriangle,
 } from 'lucide-react';
-import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
+import { Tabs } from '@/components/ui/Tabs';
 import { showToast } from '@/components/ui/Toast';
 import { exportToCSV } from '@/lib/export';
+import { CustomReportBuilder } from '@/components/reports/CustomReportBuilder';
 
 export const ReportsClient: React.FC<{
   students: any[];
@@ -25,6 +26,8 @@ export const ReportsClient: React.FC<{
   marks: any[];
   staff: any[];
 }> = ({ students, attendance, invoices, marks, staff }) => {
+  const [activeTab, setActiveTab] = useState('builder');
+
   const exportStudentsReport = () => {
     const data = students.map((s) => ({
       'Admission Number': s.admissionNumber,
@@ -139,22 +142,31 @@ export const ReportsClient: React.FC<{
   ];
 
   return (
-    <div className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#ECEEF4] rounded-xl p-5 shadow-2xs">
-        <div>
-          <h2 className="text-lg sm:text-xl font-bold text-[#14142B] tracking-tight flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-[#F2545B]" />
-            <span>Categorized School Reports Hub</span>
-          </h2>
-          <p className="text-xs text-[#6B7280] mt-0.5">
-            Download clean, organized CSV spreadsheets categorized by module.
-          </p>
-        </div>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-[#14142B] tracking-tight">
+          Reports &amp; Management Analytics
+        </h1>
+        <p className="text-sm text-[#6B7280] mt-1">
+          Build custom filtered reports, monitor rule-based school alerts, and download categorized CSV packs.
+        </p>
       </div>
 
-      {/* Categorized Report Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <Tabs
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'builder', label: 'Custom Report Builder', icon: <SlidersHorizontal className="w-4 h-4" /> },
+          { id: 'alerts', label: 'Management Alerts', icon: <AlertTriangle className="w-4 h-4" /> },
+          { id: 'presets', label: 'Quick Export Packs', count: categories.length, icon: <BarChart3 className="w-4 h-4" /> },
+        ]}
+      />
+
+      {activeTab === 'builder' && <CustomReportBuilder mode="builder" />}
+      {activeTab === 'alerts' && <CustomReportBuilder mode="alerts" />}
+
+      {activeTab === 'presets' && (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {categories.map((cat) => {
           const Icon = cat.icon;
           return (
@@ -162,7 +174,7 @@ export const ReportsClient: React.FC<{
               <div className="space-y-3">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`p-2.5 rounded-xl ${cat.color} shrink-0`}>
+                    <div className="p-2.5 rounded-xl bg-[#FFF0F1] text-[#F2545B] shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
@@ -176,7 +188,7 @@ export const ReportsClient: React.FC<{
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#ECEEF4] flex justify-end">
+              <div className="pt-3 border-t border-[#F0F2F7] flex justify-end">
                 <Button
                   variant="primary"
                   size="xs"
@@ -190,6 +202,7 @@ export const ReportsClient: React.FC<{
           );
         })}
       </div>
+      )}
     </div>
   );
 };

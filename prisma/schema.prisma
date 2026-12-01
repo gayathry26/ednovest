@@ -91,10 +91,13 @@ model User {
   lastName     String
   phone        String?
   avatarUrl    String?
-  isActive     Boolean  @default(true)
-  schoolId     String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  isActive          Boolean  @default(true)
+  schoolId          String?
+  preferredLanguage String   @default("en") // en, ta
+  twoFactorEnabled  Boolean  @default(false)
+  twoFactorSecret   String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   school           School?          @relation(fields: [schoolId], references: [id])
   studentProfile   StudentProfile?
@@ -105,6 +108,8 @@ model User {
   sentMessages     DirectMessage[]  @relation("SentMessages")
   receivedMessages DirectMessage[]  @relation("ReceivedMessages")
   notifications    Notification[]
+  sessions         UserSession[]
+  loginHistory     LoginHistory[]
 
   // Safety & Asset Relations
   gateLogs         GateLog[]
@@ -1337,21 +1342,32 @@ model EventGalleryItem {
 // -------------------------------------------------------------
 
 model NotificationTemplate {
-  id             String @id @default(cuid())
-  templateKey    String @unique
-  titleTemplate  String
-  bodyTemplate   String
-  defaultChannel String @default("IN_APP") // IN_APP, EMAIL, SMS, WHATSAPP
+  id                String  @id @default(cuid())
+  templateKey       String  @unique
+  eventTrigger      String  @default("CIRCULAR") // ABSENT, FEE_DUE, FEE_PAID, RESULT_PUBLISHED, HOMEWORK_DUE, CIRCULAR, BUS_DELAY
+  titleTemplate     String
+  bodyTemplate      String  @db.Text
+  titleTemplateTa   String?
+  bodyTemplateTa    String? @db.Text
+  variablesJson     String?
+  defaultChannel    String  @default("IN_APP") // IN_APP, PUSH, EMAIL, SMS, WHATSAPP
+  isActive          Boolean @default(true)
+  quietHoursRespect Boolean @default(true)
 }
 
 model NotificationDeliveryLog {
   id               String   @id @default(cuid())
   userId           String
+  templateKey      String?
   notificationType String   @default("GENERAL")
-  channel          String   @default("IN_APP") // IN_APP, EMAIL, SMS, WHATSAPP
+  channel          String   @default("IN_APP") // IN_APP, PUSH, EMAIL, SMS, WHATSAPP
+  language         String   @default("en")
   recipientAddress String
-  messageBody      String
-  status           String   @default("DELIVERED") // SENT, DELIVERED, FAILED
+  messageBody      String   @db.Text
+  status           String   @default("DELIVERED") // QUEUED, SENT, DELIVERED, FAILED, DEFERRED_QUIET_HOURS
+  retryCount       Int      @default(0)
+  lastError        String?
+  providerRef      String?
   deliveredAt      DateTime @default(now())
 }
 
@@ -2225,5 +2241,159 @@ model HostelOutpass {
   updatedAt          DateTime  @updatedAt
 
   student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+// -------------------------------------------------------------
+// PHASE A: PLATFORM FOUNDATION MODELS
+// -------------------------------------------------------------
+
+model NotificationPreference {
+  id              String   @id @default(cuid())
+  schoolId        String   @unique
+  quietStartHour  Int      @default(21) // 9 PM
+  quietEndHour    Int      @default(7)  // 7 AM
+  smsEnabled      Boolean  @default(true)
+  whatsappEnabled Boolean  @default(true)
+  emailEnabled    Boolean  @default(true)
+  pushEnabled     Boolean  @default(true)
+  defaultLang     String   @default("en")
+  updatedAt       DateTime @updatedAt
+}
+
+model ApprovalWorkflow {
+  id          String            @id @default(cuid())
+  entityType  String            @unique // LEAVE, FEE_CONCESSION, TC_REQUEST, PURCHASE_REQUISITION, GATE_PASS, CERTIFICATE_REQUEST, OUTING_PASS
+  name        String
+  description String?
+  stepsJson   String            @db.Text
+  isActive    Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  requests    ApprovalRequest[]
+}
+
+model ApprovalRequest {
+  id            String               @id @default(cuid())
+  workflowId    String
+  entityType    String
+  entityId      String?
+  title         String
+  summary       String               @db.Text
+  requesterId   String
+  requesterName String
+  currentStep   Int                  @default(1)
+  totalSteps    Int                  @default(1)
+  status        String               @default("PENDING") // PENDING, APPROVED, REJECTED, CANCELLED
+  priority      String               @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  metadataJson  String?              @db.Text
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  workflow      ApprovalWorkflow     @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  actions       ApprovalStepAction[]
+}
+
+model ApprovalStepAction {
+  id           String          @id @default(cuid())
+  requestId    String
+  stepOrder    Int
+  roleRequired String
+  actorId      String
+  actorName    String
+  decision     String // APPROVED, REJECTED, COMMENTED
+  remarks      String?
+  actedAt      DateTime        @default(now())
+  request      ApprovalRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+}
+
+model DocumentTemplate {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  name          String
+  category      String   // LETTERHEAD, CERTIFICATE, RECEIPT, REPORT_CARD
+  board         String   @default("CBSE") // CBSE, ICSE, TN_STATE, ALL
+  headerHtml    String   @db.Text
+  bodyHtml      String   @db.Text
+  footerHtml    String   @db.Text
+  variablesJson String?
+  isDefault     Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model PrivacyConsentRecord {
+  id          String    @id @default(cuid())
+  studentId   String?
+  studentName String
+  parentName  String
+  parentPhone String?
+  purpose     String    // APAAR_ID, AADHAAR_KYC, PHOTO_MEDIA, SMS_WHATSAPP, HEALTH_RECORDS, TRANSPORT_GPS
+  status      String    @default("GRANTED") // GRANTED, OPTED_OUT, REVOKED, PENDING
+  legalBasis  String    @default("DPDP Act 2023 - Parental Consent")
+  notes       String?
+  grantedAt   DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model DataRetentionPolicy {
+  id             String   @id @default(cuid())
+  moduleName     String   @unique
+  retentionDays  Int      @default(1825)
+  autoMaskFields String   @default("aadhaar,phone")
+  autoArchive    Boolean  @default(true)
+  updatedAt      DateTime @updatedAt
+}
+
+model UserSession {
+  id           String   @id @default(cuid())
+  userId       String
+  deviceLabel  String
+  ipAddress    String   @default("127.0.0.1")
+  userAgent    String?
+  isActive     Boolean  @default(true)
+  lastActiveAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LoginHistory {
+  id          String   @id @default(cuid())
+  userId      String?
+  email       String
+  status      String   @default("SUCCESS") // SUCCESS, FAILED, 2FA_VERIFIED
+  ipAddress   String   @default("127.0.0.1")
+  deviceLabel String   @default("Web Browser")
+  createdAt   DateTime @default(now())
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model SavedCustomReport {
+  id            String    @id @default(cuid())
+  name          String
+  description   String?
+  module        String    // STUDENTS, ATTENDANCE, FEES, STAFF, EXAMS, LIBRARY, TRANSPORT
+  fieldsJson    String    @db.Text
+  filtersJson   String?   @db.Text
+  groupBy       String?
+  scheduleCron  String?   // NONE, DAILY, WEEKLY, MONTHLY
+  scheduleEmail String?
+  createdById   String
+  lastRunAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model ImportJobLog {
+  id           String   @id @default(cuid())
+  masterType   String   // STUDENTS, STAFF, FEES, MARKS, BOOKS, ROUTES
+  fileName     String
+  totalRows    Int
+  successCount Int
+  errorCount   Int
+  errorsJson   String?  @db.Text
+  importedById String
+  createdAt    DateTime @default(now())
 }
 

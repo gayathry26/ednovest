@@ -116,9 +116,8 @@ export const NotificationCenter: React.FC<{ initialNotifications?: NotificationI
               notifications.map((n) => (
                 <div
                   key={n.id}
-                  className={`p-4 hover:bg-[#FAFBFD] transition-colors flex items-start gap-3 ${
-                    !n.isRead ? 'bg-[#FFF0F1]/35' : ''
-                  }`}
+                  className={`p-4 hover:bg-[#FAFBFD] transition-colors flex items-start gap-3 ${!n.isRead ? 'bg-[#FFF0F1]/35' : ''
+                    }`}
                 >
                   <div className="p-2 bg-[#F5F6FA] rounded-xl shrink-0 mt-0.5">
                     {getTypeIcon(n.type)}

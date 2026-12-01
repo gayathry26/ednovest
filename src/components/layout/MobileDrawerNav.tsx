@@ -164,11 +164,10 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
                       key={item.href}
                       href={item.href}
                       onClick={onClose}
-                      className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-sm transition-colors ${
-                        isActive
+                      className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-sm transition-colors ${isActive
                           ? 'bg-[#F2545B] text-white font-semibold shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
                           : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
-                      }`}
+                        }`}
                     >
                       <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`} strokeWidth={1.75} />
                       <span className="truncate">{item.label}</span>

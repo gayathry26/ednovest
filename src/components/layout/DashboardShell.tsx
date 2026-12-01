@@ -11,6 +11,7 @@ import { MobileDrawerNav } from './MobileDrawerNav';
 import { QuickActionLauncher } from './QuickActionLauncher';
 import { UserWalkthrough } from '@/components/onboarding/UserWalkthrough';
 import { ToastContainer } from '@/components/ui/Toast';
+import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 
 interface DashboardShellProps {
   user: SessionUser;
@@ -40,7 +41,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
       const next = !prev;
       try {
         localStorage.setItem('edvonest_sidebar_collapsed', JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
   };
@@ -48,6 +49,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
   const isDashboardHome = pathname === '/dashboard';
 
   return (
+    <LanguageProvider>
     <div className="min-h-screen bg-white text-[#14142B] flex flex-col md:flex-row antialiased">
       {/* Desktop Fixed Left White Sidebar (~230px) */}
       <div className="hidden md:block">
@@ -68,9 +70,8 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
 
       {/* Right Main Canvas sitting inside a large rounded cool-grey container */}
       <div
-        className={`flex-1 ml-0 transition-all duration-200 flex flex-col min-h-screen p-0 md:p-3.5 md:pl-0 ${
-          isSidebarCollapsed ? 'md:ml-[76px]' : 'md:ml-[230px]'
-        }`}
+        className={`flex-1 ml-0 transition-all duration-200 flex flex-col min-h-screen p-0 md:p-3.5 md:pl-0 ${isSidebarCollapsed ? 'md:ml-[76px]' : 'md:ml-[230px]'
+          }`}
       >
         <div className="flex-1 bg-[#F5F6FA] md:rounded-[28px] flex flex-col min-h-full overflow-x-clip">
           <Header user={user} onOpenDrawer={() => setIsDrawerOpen(true)} />
@@ -97,5 +98,6 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
         onOpenDrawer={() => setIsDrawerOpen(true)}
       />
     </div>
+    </LanguageProvider>
   );
 };

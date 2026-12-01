@@ -52,6 +52,27 @@ export async function POST(req: NextRequest) {
 
     const token = signToken(payload);
 
+    // Record login history & active session (non-blocking additive audit)
+    try {
+      const ua = req.headers.get('user-agent') || 'Web Browser';
+      const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+      const deviceLabel = ua.includes('Edg')
+        ? 'Microsoft Edge (Desktop)'
+        : ua.includes('Chrome')
+          ? 'Google Chrome (Desktop)'
+          : ua.includes('Mobile')
+            ? 'Mobile Browser'
+            : 'Web Browser';
+      await Promise.all([
+        prisma.loginHistory.create({
+          data: { userId: user.id, email: user.email, status: 'SUCCESS', ipAddress: ip, deviceLabel },
+        }),
+        prisma.userSession.create({
+          data: { userId: user.id, deviceLabel, ipAddress: ip, userAgent: ua.slice(0, 200), isActive: true },
+        }),
+      ]);
+    } catch {}
+
     const response = NextResponse.json({
       success: true,
       user: payload,
