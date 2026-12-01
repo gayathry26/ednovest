@@ -55,6 +55,7 @@ model School {
   branches             CampusBranch[]
   academicYears        AcademicYear[]
   classes              Class[]
+  timetables           Timetable[]
   feeStructures        FeeStructure[]
   subscriptionInvoices SubscriptionInvoice[]
 }
@@ -140,6 +141,7 @@ model AcademicYear {
   classes           Class[]
   enrollments       StudentEnrollment[]
   attendanceRecords AttendanceRecord[]
+  timetables        Timetable[]
   timetableEntries  TimetableEntry[]
   feeStructures     FeeStructure[]
   exams             Exam[]
@@ -165,6 +167,7 @@ model Class {
   sections      Section[]
   subjects      Subject[]
   enrollments   StudentEnrollment[]
+  timetables    Timetable[]
   homeworks     Homework[]
   feeStructures FeeStructure[]
 
@@ -192,6 +195,7 @@ model Section {
   classTeacher      TeacherProfile?      @relation(fields: [classTeacherId], references: [id])
   enrollments       StudentEnrollment[]
   attendanceRecords AttendanceRecord[]
+  timetables        Timetable[]
   timetableEntries  TimetableEntry[]
   homeworks         Homework[]
 
@@ -1667,8 +1671,37 @@ model ExamMarkEntry {
 // TIMETABLE & HOMEWORK
 // -------------------------------------------------------------
 
+model Timetable {
+  id              String    @id @default(cuid())
+  schoolId        String    @default("edvonest-main-school")
+  academicYearId  String
+  classId         String
+  sectionId       String
+  timetableName   String
+  status          String    @default("DRAFT") // DRAFT, PUBLISHED, ARCHIVED
+  version         Int       @default(1)
+  workingDaysJson String    @default("[\"MONDAY\",\"TUESDAY\",\"WEDNESDAY\",\"THURSDAY\",\"FRIDAY\"]") @db.VarChar(255)
+  breaksJson      String    @default("[{\"afterPeriod\":2,\"label\":\"Morning Break\",\"startTime\":\"10:00\",\"endTime\":\"10:15\"},{\"afterPeriod\":4,\"label\":\"Lunch Break\",\"startTime\":\"11:45\",\"endTime\":\"12:15\"}]") @db.VarChar(1000)
+  publishedAt     DateTime?
+  publishedById   String?
+  createdById     String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school       School           @relation(fields: [schoolId], references: [id])
+  academicYear AcademicYear     @relation(fields: [academicYearId], references: [id])
+  class        Class            @relation(fields: [classId], references: [id], onDelete: Cascade)
+  section      Section          @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  entries      TimetableEntry[]
+
+  @@index([schoolId, status])
+  @@index([academicYearId, sectionId, status])
+  @@index([classId, sectionId])
+}
+
 model TimetableEntry {
   id             String   @id @default(cuid())
+  timetableId    String?
   academicYearId String
   sectionId      String
   subjectId      String
@@ -1681,10 +1714,16 @@ model TimetableEntry {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
+  timetable    Timetable?     @relation(fields: [timetableId], references: [id], onDelete: Cascade)
   academicYear AcademicYear   @relation(fields: [academicYearId], references: [id])
   section      Section        @relation(fields: [sectionId], references: [id], onDelete: Cascade)
   subject      Subject        @relation(fields: [subjectId], references: [id])
   teacher      TeacherProfile @relation(fields: [teacherId], references: [id])
+
+  @@unique([timetableId, dayOfWeek, periodIndex])
+  @@index([academicYearId, dayOfWeek, periodIndex, teacherId])
+  @@index([academicYearId, dayOfWeek, periodIndex, roomNumber])
+  @@index([timetableId, dayOfWeek])
 }
 
 model Homework {

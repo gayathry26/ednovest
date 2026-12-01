@@ -24,6 +24,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
+import { TimetableGrid } from '@/components/ui/TimetableGrid';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 
 export interface ParentDashboardProps {
@@ -134,6 +135,9 @@ export const ParentDashboardView: React.FC<ParentDashboardProps> = ({
           variant="sky"
         />
       </div>
+
+      {/* Ward Finalized Weekly Timetable */}
+      <TimetableGrid />
 
       {/* 2-Column Section: Homework & Bus Tracking */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

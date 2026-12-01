@@ -1704,7 +1704,11 @@ async function main() {
   const { seedPhaseB } = await import('./seed-phase-b');
   await seedPhaseB();
 
-  console.log('✅ EDVONEST Database seeded successfully with all modules + Phase A + Phase B!');
+  // Timetable versioning & published backfill
+  const { backfillTimetables } = await import('./backfill-timetables');
+  await backfillTimetables();
+
+  console.log('✅ EDVONEST Database seeded successfully with all modules + Phase A + Phase B + Timetables!');
 }
 
 main()

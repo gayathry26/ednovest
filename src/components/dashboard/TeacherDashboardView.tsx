@@ -25,6 +25,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
+import { TimetableGrid } from '@/components/ui/TimetableGrid';
 import { ClassAdvisorCockpit } from '@/components/dashboard/ClassAdvisorCockpit';
 import { formatDate } from '@/lib/formatters';
 
@@ -154,58 +155,9 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
 
       {/* Schedule Grid & Lesson Progress */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Today's Class Period Schedule */}
+        {/* Live Published Teaching / Class Advisor Timetable */}
         <div className="lg:col-span-7">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                <span>Today&apos;s Class Periods</span>
-              </CardTitle>
-              <Link href="/dashboard/timetable">
-                <Button variant="ghost" size="xs">Full Timetable</Button>
-              </Link>
-            </CardHeader>
-            <div className="space-y-3">
-              <div className="p-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-xl flex items-center justify-between text-sm">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs bg-[#F2545B] text-white font-bold px-2.5 py-0.5 rounded-full">
-                      08:30 – 09:15 AM
-                    </span>
-                    <Badge variant="green" size="sm">Current / Active</Badge>
-                  </div>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">Mathematics • Class 10-A</h4>
-                  <p className="text-xs text-slate-500">Room 1001 • Class Form Teacher</p>
-                </div>
-                <Link href="/dashboard/attendance">
-                  <Button variant="primary" size="sm">Mark Done</Button>
-                </Link>
-              </div>
-
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
-                <div className="space-y-1">
-                  <span className="text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold px-2.5 py-0.5 rounded-full">
-                    10:15 – 11:00 AM
-                  </span>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">Algebraic Proofs • Class 9-B</h4>
-                  <p className="text-xs text-slate-500">Room 902 • Subject Teacher</p>
-                </div>
-                <Badge variant="slate" size="sm">Upcoming</Badge>
-              </div>
-
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
-                <div className="space-y-1">
-                  <span className="text-xs bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold px-2.5 py-0.5 rounded-full">
-                    11:30 – 12:15 PM
-                  </span>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">Trigonometry Lab • Class 10-B</h4>
-                  <p className="text-xs text-slate-500">Math Lab 2</p>
-                </div>
-                <Badge variant="slate" size="sm">Upcoming</Badge>
-              </div>
-            </div>
-          </Card>
+          <TimetableGrid />
         </div>
 
         {/* Lesson Plan Progress & Syllabus Tracker */}

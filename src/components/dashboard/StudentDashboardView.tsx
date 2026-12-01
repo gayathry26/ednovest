@@ -24,6 +24,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
+import { TimetableGrid } from '@/components/ui/TimetableGrid';
 import { formatDate } from '@/lib/formatters';
 
 export interface StudentDashboardProps {
@@ -164,57 +165,13 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
 
       {/* Timetable & Homework List */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Today's Timetable */}
-        <div className="lg:col-span-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                <span>Today&apos;s Class Schedule</span>
-              </CardTitle>
-              <Link href="/dashboard/timetable">
-                <Button variant="ghost" size="xs">Weekly Grid</Button>
-              </Link>
-            </CardHeader>
-            <div className="space-y-3">
-              <div className="p-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-xl flex items-center justify-between text-sm">
-                <div>
-                  <span className="text-xs bg-[#F2545B] text-white font-bold px-2.5 py-0.5 rounded-full">
-                    08:30 – 09:15 AM
-                  </span>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1.5">Mathematics (Algebra)</h4>
-                  <p className="text-xs text-slate-500">Mr. Vikram Verma • Room 1001</p>
-                </div>
-                <Badge variant="green" size="sm">In Progress</Badge>
-              </div>
-
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
-                <div>
-                  <span className="text-xs bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-600">
-                    09:15 – 10:00 AM
-                  </span>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1.5">Physics Lab</h4>
-                  <p className="text-xs text-slate-500">Dr. Sen Gupta • Science Wing</p>
-                </div>
-                <Badge variant="slate" size="sm">Next</Badge>
-              </div>
-
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-sm">
-                <div>
-                  <span className="text-xs bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-600">
-                    10:15 – 11:00 AM
-                  </span>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1.5">English Literature</h4>
-                  <p className="text-xs text-slate-500">Ms. Shweta Kapoor • Room 1001</p>
-                </div>
-                <Badge variant="slate" size="sm">Upcoming</Badge>
-              </div>
-            </div>
-          </Card>
+        {/* Enrolled Class Finalized Published Timetable */}
+        <div className="lg:col-span-7">
+          <TimetableGrid />
         </div>
 
         {/* Pending Homework Assignments */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
