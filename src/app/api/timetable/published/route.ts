@@ -3,9 +3,11 @@ import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
 import {
   DEFAULT_BREAKS,
+  DEFAULT_PERIOD_TIMES,
   DEFAULT_WORKING_DAYS,
   normalizeTime24,
   safeParseBreaks,
+  safeParsePeriods,
   safeParseWorkingDays,
 } from '@/lib/timetable/validation';
 
@@ -143,6 +145,7 @@ export async function GET(req: NextRequest) {
               className: published.class.name,
               sectionName: published.section.name,
               workingDays: safeParseWorkingDays(published.workingDaysJson),
+              periods: safeParsePeriods(published.periodsJson),
               breaks: safeParseBreaks(published.breaksJson),
               entries: published.entries.map(mapEntry),
             }
@@ -218,6 +221,7 @@ export async function GET(req: NextRequest) {
               className: published.class.name,
               sectionName: published.section.name,
               workingDays: safeParseWorkingDays(published.workingDaysJson),
+              periods: safeParsePeriods(published.periodsJson),
               breaks: safeParseBreaks(published.breaksJson),
               entries: published.entries.map(mapEntry),
             }
@@ -310,6 +314,7 @@ export async function GET(req: NextRequest) {
                 className: published.class.name,
                 sectionName: published.section.name,
                 workingDays: safeParseWorkingDays(published.workingDaysJson),
+                periods: safeParsePeriods(published.periodsJson),
                 breaks: safeParseBreaks(published.breaksJson),
                 entries: published.entries.map(mapEntry),
               }
@@ -339,11 +344,27 @@ export async function GET(req: NextRequest) {
         orderBy: [{ dayOfWeek: 'asc' }, { periodIndex: 'asc' }],
       });
 
-      // Union working days across timetables where this teacher teaches
+      // Union working days & periods across timetables where this teacher teaches
       const daySet = new Set<string>(DEFAULT_WORKING_DAYS);
+      const periodMap = new Map<number, { index: number; label: string; start: string; end: string }>();
+      for (const p of DEFAULT_PERIOD_TIMES) periodMap.set(p.index, p);
       for (const e of myEntries) {
         if (e.dayOfWeek) daySet.add(e.dayOfWeek);
+        if (e.timetable?.periodsJson) {
+          for (const p of safeParsePeriods(e.timetable.periodsJson)) {
+            if (!periodMap.has(p.index)) periodMap.set(p.index, p);
+          }
+        }
+        if (!periodMap.has(e.periodIndex)) {
+          periodMap.set(e.periodIndex, {
+            index: e.periodIndex,
+            label: `Period ${e.periodIndex}`,
+            start: normalizeTime24(e.startTime),
+            end: normalizeTime24(e.endTime),
+          });
+        }
       }
+      const mergedPeriods = Array.from(periodMap.values()).sort((a, b) => a.index - b.index);
 
       return NextResponse.json({
         roleScope: 'TEACHER',
@@ -368,6 +389,7 @@ export async function GET(req: NextRequest) {
                 className: 'Assigned Classes',
                 sectionName: '',
                 workingDays: Array.from(daySet),
+                periods: mergedPeriods,
                 breaks: DEFAULT_BREAKS,
                 entries: myEntries.map(mapEntry),
               }
@@ -471,6 +493,7 @@ export async function GET(req: NextRequest) {
             className: published.class.name,
             sectionName: published.section.name,
             workingDays: safeParseWorkingDays(published.workingDaysJson),
+            periods: safeParsePeriods(published.periodsJson),
             breaks: safeParseBreaks(published.breaksJson),
             entries: published.entries.map(mapEntry),
           }

@@ -1681,6 +1681,7 @@ model Timetable {
   status          String    @default("DRAFT") // DRAFT, PUBLISHED, ARCHIVED
   version         Int       @default(1)
   workingDaysJson String    @default("[\"MONDAY\",\"TUESDAY\",\"WEDNESDAY\",\"THURSDAY\",\"FRIDAY\"]") @db.VarChar(255)
+  periodsJson     String    @default("[{\"index\":1,\"label\":\"Period 1\",\"start\":\"08:30\",\"end\":\"09:15\"},{\"index\":2,\"label\":\"Period 2\",\"start\":\"09:15\",\"end\":\"10:00\"},{\"index\":3,\"label\":\"Period 3\",\"start\":\"10:15\",\"end\":\"11:00\"},{\"index\":4,\"label\":\"Period 4\",\"start\":\"11:00\",\"end\":\"11:45\"},{\"index\":5,\"label\":\"Period 5\",\"start\":\"12:15\",\"end\":\"13:00\"},{\"index\":6,\"label\":\"Period 6\",\"start\":\"13:00\",\"end\":\"13:45\"}]") @db.VarChar(2500)
   breaksJson      String    @default("[{\"afterPeriod\":2,\"label\":\"Morning Break\",\"startTime\":\"10:00\",\"endTime\":\"10:15\"},{\"afterPeriod\":4,\"label\":\"Lunch Break\",\"startTime\":\"11:45\",\"endTime\":\"12:15\"}]") @db.VarChar(1000)
   publishedAt     DateTime?
   publishedById   String?

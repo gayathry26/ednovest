@@ -18,6 +18,13 @@ export interface TimetableBreak {
   endTime: string;
 }
 
+export interface TimetablePeriod {
+  index: number;
+  label: string;
+  start: string;
+  end: string;
+}
+
 export const DEFAULT_WORKING_DAYS: DayOfWeek[] = [
   'MONDAY',
   'TUESDAY',
@@ -31,13 +38,13 @@ export const DEFAULT_BREAKS: TimetableBreak[] = [
   { afterPeriod: 4, label: 'Lunch Break', startTime: '11:45', endTime: '12:15' },
 ];
 
-export const DEFAULT_PERIOD_TIMES = [
-  { index: 1, start: '08:30', end: '09:15' },
-  { index: 2, start: '09:15', end: '10:00' },
-  { index: 3, start: '10:15', end: '11:00' },
-  { index: 4, start: '11:00', end: '11:45' },
-  { index: 5, start: '12:15', end: '13:00' },
-  { index: 6, start: '13:00', end: '13:45' },
+export const DEFAULT_PERIOD_TIMES: TimetablePeriod[] = [
+  { index: 1, label: 'Period 1', start: '08:30', end: '09:15' },
+  { index: 2, label: 'Period 2', start: '09:15', end: '10:00' },
+  { index: 3, label: 'Period 3', start: '10:15', end: '11:00' },
+  { index: 4, label: 'Period 4', start: '11:00', end: '11:45' },
+  { index: 5, label: 'Period 5', start: '12:15', end: '13:00' },
+  { index: 6, label: 'Period 6', start: '13:00', end: '13:45' },
 ];
 
 export interface TimetableConflict {
@@ -124,6 +131,76 @@ export function safeParseBreaks(json?: string | null): TimetableBreak[] {
     if (Array.isArray(arr)) return arr;
   } catch {}
   return DEFAULT_BREAKS;
+}
+
+export function safeParsePeriods(json?: string | null): TimetablePeriod[] {
+  try {
+    const arr = JSON.parse(json || '[]');
+    if (Array.isArray(arr) && arr.length > 0) {
+      return arr
+        .map((p: any, idx: number) => ({
+          index: Number(p.index) || idx + 1,
+          label: String(p.label || `Period ${Number(p.index) || idx + 1}`).trim(),
+          start: normalizeTime24(String(p.start || '08:30')),
+          end: normalizeTime24(String(p.end || '09:15')),
+        }))
+        .sort((a, b) => a.index - b.index);
+    }
+  } catch {}
+  return DEFAULT_PERIOD_TIMES;
+}
+
+/**
+ * Validates custom period schedule definitions:
+ * - Between 1 and 12 periods
+ * - Every period has valid start < end
+ * - No two periods overlap in time
+ */
+export function validatePeriodDefinitions(periods: TimetablePeriod[]): TimetableConflict[] {
+  const conflicts: TimetableConflict[] = [];
+  if (!Array.isArray(periods) || periods.length === 0) {
+    conflicts.push({
+      code: 'MISSING_FIELD',
+      message: 'At least 1 period is required in a timetable.',
+    });
+    return conflicts;
+  }
+  if (periods.length > 12) {
+    conflicts.push({
+      code: 'INVALID_TIME',
+      message: 'A maximum of 12 periods per day is supported.',
+    });
+    return conflicts;
+  }
+
+  const parsed: Array<{ index: number; label: string; startMin: number; endMin: number; start: string; end: string }> = [];
+  for (const p of periods) {
+    const s = parseTimeToMinutes(p.start);
+    const e = parseTimeToMinutes(p.end);
+    if (s === null || e === null || s >= e) {
+      conflicts.push({
+        code: 'INVALID_TIME',
+        periodIndex: p.index,
+        message: `${p.label || `Period ${p.index}`}: Start time (${p.start}) must be earlier than end time (${p.end}).`,
+      });
+      continue;
+    }
+    parsed.push({ index: p.index, label: p.label, startMin: s, endMin: e, start: p.start, end: p.end });
+  }
+
+  for (let i = 0; i < parsed.length; i++) {
+    for (let j = i + 1; j < parsed.length; j++) {
+      if (timesOverlap(parsed[i].startMin, parsed[i].endMin, parsed[j].startMin, parsed[j].endMin)) {
+        conflicts.push({
+          code: 'TIME_OVERLAP',
+          periodIndex: parsed[j].index,
+          message: `Period definition overlap: ${parsed[i].label} (${formatTime12h(parsed[i].start)}–${formatTime12h(parsed[i].end)}) overlaps with ${parsed[j].label} (${formatTime12h(parsed[j].start)}–${formatTime12h(parsed[j].end)}).`,
+        });
+      }
+    }
+  }
+
+  return conflicts;
 }
 
 export interface SlotValidationInput {

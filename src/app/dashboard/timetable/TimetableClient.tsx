@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   CalendarDays,
-  Clock,
   Plus,
   Printer,
   ShieldAlert,
@@ -18,7 +17,9 @@ import {
   Coffee,
   Lock,
   AlertTriangle,
-  Sparkles,
+  SlidersHorizontal,
+  PlusCircle,
+  Layers,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -31,13 +32,32 @@ import { formatDate } from '@/lib/formatters';
 
 const ALL_DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'] as const;
 
-const DEFAULT_PERIODS = [
-  { index: 1, start: '08:30', end: '09:15' },
-  { index: 2, start: '09:15', end: '10:00' },
-  { index: 3, start: '10:15', end: '11:00' },
-  { index: 4, start: '11:00', end: '11:45' },
-  { index: 5, start: '12:15', end: '13:00' },
-  { index: 6, start: '13:00', end: '13:45' },
+interface PeriodDef {
+  index: number;
+  label: string;
+  start: string;
+  end: string;
+}
+
+interface BreakDef {
+  afterPeriod: number;
+  label: string;
+  startTime: string;
+  endTime: string;
+}
+
+const DEFAULT_PERIODS: PeriodDef[] = [
+  { index: 1, label: 'Period 1', start: '08:30', end: '09:15' },
+  { index: 2, label: 'Period 2', start: '09:15', end: '10:00' },
+  { index: 3, label: 'Period 3', start: '10:15', end: '11:00' },
+  { index: 4, label: 'Period 4', start: '11:00', end: '11:45' },
+  { index: 5, label: 'Period 5', start: '12:15', end: '13:00' },
+  { index: 6, label: 'Period 6', start: '13:00', end: '13:45' },
+];
+
+const DEFAULT_BREAKS: BreakDef[] = [
+  { afterPeriod: 2, label: 'Morning Break', startTime: '10:00', endTime: '10:15' },
+  { afterPeriod: 4, label: 'Lunch Break', startTime: '11:45', endTime: '12:15' },
 ];
 
 const SUBJECT_PASTELS = [
@@ -65,7 +85,15 @@ function formatTime12(time24: string) {
   return `${String(h12).padStart(2, '0')}:${mStr || '00'} ${suffix}`;
 }
 
-export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) => {
+function addMinutesToTime(time24: string, addMins: number): string {
+  const [hStr, mStr] = (time24 || '13:45').split(':');
+  const total = Math.min(22 * 60, (parseInt(hStr, 10) || 8) * 60 + (parseInt(mStr, 10) || 0) + addMins);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+export const TimetableClient: React.FC<{ userRole: string }> = () => {
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState<any>({
     canEdit: false,
@@ -90,14 +118,9 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
     'THURSDAY',
     'FRIDAY',
   ]);
-  const [breaks, setBreaks] = useState<
-    Array<{ afterPeriod: number; label: string; startTime: string; endTime: string }>
-  >([
-    { afterPeriod: 2, label: 'Morning Break', startTime: '10:00', endTime: '10:15' },
-    { afterPeriod: 4, label: 'Lunch Break', startTime: '11:45', endTime: '12:15' },
-  ]);
+  const [periods, setPeriods] = useState<PeriodDef[]>(DEFAULT_PERIODS);
+  const [breaks, setBreaks] = useState<BreakDef[]>(DEFAULT_BREAKS);
 
-  // Conflicts returned by backend validation (to highlight cells!)
   const [conflicts, setConflicts] = useState<
     Array<{ code: string; dayOfWeek?: string; periodIndex?: number; message: string }>
   >([]);
@@ -118,71 +141,75 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
   const [modalError, setModalError] = useState<string | null>(null);
   const [savingSlot, setSavingSlot] = useState(false);
 
+  // Period Structure / Extension modal state
+  const [structureModalOpen, setStructureModalOpen] = useState(false);
+  const [editorPeriods, setEditorPeriods] = useState<PeriodDef[]>(DEFAULT_PERIODS);
+  const [editorBreaks, setEditorBreaks] = useState<BreakDef[]>(DEFAULT_BREAKS);
+  const [structureError, setStructureError] = useState<string | null>(null);
+  const [savingStructure, setSavingStructure] = useState(false);
+
+  // Class Coverage Panel toggle
+  const [showCoverage, setShowCoverage] = useState(false);
+
   // Action states
   const [actionBusy, setActionBusy] = useState<string | null>(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
-  const fetchTimetableData = useCallback(
-    async (yearId?: string, sectionId?: string) => {
-      setLoading(true);
-      try {
-        const params = new URLSearchParams();
-        if (yearId) params.set('academicYearId', yearId);
-        if (sectionId) params.set('sectionId', sectionId);
+  const fetchTimetableData = useCallback(async (yearId?: string, sectionId?: string) => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (yearId) params.set('academicYearId', yearId);
+      if (sectionId) params.set('sectionId', sectionId);
 
-        const res = await fetch(`/api/timetable?${params.toString()}`, { cache: 'no-store' });
-        const data = await res.json();
-        if (!res.ok) {
-          showToast(data.error || 'Failed to load timetable', 'error');
-          return;
-        }
-
-        setMeta({
-          canEdit: data.canEdit,
-          academicYears: data.academicYears || [],
-          classes: data.classes || [],
-          subjects: data.subjects || [],
-          teachers: data.teachers || [],
-          classrooms: data.classrooms || [],
-        });
-
-        const resolvedYearId = yearId || data.selectedAcademicYearId || '';
-        const resolvedSectionId = sectionId || data.selectedSectionId || '';
-        setSelectedYearId(resolvedYearId);
-        setSelectedSectionId(resolvedSectionId);
-
-        // Derive classId from selected section
-        const matchedClass = (data.classes || []).find((c: any) =>
-          c.sections.some((s: any) => s.id === resolvedSectionId)
-        );
-        if (matchedClass) setSelectedClassId(matchedClass.id);
-
-        setDraftTimetable(data.draftTimetable || null);
-        setPublishedTimetable(data.publishedTimetable || null);
-        setConflicts([]);
-
-        const activeSource = data.draftTimetable || data.publishedTimetable;
-        if (activeSource?.workingDays?.length) {
-          setWorkingDays(activeSource.workingDays);
-        } else {
-          setWorkingDays(['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY']);
-        }
-        if (activeSource?.breaks?.length) {
-          setBreaks(activeSource.breaks);
-        }
-
-        // If a draft exists, show working editor; otherwise stay in working view (which renders published read-only or empty grid)
-        if (!data.publishedTimetable) {
-          setViewMode('working');
-        }
-      } catch {
-        showToast('Network error loading timetable', 'error');
-      } finally {
-        setLoading(false);
+      const res = await fetch(`/api/timetable?${params.toString()}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Failed to load timetable', 'error');
+        return;
       }
-    },
-    []
-  );
+
+      setMeta({
+        canEdit: data.canEdit,
+        academicYears: data.academicYears || [],
+        classes: data.classes || [],
+        subjects: data.subjects || [],
+        teachers: data.teachers || [],
+        classrooms: data.classrooms || [],
+      });
+
+      const resolvedYearId = yearId || data.selectedAcademicYearId || '';
+      const resolvedSectionId = sectionId || data.selectedSectionId || '';
+      setSelectedYearId(resolvedYearId);
+      setSelectedSectionId(resolvedSectionId);
+
+      const matchedClass = (data.classes || []).find((c: any) =>
+        c.sections.some((s: any) => s.id === resolvedSectionId)
+      );
+      if (matchedClass) setSelectedClassId(matchedClass.id);
+
+      setDraftTimetable(data.draftTimetable || null);
+      setPublishedTimetable(data.publishedTimetable || null);
+      setConflicts([]);
+
+      const activeSource = data.draftTimetable || data.publishedTimetable;
+      setWorkingDays(
+        activeSource?.workingDays?.length
+          ? activeSource.workingDays
+          : ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY']
+      );
+      setPeriods(activeSource?.periods?.length ? activeSource.periods : DEFAULT_PERIODS);
+      setBreaks(activeSource?.breaks?.length ? activeSource.breaks : DEFAULT_BREAKS);
+
+      if (!data.publishedTimetable) {
+        setViewMode('working');
+      }
+    } catch {
+      showToast('Network error loading timetable', 'error');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     fetchTimetableData();
@@ -200,7 +227,6 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
     [currentClass, selectedSectionId]
   );
 
-  // Determine which timetable is currently displayed and whether cells are editable
   const isLockedPublished = Boolean(!draftTimetable && publishedTimetable);
   const displayedTimetable =
     viewMode === 'published' && publishedTimetable
@@ -211,22 +237,40 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
     viewMode === 'published' && publishedTimetable?.workingDays?.length
       ? publishedTimetable.workingDays
       : workingDays;
-  const displayedBreaks =
+  const displayedPeriods: PeriodDef[] =
+    viewMode === 'published' && publishedTimetable?.periods?.length
+      ? publishedTimetable.periods
+      : periods;
+  const displayedBreaks: BreakDef[] =
     viewMode === 'published' && publishedTimetable?.breaks?.length
       ? publishedTimetable.breaks
       : breaks;
 
   const canModifyCells = meta.canEdit && viewMode === 'working' && !isLockedPublished;
 
-  // Build ordered column items combining periods + break dividers
+  // Class coverage summary counts
+  const coverageStats = useMemo(() => {
+    let total = 0;
+    let published = 0;
+    let draftOnly = 0;
+    for (const c of meta.classes || []) {
+      for (const s of c.sections || []) {
+        total++;
+        if (s.hasPublished) published++;
+        else if (s.hasDraft) draftOnly++;
+      }
+    }
+    return { total, published, draftOnly };
+  }, [meta.classes]);
+
   const matrixColumns = useMemo(() => {
     const cols: Array<
-      | { type: 'PERIOD'; index: number; start: string; end: string }
+      | { type: 'PERIOD'; index: number; label: string; start: string; end: string }
       | { type: 'BREAK'; label: string; start: string; end: string; afterPeriod: number }
     > = [];
-    for (const p of DEFAULT_PERIODS) {
-      cols.push({ type: 'PERIOD', index: p.index, start: p.start, end: p.end });
-      const brk = displayedBreaks.find((b: any) => b.afterPeriod === p.index);
+    for (const p of displayedPeriods) {
+      cols.push({ type: 'PERIOD', index: p.index, label: p.label, start: p.start, end: p.end });
+      const brk = displayedBreaks.find((b) => b.afterPeriod === p.index);
       if (brk) {
         cols.push({
           type: 'BREAK',
@@ -238,7 +282,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
       }
     }
     return cols;
-  }, [displayedBreaks]);
+  }, [displayedPeriods, displayedBreaks]);
 
   const handleYearChange = (newYearId: string) => {
     setSelectedYearId(newYearId);
@@ -252,15 +296,143 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
     setSelectedClassId(newClassId);
     setSelectedSectionId(firstSecId);
     setViewMode('working');
-    if (firstSecId) {
-      fetchTimetableData(selectedYearId, firstSecId);
-    }
+    if (firstSecId) fetchTimetableData(selectedYearId, firstSecId);
   };
 
   const handleSectionChange = (newSectionId: string) => {
     setSelectedSectionId(newSectionId);
     setViewMode('working');
     fetchTimetableData(selectedYearId, newSectionId);
+  };
+
+  // Quick 1-click Extend Period (+45 min after the last period, immediately persisted to DB!)
+  const handleQuickExtendPeriod = async () => {
+    if (!canModifyCells) {
+      showToast('Click "Edit Timetable" first to extend periods on a published timetable.', 'warning');
+      return;
+    }
+    if (periods.length >= 12) {
+      showToast('Maximum of 12 periods per day reached.', 'warning');
+      return;
+    }
+    const last = periods[periods.length - 1];
+    const nextIdx = (last?.index || periods.length) + 1;
+    const nextStart = last ? last.end : '08:30';
+    const nextEnd = addMinutesToTime(nextStart, 45);
+    const updatedPeriods: PeriodDef[] = [
+      ...periods,
+      { index: nextIdx, label: `Period ${nextIdx}`, start: nextStart, end: nextEnd },
+    ];
+
+    setActionBusy('EXTEND_PERIOD');
+    try {
+      const res = await fetch('/api/timetable/actions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'SAVE_DRAFT',
+          academicYearId: selectedYearId,
+          sectionId: selectedSectionId,
+          timetableId: draftTimetable?.id || null,
+          workingDays,
+          periods: updatedPeriods,
+          breaks,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Failed to extend period', 'error');
+        return;
+      }
+      setPeriods(updatedPeriods);
+      showToast(
+        `Extended to Period ${nextIdx} (${formatTime12(nextStart)} – ${formatTime12(nextEnd)}) & saved to draft!`,
+        'success'
+      );
+      await fetchTimetableData(selectedYearId, selectedSectionId);
+    } catch {
+      showToast('Network error extending period', 'error');
+    } finally {
+      setActionBusy(null);
+    }
+  };
+
+  const openStructureModal = () => {
+    if (!canModifyCells) {
+      showToast('Click "Edit Timetable" first to modify periods & breaks.', 'warning');
+      return;
+    }
+    setEditorPeriods(periods.map((p) => ({ ...p })));
+    setEditorBreaks(breaks.map((b) => ({ ...b })));
+    setStructureError(null);
+    setStructureModalOpen(true);
+  };
+
+  const handleAddEditorPeriod = () => {
+    if (editorPeriods.length >= 12) return;
+    const last = editorPeriods[editorPeriods.length - 1];
+    const nextIdx = (last?.index || editorPeriods.length) + 1;
+    const nextStart = last ? last.end : '08:30';
+    const nextEnd = addMinutesToTime(nextStart, 45);
+    setEditorPeriods([
+      ...editorPeriods,
+      { index: nextIdx, label: `Period ${nextIdx}`, start: nextStart, end: nextEnd },
+    ]);
+  };
+
+  const handleRemoveEditorPeriod = (idxToRemove: number) => {
+    if (editorPeriods.length <= 1) return;
+    const filtered = editorPeriods
+      .filter((p) => p.index !== idxToRemove)
+      .map((p, i) => ({ ...p, index: i + 1 }));
+    setEditorPeriods(filtered);
+  };
+
+  const handleAddEditorBreak = () => {
+    setEditorBreaks([
+      ...editorBreaks,
+      {
+        afterPeriod: Math.min(editorPeriods.length, 3),
+        label: 'Short Break',
+        startTime: '11:00',
+        endTime: '11:15',
+      },
+    ]);
+  };
+
+  const handleSaveStructure = async (applyToWholeClass: boolean) => {
+    setSavingStructure(true);
+    setStructureError(null);
+    try {
+      const res = await fetch('/api/timetable/actions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: applyToWholeClass ? 'APPLY_STRUCTURE_TO_CLASS' : 'SAVE_DRAFT',
+          academicYearId: selectedYearId,
+          sectionId: selectedSectionId,
+          timetableId: draftTimetable?.id || null,
+          workingDays,
+          periods: editorPeriods,
+          breaks: editorBreaks,
+          syncEntryTimings: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStructureError(data.error || 'Could not save period structure');
+        return;
+      }
+      setPeriods(editorPeriods);
+      setBreaks(editorBreaks);
+      setStructureModalOpen(false);
+      showToast(data.message || 'Period structure saved', 'success');
+      await fetchTimetableData(selectedYearId, selectedSectionId);
+    } catch (err: any) {
+      setStructureError(err.message || 'Network error');
+    } finally {
+      setSavingStructure(false);
+    }
   };
 
   const openAssignModal = (day: string, periodIndex: number) => {
@@ -277,8 +449,9 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
     const existing = displayedEntries.find(
       (e) => e.dayOfWeek === day && e.periodIndex === periodIndex
     );
-    const defaultTiming = DEFAULT_PERIODS.find((p) => p.index === periodIndex) || DEFAULT_PERIODS[0];
-    const defaultRoom = existing?.roomNumber || currentSection?.roomNo || meta.classrooms[0] || 'Room 101';
+    const periodMeta = displayedPeriods.find((p) => p.index === periodIndex) || displayedPeriods[0];
+    const defaultRoom =
+      existing?.roomNumber || currentSection?.roomNo || meta.classrooms[0] || 'Room 101';
     const isKnownRoom = meta.classrooms.includes(defaultRoom);
 
     setEditingEntryId(existing?.id || null);
@@ -287,8 +460,8 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
       periodIndex,
       subjectId: existing?.subjectId || meta.subjects[0]?.id || '',
       teacherId: existing?.teacherId || meta.teachers[0]?.id || '',
-      startTime: existing?.startTime || defaultTiming.start,
-      endTime: existing?.endTime || defaultTiming.end,
+      startTime: existing?.startTime || periodMeta?.start || '08:30',
+      endTime: existing?.endTime || periodMeta?.end || '09:15',
       roomNumber: isKnownRoom ? defaultRoom : '__CUSTOM__',
       customRoom: isKnownRoom ? '' : defaultRoom,
     });
@@ -319,6 +492,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
           endTime: slotForm.endTime,
           roomNumber: finalRoom,
           workingDays,
+          periods,
           breaks,
         }),
       });
@@ -326,13 +500,10 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
       const data = await res.json();
       if (!res.ok) {
         setModalError(data.error || 'Validation or clash error');
-        if (Array.isArray(data.conflicts)) {
-          setConflicts(data.conflicts);
-        }
+        if (Array.isArray(data.conflicts)) setConflicts(data.conflicts);
         return;
       }
 
-      // Update working draft immediately without reloading the browser!
       setDraftTimetable(data.timetable);
       setConflicts((prev) =>
         prev.filter(
@@ -387,14 +558,13 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
           sectionId: selectedSectionId,
           timetableId: draftTimetable?.id || null,
           workingDays,
+          periods,
           breaks,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        if (Array.isArray(data.conflicts)) {
-          setConflicts(data.conflicts);
-        }
+        if (Array.isArray(data.conflicts)) setConflicts(data.conflicts);
         showToast(data.error || 'Action failed', 'error');
         return;
       }
@@ -414,9 +584,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
   const toggleSaturday = () => {
     if (!canModifyCells) return;
     setWorkingDays((prev) =>
-      prev.includes('SATURDAY')
-        ? prev.filter((d) => d !== 'SATURDAY')
-        : [...prev, 'SATURDAY']
+      prev.includes('SATURDAY') ? prev.filter((d) => d !== 'SATURDAY') : [...prev, 'SATURDAY']
     );
   };
 
@@ -435,11 +603,19 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
             <span>Interactive Timetable Matrix &amp; Clash Prevention</span>
           </h2>
           <p className="text-xs text-[#6B7280] mt-1">
-            Database-backed weekly schedules with real-time teacher, classroom &amp; overlap validation, safe draft editing, and official dashboard publishing.
+            Configure custom periods &amp; breaks per class, extend periods anytime, save drafts per section, and publish to the live dashboard.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant={showCoverage ? 'primary' : 'secondary'}
+            size="sm"
+            onClick={() => setShowCoverage((v) => !v)}
+            leftIcon={<Layers className="w-3.5 h-3.5" />}
+          >
+            All Classes ({coverageStats.published}/{coverageStats.total} Published)
+          </Button>
           {publishedTimetable && (
             <Button
               variant={viewMode === 'published' ? 'primary' : 'secondary'}
@@ -461,10 +637,84 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
         </div>
       </div>
 
+      {/* Collapsible Class-by-Class Timetable Status Overview */}
+      <AnimatePresence>
+        {showCoverage && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden no-print"
+          >
+            <Card className="p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-[#14142B]">
+                    Class &amp; Section Timetable Status
+                  </h3>
+                  <p className="text-xs text-[#6B7280]">
+                    Click any section chip to jump straight to its timetable, extend periods, or save/publish.
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 text-[11px] font-semibold">
+                  <span className="inline-flex items-center gap-1 text-[#15803D]">
+                    <span className="w-2 h-2 rounded-full bg-[#22C55E]" /> Published ({coverageStats.published})
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[#A16207]">
+                    <span className="w-2 h-2 rounded-full bg-[#F59E0B]" /> Draft ({coverageStats.draftOnly})
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[#6B7280]">
+                    <span className="w-2 h-2 rounded-full bg-[#CBD5E1]" /> Not Set ({coverageStats.total - coverageStats.published - coverageStats.draftOnly})
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {meta.classes.map((cls: any) => (
+                  <div
+                    key={cls.id}
+                    className="p-3 rounded-xl bg-[#FAFBFD] border border-[#ECEEF4] space-y-2"
+                  >
+                    <p className="text-xs font-bold text-[#14142B]">{cls.name}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(cls.sections || []).map((sec: any) => {
+                        const isSelected = sec.id === selectedSectionId;
+                        const statusColor = sec.hasPublished
+                          ? 'bg-[#E7F8EE] text-[#15803D] border-[#A7E6BE]'
+                          : sec.hasDraft
+                          ? 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]'
+                          : 'bg-white text-[#6B7280] border-[#E2E5EE]';
+                        return (
+                          <button
+                            key={sec.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedClassId(cls.id);
+                              setSelectedSectionId(sec.id);
+                              setViewMode('working');
+                              fetchTimetableData(selectedYearId, sec.id);
+                            }}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer ${statusColor} ${
+                              isSelected ? 'ring-2 ring-[#F2545B]' : 'hover:border-[#F2545B]'
+                            }`}
+                          >
+                            Sec {sec.name} · {sec.periodCount}P
+                            {sec.hasPublished ? ' ✓' : sec.hasDraft ? ' •' : ''}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Selector Bar + Lifecycle Status & Actions */}
       <Card className="p-4 sm:p-5 space-y-4 no-print">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          {/* Academic Year / Class / Section Selectors */}
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <div className="flex items-center gap-2">
               <label className="font-bold text-[#14142B]">Academic Year:</label>
@@ -508,7 +758,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
               >
                 {(currentClass?.sections || []).map((s: any) => (
                   <option key={s.id} value={s.id}>
-                    Section {s.name}
+                    Section {s.name} {s.hasPublished ? '(Published)' : s.hasDraft ? '(Draft)' : '(New)'}
                   </option>
                 ))}
               </select>
@@ -527,8 +777,8 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
             )}
           </div>
 
-          {/* Status Pill */}
           <div className="flex items-center gap-2">
+            <Badge variant="info">{displayedPeriods.length} Periods/Day</Badge>
             {viewMode === 'published' && publishedTimetable ? (
               <Badge variant="success">
                 Official Published v{publishedTimetable.version} (Read-Only)
@@ -539,9 +789,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                 {publishedTimetable ? ` · Live v${publishedTimetable.version} Active` : ' · Unpublished'}
               </Badge>
             ) : publishedTimetable ? (
-              <Badge variant="success">
-                Published v{publishedTimetable.version}
-              </Badge>
+              <Badge variant="success">Published v{publishedTimetable.version}</Badge>
             ) : (
               <Badge variant="slate">Not Configured Yet</Badge>
             )}
@@ -559,18 +807,18 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                     Published: {formatDate(publishedTimetable.publishedAt, 'dd MMM yyyy, hh:mm a')}
                   </span>
                   <span>
-                    Last Updated: {formatDate(publishedTimetable.updatedAt, 'dd MMM yyyy, hh:mm a')}
+                    Updated: {formatDate(publishedTimetable.updatedAt, 'dd MMM yyyy, hh:mm a')}
                   </span>
                 </>
               ) : (
                 <span>
-                  Assign subjects &amp; teachers below, save as draft, then click{' '}
-                  <strong className="text-[#14142B]">Publish Timetable</strong> to push to the main dashboard.
+                  Extend or configure periods, assign subjects &amp; teachers, save draft, and{' '}
+                  <strong className="text-[#14142B]">Publish Timetable</strong>.
                 </span>
               )}
               {draftTimetable && publishedTimetable && (
                 <span className="text-[#A16207] font-semibold">
-                  Editing draft safely — main dashboard still shows Published v{publishedTimetable.version} until republished.
+                  Editing draft safely — dashboard still displays Published v{publishedTimetable.version} until republished.
                 </span>
               )}
             </div>
@@ -588,6 +836,24 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                 </Button>
               ) : (
                 <>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    isLoading={actionBusy === 'EXTEND_PERIOD'}
+                    disabled={periods.length >= 12}
+                    onClick={handleQuickExtendPeriod}
+                    leftIcon={<PlusCircle className="w-3.5 h-3.5 text-[#F2545B]" />}
+                  >
+                    + Add Period
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={openStructureModal}
+                    leftIcon={<SlidersHorizontal className="w-3.5 h-3.5" />}
+                  >
+                    Periods &amp; Breaks
+                  </Button>
                   <Button
                     variant="secondary"
                     size="sm"
@@ -614,7 +880,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                       onClick={() => setResetConfirmOpen(true)}
                       leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
                     >
-                      Reset Changes
+                      Reset
                     </Button>
                   )}
                 </>
@@ -653,7 +919,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
         <TableSkeleton rows={5} columns={7} />
       ) : (
         <motion.div
-          key={`${selectedYearId}-${selectedSectionId}-${viewMode}-${draftTimetable?.id || publishedTimetable?.id || 'empty'}`}
+          key={`${selectedYearId}-${selectedSectionId}-${viewMode}-${displayedPeriods.length}-${draftTimetable?.id || publishedTimetable?.id || 'empty'}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
@@ -674,14 +940,15 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                 </CardTitle>
                 <p className="text-xs text-[#6B7280] mt-0.5">
                   {canModifyCells
-                    ? 'Click any period cell to assign or edit subject, teacher, timings & classroom with real-time clash prevention.'
+                    ? 'Click any cell to assign subject, teacher & room, or use "+ Add Period" / "Periods & Breaks" to extend this class timetable.'
                     : isLockedPublished
-                    ? 'This official timetable is live on the dashboard. Click "Edit Timetable" above to safely modify a new draft.'
+                    ? 'This official timetable is live on the dashboard. Click "Edit Timetable" above to extend periods or modify a new draft.'
                     : 'Read-only preview of the official published timetable.'}
                 </p>
               </div>
               <div className="text-xs font-semibold text-[#6B7280]">
-                {displayedEntries.length} period{displayedEntries.length === 1 ? '' : 's'} scheduled
+                {displayedEntries.length} slot{displayedEntries.length === 1 ? '' : 's'} ·{' '}
+                {displayedPeriods.length} period{displayedPeriods.length === 1 ? '' : 's'}/day
               </div>
             </CardHeader>
 
@@ -705,15 +972,29 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                           </div>
                         </th>
                       ) : (
-                        <th key={`p-${col.index}`} className="p-3 border-r border-[#ECEEF4] min-w-[148px]">
+                        <th key={`p-${col.index}`} className="p-3 border-r border-[#ECEEF4] min-w-[146px]">
                           <div>
-                            <span className="text-[#14142B]">Period {col.index}</span>
+                            <span className="text-[#14142B]">{col.label}</span>
                             <span className="block text-[11px] text-[#6B7280] font-normal mt-0.5">
                               {formatTime12(col.start)} – {formatTime12(col.end)}
                             </span>
                           </div>
                         </th>
                       )
+                    )}
+                    {canModifyCells && periods.length < 12 && (
+                      <th className="p-2 text-center w-20 bg-[#FFF0F1]/40 no-print">
+                        <button
+                          type="button"
+                          onClick={handleQuickExtendPeriod}
+                          disabled={actionBusy === 'EXTEND_PERIOD'}
+                          className="inline-flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-xl text-[#F2545B] hover:bg-[#FFF0F1] transition-colors cursor-pointer"
+                          title="Extend timetable by adding another period column"
+                        >
+                          <PlusCircle className="w-4 h-4" />
+                          <span className="text-[10px] font-bold">Extend</span>
+                        </button>
+                      </th>
                     )}
                   </tr>
                 </thead>
@@ -799,6 +1080,9 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                           </td>
                         );
                       })}
+                      {canModifyCells && periods.length < 12 && (
+                        <td className="p-2 bg-[#FAFBFD]/40 no-print" />
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -809,7 +1093,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
       )}
 
       {/* ---------------------------------------------------- */}
-      {/* MODAL: ASSIGN / EDIT TIMETABLE PERIOD */}
+      {/* MODAL 1: ASSIGN / EDIT TIMETABLE PERIOD */}
       {/* ---------------------------------------------------- */}
       <Modal
         isOpen={modalOpen}
@@ -851,7 +1135,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                 value={slotForm.periodIndex}
                 onChange={(e) => {
                   const pIdx = Number(e.target.value);
-                  const timing = DEFAULT_PERIODS.find((p) => p.index === pIdx);
+                  const timing = displayedPeriods.find((p) => p.index === pIdx);
                   setSlotForm({
                     ...slotForm,
                     periodIndex: pIdx,
@@ -861,9 +1145,9 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
                 }}
                 className={FORM_STYLES.input}
               >
-                {DEFAULT_PERIODS.map((p) => (
+                {displayedPeriods.map((p) => (
                   <option key={p.index} value={p.index}>
-                    Period {p.index} ({formatTime12(p.start)} – {formatTime12(p.end)})
+                    {p.label} ({formatTime12(p.start)} – {formatTime12(p.end)})
                   </option>
                 ))}
               </select>
@@ -982,7 +1266,223 @@ export const TimetableClient: React.FC<{ userRole: string }> = ({ userRole }) =>
       </Modal>
 
       {/* ---------------------------------------------------- */}
-      {/* MODAL: CONFIRM RESET CHANGES */}
+      {/* MODAL 2: CONFIGURE & EXTEND PERIODS AND BREAKS */}
+      {/* ---------------------------------------------------- */}
+      <Modal
+        isOpen={structureModalOpen}
+        onClose={() => setStructureModalOpen(false)}
+        title={`Configure Periods & Breaks — ${currentClass?.name || ''} (Sec ${currentSection?.name || ''})`}
+        subtitle="Extend periods (up to 12/day), customize period labels/timings, or configure morning/lunch breaks."
+        maxWidth="lg"
+      >
+        <div className="space-y-5 text-xs">
+          {structureError && (
+            <div className="p-3 bg-[#FFF0F1] border border-[#F2545B]/40 rounded-xl text-[#B91C1C] flex items-start gap-2">
+              <ShieldAlert className="w-4 h-4 text-[#F2545B] shrink-0 mt-0.5" />
+              <span>{structureError}</span>
+            </div>
+          )}
+
+          {/* Periods List */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <h4 className="font-bold text-[#14142B] text-sm">
+                Daily Periods ({editorPeriods.length})
+              </h4>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                disabled={editorPeriods.length >= 12}
+                onClick={handleAddEditorPeriod}
+                leftIcon={<Plus className="w-3.5 h-3.5" />}
+              >
+                Extend / Add Period
+              </Button>
+            </div>
+
+            <div className="max-h-[260px] overflow-y-auto space-y-2 pr-1">
+              {editorPeriods.map((p, idx) => (
+                <div
+                  key={`ep-${idx}`}
+                  className="grid grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-[#FAFBFD] border border-[#ECEEF4]"
+                >
+                  <div className="col-span-4">
+                    <input
+                      type="text"
+                      value={p.label}
+                      onChange={(e) => {
+                        const next = [...editorPeriods];
+                        next[idx] = { ...next[idx], label: e.target.value };
+                        setEditorPeriods(next);
+                      }}
+                      className={FORM_STYLES.input}
+                      placeholder={`Period ${p.index}`}
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <input
+                      type="time"
+                      value={p.start}
+                      onChange={(e) => {
+                        const next = [...editorPeriods];
+                        next[idx] = { ...next[idx], start: e.target.value };
+                        setEditorPeriods(next);
+                      }}
+                      className={FORM_STYLES.input}
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <input
+                      type="time"
+                      value={p.end}
+                      onChange={(e) => {
+                        const next = [...editorPeriods];
+                        next[idx] = { ...next[idx], end: e.target.value };
+                        setEditorPeriods(next);
+                      }}
+                      className={FORM_STYLES.input}
+                    />
+                  </div>
+                  <div className="col-span-2 flex justify-end">
+                    <button
+                      type="button"
+                      disabled={editorPeriods.length <= 1}
+                      onClick={() => handleRemoveEditorPeriod(p.index)}
+                      className="p-2 rounded-lg text-[#A0A4B0] hover:text-[#F2545B] hover:bg-[#FFF0F1] disabled:opacity-30 cursor-pointer"
+                      title="Remove period"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Breaks List */}
+          <div className="space-y-2.5 pt-3 border-t border-[#F0F2F7]">
+            <div className="flex items-center justify-between">
+              <h4 className="font-bold text-[#14142B] text-sm">Breaks &amp; Lunch</h4>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={handleAddEditorBreak}
+                leftIcon={<Coffee className="w-3.5 h-3.5" />}
+              >
+                Add Break
+              </Button>
+            </div>
+            <div className="space-y-2">
+              {editorBreaks.map((b, idx) => (
+                <div
+                  key={`eb-${idx}`}
+                  className="grid grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-[#FEF9C3]/35 border border-[#FDE047]/60"
+                >
+                  <div className="col-span-4">
+                    <input
+                      type="text"
+                      value={b.label}
+                      onChange={(e) => {
+                        const next = [...editorBreaks];
+                        next[idx] = { ...next[idx], label: e.target.value };
+                        setEditorBreaks(next);
+                      }}
+                      className={FORM_STYLES.input}
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <select
+                      value={b.afterPeriod}
+                      onChange={(e) => {
+                        const next = [...editorBreaks];
+                        next[idx] = { ...next[idx], afterPeriod: Number(e.target.value) };
+                        setEditorBreaks(next);
+                      }}
+                      className={FORM_STYLES.input}
+                    >
+                      {editorPeriods.map((p) => (
+                        <option key={p.index} value={p.index}>
+                          After P{p.index}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="col-span-2">
+                    <input
+                      type="time"
+                      value={b.startTime}
+                      onChange={(e) => {
+                        const next = [...editorBreaks];
+                        next[idx] = { ...next[idx], startTime: e.target.value };
+                        setEditorBreaks(next);
+                      }}
+                      className={FORM_STYLES.input}
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <input
+                      type="time"
+                      value={b.endTime}
+                      onChange={(e) => {
+                        const next = [...editorBreaks];
+                        next[idx] = { ...next[idx], endTime: e.target.value };
+                        setEditorBreaks(next);
+                      }}
+                      className={FORM_STYLES.input}
+                    />
+                  </div>
+                  <div className="col-span-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setEditorBreaks(editorBreaks.filter((_, i) => i !== idx))}
+                      className="p-2 rounded-lg text-[#A16207] hover:text-[#F2545B] cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Save Actions */}
+          <div className="pt-3 border-t border-[#F0F2F7] flex flex-wrap items-center justify-between gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              isLoading={savingStructure}
+              onClick={() => handleSaveStructure(true)}
+            >
+              Apply to All Sections of {currentClass?.name}
+            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setStructureModalOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                isLoading={savingStructure}
+                onClick={() => handleSaveStructure(false)}
+              >
+                Save Period Structure
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Modal>
+
+      {/* ---------------------------------------------------- */}
+      {/* MODAL 3: CONFIRM RESET CHANGES */}
       {/* ---------------------------------------------------- */}
       <Modal
         isOpen={resetConfirmOpen}

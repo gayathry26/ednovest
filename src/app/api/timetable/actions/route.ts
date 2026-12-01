@@ -4,9 +4,13 @@ import { getCurrentUser } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
 import {
   DEFAULT_BREAKS,
+  DEFAULT_PERIOD_TIMES,
   DEFAULT_WORKING_DAYS,
   safeParseBreaks,
+  safeParsePeriods,
   safeParseWorkingDays,
+  TimetablePeriod,
+  validatePeriodDefinitions,
   validateTimetableForPublish,
 } from '@/lib/timetable/validation';
 
@@ -25,7 +29,17 @@ export async function POST(req: NextRequest) {
 
     const schoolId = user.schoolId || 'edvonest-main-school';
     const body = await req.json();
-    const { action, academicYearId, sectionId, timetableId, workingDays, breaks, timetableName } = body;
+    const {
+      action,
+      academicYearId,
+      sectionId,
+      timetableId,
+      workingDays,
+      periods,
+      breaks,
+      timetableName,
+      syncEntryTimings = true,
+    } = body;
 
     if (!academicYearId || !sectionId) {
       return NextResponse.json({ error: 'academicYearId and sectionId are required.' }, { status: 400 });
@@ -33,13 +47,32 @@ export async function POST(req: NextRequest) {
 
     const section = await prisma.section.findUnique({
       where: { id: sectionId },
-      include: { class: true },
+      include: { class: { include: { sections: { where: { isActive: true } } } } },
     });
     if (!section || (section.class.schoolId && section.class.schoolId !== schoolId)) {
       return NextResponse.json({ error: 'Invalid class or section.' }, { status: 404 });
     }
 
-    // 1. SAVE_DRAFT: Creates or updates the draft timetable metadata (working days, breaks, name)
+    // Validate custom periods whenever provided
+    let cleanPeriods: TimetablePeriod[] | undefined;
+    if (Array.isArray(periods)) {
+      const normalized = periods.map((p: any, idx: number) => ({
+        index: Number(p.index) || idx + 1,
+        label: String(p.label || `Period ${Number(p.index) || idx + 1}`).trim(),
+        start: String(p.start || '08:30').trim(),
+        end: String(p.end || '09:15').trim(),
+      }));
+      const periodConflicts = validatePeriodDefinitions(normalized);
+      if (periodConflicts.length > 0) {
+        return NextResponse.json(
+          { error: periodConflicts[0].message, conflicts: periodConflicts },
+          { status: 409 }
+        );
+      }
+      cleanPeriods = normalized;
+    }
+
+    // 1. SAVE_DRAFT: Creates or updates the draft timetable metadata (periods, breaks, workingDays)
     if (action === 'SAVE_DRAFT') {
       let draft = timetableId
         ? await prisma.timetable.findFirst({ where: { id: timetableId, schoolId, status: 'DRAFT' } })
@@ -53,6 +86,15 @@ export async function POST(req: NextRequest) {
           where: { schoolId, academicYearId, sectionId, status: 'PUBLISHED' },
           orderBy: { version: 'desc' },
         });
+        if (latestPub) {
+          return NextResponse.json(
+            {
+              error:
+                'This timetable is currently PUBLISHED. Click "Edit Timetable" first to unlock a draft before modifying periods or timings.',
+            },
+            { status: 409 }
+          );
+        }
         draft = await prisma.timetable.create({
           data: {
             schoolId,
@@ -62,8 +104,9 @@ export async function POST(req: NextRequest) {
             timetableName:
               timetableName || `${section.class.name} - Section ${section.name} Timetable`,
             status: 'DRAFT',
-            version: latestPub ? latestPub.version + 1 : 1,
+            version: 1,
             workingDaysJson: JSON.stringify(workingDays || DEFAULT_WORKING_DAYS),
+            periodsJson: JSON.stringify(cleanPeriods || DEFAULT_PERIOD_TIMES),
             breaksJson: JSON.stringify(breaks || DEFAULT_BREAKS),
             createdById: user.id,
           },
@@ -74,10 +117,31 @@ export async function POST(req: NextRequest) {
           data: {
             timetableName: timetableName || draft.timetableName,
             workingDaysJson: workingDays ? JSON.stringify(workingDays) : draft.workingDaysJson,
+            periodsJson: cleanPeriods ? JSON.stringify(cleanPeriods) : draft.periodsJson,
             breaksJson: breaks ? JSON.stringify(breaks) : draft.breaksJson,
             updatedAt: new Date(),
           },
         });
+
+        // If period structure changed, clean up entries outside active period indexes & optionally sync timings
+        if (cleanPeriods) {
+          const validIndexes = cleanPeriods.map((p) => p.index);
+          await prisma.timetableEntry.deleteMany({
+            where: {
+              timetableId: draft.id,
+              periodIndex: { notIn: validIndexes },
+            },
+          });
+
+          if (syncEntryTimings) {
+            for (const p of cleanPeriods) {
+              await prisma.timetableEntry.updateMany({
+                where: { timetableId: draft.id, periodIndex: p.index },
+                data: { startTime: p.start, endTime: p.end },
+              });
+            }
+          }
+        }
       }
 
       await logAudit({
@@ -89,22 +153,99 @@ export async function POST(req: NextRequest) {
         newValue: JSON.stringify({
           section: `${section.class.name}-${section.name}`,
           version: draft.version,
+          periodCount: safeParsePeriods(draft.periodsJson).length,
         }),
       });
 
       return NextResponse.json({
         success: true,
-        message: `Draft saved for ${section.class.name} – Section ${section.name}.`,
+        message: `Saved draft (${safeParsePeriods(draft.periodsJson).length} periods) for ${section.class.name} – Section ${section.name}.`,
         timetable: {
           ...draft,
           workingDays: safeParseWorkingDays(draft.workingDaysJson),
+          periods: safeParsePeriods(draft.periodsJson),
           breaks: safeParseBreaks(draft.breaksJson),
         },
       });
     }
 
-    // 2. START_EDIT: Clones an existing PUBLISHED timetable into a new DRAFT version
-    // while keeping the PUBLISHED timetable 100% live on the main dashboard.
+    // 1b. APPLY_STRUCTURE_TO_CLASS: Applies configured periods/breaks/workingDays to all sections of this class
+    if (action === 'APPLY_STRUCTURE_TO_CLASS') {
+      const periodsToApply = cleanPeriods || DEFAULT_PERIOD_TIMES;
+      const daysToApply = workingDays || DEFAULT_WORKING_DAYS;
+      const breaksToApply = breaks || DEFAULT_BREAKS;
+
+      let updatedCount = 0;
+      const skippedPublished: string[] = [];
+
+      for (const sec of section.class.sections) {
+        const existingDraft = await prisma.timetable.findFirst({
+          where: { schoolId, academicYearId, sectionId: sec.id, status: 'DRAFT' },
+          orderBy: { updatedAt: 'desc' },
+        });
+        const existingPub = await prisma.timetable.findFirst({
+          where: { schoolId, academicYearId, sectionId: sec.id, status: 'PUBLISHED' },
+          orderBy: { version: 'desc' },
+        });
+
+        if (existingDraft) {
+          await prisma.timetable.update({
+            where: { id: existingDraft.id },
+            data: {
+              workingDaysJson: JSON.stringify(daysToApply),
+              periodsJson: JSON.stringify(periodsToApply),
+              breaksJson: JSON.stringify(breaksToApply),
+              updatedAt: new Date(),
+            },
+          });
+          updatedCount++;
+        } else if (!existingPub) {
+          await prisma.timetable.create({
+            data: {
+              schoolId,
+              academicYearId,
+              classId: section.classId,
+              sectionId: sec.id,
+              timetableName: `${section.class.name} - Section ${sec.name} Timetable`,
+              status: 'DRAFT',
+              version: 1,
+              workingDaysJson: JSON.stringify(daysToApply),
+              periodsJson: JSON.stringify(periodsToApply),
+              breaksJson: JSON.stringify(breaksToApply),
+              createdById: user.id,
+            },
+          });
+          updatedCount++;
+        } else {
+          skippedPublished.push(`Section ${sec.name}`);
+        }
+      }
+
+      await logAudit({
+        schoolId,
+        userId: user.id,
+        action: 'APPLY_PERIOD_STRUCTURE_TO_CLASS',
+        module: 'TIMETABLE',
+        recordId: section.classId,
+        newValue: JSON.stringify({
+          className: section.class.name,
+          periodCount: periodsToApply.length,
+          updatedCount,
+          skippedPublished,
+        }),
+      });
+
+      const skipNote =
+        skippedPublished.length > 0
+          ? ` (${skippedPublished.join(', ')} already published — click Edit Timetable on them to extend)`
+          : '';
+      return NextResponse.json({
+        success: true,
+        message: `Applied ${periodsToApply.length}-period structure to ${updatedCount} section(s) of ${section.class.name}.${skipNote}`,
+      });
+    }
+
+    // 2. START_EDIT: Clones an existing PUBLISHED timetable (including periodsJson) into a new DRAFT version
     if (action === 'START_EDIT') {
       const existingDraft = await prisma.timetable.findFirst({
         where: { schoolId, academicYearId, sectionId, status: 'DRAFT' },
@@ -125,7 +266,6 @@ export async function POST(req: NextRequest) {
       });
 
       if (!published) {
-        // No published yet — create a fresh draft v1
         const fresh = await prisma.timetable.create({
           data: {
             schoolId,
@@ -156,6 +296,7 @@ export async function POST(req: NextRequest) {
             status: 'DRAFT',
             version: published.version + 1,
             workingDaysJson: published.workingDaysJson,
+            periodsJson: published.periodsJson,
             breaksJson: published.breaksJson,
             createdById: user.id,
           },
@@ -217,13 +358,14 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // Persist latest workingDays/breaks before validating if provided
-      if (workingDays || breaks || timetableName) {
+      // Persist latest workingDays/periods/breaks before validating if provided
+      if (workingDays || cleanPeriods || breaks || timetableName) {
         await prisma.timetable.update({
           where: { id: draft.id },
           data: {
             timetableName: timetableName || draft.timetableName,
             workingDaysJson: workingDays ? JSON.stringify(workingDays) : draft.workingDaysJson,
+            periodsJson: cleanPeriods ? JSON.stringify(cleanPeriods) : draft.periodsJson,
             breaksJson: breaks ? JSON.stringify(breaks) : draft.breaksJson,
           },
         });
@@ -242,7 +384,6 @@ export async function POST(req: NextRequest) {
 
       const now = new Date();
       const published = await prisma.$transaction(async (tx) => {
-        // Archive previous PUBLISHED versions for this section + year
         await tx.timetable.updateMany({
           where: {
             schoolId,
@@ -253,7 +394,6 @@ export async function POST(req: NextRequest) {
           data: { status: 'ARCHIVED' },
         });
 
-        // Promote draft to PUBLISHED
         return tx.timetable.update({
           where: { id: draft.id },
           data: {
@@ -275,17 +415,18 @@ export async function POST(req: NextRequest) {
           section: `${section.class.name}-${section.name}`,
           version: published.version,
           entriesCount: validation.timetable?.entries.length || 0,
+          periodCount: safeParsePeriods(published.periodsJson).length,
         }),
       });
 
       return NextResponse.json({
         success: true,
-        message: `Published official timetable v${published.version} for ${section.class.name} – Section ${section.name}!`,
+        message: `Published official timetable v${published.version} (${safeParsePeriods(published.periodsJson).length} periods) for ${section.class.name} – Section ${section.name}!`,
         timetable: published,
       });
     }
 
-    // 4. RESET_DRAFT: Discards unsaved/active draft cleanly (restoring published version if one exists)
+    // 4. RESET_DRAFT: Discards active draft cleanly
     if (action === 'RESET_DRAFT') {
       const drafts = await prisma.timetable.findMany({
         where: { schoolId, academicYearId, sectionId, status: 'DRAFT' },

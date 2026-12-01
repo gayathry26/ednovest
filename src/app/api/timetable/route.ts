@@ -4,9 +4,11 @@ import { getCurrentUser } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
 import {
   DEFAULT_BREAKS,
+  DEFAULT_PERIOD_TIMES,
   DEFAULT_WORKING_DAYS,
   normalizeTime24,
   safeParseBreaks,
+  safeParsePeriods,
   safeParseWorkingDays,
   validateTimetableSlot,
 } from '@/lib/timetable/validation';
@@ -26,6 +28,7 @@ function formatTimetablePayload(tt: any) {
     status: tt.status,
     version: tt.version,
     workingDays: safeParseWorkingDays(tt.workingDaysJson),
+    periods: safeParsePeriods(tt.periodsJson),
     breaks: safeParseBreaks(tt.breaksJson),
     publishedAt: tt.publishedAt,
     createdAt: tt.createdAt,
@@ -143,6 +146,45 @@ export async function GET(req: NextRequest) {
 
     let draftTimetable = null;
     let publishedTimetable = null;
+    const sectionStatusMap = new Map<
+      string,
+      { hasPublished: boolean; hasDraft: boolean; publishedVersion: number; periodCount: number; entryCount: number }
+    >();
+
+    if (activeYear) {
+      const yearTimetables = await prisma.timetable.findMany({
+        where: { schoolId, academicYearId: activeYear.id, status: { in: ['PUBLISHED', 'DRAFT'] } },
+        select: {
+          sectionId: true,
+          status: true,
+          version: true,
+          periodsJson: true,
+          _count: { select: { entries: true } },
+        },
+      });
+      for (const yt of yearTimetables) {
+        const cur = sectionStatusMap.get(yt.sectionId) || {
+          hasPublished: false,
+          hasDraft: false,
+          publishedVersion: 0,
+          periodCount: 6,
+          entryCount: 0,
+        };
+        if (yt.status === 'PUBLISHED') {
+          cur.hasPublished = true;
+          cur.publishedVersion = Math.max(cur.publishedVersion, yt.version);
+          cur.periodCount = safeParsePeriods(yt.periodsJson).length;
+          cur.entryCount = yt._count.entries;
+        } else if (yt.status === 'DRAFT') {
+          cur.hasDraft = true;
+          if (!cur.hasPublished) {
+            cur.periodCount = safeParsePeriods(yt.periodsJson).length;
+            cur.entryCount = yt._count.entries;
+          }
+        }
+        sectionStatusMap.set(yt.sectionId, cur);
+      }
+    }
 
     if (activeYear && activeSection) {
       const includeShape = {
@@ -207,12 +249,20 @@ export async function GET(req: NextRequest) {
         id: c.id,
         name: c.name,
         numericOrder: c.numericOrder,
-        sections: c.sections.map((s) => ({
-          id: s.id,
-          name: s.name,
-          roomNo: s.roomNo,
-          classId: s.classId,
-        })),
+        sections: c.sections.map((s) => {
+          const st = sectionStatusMap.get(s.id);
+          return {
+            id: s.id,
+            name: s.name,
+            roomNo: s.roomNo,
+            classId: s.classId,
+            hasPublished: st?.hasPublished || false,
+            hasDraft: st?.hasDraft || false,
+            publishedVersion: st?.publishedVersion || 0,
+            periodCount: st?.periodCount || 6,
+            entryCount: st?.entryCount || 0,
+          };
+        }),
         subjectIds: c.subjects.map((s) => s.id),
       })),
       subjects: uniqueSubjects.map((s) => ({
@@ -261,6 +311,7 @@ export async function POST(req: NextRequest) {
       endTime,
       roomNumber,
       workingDays,
+      periods,
       breaks,
     } = body;
 
@@ -356,9 +407,15 @@ export async function POST(req: NextRequest) {
           status: 'DRAFT',
           version: 1,
           workingDaysJson: JSON.stringify(workingDays || DEFAULT_WORKING_DAYS),
+          periodsJson: JSON.stringify(periods || DEFAULT_PERIOD_TIMES),
           breaksJson: JSON.stringify(breaks || DEFAULT_BREAKS),
           createdById: user.id,
         },
+      });
+    } else if (Array.isArray(periods) && periods.length > 0) {
+      await prisma.timetable.update({
+        where: { id: draft.id },
+        data: { periodsJson: JSON.stringify(periods) },
       });
     }
 

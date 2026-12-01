@@ -147,6 +147,17 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
     'THURSDAY',
     'FRIDAY',
   ];
+  const configuredPeriods: Array<{ index: number; label: string; start: string; end: string }> =
+    timetable?.periods?.length
+      ? timetable.periods
+      : [
+          { index: 1, label: 'Period 1', start: '08:30', end: '09:15' },
+          { index: 2, label: 'Period 2', start: '09:15', end: '10:00' },
+          { index: 3, label: 'Period 3', start: '10:15', end: '11:00' },
+          { index: 4, label: 'Period 4', start: '11:00', end: '11:45' },
+          { index: 5, label: 'Period 5', start: '12:15', end: '13:00' },
+          { index: 6, label: 'Period 6', start: '13:00', end: '13:45' },
+        ];
   const breaks: Array<{ afterPeriod: number; label: string; startTime: string; endTime: string }> =
     timetable?.breaks || [];
   const entries: any[] = timetable?.entries || [];
@@ -197,19 +208,33 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
     return null;
   }, [todayEntries, activeDayName, todayDayName, nowMinutes]);
 
-  // All distinct period numbers present (min 1..6)
-  const periodNumbers = useMemo(() => {
-    const maxP = Math.max(6, ...entries.map((e) => e.periodIndex || 0));
-    return Array.from({ length: maxP }, (_, i) => i + 1);
-  }, [entries]);
+  // Configured periods merged with any extra period index present in entries
+  const displayPeriods = useMemo(() => {
+    const map = new Map<number, { index: number; label: string; start: string; end: string }>();
+    for (const p of configuredPeriods) map.set(p.index, p);
+    for (const e of entries) {
+      if (!map.has(e.periodIndex)) {
+        map.set(e.periodIndex, {
+          index: e.periodIndex,
+          label: `Period ${e.periodIndex}`,
+          start: e.startTime,
+          end: e.endTime,
+        });
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => a.index - b.index);
+  }, [configuredPeriods, entries]);
 
-  // Dynamic current-time line percentage between 08:30 (510) and 14:00 (840)
+  // Dynamic current-time line percentage across the timetable's actual [firstPeriodStart, lastPeriodEnd]
   const timeIndicatorPct = useMemo(() => {
-    const dayStart = 8 * 60 + 30;
-    const dayEnd = 14 * 60;
-    const clamped = Math.max(dayStart, Math.min(dayEnd, nowMinutes));
-    return Math.round(((clamped - dayStart) / (dayEnd - dayStart)) * 100);
-  }, [nowMinutes]);
+    const firstStart = displayPeriods[0] ? parseMinutes(displayPeriods[0].start) : 8 * 60 + 30;
+    const lastEnd = displayPeriods[displayPeriods.length - 1]
+      ? parseMinutes(displayPeriods[displayPeriods.length - 1].end)
+      : 14 * 60;
+    const span = Math.max(60, lastEnd - firstStart);
+    const clamped = Math.max(firstStart, Math.min(lastEnd, nowMinutes));
+    return Math.round(((clamped - firstStart) / span) * 100);
+  }, [nowMinutes, displayPeriods]);
 
   const classesList: any[] = payload?.classes || [];
   const selectedClassObj =
@@ -593,9 +618,11 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
 
                   {/* Period Rows + Break Rows */}
                   <div className="space-y-1.5">
-                    {periodNumbers.map((pIdx) => {
+                    {displayPeriods.map((pDef) => {
+                      const pIdx = pDef.index;
                       const brk = breaks.find((b) => b.afterPeriod === pIdx);
                       const sampleEntry = entries.find((e) => e.periodIndex === pIdx);
+                      const rowStart = sampleEntry?.startTime || pDef.start;
                       return (
                         <React.Fragment key={`row-p-${pIdx}`}>
                           <div
@@ -605,10 +632,12 @@ export const TimetableGrid: React.FC<TimetableGridProps> = ({
                             }}
                           >
                             <div className="pr-2 py-2 text-right flex flex-col justify-center">
-                              <span className="text-[10.5px] font-bold text-[#14142B]">P{pIdx}</span>
-                              {sampleEntry && (
+                              <span className="text-[10.5px] font-bold text-[#14142B] truncate" title={pDef.label}>
+                                {pDef.label.replace(/^Period\s+/i, 'P')}
+                              </span>
+                              {rowStart && (
                                 <span className="text-[9px] text-[#A0A4B0] leading-tight">
-                                  {formatTime12(sampleEntry.startTime)}
+                                  {formatTime12(rowStart)}
                                 </span>
                               )}
                             </div>
