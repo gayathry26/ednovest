@@ -13,13 +13,22 @@ export default async function DashboardPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
 
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
+
   const [
     totalStudents,
     totalStaff,
     totalTeachers,
     totalSubjects,
+    totalHomeworks,
+    totalSubmissions,
+    gradedSubmissions,
+    studyMaterialCount,
     recentHomeworks,
     recentInvoices,
+    overdueInvoices,
+    paymentModeGroups,
     pendingFeesAggregate,
     collectedFeesAggregate,
     expensesAggregate,
@@ -30,8 +39,12 @@ export default async function DashboardPage() {
   ] = await Promise.all([
     prisma.studentProfile.count({ where: { isArchived: false } }),
     prisma.staffProfile.count(),
-    prisma.teacherProfile.count(),
-    prisma.subject.count(),
+    prisma.teacherProfile.count({ where: { status: 'ACTIVE' } }),
+    prisma.subject.count({ where: { isActive: true } }),
+    prisma.homework.count(),
+    prisma.homeworkSubmission.count(),
+    prisma.homeworkSubmission.count({ where: { status: { in: ['SUBMITTED', 'GRADED', 'EVALUATED'] } } }),
+    prisma.studyMaterial.count(),
     prisma.homework.findMany({
       take: 6,
       orderBy: { createdAt: 'desc' },
@@ -41,6 +54,24 @@ export default async function DashboardPage() {
       take: 6,
       orderBy: { createdAt: 'desc' },
       include: { student: { include: { user: true } } },
+    }),
+    prisma.studentFeeInvoice.findMany({
+      where: { status: { in: ['OVERDUE', 'PENDING', 'PARTIALLY_PAID'] } },
+      orderBy: { dueDate: 'asc' },
+      take: 5,
+      include: {
+        student: {
+          include: {
+            user: true,
+            enrollments: { include: { class: true, section: true }, take: 1 },
+          },
+        },
+      },
+    }),
+    prisma.feePaymentReceipt.groupBy({
+      by: ['paymentMode'],
+      _sum: { amountPaid: true },
+      _count: true,
     }),
     prisma.studentFeeInvoice.aggregate({
       _sum: { totalAmount: true, paidAmount: true },
@@ -66,45 +97,142 @@ export default async function DashboardPage() {
       orderBy: { publishedAt: 'desc' },
     }),
     prisma.attendanceRecord.findMany({
-      where: {
-        date: {
-          gte: new Date(new Date().setHours(0, 0, 0, 0)),
-        },
-      },
+      where: { date: { gte: todayStart } },
       include: { student: { include: { user: true } } },
     }),
   ]);
 
-  const totalCollected = collectedFeesAggregate._sum.amountPaid || 560000;
-  const totalPending =
-    (pendingFeesAggregate._sum.totalAmount || 148000) -
-    (pendingFeesAggregate._sum.paidAmount || 35000);
-  const totalExpenses = expensesAggregate._sum.amount || 42000;
-  const presentCount = todayAttendance.filter((a) => a.status === 'PRESENT').length || 42;
-  const absentCount = todayAttendance.filter((a) => a.status === 'ABSENT').length || 3;
-  const leaveCount = todayAttendance.filter((a) => a.status === 'LEAVE').length || 1;
+  const totalCollected = collectedFeesAggregate._sum.amountPaid ?? 0;
+  const totalPending = Math.max(
+    0,
+    (pendingFeesAggregate._sum.totalAmount ?? 0) - (pendingFeesAggregate._sum.paidAmount ?? 0)
+  );
+  const totalExpenses = expensesAggregate._sum.amount ?? 0;
 
+  // Fallback to latest attendance date if today's roll call hasn't been marked yet
+  let presentCount = todayAttendance.filter((a) => a.status === 'PRESENT').length;
+  let absentCount = todayAttendance.filter((a) => a.status === 'ABSENT').length;
+  let leaveCount = todayAttendance.filter((a) => a.status === 'LEAVE').length;
+
+  if (todayAttendance.length === 0) {
+    const recentAtt = await prisma.attendanceRecord.findMany({
+      orderBy: { date: 'desc' },
+      take: 50,
+    });
+    presentCount = recentAtt.filter((a) => a.status === 'PRESENT').length;
+    absentCount = recentAtt.filter((a) => a.status === 'ABSENT').length;
+    leaveCount = recentAtt.filter((a) => a.status === 'LEAVE').length;
+  }
+
+  const assignmentStats = {
+    totalHomeworks,
+    totalSubmissions,
+    completedSubmissions: gradedSubmissions,
+    pendingSubmissions: Math.max(0, totalHomeworks * Math.max(1, totalStudents) - gradedSubmissions),
+  };
+
+  // Real payment mode breakdown from DB
+  const totalReceiptsAmt = paymentModeGroups.reduce((sum, g) => sum + (g._sum.amountPaid || 0), 0);
+  const paymentModeBreakdown = paymentModeGroups
+    .map((g) => ({
+      mode: g.paymentMode || 'OTHER',
+      amount: g._sum.amountPaid || 0,
+      count: g._count,
+      share: totalReceiptsAmt > 0 ? Math.round(((g._sum.amountPaid || 0) / totalReceiptsAmt) * 100) : 0,
+    }))
+    .sort((a, b) => b.amount - a.amount);
+
+  // Role-specific live queries
   let studentData: any = null;
   if (user.role === 'STUDENT' || user.role === 'PARENT') {
     studentData = await prisma.studentProfile.findFirst({
-      where: user.role === 'STUDENT' ? { userId: user.id } : { admissionNumber: 'EDV-2023-0101' },
+      where: user.role === 'STUDENT' ? { userId: user.id } : { isArchived: false },
       include: {
         user: true,
         enrollments: {
-          where: { academicYear: { isCurrent: true } },
-          include: { class: true, section: true },
+          include: { class: true, section: true, academicYear: true },
+          orderBy: { createdAt: 'desc' },
         },
         invoices: { include: { payments: true } },
-        attendance: { take: 10, orderBy: { date: 'desc' } },
+        attendance: { take: 30, orderBy: { date: 'desc' } },
         markEntries: { include: { examSchedule: { include: { subject: true, exam: true } } } },
-        transportAssign: { include: { route: true, stop: true } },
+        transportAssign: {
+          include: {
+            route: { include: { vehicle: { include: { driverStaff: { include: { user: true } } } } } },
+            stop: true,
+          },
+        },
       },
     });
   }
 
+  let teacherDashboardData: any = null;
+  if (user.role === 'TEACHER' || user.role === 'CLASS_TEACHER') {
+    const teacherProfile = await prisma.teacherProfile.findUnique({
+      where: { userId: user.id },
+      include: {
+        sections: { where: { isActive: true }, include: { class: true } },
+        teacherAllocations: { include: { class: true, section: true, subject: true } },
+        lessonPlans: {
+          include: { class: true, section: true, subject: true },
+          orderBy: { scheduledDate: 'desc' },
+          take: 4,
+        },
+      },
+    });
+
+    // Real students with recent absences for teacher watchlist
+    const absentRecs = await prisma.attendanceRecord.findMany({
+      where: { status: 'ABSENT' },
+      include: {
+        student: {
+          include: {
+            user: true,
+            enrollments: { include: { class: true, section: true }, take: 1 },
+          },
+        },
+      },
+      orderBy: { date: 'desc' },
+      take: 12,
+    });
+
+    const absentByStudent = new Map<string, { name: string; roll: string; className: string; absences: number }>();
+    for (const r of absentRecs) {
+      const cur = absentByStudent.get(r.studentId);
+      const enr = r.student.enrollments[0];
+      if (cur) {
+        cur.absences++;
+      } else {
+        absentByStudent.set(r.studentId, {
+          name: `${r.student.user.firstName} ${r.student.user.lastName}`,
+          roll: r.student.rollNumber || r.student.admissionNumber,
+          className: enr ? `${enr.class.name}-${enr.section.name}` : 'Active',
+          absences: 1,
+        });
+      }
+    }
+
+    const uniqueSectionIds = new Set<string>([
+      ...(teacherProfile?.sections.map((s) => s.id) || []),
+      ...(teacherProfile?.teacherAllocations.map((a) => a.sectionId) || []),
+    ]);
+
+    teacherDashboardData = {
+      assignedClassesCount: uniqueSectionIds.size,
+      lessonPlans: teacherProfile?.lessonPlans || [],
+      presentCount,
+      absentCount,
+      pendingSubmissions: Math.max(0, totalSubmissions - gradedSubmissions),
+      activeHomeworksCount: totalHomeworks,
+      watchlist: Array.from(absentByStudent.values())
+        .sort((a, b) => b.absences - a.absences)
+        .slice(0, 3),
+    };
+  }
+
   return (
     <div className="space-y-6">
-      {(user.role === 'PRINCIPAL' || user.role === 'VICE_PRINCIPAL') ? (
+      {user.role === 'PRINCIPAL' || user.role === 'VICE_PRINCIPAL' ? (
         <PrincipalDashboardView
           totalStudents={totalStudents}
           totalTeachers={totalTeachers}
@@ -117,21 +245,28 @@ export default async function DashboardPage() {
           upcomingEvents={upcomingEvents}
           announcements={announcements}
           recentHomeworks={recentHomeworks}
+          assignmentStats={assignmentStats}
         />
-      ) : (user.role === 'TEACHER' || user.role === 'CLASS_TEACHER') ? (
+      ) : user.role === 'TEACHER' || user.role === 'CLASS_TEACHER' ? (
         <TeacherDashboardView
           recentExams={recentExams}
           announcements={announcements}
+          teacherData={teacherDashboardData}
         />
       ) : user.role === 'STUDENT' ? (
         <StudentDashboardView
           studentData={studentData}
           announcements={announcements}
+          recentHomeworks={recentHomeworks}
+          assignmentStats={assignmentStats}
+          studyMaterialCount={studyMaterialCount}
         />
       ) : user.role === 'PARENT' ? (
         <ParentDashboardView
           studentData={studentData}
           announcements={announcements}
+          recentHomeworks={recentHomeworks}
+          assignmentStats={assignmentStats}
         />
       ) : user.role === 'ACCOUNTANT' ? (
         <AccountantDashboardView
@@ -139,6 +274,8 @@ export default async function DashboardPage() {
           totalPending={totalPending}
           totalExpenses={totalExpenses}
           recentInvoices={recentInvoices}
+          overdueInvoices={overdueInvoices}
+          paymentModeBreakdown={paymentModeBreakdown}
         />
       ) : (
         <AdminDashboardView
@@ -147,6 +284,7 @@ export default async function DashboardPage() {
           totalTeachers={totalTeachers}
           totalSubjects={totalSubjects}
           recentHomeworks={recentHomeworks}
+          assignmentStats={assignmentStats}
           totalCollected={totalCollected}
           totalPending={totalPending}
           totalExpenses={totalExpenses}

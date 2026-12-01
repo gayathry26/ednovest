@@ -407,9 +407,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside
-      className={`fixed top-0 bottom-0 left-0 z-30 flex flex-col bg-white transition-all duration-200 select-none ${
-        isCollapsed ? 'w-[76px]' : 'w-[230px]'
-      }`}
+      className={`fixed top-0 bottom-0 left-0 z-30 flex flex-col bg-white transition-all duration-200 select-none ${isCollapsed ? 'w-[76px]' : 'w-[230px]'
+        }`}
     >
       {/* School Logo Header */}
       <div className="h-[72px] px-5 flex items-center justify-between shrink-0">
@@ -462,7 +461,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   (item.href !== '/dashboard' && pathname.startsWith(item.href + '/')) ||
                   Boolean(
                     item.subRoutes &&
-                      item.subRoutes.some((sub) => pathname === sub || pathname.startsWith(sub + '/'))
+                    item.subRoutes.some((sub) => pathname === sub || pathname.startsWith(sub + '/'))
                   );
 
                 if (isCollapsed) {
@@ -472,11 +471,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       href={item.href}
                       title={displayLabel}
                       aria-label={displayLabel}
-                      className={`w-11 h-11 mx-auto flex items-center justify-center rounded-full transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B] ${
-                        isActive
-                          ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
-                          : 'text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA]'
-                      }`}
+                      className={`w-11 h-11 mx-auto flex items-center justify-center rounded-full transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B] ${isActive
+                        ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
+                        : 'text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA]'
+                        }`}
                     >
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </Link>
@@ -487,11 +485,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <Link
                     key={item.id}
                     href={item.href}
-                    className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-[13.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B] ${
-                      isActive
-                        ? 'bg-[#F2545B] text-white font-semibold shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
-                        : 'text-[#6B7280] font-medium hover:text-[#14142B] hover:bg-[#F5F6FA]'
-                    }`}
+                    className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-[13.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B] ${isActive
+                      ? 'bg-[#F2545B] text-white font-semibold shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
+                      : 'text-[#6B7280] font-medium hover:text-[#14142B] hover:bg-[#F5F6FA]'
+                      }`}
                   >
                     <Icon
                       className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}
@@ -528,11 +525,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
         <button
           onClick={handleLogout}
-          className={`flex items-center rounded-full text-[#6B7280] hover:text-[#F2545B] hover:bg-[#FFF0F1] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B] ${
-            isCollapsed
-              ? 'w-11 h-11 mx-auto justify-center'
-              : 'w-full px-3.5 py-2 text-[13px] font-semibold gap-2.5'
-          }`}
+          className={`flex items-center rounded-full text-[#6B7280] hover:text-[#F2545B] hover:bg-[#FFF0F1] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2545B] ${isCollapsed
+            ? 'w-11 h-11 mx-auto justify-center'
+            : 'w-full px-3.5 py-2 text-[13px] font-semibold gap-2.5'
+            }`}
           title={t('nav.signOut', 'Sign Out')}
           aria-label="Sign out"
         >

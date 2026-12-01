@@ -10,6 +10,7 @@ import {
   FileCheck2,
   AlertTriangle,
   BookMarked,
+  CheckCircle2,
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
 import { Card } from '@/components/ui/Card';
@@ -25,44 +26,61 @@ import { formatDate } from '@/lib/formatters';
 export interface TeacherDashboardProps {
   recentExams: any[];
   announcements: any[];
+  teacherData?: {
+    assignedClassesCount: number;
+    lessonPlans: any[];
+    presentCount: number;
+    absentCount: number;
+    pendingSubmissions: number;
+    activeHomeworksCount: number;
+    watchlist: Array<{ name: string; roll: string; className: string; absences: number }>;
+  };
 }
 
 export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
   recentExams,
   announcements,
+  teacherData,
 }) => {
+  const assignedClasses = teacherData?.assignedClassesCount ?? 0;
+  const presentCnt = teacherData?.presentCount ?? 0;
+  const absentCnt = teacherData?.absentCount ?? 0;
+  const totalMarked = presentCnt + absentCnt;
+  const attendancePct = totalMarked > 0 ? Math.round((presentCnt / totalMarked) * 100) : 0;
+  const lessonPlans = teacherData?.lessonPlans || [];
+  const watchlist = teacherData?.watchlist || [];
+
   return (
     <div className="space-y-6">
-      {/* Row 1: 3 Core Faculty Stat Cards */}
+      {/* Row 1: 3 Live Faculty Stat Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatCard
           compact
-          title="Teaching Classes"
-          value="4 Classes"
-          subtitle="Assigned active sections"
+          title="Teaching Sections"
+          value={String(assignedClasses)}
+          subtitle="Allocated active sections"
           icon={<BookOpen className="w-6 h-6" strokeWidth={1.75} />}
           variant="coral"
         />
         <StatCard
           compact
-          title="Today's Attendance"
-          value="93.3%"
-          subtitle="42 of 45 students present"
-          trend={{ value: '+1.2%', isPositive: true }}
+          title="Roll Call Attendance"
+          value={totalMarked > 0 ? `${attendancePct}%` : '—'}
+          subtitle={totalMarked > 0 ? `${presentCnt} of ${totalMarked} present` : 'No roll call marked yet'}
           icon={<CalendarCheck className="w-6 h-6" strokeWidth={1.75} />}
           variant="cyan"
         />
         <StatCard
           compact
-          title="Pending Evaluations"
-          value="18"
-          subtitle="8 homework tasks active"
+          title="Active Homeworks"
+          value={String(teacherData?.activeHomeworksCount ?? 0)}
+          subtitle={`${teacherData?.pendingSubmissions ?? 0} pending evaluation`}
           icon={<ClipboardList className="w-6 h-6" strokeWidth={1.75} />}
           variant="lavender"
         />
       </div>
 
-      {/* Row 2: 8-Col Live Teaching / Advisor Timetable + 4-Col Lesson Plans & Watchlist */}
+      {/* Row 2: 8-Col Live Teaching / Advisor Timetable + 4-Col Lesson Plans & Quick Actions */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
         <div className="xl:col-span-8">
           <TimetableGrid actionHref="/dashboard/timetable" />
@@ -75,7 +93,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
                 <h3 className="text-[18px] font-semibold text-[#14142B] leading-tight">
                   Lesson Plans
                 </h3>
-                <p className="text-[12px] text-[#6B7280] mt-0.5">Active chapter progress</p>
+                <p className="text-[12px] text-[#6B7280] mt-0.5">Your active syllabus entries</p>
               </div>
               <Link
                 href="/dashboard/lesson-plans"
@@ -85,33 +103,46 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
               </Link>
             </div>
 
-            <div className="space-y-3">
-              {[
-                { label: 'Class 10-A: Coordinate Geometry', pct: 85, next: 'Section Formula' },
-                { label: 'Class 9-B: Polynomials', pct: 70, next: 'Remainder Theorem' },
-              ].map((lp) => (
-                <div key={lp.label} className="p-3 rounded-2xl bg-[#F8F9FC] space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[12px]">
-                    <span className="font-semibold text-[#14142B] truncate">{lp.label}</span>
-                    <span className="font-bold text-[#16A34A] tabular-nums shrink-0">{lp.pct}%</span>
-                  </div>
-                  <div className="w-full h-1.5 rounded-full bg-[#ECEEF4] overflow-hidden">
-                    <div className="h-full rounded-full bg-[#F2545B]" style={{ width: `${lp.pct}%` }} />
-                  </div>
-                  <p className="text-[11px] text-[#8E93A6] truncate">Next: {lp.next}</p>
-                </div>
-              ))}
-            </div>
+            {lessonPlans.length === 0 ? (
+              <p className="text-xs text-[#8E93A6] py-4 text-center">
+                No lesson plans created yet.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {lessonPlans.slice(0, 2).map((lp: any) => {
+                  const pct =
+                    lp.completionStatus === 'COMPLETED'
+                      ? 100
+                      : lp.completionStatus === 'IN_PROGRESS'
+                      ? 60
+                      : 20;
+                  return (
+                    <div key={lp.id} className="p-3 rounded-2xl bg-[#F8F9FC] space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[12px]">
+                        <span className="font-semibold text-[#14142B] truncate">
+                          {lp.class?.name}-{lp.section?.name}: {lp.topicTitle}
+                        </span>
+                        <span className="font-bold text-[#16A34A] tabular-nums shrink-0">{pct}%</span>
+                      </div>
+                      <div className="w-full h-1.5 rounded-full bg-[#ECEEF4] overflow-hidden">
+                        <div className="h-full rounded-full bg-[#F2545B]" style={{ width: `${pct}%` }} />
+                      </div>
+                      <p className="text-[11px] text-[#8E93A6] truncate">
+                        {lp.subject?.name} · {formatDate(lp.scheduledDate, 'dd MMM')}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </Card>
 
           <Card hoverEffect className="p-6 flex-1 flex flex-col justify-between gap-3">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-[18px] font-semibold text-[#14142B] leading-tight">
-                  Quick Actions
-                </h3>
-                <p className="text-[12px] text-[#6B7280] mt-0.5">Everyday classroom tasks</p>
-              </div>
+            <div>
+              <h3 className="text-[18px] font-semibold text-[#14142B] leading-tight">
+                Quick Actions
+              </h3>
+              <p className="text-[12px] text-[#6B7280] mt-0.5">Everyday classroom tasks</p>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
@@ -148,11 +179,11 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
         <div className="xl:col-span-4">
           <DonutChart
             title="Class Attendance"
-            subtitle="Today's homeroom roll call"
-            presentPct={93}
-            absentPct={7}
-            presentCount={42}
-            absentCount={3}
+            subtitle="Recent campus roll call"
+            presentPct={attendancePct}
+            absentPct={totalMarked > 0 ? 100 - attendancePct : 0}
+            presentCount={presentCnt}
+            absentCount={absentCnt}
           />
         </div>
         <div className="md:col-span-2 xl:col-span-4">
@@ -163,7 +194,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
       {/* Class Advisor Cockpit */}
       <ClassAdvisorCockpit />
 
-      {/* Upcoming Exams & Student Watchlist */}
+      {/* Upcoming Exams & Live Absence Watchlist */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="p-6 space-y-4">
           <div className="flex items-center justify-between">
@@ -178,21 +209,25 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
               View all
             </Link>
           </div>
-          <div className="divide-y divide-[#F0F2F7]">
-            {recentExams.slice(0, 3).map((ex) => (
-              <div key={ex.id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-[13.5px] font-semibold text-[#14142B] truncate">{ex.name}</p>
-                  <p className="text-[11px] text-[#8E93A6] mt-0.5">
-                    {formatDate(ex.startDate)} – {formatDate(ex.endDate)}
-                  </p>
+          {recentExams.length === 0 ? (
+            <p className="text-xs text-[#8E93A6] py-4 text-center">No exams scheduled.</p>
+          ) : (
+            <div className="divide-y divide-[#F0F2F7]">
+              {recentExams.slice(0, 3).map((ex) => (
+                <div key={ex.id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[13.5px] font-semibold text-[#14142B] truncate">{ex.name}</p>
+                    <p className="text-[11px] text-[#8E93A6] mt-0.5">
+                      {formatDate(ex.startDate)} – {formatDate(ex.endDate)}
+                    </p>
+                  </div>
+                  <Badge variant={ex.isLocked ? 'danger' : 'success'} size="xs">
+                    {ex.isLocked ? 'Locked' : 'Open'}
+                  </Badge>
                 </div>
-                <Badge variant={ex.isLocked ? 'danger' : 'success'} size="xs">
-                  {ex.isLocked ? 'Locked' : 'Open'}
-                </Badge>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </Card>
 
         <Card className="p-6 space-y-4">
@@ -200,9 +235,9 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
             <div>
               <h3 className="text-[18px] font-semibold text-[#14142B] flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />
-                <span>Student Watchlist</span>
+                <span>Attendance Watchlist</span>
               </h3>
-              <p className="text-[12px] text-[#6B7280] mt-0.5">Attendance &amp; homework alerts</p>
+              <p className="text-[12px] text-[#6B7280] mt-0.5">Students with recent recorded absences</p>
             </div>
             <Link
               href="/dashboard/students"
@@ -211,22 +246,31 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
               Roster
             </Link>
           </div>
-          <div className="space-y-2.5">
-            {[
-              { name: 'Rohan Joshi (Roll #14)', note: 'Missed 3 consecutive days without leave note', href: '/dashboard/students', cta: 'Review' },
-              { name: 'Sneha Patel (Roll #22)', note: '2 homework assignments pending submission', href: '/dashboard/homework', cta: 'Remind' },
-            ].map((item) => (
-              <div key={item.name} className="p-3 rounded-2xl bg-[#FEF9C3]/40 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-[#14142B] truncate">{item.name}</p>
-                  <p className="text-[11px] text-[#854D0E] truncate mt-0.5">{item.note}</p>
+
+          {watchlist.length === 0 ? (
+            <div className="py-6 text-center space-y-1">
+              <CheckCircle2 className="w-6 h-6 text-[#16A34A] mx-auto" />
+              <p className="text-xs font-semibold text-[#14142B]">All students attending regularly</p>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {watchlist.map((item) => (
+                <div key={item.roll} className="p-3 rounded-2xl bg-[#FEF9C3]/40 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-semibold text-[#14142B] truncate">
+                      {item.name} ({item.className})
+                    </p>
+                    <p className="text-[11px] text-[#854D0E] truncate mt-0.5">
+                      {item.absences} recent absence{item.absences === 1 ? '' : 's'} logged
+                    </p>
+                  </div>
+                  <Link href="/dashboard/attendance">
+                    <Button variant="outline" size="sm">Review</Button>
+                  </Link>
                 </div>
-                <Link href={item.href}>
-                  <Button variant="outline" size="sm">{item.cta}</Button>
-                </Link>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </Card>
       </div>
     </div>

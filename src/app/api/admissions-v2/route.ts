@@ -123,67 +123,75 @@ export async function POST(req: NextRequest) {
       const admNo = `EDV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 89999)}`;
       const passHash = await hashPassword('password123');
 
-      const stUser = await prisma.user.create({
-        data: {
-          schoolId: user.schoolId,
-          email: `stu.${admNo.toLowerCase()}@edvonest.com`,
-          username: admNo.toLowerCase(),
-          passwordHash: passHash,
-          role: 'STUDENT',
-          firstName,
-          lastName,
-          phone: lead.parentPhone,
-        },
-      });
+      // Atomic transaction: User + StudentProfile + Enrollment + Lead update + SeatMatrix increment
+      const { student, updatedLead } = await prisma.$transaction(async (tx) => {
+        const stUser = await tx.user.create({
+          data: {
+            schoolId: user.schoolId,
+            email: `stu.${admNo.toLowerCase()}@edvonest.com`,
+            username: admNo.toLowerCase(),
+            passwordHash: passHash,
+            role: 'STUDENT',
+            firstName,
+            lastName,
+            phone: lead.parentPhone,
+          },
+        });
 
-      const student = await prisma.studentProfile.create({
-        data: {
-          userId: stUser.id,
-          admissionNumber: admNo,
-          dob: new Date(lead.dob || '2014-05-10'),
-          gender: lead.gender,
-          emergencyContact: lead.parentPhone,
-          city: 'Chennai',
-          state: 'Tamil Nadu',
-          lifecycleStage: 'ACTIVE_ENROLLMENT',
-        },
-      });
+        const st = await tx.studentProfile.create({
+          data: {
+            userId: stUser.id,
+            admissionNumber: admNo,
+            dob: new Date(lead.dob || '2014-05-10'),
+            gender: lead.gender,
+            emergencyContact: lead.parentPhone,
+            city: 'Chennai',
+            state: 'Tamil Nadu',
+            lifecycleStage: 'ACTIVE_ENROLLMENT',
+          },
+        });
 
-      const currentYear = await prisma.academicYear.findFirst({ where: { isCurrent: true } });
-      if (currentYear) {
-        const cls =
-          (await prisma.class.findFirst({
-            where: { name: lead.applyingClass, academicYearId: currentYear.id },
-            include: { sections: true },
-          })) ||
-          (await prisma.class.findFirst({
-            where: { academicYearId: currentYear.id },
-            include: { sections: true },
-          }));
+        const currentYear = await tx.academicYear.findFirst({ where: { isCurrent: true } });
+        if (currentYear) {
+          const cls =
+            (await tx.class.findFirst({
+              where: { name: lead.applyingClass, isActive: true },
+              include: { sections: { where: { isActive: true }, orderBy: { name: 'asc' } } },
+            })) ||
+            (await tx.class.findFirst({
+              where: { isActive: true },
+              include: { sections: { where: { isActive: true }, orderBy: { name: 'asc' } } },
+            }));
 
-        if (cls && cls.sections[0]) {
-          await prisma.studentEnrollment.create({
-            data: {
-              studentId: student.id,
-              classId: cls.id,
-              sectionId: cls.sections[0].id,
-              academicYearId: currentYear.id,
-            },
+          if (cls && cls.sections[0]) {
+            await tx.studentEnrollment.create({
+              data: {
+                studentId: st.id,
+                classId: cls.id,
+                sectionId: cls.sections[0].id,
+                academicYearId: currentYear.id,
+              },
+            });
+          }
+        }
+
+        const leadUpd = await tx.onlineAdmissionLead.update({
+          where: { id: lead.id },
+          data: { status: 'CONVERTED', convertedStudentId: st.id, applicationFeePaid: true },
+        });
+
+        const seatRow = await tx.classSeatMatrix.findUnique({
+          where: { className: lead.applyingClass },
+        });
+        if (seatRow) {
+          await tx.classSeatMatrix.update({
+            where: { id: seatRow.id },
+            data: { filledSeats: { increment: 1 } },
           });
         }
-      }
 
-      const updatedLead = await prisma.onlineAdmissionLead.update({
-        where: { id: lead.id },
-        data: { status: 'CONVERTED', convertedStudentId: student.id, applicationFeePaid: true },
+        return { student: st, updatedLead: leadUpd };
       });
-
-      await prisma.classSeatMatrix
-        .update({
-          where: { className: lead.applyingClass },
-          data: { filledSeats: { increment: 1 } },
-        })
-        .catch(() => {});
 
       await logAudit({
         schoolId: user.schoolId,

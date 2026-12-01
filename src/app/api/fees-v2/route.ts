@@ -111,35 +111,55 @@ export async function POST(req: NextRequest) {
         upiHandle,
       });
 
-      // Resolve campus receipt series
-      const series = await prisma.receiptSeriesConfig.findFirst();
-      const receiptNumber = series
-        ? `${series.prefix}-${series.nextNumber}`
-        : `REC-${Date.now().toString().slice(-6)}`;
-      if (series) {
-        await prisma.receiptSeriesConfig.update({
-          where: { id: series.id },
-          data: { nextNumber: { increment: 1 } },
+      // Atomic transaction: receipt series + payment receipt + invoice update + ledger posting
+      const { receipt, receiptNumber, ledgerEntry } = await prisma.$transaction(async (tx) => {
+        const series = await tx.receiptSeriesConfig.findFirst();
+        const rNo = series
+          ? `${series.prefix}-${series.nextNumber}`
+          : `REC-${Date.now().toString().slice(-6)}`;
+        if (series) {
+          await tx.receiptSeriesConfig.update({
+            where: { id: series.id },
+            data: { nextNumber: { increment: 1 } },
+          });
+        }
+
+        const rec = await tx.feePaymentReceipt.create({
+          data: {
+            schoolId: user.schoolId || 'edvonest-main-school',
+            receiptNumber: rNo,
+            invoiceId: invoice.id,
+            amountPaid: payAmount,
+            paymentMode: method,
+            transactionRef: gatewayRes.transactionRef,
+            collectedBy: `${user.firstName} ${user.lastName}`,
+            notes: `Online ${method} via ${gatewayRes.provider}`,
+          },
         });
-      }
 
-      const receipt = await prisma.feePaymentReceipt.create({
-        data: {
-          receiptNumber,
-          invoiceId: invoice.id,
-          amountPaid: payAmount,
-          paymentMode: method,
-          transactionRef: gatewayRes.transactionRef,
-          collectedBy: `${user.firstName} ${user.lastName}`,
-          notes: `Online ${method} via ${gatewayRes.provider}`,
-        },
-      });
+        const newPaid = invoice.paidAmount + payAmount;
+        const newStatus = newPaid >= invoice.totalAmount ? 'PAID' : 'PARTIALLY_PAID';
+        await tx.studentFeeInvoice.update({
+          where: { id: invoice.id },
+          data: { paidAmount: newPaid, status: newStatus },
+        });
 
-      const newPaid = invoice.paidAmount + payAmount;
-      const newStatus = newPaid >= invoice.totalAmount ? 'PAID' : 'PARTIALLY_PAID';
-      await prisma.studentFeeInvoice.update({
-        where: { id: invoice.id },
-        data: { paidAmount: newPaid, status: newStatus },
+        const ledger = await tx.financialLedgerEntry.create({
+          data: {
+            schoolId: user.schoolId || 'edvonest-main-school',
+            entryNumber: `LED-${Date.now().toString().slice(-8)}-${Math.floor(10 + Math.random() * 89)}`,
+            entryType: 'INCOME',
+            categoryName: 'Tuition Fee',
+            amount: payAmount,
+            paymentMode: method,
+            referenceType: 'FEE_PAYMENT',
+            referenceId: rec.id,
+            description: `Fee receipt ${rNo} for ${invoice.student.user.firstName} ${invoice.student.user.lastName} (${invoice.invoiceNumber})`,
+            createdById: user.id,
+          },
+        });
+
+        return { receipt: rec, receiptNumber: rNo, ledgerEntry: ledger };
       });
 
       await logAudit({
@@ -148,10 +168,16 @@ export async function POST(req: NextRequest) {
         action: 'GATEWAY_FEE_PAYMENT',
         module: 'FEES_FINANCE',
         recordId: receipt.id,
-        newValue: JSON.stringify({ receiptNumber, amount: payAmount, method, txn: gatewayRes.transactionRef }),
+        newValue: JSON.stringify({
+          receiptNumber,
+          ledgerEntryNumber: ledgerEntry.entryNumber,
+          amount: payAmount,
+          method,
+          txn: gatewayRes.transactionRef,
+        }),
       });
 
-      return NextResponse.json({ success: true, receipt, gateway: gatewayRes });
+      return NextResponse.json({ success: true, receipt, ledgerEntry, gateway: gatewayRes });
     }
 
     if (action === 'CREATE_MANDATE') {

@@ -30,12 +30,13 @@ export interface PrincipalDashboardProps {
   upcomingEvents: any[];
   announcements: any[];
   recentHomeworks?: any[];
+  assignmentStats?: any;
 }
 
 export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
   totalStudents,
   totalTeachers,
-  totalSubjects = 12,
+  totalSubjects = 0,
   presentCount,
   absentCount,
   totalCollected,
@@ -44,6 +45,7 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
   upcomingEvents,
   announcements,
   recentHomeworks = [],
+  assignmentStats,
 }) => {
   const attendanceRate =
     presentCount + absentCount > 0
@@ -98,7 +100,7 @@ export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
           <TimetableGrid actionHref="/dashboard/timetable" />
         </div>
         <div className="xl:col-span-4">
-          <AssignmentsStatusPanel recentHomeworks={recentHomeworks} />
+          <AssignmentsStatusPanel recentHomeworks={recentHomeworks} assignmentStats={assignmentStats} />
         </div>
       </div>
 

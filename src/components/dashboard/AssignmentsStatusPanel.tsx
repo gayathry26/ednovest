@@ -7,32 +7,47 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { formatDate } from '@/lib/formatters';
 
+export interface AssignmentStatsData {
+  totalHomeworks: number;
+  totalSubmissions: number;
+  completedSubmissions: number;
+  pendingSubmissions: number;
+}
+
 export interface AssignmentsStatusPanelProps {
   recentHomeworks?: any[];
+  assignmentStats?: AssignmentStatsData;
 }
 
 export const AssignmentsStatusPanel: React.FC<AssignmentsStatusPanelProps> = ({
   recentHomeworks = [],
+  assignmentStats,
 }) => {
-  const totalAssignments = Math.max(recentHomeworks.length, 10);
-  const classworkCount = 12;
-  const homeworkCount = Math.max(recentHomeworks.length + 12, 18);
-  const totalTasks = classworkCount + homeworkCount;
-  const completedCount = Math.min(totalTasks, 20);
-  const pendingCount = Math.max(0, totalTasks - completedCount);
-  const completionPct = totalTasks > 0 ? Math.round((completedCount / totalTasks) * 100) : 0;
+  const totalHomeworks = assignmentStats?.totalHomeworks ?? recentHomeworks.length;
+  const totalSubmissions =
+    assignmentStats?.totalSubmissions ??
+    recentHomeworks.reduce((sum, hw) => sum + (hw.submissions?.length || 0), 0);
+  const completedCount = assignmentStats?.completedSubmissions ?? totalSubmissions;
+  const pendingCount = assignmentStats?.pendingSubmissions ?? Math.max(0, totalHomeworks - completedCount);
+  const totalExpected = Math.max(completedCount + pendingCount, totalHomeworks, 1);
+  const completionPct =
+    totalHomeworks === 0 ? 0 : Math.min(100, Math.round((completedCount / totalExpected) * 100));
 
-  const statusItems = recentHomeworks.slice(0, 3).map((hw, idx) => ({
-    id: hw.id,
-    subject: hw.subject?.name || hw.title || 'Assignment',
-    dueLabel: `Due ${formatDate(hw.dueDate, 'dd MMM')}`,
-    status: idx < 2 ? 'Yet to submit' : 'Submitted',
-  }));
+  const statusItems = recentHomeworks.slice(0, 3).map((hw) => {
+    const subCount = hw.submissions?.length || 0;
+    const isSubmitted = subCount > 0;
+    return {
+      id: hw.id,
+      subject: hw.subject?.name || hw.title || 'Assignment',
+      dueLabel: `Due ${formatDate(hw.dueDate, 'dd MMM')} · ${subCount} submitted`,
+      status: isSubmitted ? 'Submitted' : 'Yet to submit',
+    };
+  });
 
   const stats = [
-    { label: 'Total', value: totalAssignments, color: 'text-[#14142B]' },
-    { label: 'Class work', value: classworkCount, color: 'text-[#0891B2]' },
-    { label: 'Home work', value: homeworkCount, color: 'text-[#7C3AED]' },
+    { label: 'Total tasks', value: totalHomeworks, color: 'text-[#14142B]' },
+    { label: 'Submissions', value: totalSubmissions, color: 'text-[#0891B2]' },
+    { label: 'Active', value: recentHomeworks.length, color: 'text-[#7C3AED]' },
     { label: 'Completed', value: completedCount, color: 'text-[#16A34A]' },
     { label: 'Pending', value: pendingCount, color: 'text-[#F2545B]' },
     { label: 'Done rate', value: `${completionPct}%`, color: 'text-[#14142B]' },
@@ -40,7 +55,6 @@ export const AssignmentsStatusPanel: React.FC<AssignmentsStatusPanelProps> = ({
 
   return (
     <div className="flex flex-col gap-6 h-full">
-      {/* Card 1: Assignments 2x3 Mini Stat Grid + Progress Bar */}
       <Card hoverEffect className="p-6 flex flex-col gap-4">
         <div className="flex items-start justify-between gap-2">
           <div>
@@ -48,7 +62,7 @@ export const AssignmentsStatusPanel: React.FC<AssignmentsStatusPanelProps> = ({
               Assignments
             </h3>
             <p className="text-[12px] text-[#6B7280] font-medium mt-0.5">
-              Classwork &amp; homework tracker
+              Live homework &amp; submission metrics
             </p>
           </div>
           <Link
@@ -74,12 +88,11 @@ export const AssignmentsStatusPanel: React.FC<AssignmentsStatusPanelProps> = ({
           ))}
         </div>
 
-        {/* Thin Progress Bar */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-[11px] font-medium">
             <span className="text-[#6B7280]">
               <strong className="text-[#14142B] tabular-nums">{completedCount}</strong> of{' '}
-              <strong className="text-[#14142B] tabular-nums">{totalTasks}</strong> completed
+              <strong className="text-[#14142B] tabular-nums">{totalExpected}</strong> completed
             </span>
             <span className="font-semibold text-[#16A34A] tabular-nums">{completionPct}%</span>
           </div>
@@ -92,7 +105,6 @@ export const AssignmentsStatusPanel: React.FC<AssignmentsStatusPanelProps> = ({
         </div>
       </Card>
 
-      {/* Card 2: Status List (Max 3 items, fills remaining height cleanly) */}
       <Card hoverEffect className="p-6 flex flex-col justify-between gap-3 flex-1">
         <div className="flex items-center justify-between gap-2">
           <div>
@@ -117,7 +129,7 @@ export const AssignmentsStatusPanel: React.FC<AssignmentsStatusPanelProps> = ({
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <p className="text-[13px] font-semibold text-[#14142B]">All caught up</p>
-            <p className="text-[11px] text-[#8E93A6]">No pending submissions right now.</p>
+            <p className="text-[11px] text-[#8E93A6]">No homework tasks assigned yet.</p>
           </div>
         ) : (
           <div className="divide-y divide-[#F0F2F7]">

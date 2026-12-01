@@ -29,6 +29,7 @@ export interface AdminDashboardProps {
   totalTeachers: number;
   totalSubjects?: number;
   recentHomeworks?: any[];
+  assignmentStats?: any;
   totalCollected: number;
   totalPending: number;
   totalExpenses: number;
@@ -45,8 +46,9 @@ export interface AdminDashboardProps {
 export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   totalStudents,
   totalTeachers,
-  totalSubjects = 12,
+  totalSubjects = 0,
   recentHomeworks = [],
+  assignmentStats,
   totalCollected,
   totalPending,
   totalExpenses,
@@ -109,7 +111,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <TimetableGrid actionHref="/dashboard/timetable" />
         </div>
         <div className="xl:col-span-4">
-          <AssignmentsStatusPanel recentHomeworks={recentHomeworks} />
+          <AssignmentsStatusPanel recentHomeworks={recentHomeworks} assignmentStats={assignmentStats} />
         </div>
       </div>
 

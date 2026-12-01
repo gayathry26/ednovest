@@ -128,25 +128,45 @@ export async function POST(req: NextRequest) {
         referenceLabel: invoice.invoiceNumber,
       });
 
-      const receipt = await prisma.feePaymentReceipt.create({
-        data: {
-          receiptNumber: `PR-${Date.now().toString().slice(-6)}`,
-          invoiceId: invoice.id,
-          amountPaid: payAmt,
-          paymentMode: method,
-          transactionRef: gw.transactionRef,
-          collectedBy: `${user.firstName} ${user.lastName}`,
-          notes: `Parent Portal ${method} (${gw.provider})`,
-        },
-      });
+      const receipt = await prisma.$transaction(async (tx) => {
+        const rec = await tx.feePaymentReceipt.create({
+          data: {
+            schoolId: user.schoolId || 'edvonest-main-school',
+            receiptNumber: `PR-${Date.now().toString().slice(-6)}`,
+            invoiceId: invoice.id,
+            amountPaid: payAmt,
+            paymentMode: method,
+            transactionRef: gw.transactionRef,
+            collectedBy: `${user.firstName} ${user.lastName}`,
+            notes: `Parent Portal ${method} (${gw.provider})`,
+          },
+        });
 
-      const nextPaid = invoice.paidAmount + payAmt;
-      await prisma.studentFeeInvoice.update({
-        where: { id: invoice.id },
-        data: {
-          paidAmount: nextPaid,
-          status: nextPaid >= invoice.totalAmount ? 'PAID' : 'PARTIALLY_PAID',
-        },
+        const nextPaid = invoice.paidAmount + payAmt;
+        await tx.studentFeeInvoice.update({
+          where: { id: invoice.id },
+          data: {
+            paidAmount: nextPaid,
+            status: nextPaid >= invoice.totalAmount ? 'PAID' : 'PARTIALLY_PAID',
+          },
+        });
+
+        await tx.financialLedgerEntry.create({
+          data: {
+            schoolId: user.schoolId || 'edvonest-main-school',
+            entryNumber: `LED-${Date.now().toString().slice(-8)}-${Math.floor(10 + Math.random() * 89)}`,
+            entryType: 'INCOME',
+            categoryName: 'Tuition Fee',
+            amount: payAmt,
+            paymentMode: method,
+            referenceType: 'FEE_PAYMENT',
+            referenceId: rec.id,
+            description: `Parent Portal payment ${rec.receiptNumber} (${invoice.invoiceNumber})`,
+            createdById: user.id,
+          },
+        });
+
+        return rec;
       });
 
       await logAudit({
