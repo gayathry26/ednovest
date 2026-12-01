@@ -10,38 +10,55 @@ export default async function AcademicsPage() {
   if (!user) redirect('/login');
   if (!canAccessModule(user.role, 'ACADEMICS')) redirect('/dashboard');
 
-  const [yearsData, classesData, subjectsData, materialsData, teachersData] = await Promise.all([
-    prisma.academicYear.findMany({ orderBy: { startDate: 'desc' } }),
-    prisma.class.findMany({
-      where: { isActive: true },
-      include: {
-        sections: {
-          where: { isActive: true },
-          include: {
-            classTeacher: { include: { user: true } },
-            _count: { select: { enrollments: true } },
+  const schoolId = user.schoolId || 'edvonest-main-school';
+
+  const [yearsData, classesData, subjectsData, materialsData, teachersData, classroomsData] =
+    await Promise.all([
+      prisma.academicYear.findMany({
+        where: { OR: [{ schoolId }, { schoolId: null }] },
+        orderBy: [{ isCurrent: 'desc' }, { startDate: 'desc' }],
+      }),
+      prisma.class.findMany({
+        where: { isActive: true, OR: [{ schoolId }, { schoolId: null }] },
+        include: {
+          sections: {
+            where: { isActive: true },
+            include: {
+              classTeacher: { include: { user: true } },
+              _count: { select: { enrollments: true } },
+            },
+            orderBy: { name: 'asc' },
+          },
+          _count: { select: { enrollments: true } },
+        },
+        orderBy: { numericOrder: 'asc' },
+      }),
+      prisma.subject.findMany({
+        include: {
+          class: true,
+          teacherSubjects: { include: { teacher: { include: { user: true } } } },
+          teacherAllocations: {
+            include: {
+              teacher: { include: { user: true } },
+              section: true,
+            },
           },
         },
-        _count: { select: { enrollments: true } },
-      },
-      orderBy: { numericOrder: 'asc' },
-    }),
-    prisma.subject.findMany({
-      include: {
-        class: true,
-        teacherSubjects: { include: { teacher: { include: { user: true } } } },
-      },
-      orderBy: { name: 'asc' },
-    }),
-    prisma.studyMaterial.findMany({
-      include: { subject: true },
-    }),
-    prisma.teacherProfile.findMany({
-      where: { status: 'ACTIVE' },
-      include: { user: true },
-      orderBy: { user: { firstName: 'asc' } },
-    }),
-  ]);
+        orderBy: [{ class: { numericOrder: 'asc' } }, { name: 'asc' }],
+      }),
+      prisma.studyMaterial.findMany({
+        include: { subject: true },
+      }),
+      prisma.teacherProfile.findMany({
+        where: { status: 'ACTIVE', user: { isActive: true } },
+        include: { user: true },
+        orderBy: { user: { firstName: 'asc' } },
+      }),
+      prisma.classroom.findMany({
+        where: { schoolId },
+        orderBy: [{ roomType: 'asc' }, { roomNumber: 'asc' }],
+      }),
+    ]);
 
   return (
     <AcademicsClient
@@ -50,6 +67,7 @@ export default async function AcademicsPage() {
       subjects={subjectsData}
       studyMaterials={materialsData}
       teachers={teachersData}
+      initialClassrooms={classroomsData}
       userRole={user.role}
     />
   );

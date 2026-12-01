@@ -310,6 +310,7 @@ export async function POST(req: NextRequest) {
               sectionId: e.sectionId,
               subjectId: e.subjectId,
               teacherId: e.teacherId,
+              classroomId: e.classroomId,
               dayOfWeek: e.dayOfWeek,
               periodIndex: e.periodIndex,
               startTime: e.startTime,

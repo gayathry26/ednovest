@@ -47,7 +47,16 @@ function formatTimetablePayload(tt: any) {
       periodIndex: e.periodIndex,
       startTime: normalizeTime24(e.startTime),
       endTime: normalizeTime24(e.endTime),
-      roomNumber: e.roomNumber || '',
+      classroomId: e.classroomId || null,
+      roomNumber: e.classroom ? `${e.classroom.name} (${e.classroom.roomNumber})` : e.roomNumber || '',
+      classroom: e.classroom
+        ? {
+            id: e.classroom.id,
+            name: e.classroom.name,
+            roomNumber: e.classroom.roomNumber,
+            roomType: e.classroom.roomType,
+          }
+        : null,
       subject: e.subject
         ? { id: e.subject.id, name: e.subject.name, code: e.subject.code }
         : null,
@@ -127,22 +136,11 @@ export async function GET(req: NextRequest) {
       allSections[0] ||
       null;
 
-    // Collect distinct classrooms from DB sections + standard campus labs
-    const roomSet = new Set<string>([
-      'Room 101',
-      'Room 102',
-      'Room 103',
-      'Room 104',
-      'Room 201',
-      'Room 202',
-      'Science Lab 1',
-      'Physics Lab',
-      'Computer Lab 1',
-      'Activity Hall',
-    ]);
-    for (const sec of allSections) {
-      if (sec.roomNo) roomSet.add(sec.roomNo);
-    }
+    // Collect real registered active classrooms from Classroom Management (NO mock fallback rooms)
+    const registeredClassrooms = await prisma.classroom.findMany({
+      where: { schoolId, isActive: true },
+      orderBy: [{ roomType: 'asc' }, { roomNumber: 'asc' }],
+    });
 
     let draftTimetable = null;
     let publishedTimetable = null;
@@ -195,6 +193,7 @@ export async function GET(req: NextRequest) {
           include: {
             subject: true,
             teacher: { include: { user: true } },
+            classroom: true,
           },
           orderBy: [{ dayOfWeek: 'asc' as const }, { periodIndex: 'asc' as const }],
         },
@@ -277,7 +276,13 @@ export async function GET(req: NextRequest) {
         user: t.user,
         eligibleSubjects: t.teacherSubjects.map((ts) => ts.subject.name),
       })),
-      classrooms: Array.from(roomSet).sort(),
+      classrooms: registeredClassrooms.map((r) => ({
+        id: r.id,
+        name: r.name,
+        roomNumber: r.roomNumber,
+        roomType: r.roomType,
+        capacity: r.capacity,
+      })),
       draftTimetable,
       publishedTimetable,
     });
@@ -305,11 +310,9 @@ export async function POST(req: NextRequest) {
       sectionId,
       subjectId,
       teacherId,
+      classroomId,
       dayOfWeek,
       periodIndex,
-      startTime,
-      endTime,
-      roomNumber,
       workingDays,
       periods,
       breaks,
@@ -367,33 +370,41 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const normStart = normalizeTime24(startTime || '08:30');
-    const normEnd = normalizeTime24(endTime || '09:15');
+    // Authoritative configured periods (from existing draft or default Period Configuration)
+    const configuredPeriods = existingDraft
+      ? safeParsePeriods(existingDraft.periodsJson)
+      : Array.isArray(periods) && periods.length > 0
+      ? periods
+      : DEFAULT_PERIOD_TIMES;
 
-    // Ensure draft timetable exists (only create after validation or check validation with existingDraft?.id)
-    const conflicts = await validateTimetableSlot({
+    // Strict master-data & clash validation (derives startTime/endTime ONLY from Period Configuration)
+    const validation = await validateTimetableSlot({
       schoolId,
       academicYearId: activeYear.id,
       sectionId,
       timetableId: existingDraft?.id || null,
       subjectId,
       teacherId,
+      classroomId: classroomId || null,
       dayOfWeek,
       periodIndex: Number(periodIndex),
-      startTime: normStart,
-      endTime: normEnd,
-      roomNumber: roomNumber?.trim() || null,
+      configuredPeriods,
+      strictMasterData: true,
     });
 
-    if (conflicts.length > 0) {
+    if (validation.conflicts.length > 0 || !validation.resolvedPeriod || !validation.resolvedClassroom) {
       return NextResponse.json(
         {
-          error: conflicts[0].message,
-          conflicts,
+          error: validation.conflicts[0]?.message || 'Invalid timetable assignment.',
+          conflicts: validation.conflicts,
         },
         { status: 409 }
       );
     }
+
+    const normStart = validation.resolvedPeriod.start;
+    const normEnd = validation.resolvedPeriod.end;
+    const resolvedClassroom = validation.resolvedClassroom;
 
     let draft = existingDraft;
     if (!draft) {
@@ -407,19 +418,14 @@ export async function POST(req: NextRequest) {
           status: 'DRAFT',
           version: 1,
           workingDaysJson: JSON.stringify(workingDays || DEFAULT_WORKING_DAYS),
-          periodsJson: JSON.stringify(periods || DEFAULT_PERIOD_TIMES),
+          periodsJson: JSON.stringify(configuredPeriods),
           breaksJson: JSON.stringify(breaks || DEFAULT_BREAKS),
           createdById: user.id,
         },
       });
-    } else if (Array.isArray(periods) && periods.length > 0) {
-      await prisma.timetable.update({
-        where: { id: draft.id },
-        data: { periodsJson: JSON.stringify(periods) },
-      });
     }
 
-    // Upsert entry inside this draft timetable
+    // Upsert entry inside this draft timetable saving actual foreign-key IDs
     const existingSlot = await prisma.timetableEntry.findFirst({
       where: {
         timetableId: draft.id,
@@ -431,6 +437,7 @@ export async function POST(req: NextRequest) {
     const entryInclude = {
       subject: true,
       teacher: { include: { user: true } },
+      classroom: true,
     };
 
     const entry = existingSlot
@@ -439,9 +446,10 @@ export async function POST(req: NextRequest) {
           data: {
             subjectId,
             teacherId,
+            classroomId: resolvedClassroom.id,
             startTime: normStart,
             endTime: normEnd,
-            roomNumber: roomNumber?.trim() || null,
+            roomNumber: resolvedClassroom.roomNumber,
           },
           include: entryInclude,
         })
@@ -452,11 +460,12 @@ export async function POST(req: NextRequest) {
             sectionId: section.id,
             subjectId,
             teacherId,
+            classroomId: resolvedClassroom.id,
             dayOfWeek,
             periodIndex: Number(periodIndex),
             startTime: normStart,
             endTime: normEnd,
-            roomNumber: roomNumber?.trim() || null,
+            roomNumber: resolvedClassroom.roomNumber,
           },
           include: entryInclude,
         });

@@ -76,12 +76,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Section not found' }, { status: 404 });
     }
 
-    const targetYearId = academicYearId || section.class.academicYearId;
+    let targetYearId = academicYearId || section.class.academicYearId;
     if (!targetYearId) {
       const activeYear = await prisma.academicYear.findFirst({ where: { isCurrent: true } });
       if (!activeYear) {
         return NextResponse.json({ error: 'No active academic year found' }, { status: 400 });
       }
+      targetYearId = activeYear.id;
     }
 
     // Check if an allocation already exists for this section & subject

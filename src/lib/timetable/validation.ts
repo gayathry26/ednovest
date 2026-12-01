@@ -51,12 +51,14 @@ export interface TimetableConflict {
   code:
     | 'MISSING_FIELD'
     | 'INVALID_TIME'
+    | 'INVALID_PERIOD'
     | 'TIME_OVERLAP'
     | 'TEACHER_CLASH'
     | 'ROOM_CLASH'
     | 'TEACHER_INACTIVE'
     | 'TEACHER_INELIGIBLE'
     | 'SUBJECT_CURRICULUM'
+    | 'CLASSROOM_INVALID'
     | 'DUPLICATE_PERIOD'
     | 'INVALID_SECTION'
     | 'INVALID_YEAR';
@@ -66,11 +68,6 @@ export interface TimetableConflict {
   conflictingSection?: string;
 }
 
-/**
- * Converts "HH:MM" (24h) or "hh:mm" (school hours) into minutes from midnight.
- * Note: handles legacy 12h afternoon values like "01:00" / "01:45" as 13:00 / 13:45
- * when hour is between 1 and 6 so legacy rows never cause false overlap errors.
- */
 export function parseTimeToMinutes(timeStr: string): number | null {
   if (!timeStr || typeof timeStr !== 'string') return null;
   const trimmed = timeStr.trim();
@@ -87,7 +84,6 @@ export function parseTimeToMinutes(timeStr: string): number | null {
     if (meridiem === 'AM' && hours === 12) hours = 0;
   } else {
     if (hours < 0 || hours > 23) return null;
-    // Normalize school afternoon legacy strings like "01:00" -> 13:00
     if (hours >= 1 && hours <= 6) hours += 12;
   }
   return hours * 60 + mins;
@@ -150,12 +146,6 @@ export function safeParsePeriods(json?: string | null): TimetablePeriod[] {
   return DEFAULT_PERIOD_TIMES;
 }
 
-/**
- * Validates custom period schedule definitions:
- * - Between 1 and 12 periods
- * - Every period has valid start < end
- * - No two periods overlap in time
- */
 export function validatePeriodDefinitions(periods: TimetablePeriod[]): TimetableConflict[] {
   const conflicts: TimetableConflict[] = [];
   if (!Array.isArray(periods) || periods.length === 0) {
@@ -173,7 +163,14 @@ export function validatePeriodDefinitions(periods: TimetablePeriod[]): Timetable
     return conflicts;
   }
 
-  const parsed: Array<{ index: number; label: string; startMin: number; endMin: number; start: string; end: string }> = [];
+  const parsed: Array<{
+    index: number;
+    label: string;
+    startMin: number;
+    endMin: number;
+    start: string;
+    end: string;
+  }> = [];
   for (const p of periods) {
     const s = parseTimeToMinutes(p.start);
     const e = parseTimeToMinutes(p.end);
@@ -185,7 +182,14 @@ export function validatePeriodDefinitions(periods: TimetablePeriod[]): Timetable
       });
       continue;
     }
-    parsed.push({ index: p.index, label: p.label, startMin: s, endMin: e, start: p.start, end: p.end });
+    parsed.push({
+      index: p.index,
+      label: p.label,
+      startMin: s,
+      endMin: e,
+      start: p.start,
+      end: p.end,
+    });
   }
 
   for (let i = 0; i < parsed.length; i++) {
@@ -210,22 +214,56 @@ export interface SlotValidationInput {
   timetableId?: string | null;
   subjectId: string;
   teacherId: string;
+  classroomId?: string | null;
   dayOfWeek: string;
   periodIndex: number;
-  startTime: string;
-  endTime: string;
-  roomNumber?: string | null;
+  configuredPeriods: TimetablePeriod[];
+  /** Strict mode enforces Classroom FK + TeacherAllocation FK (default: true for all new assignments) */
+  strictMasterData?: boolean;
 }
 
 /**
- * Validates a single timetable slot against ALL rules:
- * 1. Mandatory fields & valid time window
- * 2. Academic year & section validity + school isolation
- * 3. Subject curriculum match (when class has mapped subjects)
- * 4. Teacher active & subject eligibility check
- * 5. No time overlap with other periods in the same timetable on the same day
- * 6. Teacher clash across OTHER sections' active timetables (same period or overlapping time)
- * 7. Classroom clash across OTHER sections' active timetables (same period or overlapping time)
+ * Fetches other sections' active timetable entries on the same day so we can check
+ * live Teacher and Classroom availability consistently in both slot-options and POST validation.
+ */
+export async function getActiveOtherSectionEntries(
+  schoolId: string,
+  academicYearId: string,
+  sectionId: string,
+  dayOfWeek: string
+) {
+  const otherSectionEntries = await prisma.timetableEntry.findMany({
+    where: {
+      academicYearId,
+      dayOfWeek,
+      sectionId: { not: sectionId },
+      timetable: {
+        schoolId,
+        status: { in: ['PUBLISHED', 'DRAFT'] },
+      },
+    },
+    include: {
+      section: { include: { class: true } },
+      teacher: { include: { user: true } },
+      subject: true,
+      classroom: true,
+      timetable: { select: { id: true, status: true, version: true } },
+    },
+  });
+
+  // Per other section, prefer its PUBLISHED version if one exists; otherwise check its DRAFT
+  return otherSectionEntries.filter((e) => {
+    const secHasPublished = otherSectionEntries.some(
+      (o) => o.sectionId === e.sectionId && o.timetable?.status === 'PUBLISHED'
+    );
+    if (secHasPublished) return e.timetable?.status === 'PUBLISHED';
+    return true;
+  });
+}
+
+/**
+ * Master-data-driven backend slot validation.
+ * Derives authoritative startTime/endTime from Period Configuration and validates all FKs & clashes.
  */
 export async function validateTimetableSlot(
   input: SlotValidationInput,
@@ -235,7 +273,11 @@ export async function validateTimetableSlot(
     startTime: string;
     endTime: string;
   }>
-): Promise<TimetableConflict[]> {
+): Promise<{
+  conflicts: TimetableConflict[];
+  resolvedPeriod?: TimetablePeriod;
+  resolvedClassroom?: { id: string; name: string; roomNumber: string } | null;
+}> {
   const conflicts: TimetableConflict[] = [];
   const {
     schoolId,
@@ -244,14 +286,14 @@ export async function validateTimetableSlot(
     timetableId,
     subjectId,
     teacherId,
+    classroomId,
     dayOfWeek,
     periodIndex,
-    startTime,
-    endTime,
-    roomNumber,
+    configuredPeriods,
+    strictMasterData = true,
   } = input;
 
-  // 1. Mandatory fields
+  // 1. Mandatory FK fields
   if (!academicYearId || !sectionId || !subjectId || !teacherId || !dayOfWeek || !periodIndex) {
     conflicts.push({
       code: 'MISSING_FIELD',
@@ -259,7 +301,17 @@ export async function validateTimetableSlot(
       periodIndex,
       message: 'Academic year, section, subject, teacher, day, and period are all mandatory.',
     });
-    return conflicts;
+    return { conflicts };
+  }
+
+  if (strictMasterData && !classroomId) {
+    conflicts.push({
+      code: 'CLASSROOM_INVALID',
+      dayOfWeek,
+      periodIndex,
+      message: 'A registered Classroom / Lab must be selected from Classroom Management.',
+    });
+    return { conflicts };
   }
 
   if (!VALID_DAYS.includes(dayOfWeek as DayOfWeek)) {
@@ -267,38 +319,51 @@ export async function validateTimetableSlot(
       code: 'MISSING_FIELD',
       dayOfWeek,
       periodIndex,
-      message: `Invalid day "${dayOfWeek}". Must be MONDAY through SATURDAY.`,
+      message: `Invalid day "${dayOfWeek}".`,
     });
-    return conflicts;
+    return { conflicts };
   }
 
-  const startMin = parseTimeToMinutes(startTime);
-  const endMin = parseTimeToMinutes(endTime);
+  // 2. Period MUST belong to configured Period Configuration (no forged timings!)
+  const resolvedPeriod = configuredPeriods.find((p) => p.index === Number(periodIndex));
+  if (!resolvedPeriod) {
+    conflicts.push({
+      code: 'INVALID_PERIOD',
+      dayOfWeek,
+      periodIndex,
+      message: `Period ${periodIndex} is not configured in this timetable's Period Configuration.`,
+    });
+    return { conflicts };
+  }
+
+  const startMin = parseTimeToMinutes(resolvedPeriod.start);
+  const endMin = parseTimeToMinutes(resolvedPeriod.end);
   if (startMin === null || endMin === null || startMin >= endMin) {
     conflicts.push({
       code: 'INVALID_TIME',
       dayOfWeek,
       periodIndex,
-      message: `Invalid period timing (${startTime} – ${endTime}). Start time must be strictly earlier than end time.`,
+      message: `Invalid configured timing for ${resolvedPeriod.label}. Update it in Periods & Breaks.`,
     });
-    return conflicts;
+    return { conflicts };
   }
 
-  // 2. Validate Academic Year, Section, Subject, Teacher in parallel
-  const [year, section, subject, teacher] = await Promise.all([
+  // 3. Load master entities in parallel
+  const [year, section, subject, teacher, classroom] = await Promise.all([
     prisma.academicYear.findUnique({ where: { id: academicYearId } }),
     prisma.section.findUnique({
       where: { id: sectionId },
-      include: { class: { include: { subjects: true } } },
+      include: { class: true },
     }),
     prisma.subject.findUnique({ where: { id: subjectId } }),
     prisma.teacherProfile.findUnique({
       where: { id: teacherId },
       include: {
         user: true,
-        teacherSubjects: { include: { subject: true } },
+        teacherAllocations: true,
       },
     }),
+    classroomId ? prisma.classroom.findUnique({ where: { id: classroomId } }) : Promise.resolve(null),
   ]);
 
   if (!year || (year.schoolId && year.schoolId !== schoolId)) {
@@ -306,9 +371,9 @@ export async function validateTimetableSlot(
       code: 'INVALID_YEAR',
       dayOfWeek,
       periodIndex,
-      message: 'Selected Academic Year is invalid or does not belong to your institution.',
+      message: 'Selected Academic Year is invalid or outside your institution.',
     });
-    return conflicts;
+    return { conflicts };
   }
 
   if (!section || !section.isActive || (section.class.schoolId && section.class.schoolId !== schoolId)) {
@@ -318,85 +383,70 @@ export async function validateTimetableSlot(
       periodIndex,
       message: 'Selected Class & Section is invalid, inactive, or outside your institution.',
     });
-    return conflicts;
+    return { conflicts };
   }
 
-  if (!subject) {
+  // 4. Subject strictly belongs to the selected class & is active
+  if (!subject || !subject.isActive) {
     conflicts.push({
       code: 'SUBJECT_CURRICULUM',
       dayOfWeek,
       periodIndex,
-      message: 'Selected subject does not exist.',
+      message: 'Selected subject does not exist or is inactive in Subject Management.',
     });
-    return conflicts;
+    return { conflicts };
   }
 
-  // 3. Subject belongs to class curriculum (where applicable: if this class has dedicated subjects)
-  const classSubjects = section.class.subjects || [];
-  if (classSubjects.length > 0) {
-    const matchesByIdOrName = classSubjects.some(
-      (cs) => cs.id === subject.id || cs.name.toLowerCase() === subject.name.toLowerCase()
+  if (strictMasterData && subject.classId !== section.classId) {
+    conflicts.push({
+      code: 'SUBJECT_CURRICULUM',
+      dayOfWeek,
+      periodIndex,
+      message: `Subject "${subject.name}" is not mapped to ${section.class.name} in Subject Management.`,
+    });
+  }
+
+  // 5. Teacher is active AND allocated to this Subject & Class in Teacher-Subject-Class Allocation
+  if (!teacher || !teacher.user || !teacher.user.isActive || teacher.status !== 'ACTIVE') {
+    conflicts.push({
+      code: 'TEACHER_INACTIVE',
+      dayOfWeek,
+      periodIndex,
+      message: 'Selected teacher does not exist or is currently inactive in Teachers & HR.',
+    });
+    return { conflicts };
+  }
+
+  if (strictMasterData) {
+    const isAllocated = teacher.teacherAllocations.some(
+      (a) =>
+        a.subjectId === subject.id &&
+        a.classId === section.classId &&
+        (a.academicYearId === academicYearId || !a.academicYearId)
     );
-    if (!matchesByIdOrName) {
+    if (!isAllocated) {
       conflicts.push({
-        code: 'SUBJECT_CURRICULUM',
+        code: 'TEACHER_INELIGIBLE',
         dayOfWeek,
         periodIndex,
-        message: `Subject "${subject.name}" is not mapped to ${section.class.name}'s curriculum.`,
+        message: `Teacher ${teacher.user.firstName} ${teacher.user.lastName} is not allocated to teach "${subject.name}" for ${section.class.name}. Configure Teacher-Subject Allocation first.`,
       });
     }
   }
 
-  // 4. Teacher active & eligible check
-  if (!teacher || !teacher.user) {
-    conflicts.push({
-      code: 'TEACHER_INACTIVE',
-      dayOfWeek,
-      periodIndex,
-      message: 'Selected teacher record was not found.',
-    });
-    return conflicts;
-  }
-
-  if (!teacher.user.isActive) {
-    conflicts.push({
-      code: 'TEACHER_INACTIVE',
-      dayOfWeek,
-      periodIndex,
-      message: `Teacher ${teacher.user.firstName} ${teacher.user.lastName} is currently inactive and cannot be assigned.`,
-    });
-  }
-
-  // Check subject eligibility only when teacher has explicit TeacherSubject mappings AND another active teacher covers this subject
-  if (teacher.teacherSubjects.length > 0) {
-    const eligible = teacher.teacherSubjects.some(
-      (ts) =>
-        ts.subjectId === subject.id ||
-        ts.subject.name.toLowerCase() === subject.name.toLowerCase()
-    );
-    // Allow teachers whose specialization mentions "All" or if no other teacher is explicitly mapped to this subject
-    if (!eligible) {
-      const otherEligibleCount = await prisma.teacherSubject.count({
-        where: {
-          subject: { name: subject.name },
-          teacher: { user: { isActive: true } },
-        },
+  // 6. Classroom exists, is active, and belongs to institution
+  if (strictMasterData) {
+    if (!classroom || !classroom.isActive || classroom.schoolId !== schoolId) {
+      conflicts.push({
+        code: 'CLASSROOM_INVALID',
+        dayOfWeek,
+        periodIndex,
+        message: 'Selected Classroom / Lab is not registered or is inactive in Classroom Management.',
       });
-      if (otherEligibleCount > 0) {
-        const eligibleNames = Array.from(
-          new Set(teacher.teacherSubjects.map((ts) => ts.subject.name))
-        ).join(', ');
-        conflicts.push({
-          code: 'TEACHER_INELIGIBLE',
-          dayOfWeek,
-          periodIndex,
-          message: `Teacher ${teacher.user.firstName} ${teacher.user.lastName} is mapped for [${eligibleNames}] and is not eligible for "${subject.name}".`,
-        });
-      }
     }
   }
 
-  // 5. Same-timetable period time overlap check
+  // 7. Same-timetable period overlap check
   const siblingEntries =
     siblingEntriesOverride ??
     (timetableId
@@ -415,44 +465,18 @@ export async function validateTimetableSlot(
         code: 'TIME_OVERLAP',
         dayOfWeek,
         periodIndex,
-        message: `Time overlap on ${dayOfWeek}: Period ${periodIndex} (${formatTime12h(startTime)}–${formatTime12h(endTime)}) overlaps with Period ${sib.periodIndex} (${formatTime12h(sib.startTime)}–${formatTime12h(sib.endTime)}).`,
+        message: `Time overlap on ${dayOfWeek}: ${resolvedPeriod.label} (${formatTime12h(resolvedPeriod.start)}–${formatTime12h(resolvedPeriod.end)}) overlaps with Period ${sib.periodIndex}.`,
       });
     }
   }
 
-  // 6 & 7. Cross-section Teacher Clash & Classroom Clash
-  // Compare against OTHER sections' active timetables (PUBLISHED or DRAFT, excluding ARCHIVED)
-  // in the same academic year & institution.
-  const otherSectionEntries = await prisma.timetableEntry.findMany({
-    where: {
-      academicYearId,
-      dayOfWeek,
-      sectionId: { not: sectionId },
-      timetable: {
-        schoolId,
-        status: { in: ['PUBLISHED', 'DRAFT'] },
-      },
-    },
-    include: {
-      section: { include: { class: true } },
-      teacher: { include: { user: true } },
-      subject: true,
-      timetable: { select: { id: true, status: true, version: true } },
-    },
-  });
-
-  // Deduplicate by other section: if another section has BOTH a PUBLISHED and a newer DRAFT,
-  // check against its PUBLISHED version (and if only DRAFT exists, check against that DRAFT)
-  // so archived/superseded drafts don't cause phantom conflicts.
-  const relevantOtherEntries = otherSectionEntries.filter((e) => {
-    const secHasPublished = otherSectionEntries.some(
-      (o) => o.sectionId === e.sectionId && o.timetable?.status === 'PUBLISHED'
-    );
-    if (secHasPublished) return e.timetable?.status === 'PUBLISHED';
-    return true;
-  });
-
-  const cleanRoom = roomNumber?.trim().toLowerCase() || '';
+  // 8. Cross-section Teacher Clash & Classroom Clash
+  const relevantOtherEntries = await getActiveOtherSectionEntries(
+    schoolId,
+    academicYearId,
+    sectionId,
+    dayOfWeek
+  );
 
   for (const other of relevantOtherEntries) {
     const oStart = parseTimeToMinutes(other.startTime);
@@ -465,36 +489,45 @@ export async function validateTimetableSlot(
 
     const otherLabel = `${other.section.class.name} – Section ${other.section.name}`;
 
-    // Teacher clash
     if (other.teacherId === teacherId) {
       conflicts.push({
         code: 'TEACHER_CLASH',
         dayOfWeek,
         periodIndex,
         conflictingSection: otherLabel,
-        message: `Teacher clash: ${teacher.user.firstName} ${teacher.user.lastName} is already assigned to ${otherLabel} (${other.subject.name}) on ${dayOfWeek} during Period ${other.periodIndex} (${formatTime12h(other.startTime)}–${formatTime12h(other.endTime)}).`,
+        message: `Teacher unavailable: ${teacher.user.firstName} ${teacher.user.lastName} is already assigned to ${otherLabel} (${other.subject.name}) on ${dayOfWeek} during Period ${other.periodIndex} (${formatTime12h(other.startTime)}–${formatTime12h(other.endTime)}).`,
       });
     }
 
-    // Classroom clash
-    const otherRoom = other.roomNumber?.trim().toLowerCase() || '';
-    if (cleanRoom && otherRoom && cleanRoom === otherRoom) {
-      conflicts.push({
-        code: 'ROOM_CLASH',
-        dayOfWeek,
-        periodIndex,
-        conflictingSection: otherLabel,
-        message: `Classroom clash: "${roomNumber?.trim()}" is already occupied by ${otherLabel} (${other.subject.name}) on ${dayOfWeek} during Period ${other.periodIndex} (${formatTime12h(other.startTime)}–${formatTime12h(other.endTime)}).`,
-      });
+    if (classroom) {
+      const sameClassroomId = other.classroomId && other.classroomId === classroom.id;
+      const sameRoomNo =
+        other.roomNumber &&
+        (other.roomNumber.trim().toLowerCase() === classroom.roomNumber.trim().toLowerCase() ||
+          other.roomNumber.trim().toLowerCase() === classroom.name.trim().toLowerCase());
+      if (sameClassroomId || sameRoomNo) {
+        conflicts.push({
+          code: 'ROOM_CLASH',
+          dayOfWeek,
+          periodIndex,
+          conflictingSection: otherLabel,
+          message: `Classroom unavailable: ${classroom.name} (${classroom.roomNumber}) is already occupied by ${otherLabel} on ${dayOfWeek} during Period ${other.periodIndex} (${formatTime12h(other.startTime)}–${formatTime12h(other.endTime)}).`,
+        });
+      }
     }
   }
 
-  return conflicts;
+  return {
+    conflicts,
+    resolvedPeriod,
+    resolvedClassroom: classroom
+      ? { id: classroom.id, name: classroom.name, roomNumber: classroom.roomNumber }
+      : null,
+  };
 }
 
 /**
  * Validates an entire timetable before publishing.
- * Ensures at least 1 period is assigned, no duplicate periods, no overlaps, and zero cross-section clashes.
  */
 export async function validateTimetableForPublish(timetableId: string, schoolId: string) {
   const tt = await prisma.timetable.findUnique({
@@ -529,6 +562,7 @@ export async function validateTimetableForPublish(timetableId: string, schoolId:
     };
   }
 
+  const configuredPeriods = safeParsePeriods(tt.periodsJson);
   const allConflicts: TimetableConflict[] = [];
   const seenKeys = new Set<string>();
 
@@ -545,7 +579,7 @@ export async function validateTimetableForPublish(timetableId: string, schoolId:
     }
     seenKeys.add(slotKey);
 
-    const slotConflicts = await validateTimetableSlot(
+    const res = await validateTimetableSlot(
       {
         schoolId,
         academicYearId: tt.academicYearId,
@@ -553,11 +587,12 @@ export async function validateTimetableForPublish(timetableId: string, schoolId:
         timetableId: tt.id,
         subjectId: entry.subjectId,
         teacherId: entry.teacherId,
+        classroomId: entry.classroomId,
         dayOfWeek: entry.dayOfWeek,
         periodIndex: entry.periodIndex,
-        startTime: entry.startTime,
-        endTime: entry.endTime,
-        roomNumber: entry.roomNumber,
+        configuredPeriods,
+        // Enforce strict master data on all entries that have classroomId, and enforce clashes/active/curriculum on all
+        strictMasterData: Boolean(entry.classroomId),
       },
       tt.entries.map((e) => ({
         periodIndex: e.periodIndex,
@@ -566,7 +601,7 @@ export async function validateTimetableForPublish(timetableId: string, schoolId:
         endTime: e.endTime,
       }))
     );
-    allConflicts.push(...slotConflicts);
+    allConflicts.push(...res.conflicts);
   }
 
   return {

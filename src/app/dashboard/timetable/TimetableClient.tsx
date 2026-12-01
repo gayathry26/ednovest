@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   CalendarDays,
+  Clock,
   Plus,
   Printer,
   ShieldAlert,
@@ -20,6 +22,7 @@ import {
   SlidersHorizontal,
   PlusCircle,
   Layers,
+  ExternalLink,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -125,18 +128,52 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
     Array<{ code: string; dayOfWeek?: string; periodIndex?: number; message: string }>
   >([]);
 
-  // Assignment modal state
+  // Assignment modal state (100% master-data-driven — NO manual inputs!)
   const [modalOpen, setModalOpen] = useState(false);
   const [editingEntryId, setEditingEntryId] = useState<string | null>(null);
+  const [loadingSlotOptions, setLoadingSlotOptions] = useState(false);
+  const [slotOptions, setSlotOptions] = useState<{
+    slotInfo: {
+      dayOfWeek: string;
+      periodIndex: number;
+      periodLabel: string;
+      startTime: string;
+      endTime: string;
+      className: string;
+      sectionName: string;
+    };
+    subjects: Array<{ id: string; name: string; code: string | null; type: string }>;
+    teachersBySubject: Record<
+      string,
+      Array<{
+        id: string;
+        name: string;
+        specialization: string;
+        sectionMatch: boolean;
+        isAvailable: boolean;
+        busyReason: string | null;
+      }>
+    >;
+    classrooms: Array<{
+      id: string;
+      name: string;
+      roomNumber: string;
+      roomType: string;
+      building: string | null;
+      floor: string | null;
+      capacity: number;
+      isAvailable: boolean;
+    }>;
+    allClassroomsCount: number;
+    occupiedClassroomsCount: number;
+  } | null>(null);
+
   const [slotForm, setSlotForm] = useState({
     dayOfWeek: 'MONDAY',
     periodIndex: 1,
     subjectId: '',
     teacherId: '',
-    startTime: '08:30',
-    endTime: '09:15',
-    roomNumber: 'Room 101',
-    customRoom: '',
+    classroomId: '',
   });
   const [modalError, setModalError] = useState<string | null>(null);
   const [savingSlot, setSavingSlot] = useState(false);
@@ -435,7 +472,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
     }
   };
 
-  const openAssignModal = (day: string, periodIndex: number) => {
+  const openAssignModal = async (day: string, periodIndex: number) => {
     if (!meta.canEdit) return;
     if (viewMode === 'published') {
       showToast('Switch out of Published Preview to edit draft.', 'info');
@@ -449,33 +486,88 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
     const existing = displayedEntries.find(
       (e) => e.dayOfWeek === day && e.periodIndex === periodIndex
     );
-    const periodMeta = displayedPeriods.find((p) => p.index === periodIndex) || displayedPeriods[0];
-    const defaultRoom =
-      existing?.roomNumber || currentSection?.roomNo || meta.classrooms[0] || 'Room 101';
-    const isKnownRoom = meta.classrooms.includes(defaultRoom);
 
     setEditingEntryId(existing?.id || null);
     setSlotForm({
       dayOfWeek: day,
       periodIndex,
-      subjectId: existing?.subjectId || meta.subjects[0]?.id || '',
-      teacherId: existing?.teacherId || meta.teachers[0]?.id || '',
-      startTime: existing?.startTime || periodMeta?.start || '08:30',
-      endTime: existing?.endTime || periodMeta?.end || '09:15',
-      roomNumber: isKnownRoom ? defaultRoom : '__CUSTOM__',
-      customRoom: isKnownRoom ? '' : defaultRoom,
+      subjectId: existing?.subjectId || '',
+      teacherId: existing?.teacherId || '',
+      classroomId: existing?.classroomId || '',
     });
     setModalError(null);
+    setSlotOptions(null);
+    setLoadingSlotOptions(true);
     setModalOpen(true);
+
+    try {
+      const params = new URLSearchParams({
+        academicYearId: selectedYearId,
+        sectionId: selectedSectionId,
+        dayOfWeek: day,
+        periodIndex: String(periodIndex),
+      });
+      const res = await fetch(`/api/timetable/slot-options?${params.toString()}`, {
+        cache: 'no-store',
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setModalError(data.error || 'Could not load configured master data for this slot.');
+        return;
+      }
+
+      setSlotOptions(data);
+
+      // Auto-select valid existing IDs if still eligible, otherwise select first available option
+      const validSubjectId =
+        existing?.subjectId && data.subjects.some((s: any) => s.id === existing.subjectId)
+          ? existing.subjectId
+          : data.subjects[0]?.id || '';
+
+      const subjectTeachers = validSubjectId ? data.teachersBySubject?.[validSubjectId] || [] : [];
+      const validTeacherId =
+        existing?.teacherId &&
+        subjectTeachers.some((t: any) => t.id === existing.teacherId && t.isAvailable)
+          ? existing.teacherId
+          : subjectTeachers.find((t: any) => t.isAvailable)?.id || '';
+
+      const validClassroomId =
+        existing?.classroomId && data.classrooms.some((r: any) => r.id === existing.classroomId)
+          ? existing.classroomId
+          : data.classrooms[0]?.id || '';
+
+      setSlotForm({
+        dayOfWeek: day,
+        periodIndex,
+        subjectId: validSubjectId,
+        teacherId: validTeacherId,
+        classroomId: validClassroomId,
+      });
+    } catch {
+      setModalError('Network error loading master data options.');
+    } finally {
+      setLoadingSlotOptions(false);
+    }
+  };
+
+  const handleSubjectSelectChange = (newSubjectId: string) => {
+    const eligibleTeachers = slotOptions?.teachersBySubject?.[newSubjectId] || [];
+    const firstAvailableTeacher = eligibleTeachers.find((t) => t.isAvailable)?.id || '';
+    setSlotForm((prev) => ({
+      ...prev,
+      subjectId: newSubjectId,
+      teacherId: firstAvailableTeacher,
+    }));
   };
 
   const handleSaveSlot = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!slotForm.subjectId || !slotForm.teacherId || !slotForm.classroomId) {
+      setModalError('Please select a configured Subject, allocated Teacher, and registered Classroom.');
+      return;
+    }
     setSavingSlot(true);
     setModalError(null);
-
-    const finalRoom =
-      slotForm.roomNumber === '__CUSTOM__' ? slotForm.customRoom.trim() : slotForm.roomNumber;
 
     try {
       const res = await fetch('/api/timetable', {
@@ -486,11 +578,9 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
           sectionId: selectedSectionId,
           subjectId: slotForm.subjectId,
           teacherId: slotForm.teacherId,
+          classroomId: slotForm.classroomId,
           dayOfWeek: slotForm.dayOfWeek,
           periodIndex: Number(slotForm.periodIndex),
-          startTime: slotForm.startTime,
-          endTime: slotForm.endTime,
-          roomNumber: finalRoom,
           workingDays,
           periods,
           breaks,
@@ -1093,176 +1183,221 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
       )}
 
       {/* ---------------------------------------------------- */}
-      {/* MODAL 1: ASSIGN / EDIT TIMETABLE PERIOD */}
+      {/* MODAL 1: MASTER-DATA-DRIVEN TIMETABLE SLOT SELECTOR */}
       {/* ---------------------------------------------------- */}
       <Modal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         title={
           editingEntryId
-            ? `Edit Period ${slotForm.periodIndex} (${slotForm.dayOfWeek})`
-            : `Assign Period ${slotForm.periodIndex} (${slotForm.dayOfWeek})`
+            ? `Edit ${slotOptions?.slotInfo?.periodLabel || `Period ${slotForm.periodIndex}`}`
+            : `Assign ${slotOptions?.slotInfo?.periodLabel || `Period ${slotForm.periodIndex}`}`
         }
-        subtitle={`${currentClass?.name || ''} – Section ${currentSection?.name || ''} · Real-time teacher, room & overlap validation`}
+        subtitle={`${currentClass?.name || ''} – Section ${currentSection?.name || ''} · Select from configured master records only`}
         maxWidth="md"
       >
-        <form onSubmit={handleSaveSlot} className="space-y-4 text-xs">
-          {modalError && (
-            <div className="p-3 bg-[#FFF0F1] border border-[#F2545B]/40 rounded-xl text-[#B91C1C] flex items-start gap-2">
-              <ShieldAlert className="w-4 h-4 text-[#F2545B] shrink-0 mt-0.5" />
-              <span className="leading-relaxed font-medium">{modalError}</span>
-            </div>
-          )}
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className={FORM_STYLES.label}>Day *</label>
-              <select
-                value={slotForm.dayOfWeek}
-                onChange={(e) => setSlotForm({ ...slotForm, dayOfWeek: e.target.value })}
-                className={FORM_STYLES.input}
-              >
-                {ALL_DAYS.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className={FORM_STYLES.label}>Period *</label>
-              <select
-                value={slotForm.periodIndex}
-                onChange={(e) => {
-                  const pIdx = Number(e.target.value);
-                  const timing = displayedPeriods.find((p) => p.index === pIdx);
-                  setSlotForm({
-                    ...slotForm,
-                    periodIndex: pIdx,
-                    startTime: timing?.start || slotForm.startTime,
-                    endTime: timing?.end || slotForm.endTime,
-                  });
-                }}
-                className={FORM_STYLES.input}
-              >
-                {displayedPeriods.map((p) => (
-                  <option key={p.index} value={p.index}>
-                    {p.label} ({formatTime12(p.start)} – {formatTime12(p.end)})
-                  </option>
-                ))}
-              </select>
-            </div>
+        {loadingSlotOptions ? (
+          <div className="py-10 text-center space-y-2 text-xs text-[#6B7280]">
+            <div className="w-7 h-7 border-2 border-[#F2545B] border-t-transparent rounded-full animate-spin mx-auto" />
+            <p>Loading configured subjects, allocated teachers &amp; available classrooms...</p>
           </div>
-
-          <div>
-            <label className={FORM_STYLES.label}>Subject *</label>
-            <select
-              required
-              value={slotForm.subjectId}
-              onChange={(e) => setSlotForm({ ...slotForm, subjectId: e.target.value })}
-              className={FORM_STYLES.input}
-            >
-              <option value="">Select Subject...</option>
-              {meta.subjects.map((sub: any) => (
-                <option key={sub.id} value={sub.id}>
-                  {sub.name} {sub.code ? `(${sub.code})` : ''}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className={FORM_STYLES.label}>Teacher *</label>
-            <select
-              required
-              value={slotForm.teacherId}
-              onChange={(e) => setSlotForm({ ...slotForm, teacherId: e.target.value })}
-              className={FORM_STYLES.input}
-            >
-              <option value="">Select Active Teacher...</option>
-              {meta.teachers.map((t: any) => (
-                <option key={t.id} value={t.id}>
-                  {t.user?.firstName} {t.user?.lastName} — {t.specialization || 'Faculty'}
-                  {t.eligibleSubjects?.length ? ` [${t.eligibleSubjects.join(', ')}]` : ''}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className={FORM_STYLES.label}>Start Time *</label>
-              <input
-                type="time"
-                required
-                value={slotForm.startTime}
-                onChange={(e) => setSlotForm({ ...slotForm, startTime: e.target.value })}
-                className={FORM_STYLES.input}
-              />
-            </div>
-            <div>
-              <label className={FORM_STYLES.label}>End Time *</label>
-              <input
-                type="time"
-                required
-                value={slotForm.endTime}
-                onChange={(e) => setSlotForm({ ...slotForm, endTime: e.target.value })}
-                className={FORM_STYLES.input}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className={FORM_STYLES.label}>Classroom / Lab</label>
-            <select
-              value={slotForm.roomNumber}
-              onChange={(e) => setSlotForm({ ...slotForm, roomNumber: e.target.value })}
-              className={FORM_STYLES.input}
-            >
-              {meta.classrooms.map((room: string) => (
-                <option key={room} value={room}>
-                  {room}
-                </option>
-              ))}
-              <option value="__CUSTOM__">+ Custom Room / Lab...</option>
-            </select>
-            {slotForm.roomNumber === '__CUSTOM__' && (
-              <input
-                type="text"
-                required
-                placeholder="e.g., Room LKG-A or Chemistry Lab"
-                value={slotForm.customRoom}
-                onChange={(e) => setSlotForm({ ...slotForm, customRoom: e.target.value })}
-                className={`${FORM_STYLES.input} mt-2`}
-              />
+        ) : (
+          <form onSubmit={handleSaveSlot} className="space-y-4 text-xs">
+            {modalError && (
+              <div className="p-3 bg-[#FFF0F1] border border-[#F2545B]/40 rounded-xl text-[#B91C1C] flex items-start gap-2">
+                <ShieldAlert className="w-4 h-4 text-[#F2545B] shrink-0 mt-0.5" />
+                <span className="leading-relaxed font-medium">{modalError}</span>
+              </div>
             )}
-          </div>
 
-          <div className="pt-3 border-t border-[#F0F2F7] flex items-center justify-between gap-2">
+            {/* READ-ONLY DAY, PERIOD & CONFIGURED TIMING SUMMARY */}
+            <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-[#F5F6FA] border border-[#ECEEF4]">
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#A0A4B0]">
+                  Day
+                </span>
+                <span className="block text-[13px] font-bold text-[#14142B] mt-0.5 capitalize">
+                  {(slotOptions?.slotInfo?.dayOfWeek || slotForm.dayOfWeek).toLowerCase()}
+                </span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#A0A4B0]">
+                  Period
+                </span>
+                <span className="block text-[13px] font-bold text-[#14142B] mt-0.5">
+                  {slotOptions?.slotInfo?.periodLabel || `Period ${slotForm.periodIndex}`}
+                </span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#A0A4B0]">
+                  Time
+                </span>
+                <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#F2545B] mt-0.5">
+                  <Clock className="w-3 h-3 shrink-0" />
+                  {slotOptions?.slotInfo
+                    ? `${formatTime12(slotOptions.slotInfo.startTime)} – ${formatTime12(slotOptions.slotInfo.endTime)}`
+                    : '—'}
+                </span>
+              </div>
+            </div>
+
+            {/* 1. SUBJECT DROPDOWN (Strictly mapped to Selected Class) */}
             <div>
-              {editingEntryId && (
-                <Button
-                  type="button"
-                  variant="danger"
-                  size="sm"
-                  isLoading={savingSlot}
-                  onClick={handleDeleteSlot}
-                  leftIcon={<Trash2 className="w-3.5 h-3.5" />}
+              <label className={FORM_STYLES.label}>Subject *</label>
+              {!slotOptions || slotOptions.subjects.length === 0 ? (
+                <div className="p-3 rounded-xl bg-[#FEF9C3]/50 border border-[#FDE047] text-[#854D0E] space-y-1.5">
+                  <p className="font-semibold">
+                    No eligible subjects configured. Please configure subjects in Subject Management.
+                  </p>
+                  <Link
+                    href="/dashboard/academics?tab=subjects"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F2545B] hover:underline"
+                  >
+                    <span>Open Subject Management</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </Link>
+                </div>
+              ) : (
+                <select
+                  required
+                  aria-label="Subject"
+                  value={slotForm.subjectId}
+                  onChange={(e) => handleSubjectSelectChange(e.target.value)}
+                  className={FORM_STYLES.input}
                 >
-                  Clear Slot
-                </Button>
+                  <option value="">Select configured subject...</option>
+                  {slotOptions.subjects.map((sub) => (
+                    <option key={sub.id} value={sub.id}>
+                      {sub.name} {sub.code ? `(${sub.code})` : ''} · {sub.type}
+                    </option>
+                  ))}
+                </select>
               )}
             </div>
-            <div className="flex items-center gap-2">
-              <Button type="button" variant="outline" size="sm" onClick={() => setModalOpen(false)}>
-                Cancel
-              </Button>
-              <Button type="submit" variant="primary" size="sm" isLoading={savingSlot}>
-                Save Assignment
-              </Button>
+
+            {/* 2. TEACHER DROPDOWN (Strictly allocated to Selected Subject & Class + Available) */}
+            <div>
+              <label className={FORM_STYLES.label}>Teacher *</label>
+              {!slotForm.subjectId ? (
+                <div className="p-2.5 rounded-xl bg-[#FAFBFD] border border-[#ECEEF4] text-[#A0A4B0]">
+                  Select a subject first to view eligible allocated teachers.
+                </div>
+              ) : (() => {
+                  const eligible = slotOptions?.teachersBySubject?.[slotForm.subjectId] || [];
+                  if (eligible.length === 0) {
+                    return (
+                      <div className="p-3 rounded-xl bg-[#FEF9C3]/50 border border-[#FDE047] text-[#854D0E] space-y-1.5">
+                        <p className="font-semibold">
+                          No eligible teachers allocated. Please configure teacher-subject allocations.
+                        </p>
+                        <Link
+                          href="/dashboard/academics?tab=subjects"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F2545B] hover:underline"
+                        >
+                          <span>Configure Teacher-Subject Allocations</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </Link>
+                      </div>
+                    );
+                  }
+                  const hasAnyAvailable = eligible.some((t) => t.isAvailable);
+                  return (
+                    <div className="space-y-1">
+                      <select
+                        required
+                        aria-label="Teacher"
+                        value={slotForm.teacherId}
+                        onChange={(e) => setSlotForm({ ...slotForm, teacherId: e.target.value })}
+                        className={FORM_STYLES.input}
+                      >
+                        <option value="">Select eligible teacher...</option>
+                        {eligible.map((t) => (
+                          <option key={t.id} value={t.id} disabled={!t.isAvailable}>
+                            {t.name} ({t.specialization})
+                            {!t.isAvailable ? ` — Busy in ${t.busyReason}` : ''}
+                          </option>
+                        ))}
+                      </select>
+                      {!hasAnyAvailable && (
+                        <p className="text-[11px] font-medium text-[#B91C1C]">
+                          All allocated teachers for this subject are occupied in other sections during this period.
+                        </p>
+                      )}
+                    </div>
+                  );
+                })()}
             </div>
-          </div>
-        </form>
+
+            {/* 3. CLASSROOM / LAB DROPDOWN (Strictly Registered & Available — NO Custom Input) */}
+            <div>
+              <label className={FORM_STYLES.label}>Classroom / Lab *</label>
+              {!slotOptions || slotOptions.allClassroomsCount === 0 ? (
+                <div className="p-3 rounded-xl bg-[#FEF9C3]/50 border border-[#FDE047] text-[#854D0E] space-y-1.5">
+                  <p className="font-semibold">
+                    No classrooms registered. Please add classrooms in Classroom Management.
+                  </p>
+                  <Link
+                    href="/dashboard/academics?tab=classrooms"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F2545B] hover:underline"
+                  >
+                    <span>Open Classroom Management</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </Link>
+                </div>
+              ) : slotOptions.classrooms.length === 0 ? (
+                <div className="p-3 rounded-xl bg-[#FFF0F1] border border-[#F2545B]/30 text-[#B91C1C] font-semibold">
+                  All {slotOptions.allClassroomsCount} registered classrooms are occupied during this period.
+                </div>
+              ) : (
+                <select
+                  required
+                  aria-label="Classroom / Lab"
+                  value={slotForm.classroomId}
+                  onChange={(e) => setSlotForm({ ...slotForm, classroomId: e.target.value })}
+                  className={FORM_STYLES.input}
+                >
+                  <option value="">Select registered classroom / lab...</option>
+                  {slotOptions.classrooms.map((room) => (
+                    <option key={room.id} value={room.id}>
+                      {room.name} ({room.roomNumber}) · {room.roomType.replace(/_/g, ' ')} · Cap {room.capacity}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+
+            <div className="pt-3 border-t border-[#F0F2F7] flex items-center justify-between gap-2">
+              <div>
+                {editingEntryId && (
+                  <Button
+                    type="button"
+                    variant="danger"
+                    size="sm"
+                    isLoading={savingSlot}
+                    onClick={handleDeleteSlot}
+                    leftIcon={<Trash2 className="w-3.5 h-3.5" />}
+                  >
+                    Clear Slot
+                  </Button>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <Button type="button" variant="outline" size="sm" onClick={() => setModalOpen(false)}>
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="sm"
+                  isLoading={savingSlot}
+                  disabled={!slotForm.subjectId || !slotForm.teacherId || !slotForm.classroomId}
+                >
+                  Save Assignment
+                </Button>
+              </div>
+            </div>
+          </form>
+        )}
       </Modal>
 
       {/* ---------------------------------------------------- */}

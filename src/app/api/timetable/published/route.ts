@@ -20,7 +20,8 @@ function mapEntry(e: any) {
     periodIndex: e.periodIndex,
     startTime: normalizeTime24(e.startTime),
     endTime: normalizeTime24(e.endTime),
-    roomNumber: e.roomNumber || '',
+    classroomId: e.classroomId || null,
+    roomNumber: e.classroom ? `${e.classroom.name} (${e.classroom.roomNumber})` : e.roomNumber || '',
     subjectName: e.subject?.name || 'Subject',
     subjectCode: e.subject?.code || '',
     teacherName: e.teacher?.user
@@ -120,6 +121,7 @@ export async function GET(req: NextRequest) {
             include: {
               subject: true,
               teacher: { include: { user: true } },
+              classroom: true,
               section: { include: { class: true } },
             },
             orderBy: [{ dayOfWeek: 'asc' }, { periodIndex: 'asc' }],
@@ -197,6 +199,7 @@ export async function GET(req: NextRequest) {
             include: {
               subject: true,
               teacher: { include: { user: true } },
+              classroom: true,
               section: { include: { class: true } },
             },
             orderBy: [{ dayOfWeek: 'asc' }, { periodIndex: 'asc' }],
@@ -284,6 +287,7 @@ export async function GET(req: NextRequest) {
               include: {
                 subject: true,
                 teacher: { include: { user: true } },
+                classroom: true,
                 section: { include: { class: true } },
               },
               orderBy: [{ dayOfWeek: 'asc' }, { periodIndex: 'asc' }],
@@ -338,6 +342,7 @@ export async function GET(req: NextRequest) {
         include: {
           subject: true,
           teacher: { include: { user: true } },
+          classroom: true,
           section: { include: { class: true } },
           timetable: true,
         },
@@ -449,6 +454,7 @@ export async function GET(req: NextRequest) {
             include: {
               subject: true,
               teacher: { include: { user: true } },
+              classroom: true,
               section: { include: { class: true } },
             },
             orderBy: [{ dayOfWeek: 'asc' }, { periodIndex: 'asc' }],

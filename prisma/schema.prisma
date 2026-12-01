@@ -55,6 +55,7 @@ model School {
   branches             CampusBranch[]
   academicYears        AcademicYear[]
   classes              Class[]
+  classrooms           Classroom[]
   timetables           Timetable[]
   feeStructures        FeeStructure[]
   subscriptionInvoices SubscriptionInvoice[]
@@ -226,6 +227,8 @@ model Subject {
   id        String   @id @default(cuid())
   name      String
   code      String?
+  type      String   @default("CORE") // CORE, ELECTIVE, LAB, ACTIVITY, LANGUAGE
+  isActive  Boolean  @default(true)
   classId   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1668,8 +1671,28 @@ model ExamMarkEntry {
 }
 
 // -------------------------------------------------------------
-// TIMETABLE & HOMEWORK
+// CLASSROOM / LAB INFRASTRUCTURE MASTER & TIMETABLE
 // -------------------------------------------------------------
+
+model Classroom {
+  id         String   @id @default(cuid())
+  schoolId   String   @default("edvonest-main-school")
+  name       String   // e.g. "Room 101", "Physics Laboratory", "LKG Activity Room"
+  roomNumber String   // e.g. "R-101", "LAB-PHY-1", "LKG-A"
+  roomType   String   @default("CLASSROOM") // CLASSROOM, SCIENCE_LAB, COMPUTER_LAB, LIBRARY, ACTIVITY_HALL, AUDITORIUM
+  building   String?  @default("Main Block")
+  floor      String?  @default("Ground Floor")
+  capacity   Int      @default(40)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  school           School           @relation(fields: [schoolId], references: [id])
+  timetableEntries TimetableEntry[]
+
+  @@unique([schoolId, roomNumber])
+  @@index([schoolId, isActive])
+}
 
 model Timetable {
   id              String    @id @default(cuid())
@@ -1707,6 +1730,7 @@ model TimetableEntry {
   sectionId      String
   subjectId      String
   teacherId      String
+  classroomId    String?
   dayOfWeek      String
   periodIndex    Int
   startTime      String   @default("08:30")
@@ -1720,10 +1744,12 @@ model TimetableEntry {
   section      Section        @relation(fields: [sectionId], references: [id], onDelete: Cascade)
   subject      Subject        @relation(fields: [subjectId], references: [id])
   teacher      TeacherProfile @relation(fields: [teacherId], references: [id])
+  classroom    Classroom?     @relation(fields: [classroomId], references: [id], onDelete: SetNull)
 
   @@unique([timetableId, dayOfWeek, periodIndex])
   @@index([academicYearId, dayOfWeek, periodIndex, teacherId])
   @@index([academicYearId, dayOfWeek, periodIndex, roomNumber])
+  @@index([academicYearId, dayOfWeek, periodIndex, classroomId])
   @@index([timetableId, dayOfWeek])
 }
 
