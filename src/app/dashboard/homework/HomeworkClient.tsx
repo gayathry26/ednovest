@@ -33,7 +33,62 @@ export const HomeworkClient: React.FC<{
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [selectedHw, setSelectedHw] = useState<any | null>(null);
+  const [evaluateHw, setEvaluateHw] = useState<any | null>(null);
+  const [gradeInputs, setGradeInputs] = useState<Record<string, { marks: string; feedback: string }>>({});
   const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleGradeSubmission = async (submissionId: string, maxMarks: number) => {
+    const entry = gradeInputs[submissionId];
+    if (!entry || entry.marks === '') {
+      showToast('Enter marks before grading.', 'warning');
+      return;
+    }
+    setIsProcessing(true);
+    try {
+      const res = await fetch('/api/homework/submit', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          submissionId,
+          marksAwarded: Number(entry.marks),
+          feedback: entry.feedback || `Evaluated out of ${maxMarks}`,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Grading failed');
+      showToast(`Graded ${data.submission.marksAwarded}/${maxMarks} & notified student!`, 'success');
+      setHomeworks((prev) =>
+        prev.map((hw) =>
+          hw.id === evaluateHw?.id
+            ? {
+                ...hw,
+                submissions: (hw.submissions || []).map((s: any) =>
+                  s.id === submissionId
+                    ? { ...s, marksAwarded: data.submission.marksAwarded, feedback: data.submission.feedback, status: 'GRADED' }
+                    : s
+                ),
+              }
+            : hw
+        )
+      );
+      setEvaluateHw((prev: any) =>
+        prev
+          ? {
+              ...prev,
+              submissions: (prev.submissions || []).map((s: any) =>
+                s.id === submissionId
+                  ? { ...s, marksAwarded: data.submission.marksAwarded, feedback: data.submission.feedback, status: 'GRADED' }
+                  : s
+              ),
+            }
+          : null
+      );
+    } catch (err: any) {
+      showToast(err.message, 'error');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
 
   // Synchronize feature card clicks & URL params
   useModuleAction({
@@ -199,15 +254,102 @@ export const HomeworkClient: React.FC<{
                       Submit Homework
                     </Button>
                   ) : (
-                    <span className="text-emerald-700 font-bold">
-                      {hw.submissions?.length || 0} Submissions Received
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-700 font-bold">
+                        {hw.submissions?.length || 0} Submissions
+                      </span>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          const init: Record<string, { marks: string; feedback: string }> = {};
+                          for (const s of hw.submissions || []) {
+                            init[s.id] = {
+                              marks: s.marksAwarded !== null && s.marksAwarded !== undefined ? String(s.marksAwarded) : '',
+                              feedback: s.feedback || '',
+                            };
+                          }
+                          setGradeInputs(init);
+                          setEvaluateHw(hw);
+                        }}
+                      >
+                        Evaluate
+                      </Button>
+                    </div>
                   )}
                 </div>
               </Card>
             );
           })}
         </div>
+      )}
+
+      {/* MODAL: TEACHER EVALUATION & GRADING */}
+      {evaluateHw && (
+        <Modal
+          isOpen={true}
+          onClose={() => setEvaluateHw(null)}
+          title={`Evaluate Submissions — ${evaluateHw.title}`}
+        >
+          <div className="space-y-3 text-xs max-h-[65vh] overflow-y-auto">
+            {!evaluateHw.submissions?.length ? (
+              <p className="text-[#6B7280] p-4 text-center">No student submissions received yet.</p>
+            ) : (
+              evaluateHw.submissions.map((sub: any) => (
+                <div key={sub.id} className="p-3.5 rounded-xl border border-[#ECEEF4] bg-[#FAFBFD] space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-[#14142B]">
+                      {sub.student?.user ? `${sub.student.user.firstName} ${sub.student.user.lastName}` : `Student ${sub.studentId}`}
+                    </span>
+                    <Badge variant={sub.status === 'GRADED' ? 'success' : 'amber'} size="xs">
+                      {sub.status}
+                    </Badge>
+                  </div>
+                  {sub.submissionText && <p className="text-[#6B7280]">{sub.submissionText}</p>}
+                  <div className="grid grid-cols-3 gap-2 pt-1">
+                    <input
+                      type="number"
+                      min={0}
+                      max={evaluateHw.maxMarks || 20}
+                      step="0.5"
+                      placeholder={`Marks / ${evaluateHw.maxMarks || 20}`}
+                      value={gradeInputs[sub.id]?.marks ?? ''}
+                      onChange={(e) =>
+                        setGradeInputs((prev) => ({
+                          ...prev,
+                          [sub.id]: { ...prev[sub.id], marks: e.target.value },
+                        }))
+                      }
+                      className="px-2.5 py-1.5 border border-[#ECEEF4] rounded-lg bg-white"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Teacher feedback..."
+                      value={gradeInputs[sub.id]?.feedback ?? ''}
+                      onChange={(e) =>
+                        setGradeInputs((prev) => ({
+                          ...prev,
+                          [sub.id]: { ...prev[sub.id], feedback: e.target.value },
+                        }))
+                      }
+                      className="col-span-2 px-2.5 py-1.5 border border-[#ECEEF4] rounded-lg bg-white"
+                    />
+                  </div>
+                  <div className="flex justify-end">
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      isLoading={isProcessing}
+                      onClick={() => handleGradeSubmission(sub.id, evaluateHw.maxMarks || 20)}
+                    >
+                      Save Grade
+                    </Button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </Modal>
       )}
 
       {/* ---------------------------------------------------- */}

@@ -57,6 +57,7 @@ export async function saveAttendanceBatchAtomic(params: {
   dateStr: string;
   periodIndex?: number | null;
   timetableEntryId?: string | null;
+  subjectId?: string | null;
   source?: 'MANUAL' | 'BIOMETRIC' | 'RFID';
   biometricDeviceId?: string | null;
   notifyParents?: boolean;
@@ -79,10 +80,12 @@ export async function saveAttendanceBatchAtomic(params: {
   if (!section) throw new Error('Selected section does not exist.');
 
   let validTimetableEntryId: string | null = null;
+  let resolvedSubjectId: string | null = params.subjectId || null;
   if (params.timetableEntryId) {
     const entry = await prisma.timetableEntry.findUnique({ where: { id: params.timetableEntryId } });
     if (entry && entry.sectionId === params.sectionId) {
       validTimetableEntryId = entry.id;
+      if (!resolvedSubjectId) resolvedSubjectId = entry.subjectId;
     }
   }
 
@@ -110,6 +113,7 @@ export async function saveAttendanceBatchAtomic(params: {
             status,
             remarks: item.remarks ?? existing.remarks,
             source,
+            subjectId: resolvedSubjectId ?? existing.subjectId,
             biometricDeviceId: params.biometricDeviceId ?? existing.biometricDeviceId,
             timetableEntryId: validTimetableEntryId ?? existing.timetableEntryId,
           },
@@ -119,6 +123,7 @@ export async function saveAttendanceBatchAtomic(params: {
           data: {
             academicYearId: currentYear.id,
             sectionId: params.sectionId,
+            subjectId: resolvedSubjectId,
             studentId: item.studentId,
             date: start,
             periodIndex,

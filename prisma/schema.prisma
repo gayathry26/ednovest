@@ -594,6 +594,7 @@ model AttendanceRecord {
   studentId         String
   academicYearId    String
   sectionId         String
+  subjectId         String?  // Optional subject-wise attendance link
   date              DateTime
   periodIndex       Int?     // null = Daily roll call; 1..12 = Period-wise attendance
   timetableEntryId  String?
@@ -608,9 +609,33 @@ model AttendanceRecord {
   academicYear   AcademicYear    @relation(fields: [academicYearId], references: [id])
   section        Section         @relation(fields: [sectionId], references: [id])
   timetableEntry TimetableEntry? @relation(fields: [timetableEntryId], references: [id], onDelete: SetNull)
+  corrections    AttendanceCorrectionRequest[]
 
   @@index([sectionId, date, periodIndex])
   @@index([studentId, academicYearId, date])
+  @@index([sectionId, subjectId, date])
+}
+
+model AttendanceCorrectionRequest {
+  id                 String    @id @default(cuid())
+  attendanceRecordId String
+  studentId          String
+  sectionId          String
+  date               DateTime
+  previousStatus     String    @db.VarChar(24)
+  requestedStatus    String    @db.VarChar(24)
+  reason             String    @db.Text
+  requestedById      String
+  status             String    @default("PENDING") @db.VarChar(24) // PENDING, APPROVED, REJECTED
+  reviewedById       String?
+  reviewRemarks      String?
+  reviewedAt         DateTime?
+  createdAt          DateTime  @default(now())
+
+  attendanceRecord AttendanceRecord @relation(fields: [attendanceRecordId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([studentId, date])
 }
 
 // -------------------------------------------------------------
@@ -1801,16 +1826,19 @@ model TimetableEntry {
 }
 
 model Homework {
-  id          String   @id @default(cuid())
-  classId     String
-  sectionId   String
-  subjectId   String
-  title       String
-  description String
-  dueDate     DateTime
-  maxMarks    Int      @default(20)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id             String   @id @default(cuid())
+  classId        String
+  sectionId      String
+  subjectId      String
+  teacherId      String?
+  academicYearId String?
+  title          String
+  description    String   @db.Text
+  attachmentUrl  String?
+  dueDate        DateTime
+  maxMarks       Int      @default(20)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   class       Class                @relation(fields: [classId], references: [id])
   section     Section              @relation(fields: [sectionId], references: [id])
@@ -1819,30 +1847,37 @@ model Homework {
 }
 
 model HomeworkSubmission {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   homeworkId     String
   studentId      String
-  submissionText String?
+  submissionText String?   @db.Text
+  attachmentUrl  String?
   marksAwarded   Float?
-  feedback       String?
-  status         String   @default("SUBMITTED")
-  submittedDate  DateTime @default(now())
+  feedback       String?   @db.Text
+  gradedById     String?
+  gradedAt       DateTime?
+  status         String    @default("SUBMITTED") // SUBMITTED, RESUBMITTED, GRADED, LATE
+  submittedDate  DateTime  @default(now())
 
   homework Homework       @relation(fields: [homeworkId], references: [id], onDelete: Cascade)
   student  StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([homeworkId, studentId])
 }
 
 model StudyMaterial {
-  id           String   @id @default(cuid())
-  subjectId    String
-  title        String
-  chapterName  String?
-  description  String?
-  fileUrl      String?
-  fileType     String?  @default("PDF")
-  uploadedById String?
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
+  id            String   @id @default(cuid())
+  subjectId     String
+  sectionId     String?
+  title         String
+  chapterName   String?
+  description   String?  @db.Text
+  fileUrl       String?
+  fileType      String?  @default("PDF")
+  allowDownload Boolean  @default(true)
+  uploadedById  String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
 
   subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
 }

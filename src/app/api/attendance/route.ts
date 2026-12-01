@@ -84,6 +84,7 @@ export async function POST(req: NextRequest) {
       dateStr,
       periodIndex = null,
       timetableEntryId = null,
+      subjectId = null,
       notifyParents = true,
       records,
     } = await req.json();
@@ -107,6 +108,7 @@ export async function POST(req: NextRequest) {
       dateStr: dateStr || new Date().toISOString().slice(0, 10),
       periodIndex,
       timetableEntryId,
+      subjectId,
       notifyParents,
       source: 'MANUAL',
       records,

@@ -30,6 +30,10 @@ import {
   ShortageReportPanel,
 } from '@/components/attendance/AttendanceEnterpriseTabs';
 import {
+  MonthlyAttendancePanel,
+  AttendanceCorrectionsPanel,
+} from '@/components/attendance/AttendanceMonthlyAndCorrections';
+import {
   isOnline,
   queueOfflineAttendance,
   getOfflineAttendanceCount,
@@ -90,7 +94,7 @@ export const AttendanceClient: React.FC<{
     [currentClass, selectedSectionId]
   );
 
-  const [activeTab, setActiveTab] = useState<'rollcall' | 'biometric' | 'shortage'>('rollcall');
+  const [activeTab, setActiveTab] = useState<'rollcall' | 'monthly' | 'corrections' | 'biometric' | 'shortage'>('rollcall');
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().slice(0, 10));
   const [selectedPeriod, setSelectedPeriod] = useState<string>('DAILY');
   const [availablePeriods, setAvailablePeriods] = useState<
@@ -379,20 +383,52 @@ export const AttendanceClient: React.FC<{
         )}
 
         {canViewShortage && (
-          <button
-            type="button"
-            onClick={() => setActiveTab('shortage')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'shortage'
-                ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
-                : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B]'
-            }`}
-          >
-            <AlertTriangle className="w-3.5 h-3.5" />
-            Shortage (&lt;75%) &amp; Compliance
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={() => setActiveTab('monthly')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                activeTab === 'monthly'
+                  ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
+                  : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B]'
+              }`}
+            >
+              Monthly Report
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('corrections')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                activeTab === 'corrections'
+                  ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
+                  : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B]'
+              }`}
+            >
+              Corrections
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('shortage')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                activeTab === 'shortage'
+                  ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
+                  : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B]'
+              }`}
+            >
+              <AlertTriangle className="w-3.5 h-3.5" />
+              Shortage (&lt;75%) &amp; Compliance
+            </button>
+          </>
         )}
       </div>
+
+      {activeTab === 'monthly' && canViewShortage && (
+        <MonthlyAttendancePanel classes={classes} />
+      )}
+
+      {activeTab === 'corrections' && canViewShortage && (
+        <AttendanceCorrectionsPanel />
+      )}
 
       {activeTab === 'biometric' && canManageBiometric && (
         <BiometricPunchPanel students={initialStudents} />

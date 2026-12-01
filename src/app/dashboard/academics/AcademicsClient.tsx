@@ -24,6 +24,7 @@ import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { formatDate } from '@/lib/formatters';
 import { FORM_STYLES } from '@/lib/designSystem';
 import { ClassSectionManagementStudio } from '@/components/academics/ClassSectionManagementStudio';
+import { AcademicCalendarPanel } from '@/components/academics/SyllabusAndCalendarPanels';
 import { useModuleAction } from '@/lib/useModuleAction';
 
 export const AcademicsClient: React.FC<{
@@ -693,8 +694,9 @@ export const AcademicsClient: React.FC<{
         </Card>
       )}
 
-      {/* TAB 5: ACADEMIC SESSIONS */}
+      {/* TAB 5: ACADEMIC SESSIONS & CALENDAR */}
       {activeTab === 'years' && (
+        <div className="space-y-5">
         <Card className="p-5 space-y-4">
           <CardHeader className="p-0">
             <div>
@@ -737,6 +739,8 @@ export const AcademicsClient: React.FC<{
             ))}
           </div>
         </Card>
+        <AcademicCalendarPanel />
+        </div>
       )}
 
       {/* ADD SUBJECT MODAL */}

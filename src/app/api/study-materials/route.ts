@@ -27,11 +27,35 @@ export async function GET(req: NextRequest) {
     const subjectId = searchParams.get('subjectId') || undefined;
     const classId = searchParams.get('classId') || undefined;
 
+    // Class-wise access control for Student & Parent roles
+    let allowedClassIds: string[] | undefined;
+    if (user.role === 'STUDENT' && user.studentProfileId) {
+      const enrollments = await prisma.studentEnrollment.findMany({
+        where: { studentId: user.studentProfileId, status: 'ACTIVE' },
+        select: { classId: true },
+      });
+      allowedClassIds = enrollments.map((e) => e.classId);
+    } else if (user.role === 'PARENT' && user.parentProfileId) {
+      const maps = await prisma.studentParentMap.findMany({
+        where: { parentId: user.parentProfileId },
+        select: { studentId: true },
+      });
+      const enrollments = await prisma.studentEnrollment.findMany({
+        where: { studentId: { in: maps.map((m) => m.studentId) }, status: 'ACTIVE' },
+        select: { classId: true },
+      });
+      allowedClassIds = enrollments.map((e) => e.classId);
+    }
+
     const materials = await prisma.studyMaterial.findMany({
       where: {
         isActive: true,
         ...(subjectId ? { subjectId } : {}),
-        ...(classId ? { subject: { classId } } : {}),
+        ...(allowedClassIds
+          ? { subject: { classId: { in: allowedClassIds.length ? allowedClassIds : ['__NONE__'] } } }
+          : classId
+          ? { subject: { classId } }
+          : {}),
       },
       include: {
         subject: {
@@ -78,11 +102,13 @@ export async function POST(req: NextRequest) {
     const created = await prisma.studyMaterial.create({
       data: {
         subjectId,
+        sectionId: body.sectionId ? String(body.sectionId).trim() : null,
         title,
         chapterName,
         description,
         fileUrl,
         fileType,
+        allowDownload: body.allowDownload !== undefined ? Boolean(body.allowDownload) : true,
         uploadedById: user.id,
         isActive: true,
       },

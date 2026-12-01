@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { StatCard } from '@/components/ui/StatCard';
 import { formatDate } from '@/lib/formatters';
+import { SyllabusTrackerPanel } from '@/components/academics/SyllabusAndCalendarPanels';
 
 export const LessonPlansClient: React.FC<{
   lessonPlans: any[];
@@ -148,6 +149,9 @@ export const LessonPlansClient: React.FC<{
           Draft Lesson Plan
         </Button>
       </div>
+
+      {/* Syllabus Units & Faculty Progress */}
+      <SyllabusTrackerPanel subjects={subjects} />
 
       {/* 4 Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
