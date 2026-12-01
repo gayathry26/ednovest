@@ -16,6 +16,7 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'nav.academics_mod': 'Academics',
     'nav.timetable': 'Timetable',
     'nav.exams': 'Examinations',
+    'nav.lms': 'LMS & Live Classes',
     'nav.fees': 'Finance & Fees',
     'nav.feesV2': 'Fees 2.0',
     'nav.admissionsV2': 'Admissions 2.0',

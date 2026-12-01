@@ -31,9 +31,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Exam schedule not found' }, { status: 404 });
     }
 
-    if (schedule.exam.isLocked) {
+    // STRICT IMMUTABILITY AFTER PUBLISHING: Marks cannot be modified after publishing without authorized reopening!
+    if (schedule.exam.isLocked || schedule.exam.isPublished || schedule.exam.status === 'PUBLISHED') {
       return NextResponse.json(
-        { error: 'Exam results are LOCKED. Only authorized admin can unlock for modifications.' },
+        {
+          error:
+            'Exam results are PUBLISHED & LOCKED. Marks cannot be modified unless Principal or Admin authorizes reopening.',
+        },
         { status: 403 }
       );
     }
@@ -44,53 +48,58 @@ export async function POST(req: NextRequest) {
       const practical = Number(entry.practicalMarks || 0);
       const grace = Number(entry.graceMarks || 0);
 
-      if (theory < 0 || practical < 0 || (theory + practical) > schedule.maxMarks) {
+      if (theory < 0 || practical < 0 || theory + practical > schedule.maxMarks) {
         return NextResponse.json(
-          { error: `Total marks obtained (${theory + practical}) exceed the maximum allowable marks (${schedule.maxMarks}).` },
+          {
+            error: `Total marks obtained (${theory + practical}) exceed the maximum allowable marks (${schedule.maxMarks}).`,
+          },
           { status: 400 }
         );
       }
       if (grace < 0) {
-        return NextResponse.json(
-          { error: 'Grace marks cannot be negative.' },
-          { status: 400 }
-        );
+        return NextResponse.json({ error: 'Grace marks cannot be negative.' }, { status: 400 });
       }
     }
 
-    for (const entry of markEntries) {
-      const existing = await prisma.examMarkEntry.findFirst({
-        where: {
-          examScheduleId,
-          studentId: entry.studentId,
-        },
-      });
-
-      if (existing) {
-        await prisma.examMarkEntry.update({
-          where: { id: existing.id },
-          data: {
-            theoryMarks: Number(entry.theoryMarks || 0),
-            practicalMarks: Number(entry.practicalMarks || 0),
-            graceMarks: Number(entry.graceMarks || 0),
-            isAbsent: Boolean(entry.isAbsent),
-            remarks: entry.remarks || undefined,
-          },
+    await prisma.$transaction(async (tx) => {
+      for (const entry of markEntries) {
+        const existing = await tx.examMarkEntry.findFirst({
+          where: { examScheduleId, studentId: entry.studentId },
         });
-      } else {
-        await prisma.examMarkEntry.create({
-          data: {
-            examScheduleId,
-            studentId: entry.studentId,
-            theoryMarks: Number(entry.theoryMarks || 0),
-            practicalMarks: Number(entry.practicalMarks || 0),
-            graceMarks: Number(entry.graceMarks || 0),
-            isAbsent: Boolean(entry.isAbsent),
-            remarks: entry.remarks || undefined,
-          },
+
+        if (existing) {
+          await tx.examMarkEntry.update({
+            where: { id: existing.id },
+            data: {
+              theoryMarks: Number(entry.theoryMarks || 0),
+              practicalMarks: Number(entry.practicalMarks || 0),
+              graceMarks: Number(entry.graceMarks || 0),
+              isAbsent: Boolean(entry.isAbsent),
+              remarks: entry.remarks || undefined,
+            },
+          });
+        } else {
+          await tx.examMarkEntry.create({
+            data: {
+              examScheduleId,
+              studentId: entry.studentId,
+              theoryMarks: Number(entry.theoryMarks || 0),
+              practicalMarks: Number(entry.practicalMarks || 0),
+              graceMarks: Number(entry.graceMarks || 0),
+              isAbsent: Boolean(entry.isAbsent),
+              remarks: entry.remarks || undefined,
+            },
+          });
+        }
+      }
+
+      if (schedule.exam.status === 'SCHEDULED' || schedule.exam.status === 'DRAFT') {
+        await tx.exam.update({
+          where: { id: schedule.examId },
+          data: { status: 'MARKS_ENTRY' },
         });
       }
-    }
+    });
 
     await logAudit({
       schoolId: user.schoolId,

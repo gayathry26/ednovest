@@ -368,6 +368,11 @@ model StudentProfile {
   housePoints          HousePointRecord[]
   disciplineIncidents  DisciplineIncident[]
   previousSchools      PreviousSchoolRecord[]
+  coScholasticGrades   CoScholasticGrade[]
+  examResultSummaries  ExamResultSummary[]
+  lmsEnrollments       LmsEnrollment[]
+  liveClassAttendances LiveClassAttendance[]
+  skillEnrollments     SkillProgramEnrollment[]
 }
 
 model StudentDocument {
@@ -725,12 +730,14 @@ model Question {
   id           String   @id @default(cuid())
   subjectId    String
   chapterId    String?
-  questionType String   @default("MCQ") // MCQ, SHORT, LONG, DESCRIPTIVE
+  topic        String?
+  questionType String   @default("MCQ") // MCQ, MULTI_SELECT, TRUE_FALSE, SHORT_ANSWER, LONG_ANSWER
   difficulty   String   @default("MEDIUM") // EASY, MEDIUM, HARD
   marks        Int      @default(1)
-  questionText String
-  explanation  String?
-  sampleAnswer String?
+  questionText String   @db.Text
+  explanation  String?  @db.Text
+  sampleAnswer String?  @db.Text
+  tagsJson     String?  @db.VarChar(500)
   isApproved   Boolean  @default(true)
   createdById  String?
   createdAt    DateTime @default(now())
@@ -769,16 +776,22 @@ model QuestionPaper {
 }
 
 model MockTest {
-  id              String    @id @default(cuid())
-  title           String
-  subjectId       String
-  classId         String
-  totalMarks      Int       @default(50)
-  durationMinutes Int       @default(60)
-  startTime       DateTime?
-  endTime         DateTime?
-  isPublished     Boolean   @default(false)
-  createdAt       DateTime  @default(now())
+  id                  String    @id @default(cuid())
+  title               String
+  subjectId           String
+  classId             String
+  totalMarks          Int       @default(50)
+  durationMinutes     Int       @default(60)
+  passingPercent      Float     @default(33)
+  questionIdsJson     String?   @db.Text
+  randomizeQuestions  Boolean   @default(true)
+  randomizeOptions    Boolean   @default(true)
+  allowTabSwitchLimit Int       @default(3)
+  createdById         String?
+  startTime           DateTime?
+  endTime             DateTime?
+  isPublished         Boolean   @default(false)
+  createdAt           DateTime  @default(now())
 
   subject     Subject              @relation(fields: [subjectId], references: [id])
   class       Class                @relation(fields: [classId], references: [id])
@@ -786,15 +799,25 @@ model MockTest {
 }
 
 model MockTestSubmission {
-  id          String   @id @default(cuid())
-  mockTestId  String
-  studentId   String
-  totalScore  Float    @default(0)
-  answersJson String?
-  submittedAt DateTime @default(now())
+  id                 String    @id @default(cuid())
+  mockTestId         String
+  studentId          String
+  totalScore         Float     @default(0)
+  maxScore           Float     @default(50)
+  percentage         Float     @default(0)
+  grade              String?
+  status             String    @default("EVALUATED") // IN_PROGRESS, SUBMITTED, EVALUATED, FLAGGED
+  tabSwitchCount     Int       @default(0)
+  securityEventsJson String?   @db.Text
+  answersJson        String?   @db.Text
+  startedAt          DateTime?
+  timeSpentSeconds   Int?
+  submittedAt        DateTime  @default(now())
 
   mockTest MockTest       @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
   student  StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([mockTestId, studentId])
 }
 
 // -------------------------------------------------------------
@@ -1694,21 +1717,36 @@ model ExpenseVoucher {
 // -------------------------------------------------------------
 
 model Exam {
-  id             String    @id @default(cuid())
-  name           String
-  term           String    @default("TERM 1")
-  academicYearId String?
-  startDate      DateTime
-  endDate        DateTime
-  isLocked       Boolean   @default(false)
-  lockedAt       DateTime?
-  lockedBy       String?
-  isPublished    Boolean   @default(false)
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  id              String    @id @default(cuid())
+  name            String
+  term            String    @default("TERM 1")
+  category        String    @default("SUMMATIVE") @db.VarChar(32) // UNIT_TEST, MID_TERM, SUMMATIVE, PRACTICAL, PRE_BOARD, FINAL
+  academicYearId  String?
+  gradingSchemeId String?
+  status          String    @default("SCHEDULED") @db.VarChar(32) // DRAFT, SCHEDULED, MARKS_ENTRY, VERIFIED, APPROVED, PUBLISHED, REOPENED
+  startDate       DateTime
+  endDate         DateTime
+  isLocked        Boolean   @default(false)
+  lockedAt        DateTime?
+  lockedBy        String?
+  verifiedById    String?
+  verifiedAt      DateTime?
+  approvedById    String?
+  approvedAt      DateTime?
+  isPublished     Boolean   @default(false)
+  publishedById   String?
+  publishedAt     DateTime?
+  reopenReason    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
-  academicYear AcademicYear?  @relation(fields: [academicYearId], references: [id])
-  schedules    ExamSchedule[]
+  academicYear       AcademicYear?       @relation(fields: [academicYearId], references: [id])
+  gradingScheme      GradingScheme?      @relation(fields: [gradingSchemeId], references: [id], onDelete: SetNull)
+  schedules          ExamSchedule[]
+  coScholasticGrades CoScholasticGrade[]
+  results            ExamResultSummary[]
+
+  @@index([academicYearId, status])
 }
 
 model ExamSchedule {
@@ -2936,5 +2974,232 @@ model DocumentReference {
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
 
   @@index([schoolId, entityType, entityId])
+}
+
+// -------------------------------------------------------------
+// PHASE 4: GRADING SCHEMES, CCE, REPORT CARDS, LMS, LIVE CLASSES & SKILL PROGRAMS
+// -------------------------------------------------------------
+
+model GradingScheme {
+  id          String   @id @default(cuid())
+  schoolId    String   @default("edvonest-main-school")
+  code        String   @db.VarChar(40) // CBSE_9_POINT, ICSE_PERCENT, TN_STATE
+  name        String
+  board       String   @default("CBSE") @db.VarChar(32)
+  passPercent Float    @default(33)
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  bands GradingScaleBand[]
+  exams Exam[]
+
+  @@unique([schoolId, code])
+}
+
+model GradingScaleBand {
+  id              String  @id @default(cuid())
+  gradingSchemeId String
+  minPercent      Float
+  maxPercent      Float
+  gradeLabel      String  @db.VarChar(16) // A1, A2, B1, B2, C1, C2, D, E
+  gradePoint      Float   @default(0)
+  descriptor      String?
+  isPassing       Boolean @default(true)
+
+  scheme GradingScheme @relation(fields: [gradingSchemeId], references: [id], onDelete: Cascade)
+
+  @@index([gradingSchemeId, minPercent])
+}
+
+model CoScholasticGrade {
+  id             String   @id @default(cuid())
+  examId         String
+  studentId      String
+  areaName       String   @db.VarChar(64) // Work Education, Art Education, Health & PE, Discipline, Life Skills
+  grade          String   @db.VarChar(8)  // A, B, C
+  teacherRemarks String?
+  updatedAt      DateTime @updatedAt
+
+  exam    Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId, areaName])
+}
+
+model ExamResultSummary {
+  id                String    @id @default(cuid())
+  examId            String
+  studentId         String
+  classId           String?
+  sectionId         String?
+  totalObtained     Float     @default(0)
+  totalMax          Float     @default(0)
+  percentage        Float     @default(0)
+  overallGrade      String    @db.VarChar(16)
+  gpa               Float     @default(0)
+  classRank         Int?
+  sectionRank       Int?
+  resultStatus      String    @default("PASS") @db.VarChar(24) // PASS, COMPARTMENT, FAIL
+  attendancePercent Float?
+  teacherRemarks    String?
+  publishedAt       DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  exam    Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId])
+  @@index([examId, classRank])
+}
+
+model LmsCourse {
+  id           String   @id @default(cuid())
+  schoolId     String   @default("edvonest-main-school")
+  code         String   @db.VarChar(40)
+  title        String
+  description  String?  @db.Text
+  subjectId    String?
+  classId      String?
+  teacherId    String?
+  status       String   @default("PUBLISHED") @db.VarChar(24) // DRAFT, PUBLISHED, ARCHIVED
+  thumbnailUrl String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  modules     LmsModule[]
+  enrollments LmsEnrollment[]
+
+  @@unique([schoolId, code])
+  @@index([schoolId, status])
+}
+
+model LmsModule {
+  id          String  @id @default(cuid())
+  courseId    String
+  title       String
+  description String?
+  sortOrder   Int     @default(1)
+
+  course  LmsCourse   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons LmsLesson[]
+
+  @@index([courseId, sortOrder])
+}
+
+model LmsLesson {
+  id              String  @id @default(cuid())
+  moduleId        String
+  title           String
+  contentType     String  @default("VIDEO") @db.VarChar(24) // VIDEO, TEXT, PDF, QUIZ
+  contentBody     String? @db.Text
+  resourceUrl     String?
+  durationMinutes Int     @default(15)
+  sortOrder       Int     @default(1)
+
+  module LmsModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@index([moduleId, sortOrder])
+}
+
+model LmsEnrollment {
+  id                     String    @id @default(cuid())
+  courseId               String
+  studentId              String
+  status                 String    @default("ACTIVE") @db.VarChar(24) // ACTIVE, COMPLETED
+  progressPercent        Float     @default(0)
+  completedLessonIdsJson String?   @db.Text
+  assessmentScore        Float?
+  enrolledAt             DateTime  @default(now())
+  completedAt            DateTime?
+
+  course  LmsCourse      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, studentId])
+}
+
+model LiveClassSession {
+  id              String   @id @default(cuid())
+  schoolId        String   @default("edvonest-main-school")
+  title           String
+  classId         String
+  sectionId       String
+  subjectId       String
+  teacherId       String
+  provider        String   @default("GOOGLE_MEET") @db.VarChar(32) // ZOOM, GOOGLE_MEET, MS_TEAMS, JITSI
+  meetingUrl      String
+  meetingPasscode String?
+  scheduledStart  DateTime
+  durationMinutes Int      @default(45)
+  status          String   @default("SCHEDULED") @db.VarChar(24) // SCHEDULED, LIVE, COMPLETED, CANCELLED
+  recordingUrl    String?
+  createdAt       DateTime @default(now())
+
+  attendances LiveClassAttendance[]
+
+  @@index([sectionId, scheduledStart])
+  @@index([teacherId, scheduledStart])
+}
+
+model LiveClassAttendance {
+  id        String    @id @default(cuid())
+  sessionId String
+  studentId String
+  joinedAt  DateTime  @default(now())
+  leftAt    DateTime?
+  status    String    @default("PRESENT") @db.VarChar(24)
+
+  session LiveClassSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student StudentProfile   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, studentId])
+}
+
+model SkillProgram {
+  id             String   @id @default(cuid())
+  schoolId       String   @default("edvonest-main-school")
+  name           String
+  category       String   @default("CLUB") @db.VarChar(32) // CLUB, SPORTS, STEM, ARTS, ROBOTICS, VOCATIONAL
+  description    String?  @db.Text
+  instructorName String
+  scheduleText   String?
+  maxCapacity    Int      @default(40)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  enrollments SkillProgramEnrollment[]
+  sessions    SkillProgramSession[]
+
+  @@index([schoolId, isActive])
+}
+
+model SkillProgramEnrollment {
+  id              String   @id @default(cuid())
+  programId       String
+  studentId       String
+  enrolledAt      DateTime @default(now())
+  attendanceCount Int      @default(0)
+  sessionsTotal   Int      @default(0)
+  assessmentGrade String?  @db.VarChar(16)
+  remarks         String?
+  status          String   @default("ACTIVE") @db.VarChar(24) // ACTIVE, COMPLETED
+
+  program SkillProgram   @relation(fields: [programId], references: [id], onDelete: Cascade)
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([programId, studentId])
+}
+
+model SkillProgramSession {
+  id                     String   @id @default(cuid())
+  programId              String
+  sessionDate            DateTime @default(now())
+  topic                  String
+  attendedStudentIdsJson String?  @db.Text
+  notes                  String?
+
+  program SkillProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId, sessionDate])
 }
 

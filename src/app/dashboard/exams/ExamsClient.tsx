@@ -26,6 +26,7 @@ import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { formatDate, calculateGrade } from '@/lib/formatters';
 import { useModuleAction } from '@/lib/useModuleAction';
+import { ExamsEnterprisePanels } from '@/components/exams/ExamsEnterprisePanels';
 
 export const ExamsClient: React.FC<{
   exams: any[];
@@ -33,7 +34,7 @@ export const ExamsClient: React.FC<{
   students: any[];
   subjects?: any[];
 }> = ({ exams: initialExams, userRole, students, subjects = [] }) => {
-  const [activeTab, setActiveTab] = useState('upcoming');
+  const [activeTab, setActiveTab] = useState('results');
   const [exams, setExams] = useState(initialExams);
   const [selectedExam, setSelectedExam] = useState<any>(exams[0] || null);
   const [activeSchedule, setActiveSchedule] = useState<any | null>(null);
@@ -76,6 +77,7 @@ export const ExamsClient: React.FC<{
   });
 
   const tabs: TabItem[] = [
+    { id: 'results', label: 'Results, Rankings & Report Cards', count: exams.length },
     { id: 'upcoming', label: 'Upcoming Exams', count: exams.filter((e) => !e.isLocked && e.isPublished).length },
     { id: 'completed', label: 'Completed & Finalized', count: exams.filter((e) => e.isLocked).length },
     { id: 'drafts', label: 'Draft Schedules', count: exams.filter((e) => !e.isPublished).length },
@@ -293,8 +295,10 @@ export const ExamsClient: React.FC<{
         )}
       </div>
 
-      {/* Tabs: Upcoming, Completed, Drafts */}
+      {/* Tabs: Results & Report Cards, Upcoming, Completed, Drafts */}
       <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
+
+      {activeTab === 'results' && <ExamsEnterprisePanels />}
 
       {/* Exam Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

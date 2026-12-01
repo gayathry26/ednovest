@@ -16,45 +16,64 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { action } = body;
 
-    // 1. Create Question
+    // 1. Create Question (supports MCQ, MULTI_SELECT, TRUE_FALSE, SHORT_ANSWER, LONG_ANSWER + topic & tags)
     if (action === 'CREATE_QUESTION') {
       const {
         subjectId,
         chapterId,
+        topic,
         questionType,
         difficulty,
         marks,
         questionText,
         explanation,
+        sampleAnswer,
+        tags,
         optA,
         optB,
         optC,
         optD,
         correctOpt,
+        correctOpts,
       } = body;
+
+      const qType = String(questionType || 'MCQ').toUpperCase();
+      const correctSet = new Set(
+        Array.isArray(correctOpts)
+          ? correctOpts.map((c: any) => String(c).toUpperCase())
+          : [String(correctOpt || 'A').toUpperCase()]
+      );
+
+      let optionsCreate: Array<{ optionKey: string; optionText: string; isCorrect: boolean }> | undefined;
+      if (qType === 'TRUE_FALSE') {
+        optionsCreate = [
+          { optionKey: 'TRUE', optionText: 'True', isCorrect: correctSet.has('TRUE') || correctSet.has('A') },
+          { optionKey: 'FALSE', optionText: 'False', isCorrect: correctSet.has('FALSE') || correctSet.has('B') },
+        ];
+      } else if ((qType === 'MCQ' || qType === 'MULTI_SELECT') && optA) {
+        optionsCreate = [
+          { optionKey: 'A', optionText: optA, isCorrect: correctSet.has('A') },
+          { optionKey: 'B', optionText: optB || '', isCorrect: correctSet.has('B') },
+          ...(optC ? [{ optionKey: 'C', optionText: optC, isCorrect: correctSet.has('C') }] : []),
+          ...(optD ? [{ optionKey: 'D', optionText: optD, isCorrect: correctSet.has('D') }] : []),
+        ];
+      }
 
       const q = await prisma.question.create({
         data: {
           subjectId,
           chapterId: chapterId || undefined,
-          questionType: questionType || 'MCQ',
+          topic: topic ? String(topic).trim() : null,
+          questionType: qType,
           difficulty: difficulty || 'MEDIUM',
           marks: Number(marks) || 1,
           questionText,
           explanation,
+          sampleAnswer: sampleAnswer || null,
+          tagsJson: Array.isArray(tags) ? JSON.stringify(tags) : null,
           createdById: user.id,
           isApproved: true,
-          options:
-            questionType === 'MCQ' && optA
-              ? {
-                  create: [
-                    { optionKey: 'A', optionText: optA, isCorrect: correctOpt === 'A' },
-                    { optionKey: 'B', optionText: optB, isCorrect: correctOpt === 'B' },
-                    { optionKey: 'C', optionText: optC, isCorrect: correctOpt === 'C' },
-                    { optionKey: 'D', optionText: optD, isCorrect: correctOpt === 'D' },
-                  ],
-                }
-              : undefined,
+          options: optionsCreate ? { create: optionsCreate } : undefined,
         },
         include: { subject: true, chapter: true, options: true },
       });
