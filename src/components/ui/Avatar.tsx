@@ -15,51 +15,50 @@ export interface AvatarProps {
 }
 
 const SIZE_MAP = {
-  xs: 'w-6 h-6 text-xs font-semibold',
+  xs: 'w-6 h-6 text-[11px] font-semibold',
   sm: 'w-8 h-8 text-xs',
   md: 'w-10 h-10 text-sm',
   lg: 'w-12 h-12 text-base',
   xl: 'w-16 h-16 text-xl',
-  '2xl': 'w-24 h-24 text-3xl font-black',
+  '2xl': 'w-24 h-24 text-3xl font-extrabold',
 };
 
 const STATUS_COLOR_MAP = {
-  online: 'bg-[#35B84A] border-white',
-  offline: 'bg-slate-400 border-white',
-  away: 'bg-amber-400 border-white',
-  busy: 'bg-rose-500 border-white',
+  online: 'bg-[#22C55E] border-white',
+  offline: 'bg-[#A0A4B0] border-white',
+  away: 'bg-[#F59E0B] border-white',
+  busy: 'bg-[#F2545B] border-white',
 };
 
 const HOUSE_RING_MAP: Record<string, string> = {
-  emerald: 'ring-2 ring-emerald-500 ring-offset-2',
-  ruby: 'ring-2 ring-rose-500 ring-offset-2',
-  sapphire: 'ring-2 ring-blue-500 ring-offset-2',
-  topaz: 'ring-2 ring-amber-500 ring-offset-2',
+  emerald: 'ring-2 ring-[#BFEBD0] ring-offset-2',
+  ruby: 'ring-2 ring-[#FFD6DC] ring-offset-2',
+  sapphire: 'ring-2 ring-[#8EDDE6] ring-offset-2',
+  topaz: 'ring-2 ring-[#F3F28A] ring-offset-2',
 };
 
-const GRADIENTS = [
-  'from-indigo-600 to-indigo-800',
-  'from-indigo-700 to-violet-800',
-  'from-blue-600 to-indigo-700',
-  'from-purple-600 to-indigo-800',
-  'from-slate-700 to-slate-900',
-  'from-teal-600 to-teal-800',
+const AVATAR_TONES = [
+  'bg-[#FFF0F1] text-[#F2545B]',
+  'bg-[#E6F8FA] text-[#0E7490]',
+  'bg-[#F3EEFE] text-[#6D28D9]',
+  'bg-[#E7F8EE] text-[#15803D]',
+  'bg-[#FFF1EB] text-[#C2410C]',
+  'bg-[#FEF9C3] text-[#A16207]',
 ];
 
 function getInitials(name: string): string {
   if (!name || !name.trim()) return 'EN';
   const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function getGradient(name: string): string {
+function getToneIndex(name: string): number {
   let hash = 0;
-  for (let i = 0; i < name.length; i++) {
+  for (let i = 0; i < (name || '').length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const index = Math.abs(hash) % GRADIENTS.length;
-  return GRADIENTS[index];
+  return Math.abs(hash) % AVATAR_TONES.length;
 }
 
 export const Avatar: React.FC<AvatarProps> = ({
@@ -73,55 +72,42 @@ export const Avatar: React.FC<AvatarProps> = ({
   className = '',
   badge,
 }) => {
-  const [imageFailed, setImageFailed] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
-  const sizeClass = SIZE_MAP[size] || SIZE_MAP.md;
-  const shapeClass = shape === 'circle' ? 'rounded-full' : 'rounded-2xl';
   const initials = getInitials(name);
-  const gradient = getGradient(name);
-
-  const houseRing = house ? HOUSE_RING_MAP[house.toLowerCase()] || '' : '';
-
-  const hasImage = !!src && !imageFailed;
+  const toneClass = AVATAR_TONES[getToneIndex(name)];
+  const shapeClass = shape === 'circle' ? 'rounded-full' : 'rounded-2xl';
+  const houseKey = house?.toLowerCase();
+  const houseRing = houseKey && HOUSE_RING_MAP[houseKey] ? HOUSE_RING_MAP[houseKey] : '';
 
   return (
-    <div className={`relative inline-flex shrink-0 select-none ${className}`}>
+    <div className={`relative inline-flex shrink-0 ${className}`}>
       <div
-        className={`${sizeClass} ${shapeClass} ${houseRing} relative overflow-hidden flex items-center justify-center font-bold text-white shadow-2xs transition-transform duration-200 hover:scale-105`}
-        title={name}
+        className={`${SIZE_MAP[size]} ${shapeClass} ${houseRing} overflow-hidden flex items-center justify-center font-bold select-none ${
+          !src || imgError ? toneClass : 'bg-[#F5F6FA]'
+        }`}
       >
-        {hasImage ? (
+        {src && !imgError ? (
           <img
-            src={src!}
+            src={src}
             alt={alt || name}
-            loading="lazy"
-            decoding="async"
-            onError={() => setImageFailed(true)}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover"
+            onError={() => setImgError(true)}
           />
         ) : (
-          <div
-            className={`w-full h-full bg-gradient-to-br ${gradient} flex items-center justify-center tracking-tight shadow-inner`}
-          >
-            <span>{initials}</span>
-          </div>
+          <span>{initials}</span>
         )}
       </div>
 
-      {/* Online / Activity Status Dot */}
       {status && (
         <span
-          className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 ${STATUS_COLOR_MAP[status]}`}
-          title={`Status: ${status}`}
+          className={`absolute bottom-0 right-0 block rounded-full border-2 ${STATUS_COLOR_MAP[status]} ${
+            size === 'xs' || size === 'sm' ? 'w-2.5 h-2.5' : 'w-3 h-3'
+          }`}
         />
       )}
 
-      {/* Custom badge (e.g. verified or role icon) */}
-      {badge && (
-        <div className="absolute -bottom-1 -right-1 flex items-center justify-center">
-          {badge}
-        </div>
-      )}
+      {badge && <div className="absolute -top-1 -right-1">{badge}</div>}
     </div>
   );
 };

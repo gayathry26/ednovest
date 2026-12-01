@@ -47,29 +47,29 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Student Profile Card */}
-      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-5 sm:p-6 shadow-2xs border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+      <div className="bg-white rounded-[18px] p-5 sm:p-6 shadow-[0_4px_20px_rgba(20,20,43,0.06)] grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
         <div className="flex items-center gap-3.5 md:col-span-2">
           <Avatar
             name={`${studentData?.user?.firstName || 'Student'} ${studentData?.user?.lastName || ''}`}
             size="xl"
             shape="rounded"
             status="online"
-            className="ring-2 ring-indigo-100 dark:ring-indigo-900/50 shadow-xs shrink-0"
+            className="shrink-0"
           />
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold font-heading text-slate-900 dark:text-white">
+              <h2 className="text-lg sm:text-xl font-bold text-[#14142B]">
                 {studentData?.user?.firstName || 'Student'} {studentData?.user?.lastName || ''}
               </h2>
-              <span className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 px-2.5 py-0.5 rounded-full font-semibold border border-indigo-200/80 dark:border-indigo-800/50">
+              <span className="text-xs bg-[#DCFCE7] text-[#15803D] px-2.5 py-0.5 rounded-full font-semibold">
                 Active
               </span>
             </div>
-            <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-[13px] text-[#6B7280] mt-0.5">
               Admission #{studentData?.admissionNumber || 'EDV-2025-0101'} • Roll No: {studentData?.rollNumber || '01'}
             </p>
-            <p className="text-sm text-[#4F46E5] dark:text-indigo-400 font-semibold mt-0.5">
-              Class 10 - Section A • House: {studentData?.house || 'Emerald'}
+            <p className="text-sm text-[#F2545B] font-semibold mt-0.5">
+              Class 10 - Section A • House: {studentData?.house || 'Sapphire'}
             </p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
               AI Study Assistant — Instant Doubt Solver
             </h3>
           </div>
-          <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+          <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-[#2E2E52]">
             Powered by Gemini
           </span>
         </div>
@@ -179,7 +179,7 @@ export const StudentDashboardView: React.FC<StudentDashboardProps> = ({
             <div className="space-y-3">
               <div className="p-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-xl flex items-center justify-between text-sm">
                 <div>
-                  <span className="text-xs bg-[#065F46] text-white font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs bg-[#F2545B] text-white font-bold px-2.5 py-0.5 rounded-full">
                     08:30 – 09:15 AM
                   </span>
                   <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1.5">Mathematics (Algebra)</h4>

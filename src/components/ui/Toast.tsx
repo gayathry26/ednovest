@@ -29,30 +29,26 @@ const TOAST_ICONS: Record<ToastType, React.ComponentType<{ className?: string }>
   info: Info,
 };
 
-const TOAST_STYLES: Record<ToastType, { bg: string; border: string; text: string; iconColor: string }> = {
+const TOAST_STYLES: Record<ToastType, { bg: string; text: string; iconColor: string }> = {
   success: {
-    bg: 'bg-emerald-50',
-    border: 'border-emerald-300',
-    text: 'text-emerald-900',
-    iconColor: 'text-emerald-600',
+    bg: 'bg-[#E7F8EE]',
+    text: 'text-[#15803D]',
+    iconColor: 'text-[#22C55E]',
   },
   error: {
-    bg: 'bg-rose-50',
-    border: 'border-rose-300',
-    text: 'text-rose-900',
-    iconColor: 'text-rose-600',
+    bg: 'bg-[#FFF0F1]',
+    text: 'text-[#BE123C]',
+    iconColor: 'text-[#F2545B]',
   },
   warning: {
-    bg: 'bg-amber-50',
-    border: 'border-amber-300',
-    text: 'text-amber-900',
-    iconColor: 'text-amber-600',
+    bg: 'bg-[#FEF9C3]',
+    text: 'text-[#A16207]',
+    iconColor: 'text-[#CA8A04]',
   },
   info: {
-    bg: 'bg-sky-50',
-    border: 'border-sky-300',
-    text: 'text-sky-900',
-    iconColor: 'text-sky-600',
+    bg: 'bg-[#E6F8FA]',
+    text: 'text-[#0E7490]',
+    iconColor: 'text-[#0E7490]',
   },
 };
 
@@ -83,7 +79,7 @@ export const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div className="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
       {toasts.map((toast) => {
         const type = toast.type || 'success';
         const Icon = TOAST_ICONS[type] || CheckCircle2;
@@ -92,7 +88,7 @@ export const ToastContainer: React.FC = () => {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold animate-in slide-in-from-top-2 fade-in duration-200 ${styles.bg} ${styles.border} ${styles.text}`}
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl shadow-[0_8px_24px_rgba(20,20,43,0.1)] text-xs font-semibold animate-in slide-in-from-top-2 fade-in duration-200 ${styles.bg} ${styles.text}`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Icon className={`w-4 h-4 shrink-0 ${styles.iconColor}`} />
@@ -101,7 +97,7 @@ export const ToastContainer: React.FC = () => {
 
             <button
               onClick={() => removeToast(toast.id)}
-              className="p-1 rounded-md hover:bg-black/5 opacity-70 hover:opacity-100 transition shrink-0"
+              className="p-1 rounded-lg hover:bg-black/5 opacity-70 hover:opacity-100 transition shrink-0 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

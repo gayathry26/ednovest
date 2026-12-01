@@ -40,19 +40,22 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-150">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14142B]/40 backdrop-blur-[2px] animate-in fade-in duration-150"
+      onClick={onClose}
+    >
       <div
-        className={`w-full ${widthClasses[maxWidth]} bg-white dark:bg-[#111827] rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]`}
+        className={`w-full ${widthClasses[maxWidth]} bg-white rounded-[20px] shadow-[0_20px_50px_rgba(20,20,43,0.16)] overflow-hidden flex flex-col max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#F0F2F7]">
           <div>
-            <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white font-heading">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>}
+            <h3 className="text-base sm:text-lg font-semibold text-[#14142B]">{title}</h3>
+            {subtitle && <p className="text-xs text-[#6B7280] mt-0.5">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+            className="p-2 text-[#A0A4B0] hover:text-[#14142B] hover:bg-[#F5F6FA] rounded-xl transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />

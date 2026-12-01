@@ -26,7 +26,7 @@ export const Tabs: React.FC<TabsProps> = ({
   activeTab,
   onChange,
   className,
-  variant = 'underline',
+  variant = 'pills',
 }) => {
   const tabList = tabs || items || [];
 
@@ -35,7 +35,7 @@ export const Tabs: React.FC<TabsProps> = ({
       <div
         className={twMerge(
           clsx(
-            'flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl overflow-x-auto border border-slate-200/80 dark:border-slate-700/80',
+            'inline-flex items-center gap-1 p-1 bg-white rounded-full shadow-[0_2px_10px_rgba(20,20,43,0.05)] border border-[#ECEEF4] overflow-x-auto max-w-full',
             className
           )
         )}
@@ -47,10 +47,10 @@ export const Tabs: React.FC<TabsProps> = ({
               key={tab.id}
               onClick={() => onChange(tab.id)}
               className={clsx(
-                'flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap select-none cursor-pointer',
+                'flex items-center gap-2 px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-150 whitespace-nowrap select-none cursor-pointer',
                 isActive
-                  ? 'bg-white dark:bg-slate-900 text-[#4F46E5] dark:text-indigo-400 shadow-xs font-semibold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/40 dark:hover:bg-slate-800'
+                  ? 'bg-[#F2545B] text-white shadow-[0_4px_12px_rgba(242,84,91,0.28)] font-semibold'
+                  : 'text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA]'
               )}
             >
               {tab.icon}
@@ -58,10 +58,10 @@ export const Tabs: React.FC<TabsProps> = ({
               {tab.count !== undefined && (
                 <span
                   className={clsx(
-                    'px-2 py-0.5 text-xs rounded-full font-semibold',
+                    'px-2 py-0.5 text-[11px] rounded-full font-semibold',
                     isActive
-                      ? 'bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300'
-                      : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-[#F5F6FA] text-[#6B7280]'
                   )}
                 >
                   {tab.count}
@@ -77,7 +77,7 @@ export const Tabs: React.FC<TabsProps> = ({
   return (
     <div
       className={twMerge(
-        clsx('flex items-center gap-1 border-b border-slate-200 dark:border-slate-800 overflow-x-auto', className)
+        clsx('flex items-center gap-1 border-b border-[#ECEEF4] overflow-x-auto', className)
       )}
     >
       {tabList.map((tab) => {
@@ -87,10 +87,10 @@ export const Tabs: React.FC<TabsProps> = ({
             key={tab.id}
             onClick={() => onChange(tab.id)}
             className={clsx(
-              'flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-all select-none cursor-pointer -mb-[1px]',
+              'flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-all select-none cursor-pointer -mb-[1px]',
               isActive
-                ? 'border-[#4F46E5] dark:border-indigo-400 text-[#4F46E5] dark:text-indigo-400 font-semibold'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                ? 'border-[#F2545B] text-[#F2545B] font-semibold'
+                : 'border-transparent text-[#6B7280] hover:text-[#14142B] hover:border-[#D5D9E5]'
             )}
           >
             {tab.icon}
@@ -98,10 +98,10 @@ export const Tabs: React.FC<TabsProps> = ({
             {tab.count !== undefined && (
               <span
                 className={clsx(
-                  'px-2 py-0.5 text-xs rounded-full font-semibold',
+                  'px-2 py-0.5 text-[11px] rounded-full font-semibold',
                   isActive
-                    ? 'bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                    ? 'bg-[#FFF0F1] text-[#F2545B]'
+                    : 'bg-[#F5F6FA] text-[#6B7280]'
                 )}
               >
                 {tab.count}

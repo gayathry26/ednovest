@@ -32,8 +32,8 @@ const PILLARS: PillarInfo[] = [
     id: 'academics',
     title: 'Academics & AI Learning',
     badge: 'Modules A • B • C • D',
-    color: '#065F46',
-    borderColor: '#065F46',
+    color: '#F2545B',
+    borderColor: '#F2545B',
     bgGradient: 'from-emerald-50/50 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900',
     iconBg: 'bg-emerald-50 dark:bg-emerald-950/40',
     iconColor: 'text-emerald-700 dark:text-emerald-400',
@@ -125,7 +125,7 @@ export const SchoolArchitectureDiagram: React.FC<{ compact?: boolean }> = () => 
       <div>
         <div className="flex items-center gap-2 mb-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-[#35B84A] animate-pulse" />
-          <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
+          <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200 dark:border-[#2E2E52]">
             Unified School OS Architecture
           </span>
         </div>
@@ -150,7 +150,7 @@ export const SchoolArchitectureDiagram: React.FC<{ compact?: boolean }> = () => 
               onClick={() => setActivePillar(pillar.id)}
               className={`text-left p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-white dark:bg-slate-900 border-emerald-600 shadow-soft ring-2 ring-emerald-500/20'
+                  ? 'bg-white dark:bg-slate-900 border-emerald-600 shadow-soft ring-2 ring-[#F2545B]/20'
                   : 'bg-white/80 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 hover:bg-white hover:border-emerald-300 hover:shadow-soft'
               }`}
             >

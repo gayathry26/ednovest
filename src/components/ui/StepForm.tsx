@@ -43,7 +43,7 @@ export const StepForm: React.FC<StepFormProps> = ({
                     isCompleted
                       ? 'bg-emerald-600 text-white'
                       : isCurrent
-                        ? 'bg-[#065F46] text-white ring-4 ring-emerald-500/20 shadow-xs'
+                        ? 'bg-[#F2545B] text-white ring-4 ring-[#F2545B]/20 shadow-xs'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
                   )}
                 >

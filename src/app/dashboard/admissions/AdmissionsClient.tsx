@@ -237,10 +237,10 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
         const colors: Record<string, string> = {
           ENQUIRY: 'bg-slate-100 text-slate-700',
           UNDER_REVIEW: 'bg-amber-50 text-amber-700',
-          VERIFIED: 'bg-[#F5F5F5] text-[#171717]',
+          VERIFIED: 'bg-[#F5F6FA] text-[#14142B]',
           INTERVIEW_SCHEDULED: 'bg-amber-50 text-amber-800',
-          APPROVED: 'bg-red-50 text-emerald-700 dark:text-emerald-400',
-          ADMITTED: 'bg-[#065F46] text-white',
+          APPROVED: 'bg-red-50 text-[#F2545B]',
+          ADMITTED: 'bg-[#F2545B] text-white',
           REJECTED: 'bg-rose-50 text-rose-700',
         };
         return (
@@ -265,10 +265,10 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-[#E5E5E5] p-5 rounded-2xl shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-[#ECEEF4] p-5 rounded-2xl shadow-2xs">
         <div>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <UserPlus className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
+            <UserPlus className="w-6 h-6 text-[#F2545B]" />
             <span>Admissions &amp; Lead CRM Pipeline</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -279,7 +279,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
         <Button
           variant="primary"
           size="sm"
-          className="bg-[#065F46] hover:bg-[#044E39] text-white"
+          className="bg-[#F2545B] hover:bg-[#E0434A] text-white"
           onClick={() => setIsNewModalOpen(true)}
         >
           <UserPlus className="w-3.5 h-3.5 mr-1" />
@@ -290,7 +290,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
       {/* Conversion Funnel Banner */}
       <div className="p-4 bg-gradient-to-r from-emerald-50/60 via-teal-50 to-emerald-50 border border-sky-200/60 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#065F46] text-white flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-[#F2545B] text-white flex items-center justify-center font-bold">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
@@ -316,7 +316,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
           <ArrowRight className="w-4 h-4 text-slate-400" />
           <div>
             <span className="text-slate-500 block text-xs">Enrolled</span>
-            <strong className="text-emerald-700 dark:text-emerald-400 text-sm">{admittedCount}</strong>
+            <strong className="text-[#F2545B] text-sm">{admittedCount}</strong>
           </div>
         </div>
       </div>
@@ -339,13 +339,13 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
           title="Approved Offers"
           value={applications.filter((a) => a.status === 'APPROVED').length}
           subtitle="Awaiting fee receipt"
-          icon={<CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
+          icon={<CheckCircle2 className="w-5 h-5 text-[#F2545B]" />}
         />
         <StatCard
           title="Confirmed Admitted"
           value={applications.filter((a) => a.status === 'ADMITTED').length}
           subtitle="Student logins created"
-          icon={<UserCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
+          icon={<UserCheck className="w-5 h-5 text-[#F2545B]" />}
         />
       </div>
 
@@ -402,7 +402,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
                 required
                 value={formData.studentName}
                 onChange={(e) => setFormData({ ...formData, studentName: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                 placeholder="Arya Sharma"
               />
             </div>
@@ -411,7 +411,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
               <select
                 value={formData.applyingForClass}
                 onChange={(e) => setFormData({ ...formData, applyingForClass: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
               >
                 {[
                   'LKG',
@@ -443,7 +443,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
                 required
                 value={formData.parentName}
                 onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                 placeholder="Dr. Rajesh Sharma"
               />
             </div>
@@ -454,7 +454,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
                 required
                 value={formData.parentPhone}
                 onChange={(e) => setFormData({ ...formData, parentPhone: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                 placeholder="+91 98111 22334"
               />
             </div>
@@ -466,7 +466,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
               type="email"
               value={formData.parentEmail}
               onChange={(e) => setFormData({ ...formData, parentEmail: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
               placeholder="parent.sharma@example.com"
             />
           </div>
@@ -480,7 +480,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
             >
               Cancel
             </Button>
-            <Button type="submit" variant="primary" size="sm" className="bg-[#065F46] text-white">
+            <Button type="submit" variant="primary" size="sm" className="bg-[#F2545B] text-white">
               Save Admission Enquiry
             </Button>
           </div>
@@ -513,7 +513,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
             {/* Document Verification Section */}
             <div className="border border-slate-200 rounded-xl p-3 space-y-2">
               <h4 className="font-bold text-slate-900 flex items-center gap-1.5">
-                <FileCheck2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                <FileCheck2 className="w-4 h-4 text-[#F2545B]" />
                 <span>Submitted Documents Verification</span>
               </h4>
 
@@ -539,7 +539,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
                         <Button
                           size="xs"
                           variant="outline"
-                          className="text-emerald-700 dark:text-emerald-400 border-red-200 hover:bg-red-50"
+                          className="text-[#F2545B] border-red-200 hover:bg-red-50"
                           onClick={() => handleVerifyDocument(doc.id, 'VERIFIED')}
                         >
                           Verify
@@ -583,23 +583,23 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
             </div>
 
             {/* Pipeline Action Buttons */}
-            <div className="border border-[#E5E5E5] rounded-xl p-3.5 space-y-3 bg-[#F5F5F5]">
+            <div className="border border-[#ECEEF4] rounded-xl p-3.5 space-y-3 bg-[#F5F6FA]">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-[#171717]">Section Allocation (Admin Action)</h4>
-                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                <h4 className="font-bold text-[#14142B]">Section Allocation (Admin Action)</h4>
+                <span className="text-xs font-bold text-[#F2545B] bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
                   Admin Only
                 </span>
               </div>
-              <p className="text-[#737373] text-xs">
+              <p className="text-[#6B7280] text-xs">
                 Section allocation is performed exclusively by the School Administrator upon student enrollment.
               </p>
 
               <div className="flex items-center gap-2 pt-1">
-                <label className="text-xs font-bold text-[#171717] whitespace-nowrap">Assign Section:</label>
+                <label className="text-xs font-bold text-[#14142B] whitespace-nowrap">Assign Section:</label>
                 <select
                   value={admitSectionName}
                   onChange={(e) => setAdmitSectionName(e.target.value)}
-                  className="px-3 py-1.5 bg-white border border-[#E5E5E5] rounded-lg text-xs font-bold text-[#171717]"
+                  className="px-3 py-1.5 bg-white border border-[#ECEEF4] rounded-lg text-xs font-bold text-[#14142B]"
                 >
                   <option value="A">Section A</option>
                   <option value="B">Section B</option>
@@ -637,7 +637,7 @@ export const AdmissionsClient: React.FC<{ initialApplications: any[]; userRole?:
                 <Button
                   variant="primary"
                   size="sm"
-                  className="bg-[#065F46] hover:bg-[#044E39] text-white"
+                  className="bg-[#F2545B] hover:bg-[#E0434A] text-white"
                   onClick={() => handleUpdateStatus('ADMITTED')}
                   disabled={isUpdating}
                 >

@@ -238,7 +238,7 @@ export const StudentsClient: React.FC<{
       key: 'admissionNumber',
       header: 'Admission No',
       render: (row) => (
-        <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">{row.admissionNumber}</span>
+        <span className="font-mono font-bold text-[#F2545B]">{row.admissionNumber}</span>
       ),
     },
     {
@@ -250,11 +250,11 @@ export const StudentsClient: React.FC<{
           <div>
             <Link
               href={`/dashboard/students/${row.id}`}
-              className="font-bold text-[#171717] hover:text-emerald-700 transition-colors"
+              className="font-bold text-[#14142B] hover:text-[#F2545B] transition-colors"
             >
               {row.name}
             </Link>
-            <span className="text-xs text-[#737373] block">{row.email}</span>
+            <span className="text-xs text-[#6B7280] block">{row.email}</span>
           </div>
         </div>
       ),
@@ -263,14 +263,14 @@ export const StudentsClient: React.FC<{
       key: 'className',
       header: 'Class',
       render: (row) => (
-        <span className="font-semibold text-[#171717]">{row.className}</span>
+        <span className="font-semibold text-[#14142B]">{row.className}</span>
       ),
     },
     {
       key: 'sectionName',
       header: 'Section',
       render: (row) => (
-        <span className="font-medium text-[#737373]">
+        <span className="font-medium text-[#6B7280]">
           Section {row.sectionName}
         </span>
       ),
@@ -279,7 +279,7 @@ export const StudentsClient: React.FC<{
       key: 'rollNumber',
       header: 'Roll No',
       render: (row) => (
-        <span className="font-mono text-[#171717] font-semibold">{row.rollNumber}</span>
+        <span className="font-mono text-[#14142B] font-semibold">{row.rollNumber}</span>
       ),
     },
     {
@@ -287,8 +287,8 @@ export const StudentsClient: React.FC<{
       header: 'Parent / Guardian',
       render: (row) => (
         <div>
-          <span className="font-medium text-[#171717] text-xs block">{row.parentName}</span>
-          <span className="text-xs text-[#737373] font-mono">{row.parentPhone}</span>
+          <span className="font-medium text-[#14142B] text-xs block">{row.parentName}</span>
+          <span className="text-xs text-[#6B7280] font-mono">{row.parentPhone}</span>
         </div>
       ),
     },
@@ -315,7 +315,7 @@ export const StudentsClient: React.FC<{
       render: (row) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/dashboard/students/${row.id}`}>
-            <Button variant="outline" size="xs" leftIcon={<Eye className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />}>
+            <Button variant="outline" size="xs" leftIcon={<Eye className="w-3 h-3 text-[#F2545B]" />}>
               Profile
             </Button>
           </Link>
@@ -329,7 +329,7 @@ export const StudentsClient: React.FC<{
                   setTransferSectionId(otherSec?.id || '');
                 }}
                 title="Transfer Section"
-                className="p-1.5 rounded-lg border border-[#E5E5E5] hover:bg-neutral-50 text-neutral-700 hover:text-emerald-700 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#ECEEF4] hover:bg-neutral-50 text-neutral-700 hover:text-[#F2545B] cursor-pointer"
               >
                 <Shuffle className="w-3.5 h-3.5" />
               </button>
@@ -339,7 +339,7 @@ export const StudentsClient: React.FC<{
                   setIssuedTc(null);
                 }}
                 title="Issue Transfer Certificate"
-                className="p-1.5 rounded-lg border border-[#E5E5E5] hover:bg-neutral-50 text-neutral-700 hover:text-emerald-700 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#ECEEF4] hover:bg-neutral-50 text-neutral-700 hover:text-[#F2545B] cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
               </button>
@@ -586,15 +586,15 @@ export const StudentsClient: React.FC<{
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#EAEAEA] rounded-xl p-5 shadow-2xs">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
-              <GraduationCap className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
+            <h2 className="text-xl font-bold text-[#14142B] tracking-tight flex items-center gap-2">
+              <GraduationCap className="w-6 h-6 text-[#F2545B]" />
               <span>Student Information System (SIS)</span>
             </h2>
             <Badge variant="rose" size="sm">
               {filteredStudents.length} Students Active
             </Badge>
           </div>
-          <p className="text-xs text-[#737373] mt-1">
+          <p className="text-xs text-[#6B7280] mt-1">
             Centralized register for student enrollment, digital profiles, parent contacts, section allocation, and lifecycle events.
           </p>
         </div>
@@ -605,7 +605,7 @@ export const StudentsClient: React.FC<{
               variant="outline"
               size="sm"
               onClick={() => setIsPromoteModalOpen(true)}
-              leftIcon={<ArrowRightLeft className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />}
+              leftIcon={<ArrowRightLeft className="w-3.5 h-3.5 text-[#F2545B]" />}
             >
               Promote ({selectedStudents.length})
             </Button>
@@ -616,7 +616,7 @@ export const StudentsClient: React.FC<{
               variant="outline"
               size="sm"
               onClick={() => setIsImportModalOpen(true)}
-              leftIcon={<Upload className="w-3.5 h-3.5 text-[#737373]" />}
+              leftIcon={<Upload className="w-3.5 h-3.5 text-[#6B7280]" />}
             >
               Import CSV
             </Button>
@@ -626,7 +626,7 @@ export const StudentsClient: React.FC<{
             variant="outline"
             size="sm"
             onClick={() => exportToCSV(filteredStudents, 'edvonest_students_export.csv')}
-            leftIcon={<FileSpreadsheet className="w-3.5 h-3.5 text-[#737373]" />}
+            leftIcon={<FileSpreadsheet className="w-3.5 h-3.5 text-[#6B7280]" />}
           >
             Export CSV
           </Button>
@@ -653,7 +653,7 @@ export const StudentsClient: React.FC<{
           title="Total Students"
           value={analytics.totalStudents}
           subtitle={`${analytics.activeStudents} active enrollments`}
-          icon={<Users className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
+          icon={<Users className="w-5 h-5 text-[#F2545B]" />}
           variant="red"
         />
         <StatCard
@@ -667,7 +667,7 @@ export const StudentsClient: React.FC<{
           title="Gender Balance"
           value={`${analytics.genderRatio.malePercent}% M / ${analytics.genderRatio.femalePercent}% F`}
           subtitle={`${analytics.genderRatio.male} Boys • ${analytics.genderRatio.female} Girls`}
-          icon={<Users className="w-5 h-5 text-[#171717]" />}
+          icon={<Users className="w-5 h-5 text-[#14142B]" />}
           variant="slate"
         />
         <StatCard
@@ -680,9 +680,9 @@ export const StudentsClient: React.FC<{
       </div>
 
       {/* 3. MULTI-FILTER PIPELINE */}
-      <div className="bg-white p-4 rounded-xl border border-[#E5E5E5] shadow-2xs flex flex-wrap items-center gap-3 text-xs">
-        <div className="flex items-center gap-1.5 text-[#171717] font-bold">
-          <Filter className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+      <div className="bg-white p-4 rounded-xl border border-[#ECEEF4] shadow-2xs flex flex-wrap items-center gap-3 text-xs">
+        <div className="flex items-center gap-1.5 text-[#14142B] font-bold">
+          <Filter className="w-3.5 h-3.5 text-[#F2545B]" />
           <span>Filters:</span>
         </div>
 
@@ -693,7 +693,7 @@ export const StudentsClient: React.FC<{
             setSelectedClass(e.target.value);
             setSelectedSection('');
           }}
-          className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+          className="bg-[#F5F6FA] border border-[#ECEEF4] rounded-lg px-3 py-1.5 text-xs text-[#14142B] font-semibold focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
         >
           <option value="">All Classes ({classes.length})</option>
           {classes.map((c) => (
@@ -708,7 +708,7 @@ export const StudentsClient: React.FC<{
           <select
             value={selectedSection}
             onChange={(e) => setSelectedSection(e.target.value)}
-            className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+            className="bg-[#F5F6FA] border border-[#ECEEF4] rounded-lg px-3 py-1.5 text-xs text-[#14142B] font-semibold focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
           >
             <option value="">All Sections</option>
             {classes
@@ -725,7 +725,7 @@ export const StudentsClient: React.FC<{
         <select
           value={selectedStatus}
           onChange={(e) => setSelectedStatus(e.target.value)}
-          className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg px-3 py-1.5 text-xs text-[#171717] font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+          className="bg-[#F5F6FA] border border-[#ECEEF4] rounded-lg px-3 py-1.5 text-xs text-[#14142B] font-semibold focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
         >
           <option value="ACTIVE">Active Students</option>
           <option value="ALL">All Records</option>
@@ -741,14 +741,14 @@ export const StudentsClient: React.FC<{
               setSelectedSection('');
               setSelectedStatus('ACTIVE');
             }}
-            className="text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
+            className="text-[#F2545B] font-bold hover:underline cursor-pointer"
           >
             Reset Filters
           </button>
         )}
 
-        <div className="ml-auto text-[#737373]">
-          Showing <span className="font-bold text-[#171717]">{filteredStudents.length}</span> students
+        <div className="ml-auto text-[#6B7280]">
+          Showing <span className="font-bold text-[#14142B]">{filteredStudents.length}</span> students
         </div>
       </div>
 
@@ -783,29 +783,29 @@ export const StudentsClient: React.FC<{
             {/* Step 1: Student Information */}
             {addStep === 1 && (
               <div className="space-y-3 animate-in fade-in duration-150">
-                <h4 className="font-bold text-sm text-[#171717] pb-1 border-b border-[#E5E5E5]">
+                <h4 className="font-bold text-sm text-[#14142B] pb-1 border-b border-[#ECEEF4]">
                   Step 1: Student Demographics &amp; Identity
                 </h4>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">First Name *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">First Name *</label>
                     <input
                       type="text"
                       required
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       placeholder="e.g. Aarav"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Last Name *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Last Name *</label>
                     <input
                       type="text"
                       required
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       placeholder="e.g. Verma"
                     />
                   </div>
@@ -813,21 +813,21 @@ export const StudentsClient: React.FC<{
 
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Date of Birth *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Date of Birth *</label>
                     <input
                       type="date"
                       required
                       value={formData.dob}
                       onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Gender *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Gender *</label>
                     <select
                       value={formData.gender}
                       onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg bg-white focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     >
                       <option value="MALE">Male</option>
                       <option value="FEMALE">Female</option>
@@ -835,11 +835,11 @@ export const StudentsClient: React.FC<{
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Blood Group</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Blood Group</label>
                     <select
                       value={formData.bloodGroup}
                       onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg bg-white focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     >
                       {['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'].map((bg) => (
                         <option key={bg} value={bg}>{bg}</option>
@@ -850,22 +850,22 @@ export const StudentsClient: React.FC<{
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Admission Date</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Admission Date</label>
                     <input
                       type="date"
                       value={formData.admissionDate}
                       onChange={(e) => setFormData({ ...formData, admissionDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Previous School Attended</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Previous School Attended</label>
                     <input
                       type="text"
                       value={formData.previousSchool}
                       onChange={(e) => setFormData({ ...formData, previousSchool: e.target.value })}
                       placeholder="e.g. Greenwood International School"
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                 </div>
@@ -881,79 +881,79 @@ export const StudentsClient: React.FC<{
             {/* Step 2: Parent & Guardian Details */}
             {addStep === 2 && (
               <div className="space-y-4 animate-in fade-in duration-150">
-                <h4 className="font-bold text-sm text-[#171717] pb-1 border-b border-[#E5E5E5]">
+                <h4 className="font-bold text-sm text-[#14142B] pb-1 border-b border-[#ECEEF4]">
                   Step 2: Parent &amp; Guardian Information
                 </h4>
 
-                <div className="p-3 bg-[#F5F5F5] rounded-xl space-y-2 border border-[#E5E5E5]">
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400 block">Father Details</span>
+                <div className="p-3 bg-[#F5F6FA] rounded-xl space-y-2 border border-[#ECEEF4]">
+                  <span className="font-bold text-[#F2545B] block">Father Details</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-semibold text-[#171717] mb-1">Full Name</label>
+                      <label className="block text-xs font-semibold text-[#14142B] mb-1">Full Name</label>
                       <input
                         type="text"
                         value={formData.fatherName}
                         onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
                         placeholder="Father's full name"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-[#ECEEF4] bg-white rounded-lg text-sm focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#171717] mb-1">Phone Number *</label>
+                      <label className="block text-xs font-semibold text-[#14142B] mb-1">Phone Number *</label>
                       <input
                         type="tel"
                         value={formData.fatherPhone}
                         onChange={(e) => setFormData({ ...formData, fatherPhone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-[#ECEEF4] bg-white rounded-lg text-sm focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-semibold text-[#171717] mb-1">Email Address</label>
+                      <label className="block text-xs font-semibold text-[#14142B] mb-1">Email Address</label>
                       <input
                         type="email"
                         value={formData.fatherEmail}
                         onChange={(e) => setFormData({ ...formData, fatherEmail: e.target.value })}
                         placeholder="father@example.com"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-[#ECEEF4] bg-white rounded-lg text-sm focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#171717] mb-1">Occupation</label>
+                      <label className="block text-xs font-semibold text-[#14142B] mb-1">Occupation</label>
                       <input
                         type="text"
                         value={formData.fatherOccupation}
                         onChange={(e) => setFormData({ ...formData, fatherOccupation: e.target.value })}
                         placeholder="e.g. Chartered Accountant"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-[#ECEEF4] bg-white rounded-lg text-sm focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3 bg-[#F5F5F5] rounded-xl space-y-2 border border-[#E5E5E5]">
-                  <span className="font-bold text-[#171717] block">Mother Details</span>
+                <div className="p-3 bg-[#F5F6FA] rounded-xl space-y-2 border border-[#ECEEF4]">
+                  <span className="font-bold text-[#14142B] block">Mother Details</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-semibold text-[#171717] mb-1">Full Name</label>
+                      <label className="block text-xs font-semibold text-[#14142B] mb-1">Full Name</label>
                       <input
                         type="text"
                         value={formData.motherName}
                         onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
                         placeholder="Mother's full name"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-[#ECEEF4] bg-white rounded-lg text-sm focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#171717] mb-1">Phone Number</label>
+                      <label className="block text-xs font-semibold text-[#14142B] mb-1">Phone Number</label>
                       <input
                         type="tel"
                         value={formData.motherPhone}
                         onChange={(e) => setFormData({ ...formData, motherPhone: e.target.value })}
                         placeholder="+91 98765 00000"
-                        className="w-full px-3 py-2 border border-[#E5E5E5] bg-white rounded-lg text-sm focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                        className="w-full px-3 py-2 border border-[#ECEEF4] bg-white rounded-lg text-sm focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                       />
                     </div>
                   </div>
@@ -973,13 +973,13 @@ export const StudentsClient: React.FC<{
             {/* Step 3: Academic Allocation */}
             {addStep === 3 && (
               <div className="space-y-4 animate-in fade-in duration-150">
-                <h4 className="font-bold text-sm text-[#171717] pb-1 border-b border-[#E5E5E5]">
+                <h4 className="font-bold text-sm text-[#14142B] pb-1 border-b border-[#ECEEF4]">
                   Step 3: Centralized Class &amp; Section Allocation
                 </h4>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Class *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Class *</label>
                     <select
                       value={formData.classId}
                       onChange={(e) => {
@@ -991,7 +991,7 @@ export const StudentsClient: React.FC<{
                           sectionId: c?.sections[0]?.id || '',
                         });
                       }}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-semibold"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg bg-white focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 font-semibold"
                     >
                       {classes.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -1003,8 +1003,8 @@ export const StudentsClient: React.FC<{
 
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block font-bold text-[#171717]">Section Allocation *</label>
-                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                      <label className="block font-bold text-[#14142B]">Section Allocation *</label>
+                      <span className="text-xs font-bold text-[#F2545B] bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
                         Admin Only
                       </span>
                     </div>
@@ -1012,7 +1012,7 @@ export const StudentsClient: React.FC<{
                       disabled={!isAdmin}
                       value={formData.sectionId}
                       onChange={(e) => setFormData({ ...formData, sectionId: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-semibold disabled:bg-neutral-100 disabled:text-neutral-500 text-sm"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg bg-white focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 font-semibold disabled:bg-neutral-100 disabled:text-neutral-500 text-sm"
                     >
                       {classes
                         .find((c) => c.id === formData.classId)
@@ -1023,7 +1023,7 @@ export const StudentsClient: React.FC<{
                         ))}
                     </select>
                     {!isAdmin && (
-                      <p className="text-xs text-[#737373] mt-1 font-medium">
+                      <p className="text-xs text-[#6B7280] mt-1 font-medium">
                         Section allocation is managed exclusively by the School Administrator.
                       </p>
                     )}
@@ -1032,21 +1032,21 @@ export const StudentsClient: React.FC<{
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">Roll Number</label>
+                    <label className="block font-bold text-[#14142B] mb-1">Roll Number</label>
                     <input
                       type="text"
                       value={formData.rollNumber}
                       onChange={(e) => setFormData({ ...formData, rollNumber: e.target.value })}
                       placeholder="e.g. 10A21"
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">House Allocation</label>
+                    <label className="block font-bold text-[#14142B] mb-1">House Allocation</label>
                     <select
                       value={formData.house}
                       onChange={(e) => setFormData({ ...formData, house: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg bg-white focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     >
                       {['Ruby', 'Emerald', 'Sapphire', 'Topaz'].map((h) => (
                         <option key={h} value={h}>{h} House</option>
@@ -1069,56 +1069,56 @@ export const StudentsClient: React.FC<{
             {/* Step 4: Contact & Address */}
             {addStep === 4 && (
               <div className="space-y-4 animate-in fade-in duration-150">
-                <h4 className="font-bold text-sm text-[#171717] pb-1 border-b border-[#E5E5E5]">
+                <h4 className="font-bold text-sm text-[#14142B] pb-1 border-b border-[#ECEEF4]">
                   Step 4: Residential Address &amp; Emergency Contact
                 </h4>
                 <div>
-                  <label className="block font-bold text-[#171717] mb-1">Street Address *</label>
+                  <label className="block font-bold text-[#14142B] mb-1">Street Address *</label>
                   <textarea
                     rows={2}
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                    className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
 
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">City *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">City *</label>
                     <input
                       type="text"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">State *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">State *</label>
                     <input
                       type="text"
                       value={formData.state}
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-[#171717] mb-1">PIN Code *</label>
+                    <label className="block font-bold text-[#14142B] mb-1">PIN Code *</label>
                     <input
                       type="text"
                       value={formData.pincode}
                       onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                      className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#171717] mb-1">Emergency Contact Number *</label>
+                  <label className="block font-bold text-[#14142B] mb-1">Emergency Contact Number *</label>
                   <input
                     type="tel"
                     value={formData.emergencyContact}
                     onChange={(e) => setFormData({ ...formData, emergencyContact: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                    className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
 
@@ -1136,29 +1136,29 @@ export const StudentsClient: React.FC<{
             {/* Step 5: Review & Confirm */}
             {addStep === 5 && (
               <div className="space-y-4 animate-in fade-in duration-150">
-                <h4 className="font-bold text-sm text-[#171717] pb-1 border-b border-[#E5E5E5]">
+                <h4 className="font-bold text-sm text-[#14142B] pb-1 border-b border-[#ECEEF4]">
                   Step 5: Review &amp; Confirm Registration
                 </h4>
-                <div className="bg-[#F5F5F5] p-4 rounded-xl border border-[#E5E5E5] space-y-2 text-xs">
-                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1.5">
-                    <span className="text-[#737373]">Full Name:</span>
-                    <span className="font-bold text-[#171717]">{formData.firstName} {formData.lastName}</span>
+                <div className="bg-[#F5F6FA] p-4 rounded-xl border border-[#ECEEF4] space-y-2 text-xs">
+                  <div className="flex justify-between border-b border-[#ECEEF4] pb-1.5">
+                    <span className="text-[#6B7280]">Full Name:</span>
+                    <span className="font-bold text-[#14142B]">{formData.firstName} {formData.lastName}</span>
                   </div>
-                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1.5">
-                    <span className="text-[#737373]">Allocated Class &amp; Section:</span>
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400">{selectedClassName} - Section {selectedSectionName}</span>
+                  <div className="flex justify-between border-b border-[#ECEEF4] pb-1.5">
+                    <span className="text-[#6B7280]">Allocated Class &amp; Section:</span>
+                    <span className="font-bold text-[#F2545B]">{selectedClassName} - Section {selectedSectionName}</span>
                   </div>
-                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1.5">
-                    <span className="text-[#737373]">Date of Birth / Gender:</span>
-                    <span className="font-semibold text-[#171717]">{formData.dob} ({formData.gender})</span>
+                  <div className="flex justify-between border-b border-[#ECEEF4] pb-1.5">
+                    <span className="text-[#6B7280]">Date of Birth / Gender:</span>
+                    <span className="font-semibold text-[#14142B]">{formData.dob} ({formData.gender})</span>
                   </div>
-                  <div className="flex justify-between border-b border-[#E5E5E5] pb-1.5">
-                    <span className="text-[#737373]">Father Details:</span>
-                    <span className="font-semibold text-[#171717]">{formData.fatherName} ({formData.fatherPhone})</span>
+                  <div className="flex justify-between border-b border-[#ECEEF4] pb-1.5">
+                    <span className="text-[#6B7280]">Father Details:</span>
+                    <span className="font-semibold text-[#14142B]">{formData.fatherName} ({formData.fatherPhone})</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#737373]">Address:</span>
-                    <span className="font-semibold text-[#171717]">{formData.address}, {formData.city}</span>
+                    <span className="text-[#6B7280]">Address:</span>
+                    <span className="font-semibold text-[#14142B]">{formData.address}, {formData.city}</span>
                   </div>
                 </div>
 
@@ -1189,18 +1189,18 @@ export const StudentsClient: React.FC<{
         >
           <div className="space-y-4 text-xs">
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200">
-              <span className="font-bold text-[#171717] block">Current Allocation:</span>
+              <span className="font-bold text-[#14142B] block">Current Allocation:</span>
               <p className="text-neutral-600 mt-0.5">
                 {transferTargetStudent.className} — Current Section: <strong>{transferTargetStudent.sectionName}</strong>
               </p>
             </div>
 
             <div>
-              <label className="block font-bold text-[#171717] mb-1">Target Section *</label>
+              <label className="block font-bold text-[#14142B] mb-1">Target Section *</label>
               <select
                 value={transferSectionId}
                 onChange={(e) => setTransferSectionId(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 font-semibold"
+                className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg bg-white focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 font-semibold"
               >
                 {classes
                   .find((c) => c.id === transferTargetStudent.classId)
@@ -1213,17 +1213,17 @@ export const StudentsClient: React.FC<{
             </div>
 
             <div>
-              <label className="block font-bold text-[#171717] mb-1">Reason for Reallocation *</label>
+              <label className="block font-bold text-[#14142B] mb-1">Reason for Reallocation *</label>
               <input
                 type="text"
                 value={transferReason}
                 onChange={(e) => setTransferReason(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                 placeholder="e.g. Balance section strength, language elective adjustment"
               />
             </div>
 
-            <div className="pt-3 border-t border-[#E5E5E5] flex justify-end gap-2">
+            <div className="pt-3 border-t border-[#ECEEF4] flex justify-end gap-2">
               <Button variant="outline" size="sm" onClick={() => setTransferTargetStudent(null)}>
                 Cancel
               </Button>
@@ -1254,33 +1254,33 @@ export const StudentsClient: React.FC<{
           {issuedTc ? (
             <div className="space-y-4 text-xs">
               <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-center space-y-1">
-                <CheckCircle2 className="w-8 h-8 text-emerald-700 dark:text-emerald-400 mx-auto" />
-                <h3 className="font-bold text-emerald-700 dark:text-emerald-400 text-sm">Transfer Certificate Issued!</h3>
-                <p className="font-mono font-bold text-[#171717] text-base">{issuedTc.tcNumber}</p>
-                <p className="text-[#737373] text-xs">
+                <CheckCircle2 className="w-8 h-8 text-[#F2545B] mx-auto" />
+                <h3 className="font-bold text-[#F2545B] text-sm">Transfer Certificate Issued!</h3>
+                <p className="font-mono font-bold text-[#14142B] text-base">{issuedTc.tcNumber}</p>
+                <p className="text-[#6B7280] text-xs">
                   Student record has been archived and marked as TC_ISSUED.
                 </p>
               </div>
 
-              <div className="border border-[#E5E5E5] rounded-xl p-4 bg-white space-y-2">
+              <div className="border border-[#ECEEF4] rounded-xl p-4 bg-white space-y-2">
                 <div className="flex justify-between border-b pb-1">
-                  <span className="text-[#737373]">Student:</span>
-                  <span className="font-bold text-[#171717]">{issuedTc.studentName}</span>
+                  <span className="text-[#6B7280]">Student:</span>
+                  <span className="font-bold text-[#14142B]">{issuedTc.studentName}</span>
                 </div>
                 <div className="flex justify-between border-b pb-1">
-                  <span className="text-[#737373]">Admission No:</span>
-                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">{issuedTc.admissionNumber}</span>
+                  <span className="text-[#6B7280]">Admission No:</span>
+                  <span className="font-mono font-bold text-[#F2545B]">{issuedTc.admissionNumber}</span>
                 </div>
                 <div className="flex justify-between border-b pb-1">
-                  <span className="text-[#737373]">Class Leaving:</span>
-                  <span className="font-bold text-[#171717]">{issuedTc.classLeaving}</span>
+                  <span className="text-[#6B7280]">Class Leaving:</span>
+                  <span className="font-bold text-[#14142B]">{issuedTc.classLeaving}</span>
                 </div>
                 <div className="flex justify-between border-b pb-1">
-                  <span className="text-[#737373]">Reason:</span>
-                  <span className="font-medium text-[#171717]">{issuedTc.reasonForLeaving}</span>
+                  <span className="text-[#6B7280]">Reason:</span>
+                  <span className="font-medium text-[#14142B]">{issuedTc.reasonForLeaving}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#737373]">Conduct:</span>
+                  <span className="text-[#6B7280]">Conduct:</span>
                   <span className="font-bold text-neutral-800">{issuedTc.conduct}</span>
                 </div>
               </div>
@@ -1309,24 +1309,24 @@ export const StudentsClient: React.FC<{
               </div>
 
               <div>
-                <label className="block font-bold text-[#171717] mb-1">Reason for Leaving School *</label>
+                <label className="block font-bold text-[#14142B] mb-1">Reason for Leaving School *</label>
                 <input
                   type="text"
                   required
                   value={tcReason}
                   onChange={(e) => setTcReason(e.target.value)}
                   placeholder="e.g. Parent Relocation, Course Completed"
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                  className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-[#171717] mb-1">Student Conduct</label>
+                  <label className="block font-bold text-[#14142B] mb-1">Student Conduct</label>
                   <select
                     value={tcConduct}
                     onChange={(e) => setTcConduct(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg bg-white focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                    className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg bg-white focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                   >
                     <option value="EXCELLENT">Excellent</option>
                     <option value="VERY_GOOD">Very Good</option>
@@ -1335,12 +1335,12 @@ export const StudentsClient: React.FC<{
                   </select>
                 </div>
                 <div className="flex flex-col justify-end">
-                  <label className="flex items-center gap-2 cursor-pointer font-bold text-[#171717]">
+                  <label className="flex items-center gap-2 cursor-pointer font-bold text-[#14142B]">
                     <input
                       type="checkbox"
                       checked={tcDuesCleared}
                       onChange={(e) => setTcDuesCleared(e.target.checked)}
-                      className="w-4 h-4 text-emerald-700 dark:text-emerald-400 rounded focus:ring-emerald-600"
+                      className="w-4 h-4 text-[#F2545B] rounded focus:ring-emerald-600"
                     />
                     <span>All School Dues Cleared</span>
                   </label>
@@ -1348,16 +1348,16 @@ export const StudentsClient: React.FC<{
               </div>
 
               <div>
-                <label className="block font-bold text-[#171717] mb-1">Remarks</label>
+                <label className="block font-bold text-[#14142B] mb-1">Remarks</label>
                 <textarea
                   rows={2}
                   value={tcRemarks}
                   onChange={(e) => setTcRemarks(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                  className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
-              <div className="pt-3 border-t border-[#E5E5E5] flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#ECEEF4] flex justify-end gap-2">
                 <Button variant="outline" size="sm" onClick={() => setTcTargetStudent(null)}>
                   Cancel
                 </Button>
@@ -1388,11 +1388,11 @@ export const StudentsClient: React.FC<{
         <div className="space-y-4 text-xs">
           <div className="space-y-3">
             <div>
-              <label className="block font-bold text-[#171717] mb-1">Target Academic Year *</label>
+              <label className="block font-bold text-[#14142B] mb-1">Target Academic Year *</label>
               <select
                 value={targetYearId}
                 onChange={(e) => setTargetYearId(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
+                className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
               >
                 {academicYears.map((ay) => (
                   <option key={ay.id} value={ay.id}>
@@ -1404,7 +1404,7 @@ export const StudentsClient: React.FC<{
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-[#171717] mb-1">Target Class *</label>
+                <label className="block font-bold text-[#14142B] mb-1">Target Class *</label>
                 <select
                   value={targetClassId}
                   onChange={(e) => {
@@ -1413,7 +1413,7 @@ export const StudentsClient: React.FC<{
                     setTargetClassId(cId);
                     setTargetSectionId(c?.sections[0]?.id || '');
                   }}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
+                  className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
                 >
                   {classes.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -1424,11 +1424,11 @@ export const StudentsClient: React.FC<{
               </div>
 
               <div>
-                <label className="block font-bold text-[#171717] mb-1">Target Section *</label>
+                <label className="block font-bold text-[#14142B] mb-1">Target Section *</label>
                 <select
                   value={targetSectionId}
                   onChange={(e) => setTargetSectionId(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E5E5E5] rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
+                  className="w-full px-3 py-2 border border-[#ECEEF4] rounded-lg focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 bg-white font-semibold"
                 >
                   {classes
                     .find((c) => c.id === targetClassId)
@@ -1442,7 +1442,7 @@ export const StudentsClient: React.FC<{
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#E5E5E5] flex justify-end gap-2">
+          <div className="pt-3 border-t border-[#ECEEF4] flex justify-end gap-2">
             <Button variant="outline" size="sm" onClick={() => setIsPromoteModalOpen(false)}>
               Cancel
             </Button>
@@ -1469,19 +1469,19 @@ export const StudentsClient: React.FC<{
         maxWidth="lg"
       >
         <div className="space-y-4 text-xs">
-          <div className="p-4 border-2 border-dashed border-[#E5E5E5] rounded-xl text-center bg-[#F5F5F5] space-y-2">
-            <Upload className="w-8 h-8 text-emerald-700 dark:text-emerald-400 mx-auto" />
-            <p className="font-semibold text-[#171717]">Drag &amp; Drop CSV file here, or click to browse</p>
+          <div className="p-4 border-2 border-dashed border-[#ECEEF4] rounded-xl text-center bg-[#F5F6FA] space-y-2">
+            <Upload className="w-8 h-8 text-[#F2545B] mx-auto" />
+            <p className="font-semibold text-[#14142B]">Drag &amp; Drop CSV file here, or click to browse</p>
             <input
               type="file"
               accept=".csv"
               onChange={handleFileUpload}
-              className="text-xs text-[#737373] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#065F46] file:text-white file:font-semibold hover:file:bg-[#044E39]"
+              className="text-xs text-[#6B7280] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#F2545B] file:text-white file:font-semibold hover:file:bg-[#E0434A]"
             />
           </div>
 
           <div className="flex justify-between items-center">
-            <span className="text-[#737373]">Need the spreadsheet structure?</span>
+            <span className="text-[#6B7280]">Need the spreadsheet structure?</span>
             <Button variant="outline" size="xs" onClick={downloadSampleCSV}>
               Download Sample Template
             </Button>
@@ -1489,10 +1489,10 @@ export const StudentsClient: React.FC<{
 
           {importRows.length > 0 && (
             <div className="space-y-2">
-              <span className="font-bold text-[#171717]">Preview Parsed Records ({importRows.length}):</span>
-              <div className="max-h-40 overflow-y-auto border border-[#E5E5E5] rounded-lg">
+              <span className="font-bold text-[#14142B]">Preview Parsed Records ({importRows.length}):</span>
+              <div className="max-h-40 overflow-y-auto border border-[#ECEEF4] rounded-lg">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F5F5F5] sticky top-0 font-bold border-b">
+                  <thead className="bg-[#F5F6FA] sticky top-0 font-bold border-b">
                     <tr>
                       <th className="p-2">Name</th>
                       <th className="p-2">Class</th>
@@ -1525,7 +1525,7 @@ export const StudentsClient: React.FC<{
             </div>
           )}
 
-          <div className="pt-3 border-t border-[#E5E5E5] flex justify-end gap-2">
+          <div className="pt-3 border-t border-[#ECEEF4] flex justify-end gap-2">
             <Button variant="outline" size="sm" onClick={() => setIsImportModalOpen(false)}>
               Cancel
             </Button>

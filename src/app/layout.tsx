@@ -1,22 +1,24 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
 import './globals.css';
 import { PwaProvider } from '@/components/pwa/PwaProvider';
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-heading',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#4F46E5',
+  themeColor: '#F2545B',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -24,8 +26,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'EdvoNest — Enterprise School ERP & Learning OS',
-  description: 'Enterprise School Management ERP for CBSE, ICSE and State Boards. Centralized admissions, academics, attendance, fees, exams, HR, transport, and analytics.',
+  title: 'EdvoNest — School Management ERP',
+  description:
+    'Clean, modern School Management ERP for CBSE, ICSE and State Boards. Centralized admissions, academics, attendance, fees, exams, HR, transport, and communication.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -50,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full ${inter.variable} ${plusJakartaSans.variable}`}
+      className={`h-full ${plusJakartaSans.variable} ${inter.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -59,25 +62,12 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="EdvoNest" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const theme = localStorage.getItem('edvonest_theme');
-                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (_) {}
-            `,
-          }}
-        />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#E2E8F0] antialiased font-sans" suppressHydrationWarning>
-        <PwaProvider>
-          {children}
-        </PwaProvider>
+      <body
+        className="min-h-full flex flex-col bg-[#F5F6FA] text-[#14142B] antialiased font-sans"
+        suppressHydrationWarning
+      >
+        <PwaProvider>{children}</PwaProvider>
       </body>
     </html>
   );

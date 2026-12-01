@@ -14,7 +14,6 @@ import {
   Bus,
   Library,
   ChevronDown,
-  Sparkles,
   HeartPulse,
   Compass,
   Headphones,
@@ -74,37 +73,28 @@ export const RoleSwitcher: React.FC<{ currentRole: string; currentUserName?: str
       <button
         onClick={() => setIsOpen(!isOpen)}
         disabled={isSwitching}
-        className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 transition-all cursor-pointer shadow-2xs"
-        title="Switch user role to test permissions"
+        className="flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-[#FFF0F1] border border-[#ECEEF4] rounded-full text-xs font-semibold text-[#14142B] transition-all cursor-pointer shadow-2xs"
+        title="Switch user role"
       >
-        <div className="flex items-center gap-1.5">
-          <IconComponent className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-          <span className="hidden sm:inline text-slate-500 dark:text-slate-400">Role:</span>
-          <span className="text-emerald-800 dark:text-emerald-300 font-semibold">{activeRoleObj.label}</span>
-        </div>
-        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-emerald-700 dark:text-emerald-400' : ''}`} />
+        <IconComponent className="w-3.5 h-3.5 text-[#F2545B]" />
+        <span className="truncate max-w-[120px]">{activeRoleObj.label}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-[#A0A4B0] transition-transform ${isOpen ? 'rotate-180 text-[#F2545B]' : ''}`} />
       </button>
 
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={() => setIsOpen(false)}
-        />
-      )}
+      {isOpen && <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />}
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#111827] rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50 animate-in fade-in-50 zoom-in-95">
-          <div className="p-2 border-b border-slate-100 dark:border-slate-800 mb-1 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 font-heading">
-              <Sparkles className="w-3.5 h-3.5 text-teal-500" />
+        <div className="absolute right-0 mt-2 w-72 bg-white rounded-[20px] shadow-[0_14px_40px_rgba(20,20,43,0.14)] border border-[#F0F2F7] p-2 z-50 animate-in fade-in-50 zoom-in-95">
+          <div className="px-3 py-2 border-b border-[#F0F2F7] mb-1 flex items-center justify-between">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A0A4B0]">
               Role Switcher
             </span>
-            <span className="text-[11px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded font-medium">
-              Demo RBAC
+            <span className="text-[10.5px] bg-[#FFF0F1] text-[#F2545B] px-2 py-0.5 rounded-full font-semibold">
+              RBAC
             </span>
           </div>
 
-          <div className="max-h-80 overflow-y-auto space-y-1">
+          <div className="max-h-72 overflow-y-auto space-y-0.5">
             {ROLES_LIST.map((role) => {
               const RoleIcon = role.icon;
               const isSelected = role.id === currentRole;
@@ -112,28 +102,27 @@ export const RoleSwitcher: React.FC<{ currentRole: string; currentUserName?: str
                 <button
                   key={role.id}
                   onClick={() => handleSwitch(role.id)}
-                  className={`w-full text-left p-2 rounded-lg flex items-start gap-2.5 transition-colors cursor-pointer ${isSelected
-                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
+                  className={`w-full text-left p-2 rounded-xl flex items-start gap-2.5 transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FFF0F1] text-[#F2545B]'
+                      : 'hover:bg-[#F5F6FA] text-[#14142B]'
+                  }`}
                 >
-                  <div className={`p-1.5 rounded-md ${isSelected ? 'bg-[#065F46] text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+                  <div className={`p-1.5 rounded-lg ${isSelected ? 'bg-[#F2545B] text-white' : 'bg-[#F5F6FA] text-[#6B7280]'}`}>
                     <RoleIcon className="w-3.5 h-3.5" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <p className={`text-xs font-semibold truncate ${isSelected ? 'text-emerald-800 dark:text-emerald-300' : 'text-slate-900 dark:text-white'}`}>
+                      <p className={`text-xs font-semibold truncate ${isSelected ? 'text-[#F2545B]' : 'text-[#14142B]'}`}>
                         {role.label}
                       </p>
                       {isSelected && (
-                        <span className="text-[10px] bg-emerald-500 text-white px-1.5 py-0.2 rounded-full font-bold">
+                        <span className="text-[10px] bg-[#F2545B] text-white px-1.5 py-0.2 rounded-full font-bold">
                           Active
                         </span>
                       )}
                     </div>
-                    <p className={`text-[11px] mt-0.5 truncate ${isSelected ? 'text-emerald-700/80 dark:text-emerald-300/80' : 'text-slate-500'}`}>
-                      {role.desc}
-                    </p>
+                    <p className="text-[11px] mt-0.5 truncate text-[#6B7280]">{role.desc}</p>
                   </div>
                 </button>
               );

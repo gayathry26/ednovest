@@ -100,7 +100,7 @@ export const ReportsClient: React.FC<{
       title: 'Student Reports',
       desc: 'Enrollment registers, demographic distributions, and house listings',
       icon: GraduationCap,
-      color: 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400',
+      color: 'bg-emerald-50 dark:bg-emerald-950/30 text-[#F2545B]',
       count: `${students.length} Students`,
       onExport: exportStudentsReport,
     },
@@ -132,7 +132,7 @@ export const ReportsClient: React.FC<{
       title: 'Staff & HR Reports',
       desc: 'Faculty directories, department allocations, and employee codes',
       icon: Users,
-      color: 'bg-[#F1F5F7] text-[#171717]',
+      color: 'bg-[#F1F5F7] text-[#14142B]',
       count: `${staff.length} Staff`,
       onExport: exportStaffReport,
     },
@@ -141,13 +141,13 @@ export const ReportsClient: React.FC<{
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#E5E5E5] rounded-xl p-5 shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#ECEEF4] rounded-xl p-5 shadow-2xs">
         <div>
-          <h2 className="text-lg sm:text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#14142B] tracking-tight flex items-center gap-2">
+            <BarChart3 className="w-5 h-5 text-[#F2545B]" />
             <span>Categorized School Reports Hub</span>
           </h2>
-          <p className="text-xs text-[#737373] mt-0.5">
+          <p className="text-xs text-[#6B7280] mt-0.5">
             Download clean, organized CSV spreadsheets categorized by module.
           </p>
         </div>
@@ -166,17 +166,17 @@ export const ReportsClient: React.FC<{
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-[#171717] text-sm">{cat.title}</h3>
-                      <span className="text-xs text-[#737373] font-semibold">{cat.count}</span>
+                      <h3 className="font-bold text-[#14142B] text-sm">{cat.title}</h3>
+                      <span className="text-xs text-[#6B7280] font-semibold">{cat.count}</span>
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-[#737373] leading-relaxed">
+                <p className="text-xs text-[#6B7280] leading-relaxed">
                   {cat.desc}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E5E5E5] flex justify-end">
+              <div className="pt-3 border-t border-[#ECEEF4] flex justify-end">
                 <Button
                   variant="primary"
                   size="xs"

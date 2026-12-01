@@ -106,22 +106,22 @@ export const IdCardsClient: React.FC<{
           {teachers.map((t) => (
             <div
               key={t.id}
-              className="bg-gradient-to-br from-[#1E1B4B] to-[#0F172A] text-white rounded-2xl p-5 shadow-xl space-y-4 border border-indigo-800/60 relative overflow-hidden"
+              className="bg-gradient-to-br from-[#14142B] to-[#232346] text-white rounded-2xl p-5 shadow-xl space-y-4 border border-[#2E2E52] relative overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-indigo-800/50 pb-3">
+              <div className="flex items-center justify-between border-b border-[#2E2E52] pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded bg-[#4F46E5] text-white font-black text-xs flex items-center justify-center">
+                  <div className="w-6 h-6 rounded bg-emerald-400 text-slate-900 font-black text-xs flex items-center justify-center">
                     E
                   </div>
                   <span className="text-xs font-bold tracking-wider uppercase">STAFF IDENTITY CARD</span>
                 </div>
-                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-1.5 py-0.2 rounded font-mono">
+                <span className="text-xs bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded font-mono">
                   FACULTY
                 </span>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-xl bg-[#312E81] text-white font-black text-2xl flex items-center justify-center border border-indigo-700 shrink-0">
+                <div className="w-16 h-16 rounded-xl bg-[#14142B] text-white font-black text-2xl flex items-center justify-center border border-[#F2545B] shrink-0">
                   {t.user.firstName[0]}
                 </div>
                 <div className="space-y-0.5 text-xs truncate">
@@ -133,7 +133,7 @@ export const IdCardsClient: React.FC<{
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-emerald-800 text-xs text-slate-400">
+              <div className="flex items-center justify-between pt-2 border-t border-[#2E2E52] text-xs text-slate-400">
                 <div>
                   <p>Dept: Academics</p>
                   <p>Phone: {t.user.phone || '+91 98XXX XXXXX'}</p>

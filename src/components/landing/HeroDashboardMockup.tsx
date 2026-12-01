@@ -22,7 +22,7 @@ export const HeroDashboardMockup: React.FC = () => {
   return (
     <div className="relative w-full max-w-2xl mx-auto lg:max-w-none">
       {/* Outer ambient glow */}
-      <div className="absolute -inset-1.5 bg-gradient-to-r from-[#065F46] to-teal-700 rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition duration-1000"></div>
+      <div className="absolute -inset-1.5 bg-gradient-to-r from-[#F2545B] to-teal-700 rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition duration-1000"></div>
 
       {/* Main SaaS Browser Window Mockup */}
       <div className="relative bg-white rounded-2xl border border-[#E5E5E5] shadow-2xl overflow-hidden select-none">
@@ -53,7 +53,7 @@ export const HeroDashboardMockup: React.FC = () => {
               <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold shadow-soft">
                 <EdvoNestLogo variant="icon-only" size="sm" />
               </div>
-              <div className="w-8 h-8 rounded-lg bg-[#065F46] text-white flex items-center justify-center shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-[#F2545B] text-white flex items-center justify-center shadow-xs">
                 <Layers className="w-4 h-4" />
               </div>
               <div className="w-8 h-8 rounded-lg text-slate-400 hover:text-[#171717] flex items-center justify-center">
@@ -113,7 +113,7 @@ export const HeroDashboardMockup: React.FC = () => {
                 <div className="text-xl sm:text-2xl font-black text-[#171717]">94.8%</div>
                 <div className="text-xs text-[#525252] font-medium">1,184 / 1,248 Present</div>
                 <div className="w-full bg-[#E5E5E5] h-2 rounded-full overflow-hidden">
-                  <div className="bg-[#065F46] h-full rounded-full" style={{ width: '94.8%' }} />
+                  <div className="bg-[#F2545B] h-full rounded-full" style={{ width: '94.8%' }} />
                 </div>
               </div>
 
@@ -177,12 +177,12 @@ export const HeroDashboardMockup: React.FC = () => {
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E5E5E5] space-y-2.5">
                 <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-[#171717]">
                   <span>Live Campus Ticker</span>
-                  <span className="w-2 h-2 rounded-full bg-[#065F46] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#F2545B] animate-pulse" />
                 </div>
 
                 <div className="space-y-2 text-xs sm:text-sm text-[#525252]">
                   <div className="flex items-center gap-2 truncate">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#065F46] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F2545B] shrink-0" />
                     <span className="truncate">Aarav Sharma (10-A) receipt #REC-8891 issued</span>
                   </div>
                   <div className="flex items-center gap-2 truncate">

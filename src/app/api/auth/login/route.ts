@@ -67,6 +67,21 @@ export async function POST(req: NextRequest) {
 
     return response;
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('[Login API Error]', error);
+    const msg = String(error?.message || '');
+    if (
+      error?.code === 'P1001' ||
+      msg.includes("Can't reach database server") ||
+      msg.includes('ECONNREFUSED')
+    ) {
+      return NextResponse.json(
+        { error: 'Database server is offline (localhost:3306). Please start MySQL and try again.' },
+        { status: 503 }
+      );
+    }
+    return NextResponse.json(
+      { error: 'An unexpected server error occurred during sign in. Please try again.' },
+      { status: 500 }
+    );
   }
 }

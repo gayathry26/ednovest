@@ -415,7 +415,7 @@ export const FinanceClient: React.FC<FinanceClientProps> = ({
         <StatCard
           title="Total Liquid Funds"
           value={formatCurrency(totalLiquidFunds)}
-          icon={<Wallet className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
+          icon={<Wallet className="w-5 h-5 text-[#F2545B]" />}
           change={`${bankAccounts.length} active cash & bank accounts`}
           trend="up"
         />

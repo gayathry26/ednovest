@@ -223,7 +223,7 @@ export const TransportClient: React.FC<{
             <Button
               size="xs"
               variant="outline"
-              className="text-emerald-700 border-emerald-300 hover:bg-emerald-50"
+              className="text-emerald-700 border-emerald-300 hover:bg-[#FFF0F1]"
               onClick={() => handleSimulateBoarding(row.studentId, row.route?.vehicle?.vehicleNumber || 'UP-16-ED-1001', row.stop?.stopName || 'Stop 1', 'BOARDED')}
             >
               Mark Boarded
@@ -305,7 +305,7 @@ export const TransportClient: React.FC<{
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                <Bus className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
+                <Bus className="w-6 h-6 text-[#F2545B]" />
                 <span>Smart Transport Intelligence &amp; Fleet Telemetry</span>
               </h2>
               <Badge variant="emerald" size="sm" className="flex items-center gap-1.5">
@@ -333,7 +333,7 @@ export const TransportClient: React.FC<{
               <Button
                 size="sm"
                 variant="primary"
-                className="bg-[#065F46] hover:bg-[#044E39] text-white flex items-center gap-1.5"
+                className="bg-[#F2545B] hover:bg-[#E0434A] text-white flex items-center gap-1.5"
                 onClick={() => setIsMaintenanceModalOpen(true)}
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -357,7 +357,7 @@ export const TransportClient: React.FC<{
             value={trips.filter((t) => t.status === 'IN_TRANSIT').length || trips.length}
             change="All routes on time"
             trend="up"
-            icon={<Bus className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
+            icon={<Bus className="w-5 h-5 text-[#F2545B]" />}
           />
           <StatCard
             title="Assigned Students"
@@ -497,7 +497,7 @@ export const TransportClient: React.FC<{
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-sm font-bold flex items-center gap-2">
-                      <Navigation className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                      <Navigation className="w-4 h-4 text-[#F2545B]" />
                       <span>Active Vehicle Fleet ({trips.length})</span>
                     </CardTitle>
                   </CardHeader>
@@ -527,7 +527,7 @@ export const TransportClient: React.FC<{
                           <Button
                             size="xs"
                             variant="ghost"
-                            className="text-emerald-700 dark:text-emerald-400 text-xs p-0 h-auto hover:underline"
+                            className="text-[#F2545B] text-xs p-0 h-auto hover:underline"
                             onClick={() => handleSimulateGps(trip.id)}
                           >
                             Ping GPS
@@ -599,7 +599,7 @@ export const TransportClient: React.FC<{
                   <div className="flex items-center justify-between">
                     <div>
                       <CardTitle className="text-base font-bold text-slate-900 flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                        <MapPin className="w-4 h-4 text-[#F2545B]" />
                         <span>{route.routeName}</span>
                       </CardTitle>
                       <span className="text-xs text-slate-500 font-mono">
@@ -684,7 +684,7 @@ export const TransportClient: React.FC<{
                       </div>
                       <a
                         href={`tel:${v.driverStaff.user?.phone || '9810122444'}`}
-                        className="text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1 font-medium"
+                        className="text-[#F2545B] hover:underline flex items-center gap-1 font-medium"
                       >
                         <Phone className="w-3 h-3" /> Call
                       </a>
@@ -712,7 +712,7 @@ export const TransportClient: React.FC<{
                 <Button
                   size="sm"
                   variant="primary"
-                  className="bg-[#065F46] text-white"
+                  className="bg-[#F2545B] text-white"
                   onClick={() => setIsMaintenanceModalOpen(true)}
                 >
                   <Plus className="w-3.5 h-3.5 mr-1" /> Add Service Record
@@ -742,7 +742,7 @@ export const TransportClient: React.FC<{
               <select
                 value={maintenanceForm.vehicleId}
                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, vehicleId: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 outline-none"
               >
                 {initialVehicles.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -757,7 +757,7 @@ export const TransportClient: React.FC<{
               <select
                 value={maintenanceForm.maintenanceType}
                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, maintenanceType: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 outline-none"
               >
                 <option value="SERVICE">Periodic Engine &amp; Brake Service</option>
                 <option value="FITNESS_CERT">RTO Fitness Inspection Certificate</option>
@@ -773,7 +773,7 @@ export const TransportClient: React.FC<{
                   type="date"
                   value={maintenanceForm.scheduledDate}
                   onChange={(e) => setMaintenanceForm({ ...maintenanceForm, scheduledDate: e.target.value })}
-                  className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
+                  className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 outline-none"
                 />
               </div>
               <div>
@@ -782,7 +782,7 @@ export const TransportClient: React.FC<{
                   type="number"
                   value={maintenanceForm.cost}
                   onChange={(e) => setMaintenanceForm({ ...maintenanceForm, cost: e.target.value })}
-                  className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
+                  className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 outline-none"
                 />
               </div>
             </div>
@@ -793,7 +793,7 @@ export const TransportClient: React.FC<{
                 type="text"
                 value={maintenanceForm.vendorName}
                 onChange={(e) => setMaintenanceForm({ ...maintenanceForm, vendorName: e.target.value })}
-                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none"
+                className="w-full text-xs border border-slate-300 rounded-lg p-2 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 outline-none"
               />
             </div>
 
@@ -801,7 +801,7 @@ export const TransportClient: React.FC<{
               <Button size="sm" variant="outline" type="button" onClick={() => setIsMaintenanceModalOpen(false)}>
                 Cancel
               </Button>
-              <Button size="sm" variant="primary" type="submit" className="bg-[#065F46] text-white">
+              <Button size="sm" variant="primary" type="submit" className="bg-[#F2545B] text-white">
                 Save Record
               </Button>
             </div>

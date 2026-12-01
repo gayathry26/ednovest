@@ -5,27 +5,24 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   X,
-  LayoutDashboard,
+  LayoutGrid,
   GraduationCap,
   BookOpen,
   CalendarCheck,
   DollarSign,
   Users,
-  MessageSquareText,
+  MessageSquare,
   Bus,
   Library,
   Award,
-  Contact,
   BarChart3,
   Settings,
-  Sparkles,
   ShieldCheck,
   RefreshCw,
   LogOut,
-  BellRing,
   HeartPulse,
   Building2,
-  Boxes,
+  Package,
   HeartHandshake,
   Shield,
   Receipt,
@@ -35,12 +32,8 @@ import {
 } from 'lucide-react';
 import { UserRole, SessionUser } from '@/lib/auth';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
-import { Badge } from '@/components/ui/Badge';
 import { Avatar } from '@/components/ui/Avatar';
-import { subscribeToPushNotifications } from '@/lib/offline-sync';
 import { canAccessModule, AppModule } from '@/lib/permissions';
-import { triggerQuickAction } from './QuickActionLauncher';
-import { Zap, ArrowRight } from 'lucide-react';
 
 interface MobileDrawerNavProps {
   isOpen: boolean;
@@ -53,7 +46,7 @@ interface DrawerCategory {
   items: Array<{
     label: string;
     href: string;
-    icon: React.ComponentType<{ className?: string }>;
+    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
     roles?: UserRole[];
     module?: AppModule;
   }>;
@@ -61,90 +54,63 @@ interface DrawerCategory {
 
 const DRAWER_CATEGORIES: DrawerCategory[] = [
   {
-    category: 'OVERVIEW',
+    category: 'CORE',
     items: [
-      { label: 'Dashboard HQ', href: '/dashboard', icon: LayoutDashboard, module: 'DASHBOARD' },
-      { label: 'Events & Calendar', href: '/dashboard/events', icon: CalendarCheck, module: 'EVENTS' },
-      { label: 'Communication', href: '/dashboard/communication', icon: MessageSquareText, module: 'COMMUNICATION' },
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutGrid, module: 'DASHBOARD' },
+      { label: 'Students', href: '/dashboard/students', icon: GraduationCap, module: 'STUDENTS' },
+      { label: 'Attendance', href: '/dashboard/attendance', icon: CalendarCheck, module: 'ATTENDANCE' },
+      { label: 'Teachers & HR', href: '/dashboard/hr', icon: Users, module: 'HR_MANAGEMENT' },
     ],
   },
   {
     category: 'ACADEMICS',
     items: [
-      { label: 'Classes & Wings', href: '/dashboard/academics', icon: BookOpen, module: 'ACADEMICS' },
+      { label: 'Academics', href: '/dashboard/academics', icon: BookOpen, module: 'ACADEMICS' },
       { label: 'Class Timetable', href: '/dashboard/timetable', icon: CalendarCheck, module: 'ACADEMICS' },
-      { label: 'Daily Attendance', href: '/dashboard/attendance', icon: CalendarCheck, module: 'ATTENDANCE' },
       { label: 'Lesson Plans', href: '/dashboard/lesson-plans', icon: ClipboardList, module: 'LESSON_PLANS' },
-      { label: 'Homework & Tasks', href: '/dashboard/homework', icon: BookOpen, module: 'ACADEMICS' },
-      { label: 'Examinations', href: '/dashboard/exams', icon: FileCheck2Icon, module: 'EXAMINATIONS' },
-      { label: 'Academic Intelligence', href: '/dashboard/academic-intelligence', icon: BarChart3, module: 'ACADEMIC_INTELLIGENCE' },
-      { label: 'AI Study Assistant', href: '/dashboard/ai-learning', icon: Sparkles, module: 'AI_LEARNING' },
-    ],
-  },
-  {
-    category: 'STUDENTS',
-    items: [
-      { label: 'Student Directory', href: '/dashboard/students', icon: GraduationCap, module: 'STUDENTS' },
-      { label: 'Admissions CRM', href: '/dashboard/admissions', icon: UserPlus, module: 'ADMISSIONS' },
-      { label: 'Student Portfolio', href: '/dashboard/portfolio', icon: Compass, module: 'STUDENT_PORTFOLIO' },
-      { label: 'Lifecycle & Promotion', href: '/dashboard/lifecycle', icon: RefreshCw, module: 'LIFECYCLE' },
+      { label: 'Homework & Assignments', href: '/dashboard/homework', icon: BookOpen, module: 'ACADEMICS' },
+      { label: 'Examinations', href: '/dashboard/exams', icon: Award, module: 'EXAMINATIONS' },
+      { label: 'Admissions', href: '/dashboard/admissions', icon: UserPlus, module: 'ADMISSIONS' },
       { label: 'Certificates & TC', href: '/dashboard/certificates', icon: Award, module: 'CERTIFICATES' },
+      { label: 'Lifecycle & Promotion', href: '/dashboard/lifecycle', icon: RefreshCw, module: 'LIFECYCLE' },
     ],
   },
   {
-    category: 'FINANCE',
+    category: 'OPERATIONS',
     items: [
-      { label: 'Fee Management', href: '/dashboard/fees', icon: DollarSign, module: 'FEES_FINANCE' },
+      { label: 'Finance & Fees', href: '/dashboard/fees', icon: DollarSign, module: 'FEES_FINANCE' },
       { label: 'Expenses & Ledger', href: '/dashboard/finance', icon: Receipt, module: 'FEES_FINANCE', roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'] },
-      { label: 'Asset Inventory', href: '/dashboard/inventory', icon: Boxes, module: 'INVENTORY' },
-    ],
-  },
-  {
-    category: 'STAFF',
-    items: [
-      { label: 'Staff Directory & HR', href: '/dashboard/hr', icon: Users, module: 'HR_MANAGEMENT' },
+      { label: 'Transport', href: '/dashboard/transport', icon: Bus, module: 'TRANSPORT' },
+      { label: 'Library', href: '/dashboard/library', icon: Library, module: 'LIBRARY' },
+      { label: 'Inventory', href: '/dashboard/inventory', icon: Package, module: 'INVENTORY' },
     ],
   },
   {
     category: 'CAMPUS',
     items: [
-      { label: 'Live Transport', href: '/dashboard/transport', icon: Bus, module: 'TRANSPORT' },
-      { label: 'Digital Library', href: '/dashboard/library', icon: Library, module: 'LIBRARY' },
+      { label: 'Hostel', href: '/dashboard/hostel', icon: Building2, module: 'HOSTEL' },
+      { label: 'Campus Safety', href: '/dashboard/campus-safety', icon: Shield, module: 'CAMPUS_SAFETY' },
       { label: 'Health Clinic', href: '/dashboard/health', icon: HeartPulse, module: 'HEALTH_CLINIC' },
-      { label: 'Campus Safety & Visitors', href: '/dashboard/campus-safety', icon: Shield, module: 'CAMPUS_SAFETY' },
-    ],
-  },
-  {
-    category: 'COMMUNICATION',
-    items: [
+      { label: 'Communication', href: '/dashboard/communication', icon: MessageSquare, module: 'COMMUNICATION' },
+      { label: 'Events & Calendar', href: '/dashboard/events', icon: CalendarCheck, module: 'EVENTS' },
       { label: 'Parent Portal', href: '/dashboard/parent-portal', icon: HeartHandshake, module: 'PARENT_PORTAL', roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PARENT'] },
-      { label: 'Announcements & Messages', href: '/dashboard/communication', icon: MessageSquareText, module: 'COMMUNICATION' },
     ],
   },
   {
-    category: 'SETTINGS',
+    category: 'ADMINISTRATION',
     items: [
       { label: 'School Settings', href: '/dashboard/settings', icon: Settings, module: 'SETTINGS' },
-      { label: 'Platform SaaS Admin', href: '/dashboard/platform-admin', icon: Building2, module: 'PLATFORM_ADMIN', roles: ['SUPER_ADMIN'] },
-      { label: 'System Audit Trail', href: '/dashboard/audit-logs', icon: ShieldCheck, module: 'AUDIT_LOGS' },
-      { label: 'Command Centre HQ', href: '/dashboard/command-centre', icon: Compass, module: 'COMMAND_CENTRE' },
+      { label: 'Reports', href: '/dashboard/reports', icon: BarChart3, module: 'REPORTS' },
+      { label: 'Audit Logs', href: '/dashboard/audit-logs', icon: ShieldCheck, module: 'AUDIT_LOGS' },
+      { label: 'Principal Overview', href: '/dashboard/command-centre', icon: Compass, module: 'COMMAND_CENTRE' },
     ],
   },
 ];
-
-function FileCheck2Icon(props: { className?: string }) {
-  return <Award {...props} />;
-}
 
 export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClose, user }) => {
   const pathname = usePathname();
 
   if (!isOpen) return null;
-
-  const handlePushEnable = async () => {
-    const res = await subscribeToPushNotifications();
-    alert(res.message);
-  };
 
   const filteredCategories = DRAWER_CATEGORIES.map((cat) => {
     const visibleItems = cat.items.filter((item) => {
@@ -152,66 +118,40 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
       if (item.module && !canAccessModule(user.role, item.module)) return false;
       return true;
     });
-    return {
-      category: cat.category,
-      items: visibleItems,
-    };
+    return { category: cat.category, items: visibleItems };
   }).filter((cat) => cat.items.length > 0);
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden flex animate-in fade-in duration-200">
-      {/* Dark backdrop */}
-      <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onClick={onClose} />
+    <div className="fixed inset-0 z-50 md:hidden flex animate-in fade-in duration-150">
+      <div className="fixed inset-0 bg-[#14142B]/40 backdrop-blur-[2px]" onClick={onClose} />
 
-      {/* Slide-out Drawer Panel */}
-      <div className="relative w-4/5 max-w-xs bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-300">
-        {/* Top Drawer Header */}
-        <div className="p-4 border-b border-[#E5E5E5] bg-[#F5F5F5] flex items-center justify-between">
-          <EdvoNestLogo variant="full" size="sm" showTagline={true} />
+      <div className="relative w-4/5 max-w-xs bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
+        <div className="px-5 py-4 border-b border-[#F0F2F7] flex items-center justify-between">
+          <EdvoNestLogo variant="full" size="sm" showTagline={false} />
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 transition-colors"
+            className="p-1.5 rounded-xl text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* User Card */}
-        <div className="p-3.5 bg-emerald-50/50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Avatar name={`${user.firstName} ${user.lastName}`} size="md" shape="circle" />
-            <div>
-              <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">
-                {user.firstName} {user.lastName}
-              </p>
-              <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">{user.role.replace(/_/g, ' ')}</span>
-            </div>
+        <div className="p-4 bg-[#F5F6FA] border-b border-[#ECEEF4] flex items-center gap-3">
+          <Avatar name={`${user.firstName} ${user.lastName}`} size="md" shape="circle" />
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-[#14142B] leading-tight truncate">
+              {user.firstName} {user.lastName}
+            </p>
+            <span className="text-xs text-[#6B7280] font-medium">
+              {user.role.replace(/_/g, ' ')}
+            </span>
           </div>
-          <Badge variant="teal" size="sm">Online</Badge>
         </div>
 
-        {/* Quick Action Launcher Trigger */}
-        <div className="p-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-          <button
-            onClick={() => {
-              onClose();
-              triggerQuickAction('LAUNCHER');
-            }}
-            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 font-semibold text-sm shadow-soft hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-              <span>⚡ Quick Actions</span>
-            </div>
-            <ArrowRight className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-          </button>
-        </div>
-
-        {/* Navigation Categories Scrollable List */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-4">
+        <div className="flex-1 overflow-y-auto p-3.5 space-y-5">
           {filteredCategories.map((group) => (
             <div key={group.category} className="space-y-1">
-              <p className="px-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p className="px-3 text-[10.5px] font-semibold uppercase tracking-wider text-[#A0A4B0]">
                 {group.category}
               </p>
               <div className="space-y-0.5">
@@ -224,12 +164,13 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
                       key={item.href}
                       href={item.href}
                       onClick={onClose}
-                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-colors ${isActive
-                        ? 'bg-[#065F46] text-white font-semibold shadow-xs'
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-700'
-                        }`}
+                      className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-sm transition-colors ${
+                        isActive
+                          ? 'bg-[#F2545B] text-white font-semibold shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
+                          : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
+                      }`}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`} strokeWidth={1.75} />
                       <span className="truncate">{item.label}</span>
                     </Link>
                   );
@@ -239,20 +180,11 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({ isOpen, onClos
           ))}
         </div>
 
-        {/* Bottom Drawer Actions */}
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 space-y-2">
-          <button
-            onClick={handlePushEnable}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl hover:bg-emerald-100 transition-colors cursor-pointer"
-          >
-            <BellRing className="w-4 h-4" />
-            Enable Push Notifications
-          </button>
-
+        <div className="p-3.5 border-t border-[#F0F2F7]">
           <form action="/api/auth/logout" method="POST">
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-bold text-rose-600 bg-rose-50 rounded-xl hover:bg-rose-100 transition-colors cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-[#F2545B] bg-[#FFF0F1] rounded-full hover:bg-[#FFE0E3] transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               Sign Out

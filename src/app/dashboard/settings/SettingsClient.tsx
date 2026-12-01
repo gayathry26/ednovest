@@ -96,7 +96,7 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Settings className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
+            <Settings className="w-6 h-6 text-[#F2545B]" />
             <span>School Configuration &amp; Global Settings</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -127,11 +127,11 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
             <Illustration variant="campus-welcome" size={68} />
             <div className="text-center sm:text-left flex-1">
               <div className="flex items-center justify-center sm:justify-start gap-2">
-                <h3 className="text-sm font-bold text-[#171717]">{formData.name}</h3>
+                <h3 className="text-sm font-bold text-[#14142B]">{formData.name}</h3>
                 <Badge variant="blue" size="xs">{formData.board} Accredited</Badge>
               </div>
-              <p className="text-xs text-[#737373] mt-0.5">
-                Affiliation: <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">{formData.affiliationNo}</span> • EdvoNest Unified School OS
+              <p className="text-xs text-[#6B7280] mt-0.5">
+                Affiliation: <span className="font-mono font-semibold text-[#F2545B]">{formData.affiliationNo}</span> • EdvoNest Unified School OS
               </p>
               <p className="text-xs text-teal-600 dark:text-teal-400 font-semibold mt-1">
                 Learn • Grow • Succeed

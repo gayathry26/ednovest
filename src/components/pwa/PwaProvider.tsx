@@ -171,7 +171,7 @@ export const PwaProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       {showInstallBanner && (
         <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 md:w-96 z-50 bg-white border border-emerald-200 rounded-xl p-3.5 shadow-2xl flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-lg bg-[#065F46] flex items-center justify-center text-white shrink-0 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-[#F2545B] flex items-center justify-center text-white shrink-0 shadow-xs">
               <Download className="w-5 h-5" />
             </div>
             <div>
@@ -184,7 +184,7 @@ export const PwaProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={handleInstallClick}
-              className="bg-[#065F46] hover:bg-[#0F4C68] text-white text-xs font-bold px-3 py-1.5 rounded-md cursor-pointer transition-colors"
+              className="bg-[#F2545B] hover:bg-[#0F4C68] text-white text-xs font-bold px-3 py-1.5 rounded-md cursor-pointer transition-colors"
             >
               Install
             </button>

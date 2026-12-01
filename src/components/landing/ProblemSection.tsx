@@ -44,7 +44,7 @@ export const ProblemSection: React.FC = () => {
           </span>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#171717] tracking-tight leading-[1.12]">
             Schools deserve better than{' '}
-            <span className="bg-gradient-to-r from-[#065F46] via-emerald-800 to-teal-800 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#F2545B] via-emerald-800 to-teal-800 bg-clip-text text-transparent">
               disconnected systems.
             </span>
           </h2>

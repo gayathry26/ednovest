@@ -73,11 +73,11 @@ export const CertificatesClient: React.FC<{
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-[#E5E5E5] p-5 rounded-2xl shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-[#ECEEF4] p-5 rounded-2xl shadow-2xs">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Award className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
+              <Award className="w-6 h-6 text-[#F2545B]" />
               <span>Digital Certificates &amp; Institutional Credentials</span>
             </h2>
             <Badge variant="blue" size="sm">
@@ -147,7 +147,7 @@ export const CertificatesClient: React.FC<{
             size="sm"
             onClick={handleGenerateCertificate}
             disabled={isSaving}
-            className="bg-[#065F46] hover:bg-[#044E39] text-white flex items-center gap-1.5"
+            className="bg-[#F2545B] hover:bg-[#E0434A] text-white flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Issue &amp; Generate Document
@@ -180,7 +180,7 @@ export const CertificatesClient: React.FC<{
                 <Button
                   size="xs"
                   variant="outline"
-                  className="mt-1 text-emerald-700 dark:text-emerald-400"
+                  className="mt-1 text-[#F2545B]"
                   onClick={() =>
                     setViewCertificate({
                       certificateNo: c.certificateNo,
@@ -283,7 +283,7 @@ export const CertificatesClient: React.FC<{
               <Button
                 variant="primary"
                 size="sm"
-                className="bg-[#065F46] text-white"
+                className="bg-[#F2545B] text-white"
                 onClick={() => window.print()}
               >
                 <Printer className="w-3.5 h-3.5 mr-1" /> Print Official Certificate

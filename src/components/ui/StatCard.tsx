@@ -22,12 +22,15 @@ export interface StatCardProps {
     | 'neutral'
     | string;
   variant?:
-    | 'indigo'
-    | 'blue'
+    | 'coral'
+    | 'cyan'
+    | 'yellow'
     | 'lavender'
     | 'mint'
     | 'peach'
-    | 'yellow'
+    | 'pink'
+    | 'indigo'
+    | 'blue'
     | 'emerald'
     | 'teal'
     | 'amber'
@@ -37,6 +40,7 @@ export interface StatCardProps {
     | 'slate'
     | string;
   sparkline?: number[];
+  compact?: boolean;
   className?: string;
 }
 
@@ -47,8 +51,8 @@ export const StatCard: React.FC<StatCardProps> = ({
   change,
   icon,
   trend,
-  variant = 'indigo',
-  sparkline,
+  variant = 'coral',
+  compact = false,
   className,
 }) => {
   const displaySubtitle = subtitle || (typeof change === 'string' ? change : undefined);
@@ -59,170 +63,107 @@ export const StatCard: React.FC<StatCardProps> = ({
         ? change
         : null;
 
-  const isUp = trendObj ? trendObj.isPositive : trend === 'up';
-  const isDown = trendObj ? !trendObj.isPositive : trend === 'down';
+  const isCoralAccent = variant === 'coral' || variant === 'danger' || variant === 'indigo' || variant === 'emerald';
 
-  // Professional Soft Pastel Tint Icon Chips matching Design System
-  const iconVariants: Record<string, { bg: string; text: string; border: string }> = {
-    indigo: {
-      bg: 'bg-indigo-50 dark:bg-indigo-950/40',
-      text: 'text-[#4F46E5] dark:text-indigo-400',
-      border: 'border-indigo-100 dark:border-indigo-800/50',
-    },
-    blue: {
-      bg: 'bg-sky-50 dark:bg-sky-950/40',
-      text: 'text-sky-700 dark:text-sky-300',
-      border: 'border-sky-100 dark:border-sky-800/50',
-    },
-    lavender: {
-      bg: 'bg-purple-50 dark:bg-purple-950/40',
-      text: 'text-purple-700 dark:text-purple-300',
-      border: 'border-purple-100 dark:border-purple-800/50',
-    },
-    mint: {
-      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-      text: 'text-emerald-700 dark:text-emerald-300',
-      border: 'border-emerald-100 dark:border-emerald-800/50',
-    },
-    peach: {
-      bg: 'bg-orange-50 dark:bg-orange-950/40',
-      text: 'text-orange-700 dark:text-orange-300',
-      border: 'border-orange-100 dark:border-orange-800/50',
-    },
-    yellow: {
-      bg: 'bg-amber-50 dark:bg-amber-950/40',
-      text: 'text-amber-800 dark:text-amber-300',
-      border: 'border-amber-100 dark:border-amber-800/50',
-    },
-    emerald: {
-      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-      text: 'text-emerald-700 dark:text-emerald-300',
-      border: 'border-emerald-100 dark:border-emerald-800/50',
-    },
-    teal: {
-      bg: 'bg-teal-50 dark:bg-teal-950/40',
-      text: 'text-teal-700 dark:text-teal-300',
-      border: 'border-teal-100 dark:border-teal-800/50',
-    },
-    amber: {
-      bg: 'bg-amber-50 dark:bg-amber-950/40',
-      text: 'text-amber-700 dark:text-amber-300',
-      border: 'border-amber-100 dark:border-amber-800/50',
-    },
-    sky: {
-      bg: 'bg-sky-50 dark:bg-sky-950/40',
-      text: 'text-sky-700 dark:text-sky-300',
-      border: 'border-sky-100 dark:border-sky-800/50',
-    },
-    violet: {
-      bg: 'bg-purple-50 dark:bg-purple-950/40',
-      text: 'text-purple-700 dark:text-purple-300',
-      border: 'border-purple-100 dark:border-purple-800/50',
-    },
-    danger: {
-      bg: 'bg-rose-50 dark:bg-rose-950/40',
-      text: 'text-rose-600 dark:text-rose-400',
-      border: 'border-rose-100 dark:border-rose-900/50',
-    },
-    slate: {
-      bg: 'bg-slate-100 dark:bg-slate-800',
-      text: 'text-slate-600 dark:text-slate-400',
-      border: 'border-slate-200 dark:border-slate-700',
-    },
+  const iconToneMap: Record<string, string> = {
+    coral: 'bg-[#FFF0F1] text-[#F2545B]',
+    danger: 'bg-[#FFF0F1] text-[#F2545B]',
+    pink: 'bg-[#FFF0F2] text-[#F2545B]',
+    cyan: 'bg-[#E6F8FA] text-[#0E7490]',
+    blue: 'bg-[#E6F8FA] text-[#0E7490]',
+    sky: 'bg-[#E6F8FA] text-[#0E7490]',
+    teal: 'bg-[#E6F8FA] text-[#0E7490]',
+    lavender: 'bg-[#F3EEFE] text-[#6D28D9]',
+    violet: 'bg-[#F3EEFE] text-[#6D28D9]',
+    indigo: 'bg-[#FFF0F1] text-[#F2545B]',
+    mint: 'bg-[#E7F8EE] text-[#15803D]',
+    emerald: 'bg-[#FFF0F1] text-[#F2545B]',
+    peach: 'bg-[#FFF1EB] text-[#C2410C]',
+    yellow: 'bg-[#FEF9C3] text-[#A16207]',
+    amber: 'bg-[#FEF9C3] text-[#A16207]',
+    slate: 'bg-[#F3F4F8] text-[#6B7280]',
   };
 
-  const currentTheme = iconVariants[variant] || iconVariants.indigo;
+  const iconTone = iconToneMap[variant] || 'bg-[#FFF0F1] text-[#F2545B]';
 
-  // Render SVG mini sparkline
-  const renderSparkline = () => {
-    const points = sparkline && sparkline.length >= 4
-      ? sparkline
-      : isDown
-        ? [28, 24, 26, 18, 16, 20, 12, 10]
-        : [10, 14, 12, 19, 17, 23, 26, 30];
-
-    const min = Math.min(...points);
-    const max = Math.max(...points);
-    const range = max - min || 1;
-    const width = 80;
-    const height = 28;
-
-    const pathD = points
-      .map((val, idx) => {
-        const x = (idx / (points.length - 1)) * width;
-        const y = height - ((val - min) / range) * (height - 6) - 3;
-        return `${idx === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-      })
-      .join(' ');
-
-    const strokeColor = isDown ? '#DC2626' : '#10B981';
-
+  if (compact) {
     return (
-      <svg width={width} height={height} className="overflow-visible shrink-0 opacity-80">
-        <path
-          d={pathD}
-          fill="none"
-          stroke={strokeColor}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <Card
+        hoverEffect
+        className={twMerge(
+          'flex items-center gap-5 px-6 py-5 rounded-[18px]',
+          className
+        )}
+      >
+        {icon && (
+          <div className="w-12 h-12 rounded-2xl bg-[#FFF0F1] text-[#F2545B] flex items-center justify-center shrink-0">
+            {icon}
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="text-[13.5px] font-medium text-[#6B7280] truncate">{title}</p>
+          <p className="text-[28px] leading-tight font-bold text-[#F2545B] tabular-nums mt-0.5">
+            {value}
+          </p>
+        </div>
+      </Card>
     );
-  };
+  }
 
   return (
-    <Card hoverEffect className={twMerge('relative p-5 flex flex-col justify-between h-[152px] rounded-2xl border-slate-200/80 dark:border-slate-800 shadow-2xs hover:shadow-md transition-all', className)}>
-      {/* Top Header: Label & Icon Chip */}
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-slate-500 dark:text-slate-400 truncate">
-          {title}
-        </span>
-
+    <Card
+      hoverEffect
+      className={twMerge(
+        'relative p-5 flex flex-col justify-between gap-3 rounded-[18px]',
+        className
+      )}
+    >
+      <div className="flex items-center gap-4">
         {icon && (
           <div
             className={clsx(
-              'w-10 h-10 rounded-xl flex items-center justify-center border shrink-0 transition-transform group-hover:scale-105',
-              currentTheme.bg,
-              currentTheme.text,
-              currentTheme.border
+              'w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-150',
+              iconTone
             )}
           >
             {icon}
           </div>
         )}
-      </div>
-
-      {/* Middle Value: Big 30-32px bold tabular numbers */}
-      <div className="flex items-baseline justify-between gap-2 mt-1">
-        <div className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
-          {value}
-        </div>
-        {renderSparkline()}
-      </div>
-
-      {/* Bottom Metadata & Trend indicator */}
-      <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800/80">
-        <span className="truncate">{displaySubtitle || 'Updated real-time'}</span>
-
-        {trendObj && (
-          <span
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] font-medium text-[#6B7280] truncate">{title}</p>
+          <p
             className={clsx(
-              'inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-xs shrink-0',
-              trendObj.isPositive
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800/50'
-                : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-100 dark:border-rose-900/50'
+              'text-[26px] leading-tight font-bold tracking-tight tabular-nums mt-0.5',
+              isCoralAccent ? 'text-[#F2545B]' : 'text-[#14142B]'
             )}
           >
-            {trendObj.isPositive ? (
-              <TrendingUp className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-            ) : (
-              <TrendingDown className="w-3 h-3 text-rose-600 dark:text-rose-400" />
-            )}
-            <span>{trendObj.value}</span>
-          </span>
-        )}
+            {value}
+          </p>
+        </div>
       </div>
+
+      {(displaySubtitle || trendObj) && (
+        <div className="flex items-center justify-between gap-2 text-xs text-[#6B7280] pt-2.5 border-t border-[#F2F3F8]">
+          <span className="truncate">{displaySubtitle || 'Updated today'}</span>
+          {trendObj && (
+            <span
+              className={clsx(
+                'inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-[11px] shrink-0',
+                trendObj.isPositive
+                  ? 'bg-[#DCFCE7] text-[#15803D]'
+                  : 'bg-[#FFE4E6] text-[#E0434A]'
+              )}
+            >
+              {trendObj.isPositive ? (
+                <TrendingUp className="w-3 h-3" />
+              ) : (
+                <TrendingDown className="w-3 h-3" />
+              )}
+              <span>{trendObj.value}</span>
+            </span>
+          )}
+        </div>
+      )}
     </Card>
   );
 };

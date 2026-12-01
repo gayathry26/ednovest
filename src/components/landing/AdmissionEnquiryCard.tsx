@@ -94,7 +94,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
   return (
     <div id="admissions" className="bg-white border border-[#E5E5E5] rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
       {/* Decorative accent edge */}
-      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#065F46] via-emerald-800 to-teal-800" />
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F2545B] via-emerald-800 to-teal-800" />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E5E5E5] gap-2 mb-5">
@@ -113,7 +113,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
         </div>
 
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 dark:text-emerald-400 text-xs sm:text-sm font-bold border border-emerald-200 shrink-0 self-start sm:self-auto">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#065F46] animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#F2545B] animate-pulse" />
           <span>Seats Open</span>
         </span>
       </div>
@@ -190,7 +190,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                   placeholder="e.g. Aarav Sharma"
                   value={formData.studentName}
                   onChange={(e) => setFormData({ ...formData, studentName: e.target.value })}
-                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"
+                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 transition-all"
                 />
               </div>
             </div>
@@ -202,7 +202,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
               <select
                 value={formData.applyingForClass}
                 onChange={(e) => setFormData({ ...formData, applyingForClass: e.target.value })}
-                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"
+                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 transition-all"
               >
                 <option value="Pre-Primary">Pre-Primary (Kindergarten)</option>
                 <option value="Grade 1">Grade 1</option>
@@ -230,7 +230,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                 placeholder="e.g. Ramesh Sharma"
                 value={formData.parentName}
                 onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
-                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"
+                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 transition-all"
               />
             </div>
 
@@ -246,7 +246,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                   placeholder="+91 98XXX XXXXX"
                   value={formData.parentPhone}
                   onChange={(e) => setFormData({ ...formData, parentPhone: e.target.value })}
-                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all font-mono"
+                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 transition-all font-mono"
                 />
               </div>
             </div>
@@ -265,7 +265,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                   placeholder="parent.contact@gmail.com"
                   value={formData.parentEmail}
                   onChange={(e) => setFormData({ ...formData, parentEmail: e.target.value })}
-                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"
+                  className="w-full pl-11 pr-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 transition-all"
                 />
               </div>
             </div>
@@ -279,7 +279,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
                 placeholder="e.g. Sector 62, Noida"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"
+                className="w-full px-3.5 py-3 text-sm sm:text-base bg-white border border-[#E5E5E5] rounded-xl text-[#171717] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 transition-all"
               />
             </div>
           </div>
@@ -290,7 +290,7 @@ export const AdmissionEnquiryCard: React.FC = () => {
               type="submit"
               variant="primary"
               size="lg"
-              className="w-full text-base font-bold shadow-md cursor-pointer py-3.5 bg-[#065F46] hover:bg-[#044E39] text-white"
+              className="w-full text-base font-bold shadow-md cursor-pointer py-3.5 bg-[#F2545B] hover:bg-[#E0434A] text-white"
               isLoading={isLoading}
               rightIcon={<ArrowRight className="w-5 h-5" />}
             >

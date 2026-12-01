@@ -69,20 +69,20 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
 
   return (
     <div className="space-y-6">
-      {/* Advisor Header Banner */}
-      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* Advisor Header Card */}
+      <div className="bg-white p-6 rounded-[18px] shadow-[0_4px_20px_rgba(20,20,43,0.06)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 text-xs font-semibold uppercase tracking-wider border border-indigo-200/80 dark:border-indigo-800/50">
-              Class Advisor Cockpit
+            <span className="px-3 py-1 rounded-full bg-[#FFF0F1] text-[#F2545B] text-xs font-semibold uppercase tracking-wider">
+              Class Advisor
             </span>
-            <span className="text-xs text-slate-500 font-mono">• Room: {section.roomNo || 'Room 101'}</span>
+            <span className="text-xs text-[#6B7280] font-medium">• Room: {section.roomNo || 'Room 101'}</span>
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight font-heading">
+          <h2 className="text-2xl font-bold text-[#14142B] tracking-tight">
             {section.className} — Section {section.name}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl">
-            You are the designated Form Tutor for this class. You have administrative jurisdiction to mark morning registers, publish section notices, verify parent communication, and track student marks.
+          <p className="text-xs sm:text-sm text-[#6B7280] max-w-xl">
+            Manage morning attendance registers, section notices, parent communication, and student marks.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
             <Button
               variant="primary"
               size="md"
-              className="bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-xs sm:text-sm shadow-xs rounded-xl"
+              className="text-xs sm:text-sm"
               leftIcon={<CalendarCheck className="w-4 h-4" />}
             >
               Mark Morning Register
@@ -148,31 +148,28 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('roster')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === 'roster'
-                  ? 'bg-[#065F46] text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeTab === 'roster'
+                ? 'bg-[#F2545B] text-white shadow-xs'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                }`}
             >
               Class Roster ({studentRoster.length})
             </button>
             <button
               onClick={() => setActiveTab('homework')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === 'homework'
-                  ? 'bg-[#065F46] text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeTab === 'homework'
+                ? 'bg-[#F2545B] text-white shadow-xs'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                }`}
             >
               Section Homework ({pendingHomeworks.length})
             </button>
             <button
               onClick={() => setActiveTab('exams')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === 'exams'
-                  ? 'bg-[#065F46] text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeTab === 'exams'
+                ? 'bg-[#F2545B] text-white shadow-xs'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                }`}
             >
               Upcoming Examinations ({upcomingExams.length})
             </button>
@@ -258,7 +255,7 @@ export const ClassAdvisorCockpit: React.FC<{ initialSectionId?: string }> = ({ i
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm">{hw.title}</span>
-                      <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 text-xs">
+                      <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-200 dark:border-[#2E2E52] text-xs">
                         {hw.subject?.name}
                       </span>
                     </div>

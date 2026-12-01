@@ -455,7 +455,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
       header: 'Invoice #',
       render: (row) => (
         <div>
-          <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">{row.invoiceNumber}</span>
+          <span className="font-mono font-bold text-[#F2545B]">{row.invoiceNumber}</span>
           <span className="block text-xs text-slate-400 font-medium">{formatDate(row.createdAt)}</span>
         </div>
       ),
@@ -465,11 +465,11 @@ export const FeesClient: React.FC<FeesClientProps> = ({
       header: 'Student & Class',
       render: (row) => (
         <div>
-          <span className="font-bold text-[#171717]">
+          <span className="font-bold text-[#14142B]">
             {row.student?.user?.firstName} {row.student?.user?.lastName}
           </span>
           <div className="flex items-center gap-1.5 mt-0.5">
-            <span className="text-xs text-[#737373] font-mono">{row.student?.admissionNumber}</span>
+            <span className="text-xs text-[#6B7280] font-mono">{row.student?.admissionNumber}</span>
             {row.student?.enrollments?.[0]?.class && (
               <span className="text-xs bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-medium">
                 {row.student.enrollments[0].class.name}
@@ -484,7 +484,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
       header: 'Fee Title',
       render: (row) => (
         <div>
-          <span className="font-semibold text-[#171717]">{row.title}</span>
+          <span className="font-semibold text-[#14142B]">{row.title}</span>
           {row.concessionAmount > 0 && (
             <span className="block text-xs text-emerald-600 font-medium">
               Concession: -{formatCurrency(row.concessionAmount)}
@@ -510,7 +510,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
       header: 'Total Fee',
       render: (row) => (
         <div>
-          <span className="font-bold text-[#171717]">{formatCurrency(row.totalAmount)}</span>
+          <span className="font-bold text-[#14142B]">{formatCurrency(row.totalAmount)}</span>
           {row.lateFeeAmount > 0 && (
             <span className="block text-xs text-rose-600 font-bold">
               + Late Fee: {formatCurrency(row.lateFeeAmount)}
@@ -726,7 +726,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
         <StatCard
           title="Total Expected Revenue"
           value={formatCurrency(totalExpected)}
-          icon={<DollarSign className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
+          icon={<DollarSign className="w-5 h-5 text-[#F2545B]" />}
           change={`${invoices.length} active invoices`}
           trend="neutral"
         />
@@ -977,7 +977,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
                 <div className="text-3xl font-black text-slate-900 mt-2">{collectionPercentage}%</div>
                 <div className="w-full bg-slate-100 rounded-full h-2.5 mt-3 overflow-hidden">
                   <div
-                    className="bg-[#065F46] h-2.5 rounded-full transition-all duration-500"
+                    className="bg-[#F2545B] h-2.5 rounded-full transition-all duration-500"
                     style={{ width: `${Math.min(100, collectionPercentage)}%` }}
                   />
                 </div>
@@ -1205,7 +1205,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
             <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded border border-slate-200">
               <div>
                 <span className="text-slate-500 block text-xs">RECEIPT NUMBER</span>
-                <span className="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">{viewReceipt.receiptNumber}</span>
+                <span className="font-mono font-bold text-sm text-[#F2545B]">{viewReceipt.receiptNumber}</span>
               </div>
               <div className="text-right">
                 <span className="text-slate-500 block text-xs">PAYMENT DATE</span>

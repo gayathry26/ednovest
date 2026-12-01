@@ -490,13 +490,13 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400">
+            <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-[#F2545B]">
               <RefreshCw className="w-6 h-6 animate-[spin_6s_linear_infinite]" />
             </span>
             <div>
               <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
                 Academic Year &amp; School Lifecycle
-                <Badge variant="blue" className="bg-[#065F46] text-white text-xs px-2.5 py-0.5">
+                <Badge variant="blue" className="bg-[#F2545B] text-white text-xs px-2.5 py-0.5">
                   CBSE / ICSE Compliant
                 </Badge>
               </h1>
@@ -510,7 +510,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           {/* Session Selector */}
           <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
-            <Calendar className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <Calendar className="w-4 h-4 text-[#F2545B]" />
             <span className="text-xs font-semibold text-slate-600">Viewing Session:</span>
             <select
               value={selectedYearId}
@@ -538,7 +538,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
             <Button
               size="sm"
               onClick={() => setShowNewYearModal(true)}
-              className="bg-[#065F46] hover:bg-[#065475] text-white text-xs font-semibold shadow-xs"
+              className="bg-[#F2545B] hover:bg-[#065475] text-white text-xs font-semibold shadow-xs"
             >
               <Plus className="w-3.5 h-3.5 mr-1.5" /> New Session
             </Button>
@@ -656,7 +656,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                             variant="outline"
                             onClick={() => handleActivateYear(yr.id)}
                             disabled={isLoading}
-                            className="w-full text-xs font-semibold text-emerald-700 dark:text-emerald-400 border-emerald-600/30 hover:bg-emerald-50 dark:bg-emerald-950/30"
+                            className="w-full text-xs font-semibold text-[#F2545B] border-emerald-600/30 hover:bg-[#FFF0F1] dark:bg-emerald-950/30"
                           >
                             <Unlock className="w-3.5 h-3.5 mr-1" /> Make Active Session
                           </Button>
@@ -806,7 +806,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                               size="xs"
                               variant="outline"
                               onClick={() => setShowAlumniModal(enr)}
-                              className="text-xs h-7 px-2 font-semibold text-emerald-700 hover:bg-emerald-50"
+                              className="text-xs h-7 px-2 font-semibold text-emerald-700 hover:bg-[#FFF0F1]"
                             >
                               <Award className="w-3 h-3 mr-1" /> Alumni
                             </Button>
@@ -830,7 +830,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
           {/* Controls Bar */}
           <Card className="p-6 border-slate-200">
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-2">
-              <TrendingUp className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+              <TrendingUp className="w-5 h-5 text-[#F2545B]" />
               Automated Class Promotion Matrix
             </h3>
             <p className="text-xs text-slate-500 mb-6 font-medium">
@@ -1100,7 +1100,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                 size="sm"
                 onClick={() => setShowAllocateModal(true)}
                 disabled={isSelectedYearLocked}
-                className="bg-[#065F46] hover:bg-[#065475] text-white text-xs font-semibold"
+                className="bg-[#F2545B] hover:bg-[#065475] text-white text-xs font-semibold"
               >
                 <Plus className="w-3.5 h-3.5 mr-1" /> Allocate Faculty
               </Button>
@@ -1350,7 +1350,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+              <Calendar className="w-5 h-5 text-[#F2545B]" />
               Create New Academic Session
             </h3>
             <p className="text-xs text-slate-500 mb-4">
@@ -1366,7 +1366,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                   placeholder="e.g. 2026–2027"
                   value={newYearForm.name}
                   onChange={(e) => setNewYearForm({ ...newYearForm, name: e.target.value })}
-                  className="w-full text-xs border border-slate-200 rounded-lg py-2 px-3 outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                  className="w-full text-xs border border-slate-200 rounded-lg py-2 px-3 outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
                 />
               </div>
 
@@ -1419,7 +1419,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                   type="submit"
                   size="sm"
                   disabled={isLoading}
-                  className="bg-[#065F46] hover:bg-[#065475] text-white text-xs font-bold"
+                  className="bg-[#F2545B] hover:bg-[#065475] text-white text-xs font-bold"
                 >
                   Create Session
                 </Button>
@@ -1436,7 +1436,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
-              <Users className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+              <Users className="w-5 h-5 text-[#F2545B]" />
               Allocate Faculty Member
             </h3>
             <p className="text-xs text-slate-500 mb-4">
@@ -1558,7 +1558,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                   type="submit"
                   size="sm"
                   disabled={isLoading}
-                  className="bg-[#065F46] hover:bg-[#065475] text-white text-xs font-bold"
+                  className="bg-[#F2545B] hover:bg-[#065475] text-white text-xs font-bold"
                 >
                   Confirm Allocation
                 </Button>
@@ -1575,7 +1575,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
-              <Shuffle className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+              <Shuffle className="w-5 h-5 text-[#F2545B]" />
               Transfer Student Section
             </h3>
             <p className="text-xs text-slate-500 mb-4">
@@ -1625,7 +1625,7 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
                   type="submit"
                   size="sm"
                   disabled={isLoading}
-                  className="bg-[#065F46] hover:bg-[#065475] text-white text-xs font-bold"
+                  className="bg-[#F2545B] hover:bg-[#065475] text-white text-xs font-bold"
                 >
                   Save Transfer
                 </Button>

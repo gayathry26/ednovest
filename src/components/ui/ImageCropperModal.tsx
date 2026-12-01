@@ -295,7 +295,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
                     step="0.05"
                     value={zoom}
                     onChange={(e) => setZoom(parseFloat(e.target.value))}
-                    className="w-32 accent-[#065F46] cursor-pointer"
+                    className="w-32 accent-[#F2545B] cursor-pointer"
                   />
                   <button
                     type="button"

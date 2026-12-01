@@ -32,7 +32,7 @@ const THEME_STYLES: Record<
   ocean: {
     iconBg: 'bg-emerald-50 dark:bg-emerald-950/40',
     iconColor: 'text-emerald-700 dark:text-emerald-400',
-    barBg: 'bg-[#065F46]',
+    barBg: 'bg-[#F2545B]',
     borderHover: 'hover:border-emerald-500',
   },
   emerald: {

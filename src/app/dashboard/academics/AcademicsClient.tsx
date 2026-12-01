@@ -59,11 +59,11 @@ export const AcademicsClient: React.FC<{
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#171717] tracking-tight flex items-center gap-2">
-            <BookOpen className="w-6 h-6 text-emerald-700 dark:text-emerald-400" />
+          <h2 className="text-xl font-bold text-[#14142B] tracking-tight flex items-center gap-2">
+            <BookOpen className="w-6 h-6 text-[#F2545B]" />
             <span>Academic Management &amp; Centralized Class Architecture</span>
           </h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <p className="text-xs text-[#6B7280] mt-1">
             Unlimited classes, section capacity, Class Advisor assignments, faculty subject allocations, and student promotions.
           </p>
         </div>

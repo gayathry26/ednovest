@@ -12,133 +12,61 @@ export const EdvoNestLogo: React.FC<EdvoNestLogoProps> = ({
   variant = 'full',
   size = 'md',
   className = '',
-  showTagline = true,
+  showTagline = false,
 }) => {
   const iconSizes = {
     sm: { w: 28, h: 28 },
-    md: { w: 36, h: 36 },
-    lg: { w: 48, h: 48 },
-    xl: { w: 64, h: 64 },
+    md: { w: 34, h: 34 },
+    lg: { w: 44, h: 44 },
+    xl: { w: 56, h: 56 },
   };
 
   const textSizes = {
-    sm: 'text-base font-bold',
-    md: 'text-xl font-bold',
-    lg: 'text-2xl sm:text-3xl font-extrabold',
-    xl: 'text-3xl sm:text-4xl font-extrabold',
-  };
-
-  const tagSizes = {
-    sm: 'text-[9px] tracking-wider',
-    md: 'text-[10px] tracking-wider',
-    lg: 'text-xs tracking-wider',
-    xl: 'text-xs tracking-widest',
+    sm: 'text-[15px] font-bold',
+    md: 'text-lg font-bold',
+    lg: 'text-2xl font-extrabold',
+    xl: 'text-3xl font-extrabold',
   };
 
   const { w, h } = iconSizes[size];
 
-  // SVG Icon element in Modern Indigo & Warm Gold
   const LogoIcon = (
     <svg
       width={w}
       height={h}
-      viewBox="0 0 200 200"
+      viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0 transition-all duration-300 drop-shadow-xs"
+      className="shrink-0"
     >
       <defs>
-        {/* Cap Indigo Gradient */}
-        <linearGradient id="edvoIndigoCap" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#4F46E5" />
-          <stop offset="60%" stopColor="#6366F1" />
-          <stop offset="100%" stopColor="#818CF8" />
-        </linearGradient>
-
-        {/* Head Gradient */}
-        <linearGradient id="edvoHeadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#6366F1" />
-          <stop offset="50%" stopColor="#4F46E5" />
-          <stop offset="100%" stopColor="#3730A3" />
-        </linearGradient>
-
-        {/* Left Book Wing Gradient (Indigo/Violet) */}
-        <linearGradient id="edvoLeftWingIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#6366F1" />
-          <stop offset="60%" stopColor="#818CF8" />
-          <stop offset="100%" stopColor="#A5B4FC" />
-        </linearGradient>
-
-        {/* Right Book Wing Gradient (Deep Indigo) */}
-        <linearGradient id="edvoRightWingDeep" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#4F46E5" />
-          <stop offset="60%" stopColor="#4338CA" />
-          <stop offset="100%" stopColor="#6366F1" />
+        <linearGradient id="edvoCoralHex" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F2545B" />
+          <stop offset="100%" stopColor="#C94A86" />
         </linearGradient>
       </defs>
-
-      {/* 1. Graduation Cap (Top Diamond) */}
+      {/* Hexagon School Crest */}
       <path
-        d="M100 26 L174 54 L100 82 L26 54 Z"
-        fill="url(#edvoIndigoCap)"
-        filter="drop-shadow(0 2px 4px rgba(79,70,229,0.25))"
+        d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5L24 3Z"
+        fill="url(#edvoCoralHex)"
       />
-      {/* Cap Under-Band Neck */}
+      {/* Clean Graduation Cap & Open Book Mark */}
       <path
-        d="M62 68 L100 83 L138 68 L143 78 C143 91 124 101 100 101 C76 101 57 91 57 78 Z"
-        fill="#3730A3"
-        opacity="0.95"
+        d="M24 14L35 19.5L24 25L13 19.5L24 14Z"
+        fill="#FFFFFF"
       />
-      {/* Cap Central Button */}
-      <circle cx="100" cy="54" r="4" fill="#FFFFFF" />
-      {/* Tassel String & Pendant in Warm Gold */}
       <path
-        d="M100 54 Q154 62 154 84 L154 98"
-        stroke="#F59E0B"
-        strokeWidth="3.5"
+        d="M17.5 23.2V28.8C17.5 30.8 20.4 32.5 24 32.5C27.6 32.5 30.5 30.8 30.5 28.8V23.2L24 26.5L17.5 23.2Z"
+        fill="#FFFFFF"
+        fillOpacity="0.92"
+      />
+      <path
+        d="M34 20.5V27.5"
+        stroke="#FFFFFF"
+        strokeWidth="2"
         strokeLinecap="round"
-        fill="none"
       />
-      <rect x="151" y="96" width="6" height="12" rx="3" fill="#F59E0B" />
-
-      {/* 2. Graduate Head Circle (Center) */}
-      <circle cx="100" cy="98" r="18" fill="url(#edvoHeadGrad)" />
-
-      {/* 3. Open Book & Knowledge Wings */}
-      <path
-        d="M100 172 C96 150 78 120 40 105 C60 118 78 138 85 160 Z"
-        fill="#6366F1"
-      />
-      <path
-        d="M100 172 C104 150 122 120 160 105 C140 118 122 138 115 160 Z"
-        fill="#4F46E5"
-      />
-
-      {/* Upper Central Radiating Wings */}
-      <path
-        d="M100 162 C90 135 65 112 24 116 C48 102 78 108 96 142 Z"
-        fill="url(#edvoLeftWingIndigo)"
-      />
-      <path
-        d="M100 162 C110 135 135 112 176 116 C152 102 122 108 104 142 Z"
-        fill="url(#edvoRightWingDeep)"
-      />
-
-      {/* Lower Main Book Pages */}
-      <path
-        d="M100 176 C72 152 42 144 8 152 C28 132 64 128 98 160 Z"
-        fill="#3730A3"
-      />
-      <path
-        d="M100 176 C128 152 158 144 192 152 C172 132 136 128 102 160 Z"
-        fill="url(#edvoRightWingDeep)"
-      />
-
-      {/* Center V-Point Stem */}
-      <path
-        d="M96 160 L100 180 L104 160 Z"
-        fill="#4F46E5"
-      />
+      <circle cx="34" cy="29" r="1.6" fill="#F3F28A" />
     </svg>
   );
 
@@ -150,20 +78,14 @@ export const EdvoNestLogo: React.FC<EdvoNestLogoProps> = ({
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {LogoIcon}
       <div className="flex flex-col justify-center">
-        {/* Brand Name */}
-        <div className={`${textSizes[size]} tracking-tight leading-none flex items-baseline font-heading`}>
-          <span className="text-[#4F46E5] dark:text-indigo-400 font-extrabold">Edvo</span>
-          <span className="text-slate-900 dark:text-white font-bold">Nest</span>
+        <div className={`${textSizes[size]} tracking-tight leading-none flex items-baseline`}>
+          <span className="text-[#14142B] font-extrabold">Edvo</span>
+          <span className="text-[#F2545B] font-extrabold">Nest</span>
         </div>
-
-        {/* Tagline */}
         {showTagline && (
-          <div className="flex items-center gap-1.5 mt-0.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-            <span className={`font-semibold ${tagSizes[size]} text-slate-500 dark:text-slate-400 uppercase tracking-widest`}>
-              School ERP
-            </span>
-          </div>
+          <span className="text-[10px] font-semibold text-[#A0A4B0] uppercase tracking-wider mt-0.5">
+            School ERP
+          </span>
         )}
       </div>
     </div>

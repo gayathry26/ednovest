@@ -3,21 +3,23 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  Calendar,
   Menu,
+  ChevronDown,
+  LogOut,
+  Compass,
+  Calendar,
   Wifi,
   WifiOff,
-  Compass,
-  LogOut,
-  User,
+  Check,
+  Settings,
 } from 'lucide-react';
 import { OmniSearch } from './OmniSearch';
-import { RoleSwitcher } from './RoleSwitcher';
 import { NotificationCenter } from './NotificationCenter';
-import { ThemeToggle } from './ThemeToggle';
 import { CreateMenuDropdown } from './CreateMenuDropdown';
+import { ROLES_LIST } from './RoleSwitcher';
 import { SessionUser } from '@/lib/auth';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
+import { Avatar } from '@/components/ui/Avatar';
 
 interface HeaderProps {
   user: SessionUser;
@@ -28,6 +30,8 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
   const router = useRouter();
   const [online, setOnline] = useState(true);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [rolesExpanded, setRolesExpanded] = useState(false);
+  const [isSwitching, setIsSwitching] = useState(false);
 
   useEffect(() => {
     setOnline(navigator.onLine);
@@ -53,134 +57,199 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
     }
   };
 
+  const handleSwitchRole = async (roleId: string) => {
+    setIsSwitching(true);
+    setProfileOpen(false);
+    try {
+      const res = await fetch('/api/auth/switch-role', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: roleId }),
+      });
+      if (res.ok) {
+        router.refresh();
+        window.location.href = '/dashboard';
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setIsSwitching(false);
+    }
+  };
+
+  const activeRoleLabel =
+    ROLES_LIST.find((r) => r.id === user.role)?.label || user.role.replace(/_/g, ' ');
+
   return (
-    <header className="h-16 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
-      {/* 1. Left items: Mobile Hamburger Drawer Button + Session Badge */}
-      <div className="flex items-center gap-2.5 sm:gap-3">
-        {/* Mobile Hamburger Drawer Trigger */}
+    <header className="px-5 sm:px-7 pt-5 pb-3 flex items-center justify-between gap-4">
+      {/* Left: Mobile Menu + Greeting "Welcome back <UserName>!" */}
+      <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenDrawer}
-          className="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-          title="Open Menu Drawer"
+          className="md:hidden p-2 rounded-xl bg-white text-[#14142B] hover:text-[#F2545B] shadow-2xs transition-colors cursor-pointer shrink-0"
+          title="Open navigation menu"
           aria-label="Open navigation menu"
         >
-          <Menu className="w-5 h-5" />
+          <Menu className="w-5 h-5" strokeWidth={1.75} />
         </button>
 
-        {/* Mobile brand icon when sidebar is hidden */}
-        <div className="md:hidden flex items-center">
+        <div className="md:hidden shrink-0">
           <EdvoNestLogo variant="icon-only" size="sm" />
         </div>
 
-        {/* Active Academic Session Badge */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300">
-          <Calendar className="w-3.5 h-3.5 text-[#4F46E5] dark:text-indigo-400" />
-          <span className="text-slate-500">Session:</span>
-          <span className="font-semibold text-indigo-950 dark:text-indigo-200">2026–2027 (CBSE)</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] animate-pulse" />
-        </div>
+        <h2 className="text-[18px] sm:text-[21px] font-medium text-[#14142B] tracking-tight truncate">
+          Welcome back <strong className="font-bold text-[#14142B]">{user.firstName}!</strong>
+        </h2>
       </div>
 
-      {/* 2. Centre: Global Search (Ctrl+K Command Palette) */}
-      <div className="flex-1 max-w-md mx-3 hidden sm:flex justify-center">
-        <OmniSearch userRole={user.role} />
-      </div>
-
-      {/* 3. Right items: + Create Dropdown, Tour, Sync status, Role, Notifications, Theme toggle, Profile */}
-      <div className="flex items-center gap-2 sm:gap-2.5">
-        {/* Consolidated Primary "+ Create" Dropdown (Replaces duplicate quick action triggers) */}
-        <CreateMenuDropdown />
-
-        {/* Role Walkthrough Trigger */}
-        <button
-          onClick={() => window.dispatchEvent(new CustomEvent('start-walkthrough'))}
-          className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
-          title="Restart guided tour for your role"
-        >
-          <Compass className="w-3.5 h-3.5 text-amber-600" />
-          <span>Tour</span>
-        </button>
-
-        {/* Real-time Network Indicator */}
-        <div
-          className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${online
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50'
-              : 'bg-rose-50 text-rose-700 border border-rose-200'
-            }`}
-          title={online ? 'Connected to Institutional Cloud OS' : 'Offline mode active (Local Queue)'}
-        >
-          {online ? <Wifi className="w-3 h-3 text-emerald-600" /> : <WifiOff className="w-3 h-3 text-rose-600" />}
-          <span>{online ? 'Synced' : 'Offline'}</span>
+      {/* Right: Clean uncluttered controls matching reference */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Subtle Session Pill on wide desktop */}
+        <div className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-xs font-medium text-[#6B7280] shadow-[0_2px_10px_rgba(20,20,43,0.04)]">
+          <Calendar className="w-3.5 h-3.5 text-[#F2545B]" strokeWidth={1.75} />
+          <span>2026–27</span>
         </div>
 
-        {/* Role Switcher */}
-        <RoleSwitcher currentRole={user.role} />
+        {/* Clean Ghost Quick Create Button */}
+        <div className="hidden lg:block">
+          <CreateMenuDropdown />
+        </div>
 
-        {/* Notification Center */}
+        {/* Minimal Search Trigger Icon (opens Ctrl+K OmniSearch) */}
+        <OmniSearch userRole={user.role} compact />
+
+        {/* Bell Icon with small Coral Badge */}
         <NotificationCenter userRole={user.role} />
 
-        {/* Theme Toggle (Light / Dark) */}
-        <ThemeToggle />
-
-        {/* User Mini Profile Avatar Menu */}
-        <div className="relative pl-2 sm:pl-3 border-l border-slate-200 dark:border-slate-800">
+        {/* User Avatar + Name + Chevron Dropdown (Role Switch, Tour, Sync, Logout live here) */}
+        <div className="relative">
           <button
             onClick={() => setProfileOpen(!profileOpen)}
-            className="flex items-center gap-2 cursor-pointer rounded-lg hover:opacity-90 transition-opacity"
-            title="User Profile Menu"
+            className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-full hover:bg-white transition-all cursor-pointer"
+            title="Account & Role Menu"
           >
-            <div className="w-8 h-8 rounded-full bg-[#4F46E5] text-white flex items-center justify-center text-xs font-bold shadow-xs">
-              {user.firstName[0]}
-              {user.lastName[0]}
-            </div>
-
-            <div className="hidden md:block text-left text-xs leading-tight">
-              <span className="font-semibold text-slate-900 dark:text-white block truncate max-w-[110px]">
-                {user.firstName} {user.lastName}
-              </span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate max-w-[110px]">
-                {user.role.replace(/_/g, ' ')}
-              </span>
-            </div>
+            <Avatar
+              name={`${user.firstName} ${user.lastName}`}
+              size="sm"
+              shape="circle"
+            />
+            <span className="hidden sm:inline text-sm font-semibold text-[#14142B] max-w-[120px] truncate">
+              {user.firstName}
+            </span>
+            <ChevronDown
+              className={`w-4 h-4 text-[#6B7280] transition-transform duration-150 ${
+                profileOpen ? 'rotate-180 text-[#F2545B]' : ''
+              }`}
+              strokeWidth={1.75}
+            />
           </button>
 
           {profileOpen && (
             <div
               className="fixed inset-0 z-40"
-              onClick={() => setProfileOpen(false)}
+              onClick={() => {
+                setProfileOpen(false);
+                setRolesExpanded(false);
+              }}
             />
           )}
 
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#082820] rounded-xl shadow-xl border border-slate-200 dark:border-[#0F3A2E] p-1.5 z-50 animate-in fade-in-50 zoom-in-95">
-              <div className="p-2 border-b border-slate-100 dark:border-[#0F3A2E] mb-1">
-                <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                  {user.firstName} {user.lastName}
-                </p>
-                <p className="text-[11px] text-slate-500 truncate">{user.email}</p>
-                <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                  {user.role.replace(/_/g, ' ')}
+            <div className="absolute right-0 mt-2 w-72 bg-white rounded-[20px] shadow-[0_14px_40px_rgba(20,20,43,0.14)] p-2 z-50 animate-in fade-in-50 zoom-in-95 border border-[#F0F2F7]">
+              {/* Profile Summary */}
+              <div className="px-3 py-2.5 border-b border-[#F0F2F7] flex items-center gap-3">
+                <Avatar name={`${user.firstName} ${user.lastName}`} size="md" shape="circle" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-[#14142B] truncate">
+                    {user.firstName} {user.lastName}
+                  </p>
+                  <p className="text-xs text-[#6B7280] truncate">{activeRoleLabel}</p>
+                </div>
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
+                    online ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FFE4E6] text-[#E0434A]'
+                  }`}
+                >
+                  {online ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
+                  {online ? 'Synced' : 'Offline'}
                 </span>
               </div>
 
-              <button
-                onClick={() => {
-                  setProfileOpen(false);
-                  router.push('/dashboard/settings');
-                }}
-                className="w-full text-left px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg flex items-center gap-2 cursor-pointer"
-              >
-                <User className="w-3.5 h-3.5 text-slate-400" />
-                <span>My Profile & Settings</span>
-              </button>
+              {/* Switch Role Accordion */}
+              <div className="py-1.5 border-b border-[#F0F2F7]">
+                <button
+                  type="button"
+                  onClick={() => setRolesExpanded(!rolesExpanded)}
+                  disabled={isSwitching}
+                  className="w-full px-3 py-2 rounded-xl flex items-center justify-between text-xs font-semibold text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
+                >
+                  <span>Switch Role View</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[#6B7280] transition-transform ${
+                      rolesExpanded ? 'rotate-180 text-[#F2545B]' : ''
+                    }`}
+                  />
+                </button>
 
-              <button
-                onClick={handleLogout}
-                className="w-full text-left px-2.5 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg flex items-center gap-2 cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Sign Out</span>
-              </button>
+                {rolesExpanded && (
+                  <div className="mt-1 max-h-52 overflow-y-auto space-y-0.5 px-1">
+                    {ROLES_LIST.map((role) => {
+                      const isSelected = role.id === user.role;
+                      return (
+                        <button
+                          key={role.id}
+                          type="button"
+                          onClick={() => handleSwitchRole(role.id)}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#FFF0F1] text-[#F2545B] font-semibold'
+                              : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
+                          }`}
+                        >
+                          <span className="truncate">{role.label}</span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-[#F2545B] shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Utility Actions */}
+              <div className="py-1 space-y-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileOpen(false);
+                    window.dispatchEvent(new CustomEvent('start-walkthrough'));
+                  }}
+                  className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-medium text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
+                >
+                  <Compass className="w-4 h-4 text-[#F2545B]" strokeWidth={1.75} />
+                  <span>Guided Tour</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileOpen(false);
+                    router.push('/dashboard/settings');
+                  }}
+                  className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-medium text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
+                >
+                  <Settings className="w-4 h-4 text-[#6B7280]" strokeWidth={1.75} />
+                  <span>School Settings</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-[#F2545B] hover:bg-[#FFF0F1] transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" strokeWidth={1.75} />
+                  <span>Sign Out</span>
+                </button>
+              </div>
             </div>
           )}
         </div>

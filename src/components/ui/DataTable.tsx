@@ -37,7 +37,6 @@ export interface DataTableProps<T> {
 export function DataTable<T extends Record<string, any>>({
   columns,
   data,
-  searchable,
   pagination = true,
   pageSize: initialPageSize = 10,
   searchPlaceholder = 'Search records...',
@@ -55,7 +54,6 @@ export function DataTable<T extends Record<string, any>>({
   const [pageSize, setPageSize] = useState(initialPageSize);
   const [selectedIds, setSelectedIds] = useState<Set<any>>(new Set());
 
-  // Search filtering
   const filteredData = useMemo(() => {
     if (!searchTerm.trim()) return data;
     const term = searchTerm.toLowerCase();
@@ -73,7 +71,6 @@ export function DataTable<T extends Record<string, any>>({
     });
   }, [data, searchTerm, searchKey]);
 
-  // Sorting
   const sortedData = useMemo(() => {
     if (!sortConfig) return filteredData;
     return [...filteredData].sort((a, b) => {
@@ -87,7 +84,6 @@ export function DataTable<T extends Record<string, any>>({
     });
   }, [filteredData, sortConfig]);
 
-  // Pagination
   const totalPages = Math.ceil(sortedData.length / pageSize) || 1;
   const paginatedData = useMemo(() => {
     if (!pagination) return sortedData;
@@ -140,12 +136,12 @@ export function DataTable<T extends Record<string, any>>({
   };
 
   return (
-    <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-soft overflow-hidden">
+    <div className="bg-white rounded-[18px] shadow-[0_4px_20px_rgba(20,20,43,0.06)] overflow-hidden">
       {/* Header controls */}
-      <div className="p-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-3 items-center justify-between bg-slate-50/70 dark:bg-slate-900/40">
+      <div className="px-5 py-4 border-b border-[#F0F2F7] flex flex-col md:flex-row gap-3 items-center justify-between">
         <div className="flex items-center gap-2 w-full md:w-auto flex-1 max-w-md">
           <div className="relative w-full">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A0A4B0]" />
             <input
               type="text"
               placeholder={searchPlaceholder}
@@ -154,7 +150,7 @@ export function DataTable<T extends Record<string, any>>({
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+              className="w-full pl-10 pr-4 py-2 text-sm bg-[#F5F6FA] border border-transparent rounded-xl text-[#14142B] placeholder:text-[#A0A4B0] focus:bg-white focus:outline-none focus:border-[#F2545B] focus:ring-2 focus:ring-[#F2545B]/15 transition-all"
             />
           </div>
         </div>
@@ -165,7 +161,7 @@ export function DataTable<T extends Record<string, any>>({
             variant="outline"
             size="sm"
             onClick={handleExport}
-            leftIcon={<Download className="w-3.5 h-3.5 text-slate-500" />}
+            leftIcon={<Download className="w-3.5 h-3.5 text-[#6B7280]" />}
           >
             Export CSV
           </Button>
@@ -173,45 +169,45 @@ export function DataTable<T extends Record<string, any>>({
         </div>
       </div>
 
-      {/* Table grid */}
+      {/* Table grid: no vertical borders, sticky header, light grey row hover */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm text-slate-700 dark:text-slate-200">
-          <thead className="bg-slate-50 dark:bg-slate-900/70 text-xs font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 tracking-wider">
+        <table className="w-full text-left text-sm text-[#14142B]">
+          <thead className="sticky top-0 bg-[#FAFBFD] text-xs font-semibold text-[#6B7280] border-b border-[#F0F2F7] uppercase tracking-wider">
             <tr>
               {selectable && (
-                <th className="px-4 py-3.5 w-10">
+                <th className="px-5 py-3.5 w-10">
                   <input
                     type="checkbox"
                     onChange={handleSelectAll}
                     checked={paginatedData.length > 0 && selectedIds.size >= paginatedData.length}
-                    className="rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                    className="rounded border-[#D5D9E5] accent-[#F2545B] cursor-pointer"
                   />
                 </th>
               )}
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-4 py-3.5 ${
-                    col.sortable !== false ? 'cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/50 select-none' : ''
+                  className={`px-5 py-3.5 ${
+                    col.sortable !== false ? 'cursor-pointer hover:text-[#14142B] select-none transition-colors' : ''
                   }`}
                   onClick={() => col.sortable !== false && handleSort(col.key)}
                 >
                   <div className="flex items-center gap-1.5">
                     <span>{col.header}</span>
                     {col.sortable !== false && (
-                      <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+                      <ArrowUpDown className="w-3.5 h-3.5 text-[#A0A4B0]" />
                     )}
                   </div>
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <tbody className="divide-y divide-[#F3F4F8]">
             {paginatedData.length === 0 ? (
               <tr>
                 <td
                   colSpan={columns.length + (selectable ? 1 : 0)}
-                  className="px-6 py-12 text-center text-slate-500 dark:text-slate-400"
+                  className="px-6 py-12 text-center text-[#6B7280]"
                 >
                   {emptyMessage}
                 </td>
@@ -223,22 +219,22 @@ export function DataTable<T extends Record<string, any>>({
                 return (
                   <tr
                     key={rowId}
-                    className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${
-                      isSelected ? 'bg-indigo-50/50 dark:bg-indigo-950/20' : ''
+                    className={`hover:bg-[#F8F9FC] transition-colors ${
+                      isSelected ? 'bg-[#FFF0F1]/50' : ''
                     }`}
                   >
                     {selectable && (
-                      <td className="px-4 py-3.5">
+                      <td className="px-5 py-3.5">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => handleSelectRow(row, rowId)}
-                          className="rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                          className="rounded border-[#D5D9E5] accent-[#F2545B] cursor-pointer"
                         />
                       </td>
                     )}
                     {columns.map((col) => (
-                      <td key={col.key} className="px-4 py-3.5 text-slate-800 dark:text-slate-200">
+                      <td key={col.key} className="px-5 py-3.5 text-[#14142B]">
                         {col.render ? col.render(row) : (row[col.key] ?? '-')}
                       </td>
                     ))}
@@ -251,7 +247,7 @@ export function DataTable<T extends Record<string, any>>({
       </div>
 
       {/* Pagination Footer */}
-      <div className="p-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/70 dark:bg-slate-900/40">
+      <div className="px-5 py-3.5 border-t border-[#F0F2F7] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6B7280] bg-[#FAFBFD]">
         <div className="flex items-center gap-2">
           <span>Rows per page:</span>
           <select
@@ -260,7 +256,7 @@ export function DataTable<T extends Record<string, any>>({
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="bg-white border border-[#E2E5EE] rounded-lg px-2 py-1 text-xs text-[#14142B] focus:outline-none focus:border-[#F2545B]"
           >
             <option value={10}>10</option>
             <option value={25}>25</option>
@@ -282,7 +278,7 @@ export function DataTable<T extends Record<string, any>>({
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </Button>
-          <span className="px-2 font-medium text-slate-700 dark:text-slate-300 text-xs">
+          <span className="px-2 font-semibold text-[#14142B] text-xs">
             Page {currentPage} of {totalPages}
           </span>
           <Button

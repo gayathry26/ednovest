@@ -58,7 +58,7 @@ export const PlatformShowcase: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-5 py-3 rounded-xl text-sm sm:text-base font-bold transition-all shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-[#065F46] text-white shadow-soft'
+                    ? 'bg-[#F2545B] text-white shadow-soft'
                     : 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-emerald-50/50 border border-slate-200'
                 }`}
               >
@@ -201,7 +201,7 @@ export const PlatformShowcase: React.FC = () => {
                       <span className="font-bold text-slate-900 block text-sm sm:text-base">01. Aarav Sharma</span>
                       <span className="text-xs text-slate-500 font-mono">EDV-2025-0101</span>
                     </div>
-                    <span className="px-3 py-1.5 rounded bg-[#065F46] text-white font-bold text-xs sm:text-sm">
+                    <span className="px-3 py-1.5 rounded bg-[#F2545B] text-white font-bold text-xs sm:text-sm">
                       Present
                     </span>
                   </div>
@@ -210,7 +210,7 @@ export const PlatformShowcase: React.FC = () => {
                       <span className="font-bold text-slate-900 block text-sm sm:text-base">02. Ananya Deshmukh</span>
                       <span className="text-xs text-slate-500 font-mono">EDV-2025-0102</span>
                     </div>
-                    <span className="px-3 py-1.5 rounded bg-[#065F46] text-white font-bold text-xs sm:text-sm">
+                    <span className="px-3 py-1.5 rounded bg-[#F2545B] text-white font-bold text-xs sm:text-sm">
                       Present
                     </span>
                   </div>
@@ -268,7 +268,7 @@ export const PlatformShowcase: React.FC = () => {
 
               {/* Visual Mockup Container */}
               <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E5E5E5] p-5 sm:p-6 shadow-sm space-y-4">
-                <div className="bg-[#065F46] text-white p-4 sm:p-5 rounded-xl flex items-center justify-between">
+                <div className="bg-[#F2545B] text-white p-4 sm:p-5 rounded-xl flex items-center justify-between">
                   <div>
                     <span className="text-xs uppercase font-bold text-red-200">Student Ward</span>
                     <h4 className="text-base sm:text-lg font-bold mt-0.5">Aarav Sharma • Class 10-A</h4>
@@ -348,7 +348,7 @@ export const PlatformShowcase: React.FC = () => {
                       <h5 className="font-bold text-slate-900 mt-0.5 text-sm sm:text-base">Mathematics (Quadratic Equations)</h5>
                       <p className="text-xs text-slate-500">Mr. Vikram Verma • Room 1001</p>
                     </div>
-                    <span className="px-2.5 py-1 bg-[#065F46] text-white font-bold text-xs rounded">
+                    <span className="px-2.5 py-1 bg-[#F2545B] text-white font-bold text-xs rounded">
                       In Progress
                     </span>
                   </div>

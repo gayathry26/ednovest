@@ -39,35 +39,35 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
 }) => {
   return (
     <div className="space-y-6">
-      {/* Teacher Profile & Greeting Banner */}
-      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-200/80 dark:border-slate-800">
+      {/* Teacher Profile & Greeting Card */}
+      <div className="bg-white rounded-[18px] p-5 sm:p-6 shadow-[0_4px_20px_rgba(20,20,43,0.06)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar
             name="Teacher Faculty"
             size="xl"
             shape="rounded"
             status="online"
-            className="ring-2 ring-indigo-100 dark:ring-indigo-900/50 shadow-xs shrink-0"
+            className="shrink-0"
           />
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold font-heading text-slate-900 dark:text-white">Faculty Teaching Cockpit</h2>
-              <span className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 px-2.5 py-0.5 rounded-full font-semibold border border-indigo-200/80 dark:border-indigo-800/50">
+              <h2 className="text-lg sm:text-xl font-bold text-[#14142B]">Faculty Teaching Schedule</h2>
+              <span className="text-xs bg-[#DCFCE7] text-[#15803D] px-2.5 py-0.5 rounded-full font-semibold">
                 Active Session
               </span>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+            <p className="text-sm text-[#6B7280] mt-0.5">
               Form Tutor • Class 10-A • Mathematics &amp; Science Department
             </p>
-            <p className="text-xs text-slate-500 mt-0.5 font-medium">
-              Academic Session 2026–2027 • CBSE Curriculum Grounded
+            <p className="text-xs text-[#A0A4B0] mt-0.5 font-medium">
+              Academic Session 2026–2027 • CBSE Curriculum
             </p>
           </div>
         </div>
 
         <div className="text-left sm:text-right">
-          <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold block">Today&apos;s Schedule</span>
-          <span className="text-base font-bold text-[#4F46E5] dark:text-indigo-400">4 Teaching Periods Allocated</span>
+          <span className="text-xs uppercase tracking-wider text-[#A0A4B0] font-semibold block">Today&apos;s Schedule</span>
+          <span className="text-base font-bold text-[#F2545B]">4 Teaching Periods Allocated</span>
         </div>
       </div>
 
@@ -170,7 +170,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
               <div className="p-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-xl flex items-center justify-between text-sm">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs bg-[#065F46] text-white font-bold px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs bg-[#F2545B] text-white font-bold px-2.5 py-0.5 rounded-full">
                       08:30 – 09:15 AM
                     </span>
                     <Badge variant="green" size="sm">Current / Active</Badge>
@@ -227,7 +227,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
                   <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">85% Complete</span>
                 </div>
                 <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                  <div className="bg-[#065F46] h-full rounded-full" style={{ width: '85%' }} />
+                  <div className="bg-[#F2545B] h-full rounded-full" style={{ width: '85%' }} />
                 </div>
                 <p className="text-xs text-slate-500">Next: Section Formula &amp; Distance Problems</p>
               </div>

@@ -7,11 +7,14 @@ import { twMerge } from 'tailwind-merge';
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?:
     | 'slate'
+    | 'coral'
+    | 'cyan'
     | 'indigo'
     | 'blue'
     | 'lavender'
     | 'mint'
     | 'peach'
+    | 'pink'
     | 'yellow'
     | 'green'
     | 'emerald'
@@ -20,7 +23,11 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
     | 'rose'
     | 'red'
     | 'dark-red'
-    | 'purple';
+    | 'purple'
+    | 'pending'
+    | 'success'
+    | 'danger'
+    | 'info';
   size?: 'xs' | 'sm' | 'md';
 }
 
@@ -31,30 +38,38 @@ export const Badge: React.FC<BadgeProps> = ({
   size = 'sm',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center font-medium rounded-full border leading-none shrink-0 transition-colors select-none';
+  const baseStyles =
+    'inline-flex items-center font-semibold rounded-full leading-none shrink-0 transition-colors select-none';
 
   const variants: Record<string, string> = {
-    slate: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-    indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800/50',
-    blue: 'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/50',
-    lavender: 'bg-purple-50 text-purple-700 border-purple-200/80 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800/50',
-    mint: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50',
-    peach: 'bg-orange-50 text-orange-700 border-orange-200/80 dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-800/50',
-    yellow: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50',
-    green: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50',
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50',
-    teal: 'bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/50',
-    amber: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50',
-    purple: 'bg-purple-50 text-purple-700 border-purple-200/80 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800/50',
-    rose: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/50',
-    red: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/50',
-    'dark-red': 'bg-rose-600 text-white border-rose-700',
+    slate: 'bg-[#F3F4F8] text-[#6B7280]',
+    coral: 'bg-[#FFF0F1] text-[#F2545B]',
+    pink: 'bg-[#FFD6DC]/60 text-[#BE123C]',
+    cyan: 'bg-[#E6F8FA] text-[#0E7490]',
+    info: 'bg-[#E6F8FA] text-[#0E7490]',
+    blue: 'bg-[#E6F8FA] text-[#0E7490]',
+    teal: 'bg-[#E6F8FA] text-[#0E7490]',
+    lavender: 'bg-[#F3EEFE] text-[#6D28D9]',
+    purple: 'bg-[#F3EEFE] text-[#6D28D9]',
+    indigo: 'bg-[#F3EEFE] text-[#6D28D9]',
+    mint: 'bg-[#DCFCE7] text-[#15803D]',
+    green: 'bg-[#DCFCE7] text-[#15803D]',
+    emerald: 'bg-[#DCFCE7] text-[#15803D]',
+    success: 'bg-[#DCFCE7] text-[#15803D]',
+    yellow: 'bg-[#FEF9C3] text-[#A16207]',
+    amber: 'bg-[#FEF9C3] text-[#A16207]',
+    pending: 'bg-[#FEF9C3] text-[#A16207]',
+    peach: 'bg-[#FFF1EB] text-[#C2410C]',
+    rose: 'bg-[#FFE4E6] text-[#E0434A]',
+    red: 'bg-[#FFE4E6] text-[#E0434A]',
+    danger: 'bg-[#FFE4E6] text-[#E0434A]',
+    'dark-red': 'bg-[#F2545B] text-white',
   };
 
   const sizes = {
-    xs: 'px-2 py-0.5 text-xs',
-    sm: 'px-2.5 py-1 text-xs',
-    md: 'px-3 py-1 text-xs font-semibold',
+    xs: 'px-2.5 py-1 text-[11px]',
+    sm: 'px-3 py-1 text-[11.5px]',
+    md: 'px-3.5 py-1.5 text-xs',
   };
 
   return (

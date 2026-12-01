@@ -11,12 +11,14 @@ export * from './StepForm';
 export * from './ImageCropperModal';
 export * from './EdvoNestLogo';
 
-// Next-Gen Visual Component Library
+// Visual & Dashboard Component Library
 export * from './SmartStatCard';
 export * from './StatCard';
 export * from './ProgressRing';
 export * from './Timeline';
 export * from './CalendarWidget';
+export * from './TimetableGrid';
+export * from './DonutChart';
 export * from './VisualFilters';
 export * from './ProfileHeader';
 export * from './ChartTooltip';

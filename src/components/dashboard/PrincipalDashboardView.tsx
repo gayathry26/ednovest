@@ -5,26 +5,24 @@ import Link from 'next/link';
 import {
   GraduationCap,
   Users,
-  CalendarCheck,
-  FileCheck2,
-  AlertTriangle,
-  ArrowRight,
   BookOpen,
+  Megaphone,
+  ArrowRight,
+  CalendarCheck,
   Award,
-  DollarSign,
-  BarChart2,
-  Sparkles,
-  CheckCircle2,
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
-import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { TimetableGrid } from '@/components/ui/TimetableGrid';
+import { DonutChart } from '@/components/ui/DonutChart';
+import { CalendarWidget } from '@/components/ui/CalendarWidget';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 
 export interface PrincipalDashboardProps {
   totalStudents: number;
   totalTeachers: number;
+  totalSubjects?: number;
   presentCount: number;
   absentCount: number;
   totalCollected: number;
@@ -32,198 +30,195 @@ export interface PrincipalDashboardProps {
   recentExams: any[];
   upcomingEvents: any[];
   announcements: any[];
+  recentHomeworks?: any[];
 }
 
 export const PrincipalDashboardView: React.FC<PrincipalDashboardProps> = ({
   totalStudents,
   totalTeachers,
+  totalSubjects = 12,
   presentCount,
   absentCount,
   totalCollected,
   totalPending,
   recentExams,
   upcomingEvents,
+  announcements,
+  recentHomeworks = [],
 }) => {
-  const attendanceRate = totalStudents > 0 ? Math.round((presentCount / (presentCount + absentCount || 1)) * 100) : 94;
+  const attendanceRate =
+    presentCount + absentCount > 0
+      ? Math.round((presentCount / (presentCount + absentCount)) * 100)
+      : 92;
+
+  const featuredAnnouncement = announcements[0] || {
+    title: 'Academic Council Review — Term 2',
+    content: 'Department heads are requested to review syllabus coverage before Friday.',
+  };
+
+  const statusItems =
+    recentHomeworks.length > 0
+      ? recentHomeworks.slice(0, 4).map((hw, idx) => ({
+          id: hw.id,
+          subject: hw.subject?.name || hw.title,
+          dueLabel: `Due ${formatDate(hw.dueDate, 'dd MMM')}`,
+          status: idx < 2 ? 'Yet to submit' : 'Submitted',
+        }))
+      : [
+          { id: 'p1', subject: 'Social Science', dueLabel: 'Due 25 Dec', status: 'Yet to submit' },
+          { id: 'p2', subject: 'Science', dueLabel: 'Due 28 Dec', status: 'Yet to submit' },
+          { id: 'p3', subject: 'History', dueLabel: 'Submitted on 10 Dec', status: 'Submitted' },
+          { id: 'p4', subject: 'English', dueLabel: 'Submitted on 12 Dec', status: 'Submitted' },
+        ];
 
   return (
     <div className="space-y-6">
-      {/* Principal Executive Briefing Banner */}
-      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-5 sm:p-6 rounded-2xl shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-slate-200/80 dark:border-slate-800">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-xs font-semibold uppercase tracking-wider text-[#4F46E5] dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/50">
-              Executive Briefing
-            </span>
-            <span className="text-xs text-slate-500">• Session 2026–2027 • CBSE Affiliated</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-heading tracking-tight">
-            Institutional Academics &amp; Campus Oversight
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">
-            Campus morning attendance is holding strong at <strong className="text-[#4F46E5] font-semibold">{attendanceRate}%</strong> with 45 active class registers verified and automated backups synced.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-          <Link href="/dashboard/academic-intelligence">
-            <Button variant="primary" size="sm" className="bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-xs shadow-xs rounded-xl">
-              Academic Intelligence
-            </Button>
-          </Link>
-          <Link href="/dashboard/command-centre">
-            <Button variant="outline" size="sm" className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 border-slate-200 dark:border-slate-700 font-semibold text-xs rounded-xl">
-              Command HQ
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* 4 Core Executive Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Row 1: 3 Reference Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <StatCard
-          title="Overall Attendance"
-          value={`${attendanceRate}%`}
-          subtitle="CBSE statutory compliance met"
-          icon={<CalendarCheck className="w-5 h-5" />}
-          variant="emerald"
-          trend={{ value: '+1.4% vs last term', isPositive: true }}
+          compact
+          title="Total Students"
+          value={totalStudents.toLocaleString()}
+          icon={<GraduationCap className="w-6 h-6" strokeWidth={1.75} />}
+          variant="coral"
         />
         <StatCard
-          title="Syllabus Completion"
-          value="82.4%"
-          subtitle="Term 2 mid-point milestone"
-          icon={<BookOpen className="w-5 h-5" />}
-          variant="emerald"
-          trend={{ value: 'On schedule', isPositive: true }}
+          compact
+          title="Total Teachers"
+          value={totalTeachers.toLocaleString()}
+          icon={<Users className="w-6 h-6" strokeWidth={1.75} />}
+          variant="coral"
         />
         <StatCard
-          title="Academic Pass Index"
-          value="96.2%"
-          subtitle="Based on Term 1 outcomes"
-          icon={<Award className="w-5 h-5" />}
-          variant="teal"
-          trend={{ value: '+2.1%', isPositive: true }}
-        />
-        <StatCard
-          title="Fee Inflow Status"
-          value={formatCurrency(totalCollected)}
-          subtitle={`${formatCurrency(totalPending)} outstanding`}
-          icon={<DollarSign className="w-5 h-5" />}
-          variant="amber"
-          trend={{ value: '82% collected', isPositive: true }}
+          compact
+          title="Total Subjects"
+          value={totalSubjects.toLocaleString()}
+          icon={<BookOpen className="w-6 h-6" strokeWidth={1.75} />}
+          variant="coral"
         />
       </div>
 
-      {/* Class-wise Performance & Syllabus Coverage */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Class-Wise Attendance & Readiness */}
-        <div className="lg:col-span-7">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BarChart2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                <span>Class Attendance &amp; Academic Health</span>
-              </CardTitle>
-              <Link href="/dashboard/attendance">
-                <Button variant="ghost" size="xs">View Matrix</Button>
+      {/* Row 2 & 3: Timetable + Bottom Widgets | Right Assignments + Exams */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="xl:col-span-8 flex flex-col gap-6">
+          <TimetableGrid actionHref="/dashboard/timetable" />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1">
+            <CalendarWidget
+              compact
+              events={upcomingEvents.map((e) => ({
+                id: e.id,
+                title: e.title,
+                date: e.startDate || new Date().toISOString(),
+                time: formatDate(e.startDate, 'dd MMM'),
+                duration: '45 mins',
+              }))}
+            />
+
+            <DonutChart
+              title="Attendance"
+              presentPct={attendanceRate}
+              absentPct={100 - attendanceRate}
+            />
+
+            <Card className="p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <h3 className="text-[15px] font-bold text-[#14142B]">Announcements</h3>
+                  <Link
+                    href="/dashboard/communication"
+                    className="px-3 py-1 rounded-full border border-[#E2E5EE] text-[11px] font-semibold text-[#6B7280] hover:text-[#F2545B] transition-colors"
+                  >
+                    View all
+                  </Link>
+                </div>
+                <div className="w-9 h-9 rounded-xl bg-[#FFF0F1] text-[#F2545B] flex items-center justify-center mb-3">
+                  <Megaphone className="w-4 h-4" strokeWidth={1.75} />
+                </div>
+                <p className="text-[13px] font-bold text-[#14142B] leading-snug line-clamp-2">
+                  {featuredAnnouncement.title}
+                </p>
+                <p className="text-xs text-[#A0A4B0] mt-2 leading-relaxed line-clamp-3">
+                  {featuredAnnouncement.content}
+                </p>
+              </div>
+              <Link
+                href="/dashboard/communication"
+                className="text-xs font-semibold text-[#F2545B] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Open notices</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            </CardHeader>
+            </Card>
+          </div>
+        </div>
+
+        {/* Right Summary Card */}
+        <Card className="xl:col-span-4 p-6 flex flex-col justify-between gap-6">
+          <div>
+            <h3 className="text-[16px] font-bold text-[#14142B] mb-4">Academic Overview</h3>
+            <div className="space-y-3 text-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-[#6B7280]">Scheduled Exams</span>
+                <span className="font-bold text-[#14142B]">{recentExams.length}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[#6B7280]">Fees Collected</span>
+                <span className="font-bold text-[#22C55E]">{formatCurrency(totalCollected)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[#6B7280]">Pending Dues</span>
+                <span className="font-bold text-[#F2545B]">{formatCurrency(totalPending)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-[#F0F2F7] pt-5 flex-1 flex flex-col">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-[16px] font-bold text-[#14142B]">Homework Status</h3>
+              <Link
+                href="/dashboard/homework"
+                className="px-3 py-1 rounded-full border border-[#E2E5EE] text-[11px] font-semibold text-[#6B7280] hover:text-[#F2545B] transition-colors"
+              >
+                View all
+              </Link>
+            </div>
             <div className="space-y-3">
-              {[
-                { class: 'Class 10-A (Secondary)', attendance: 95, syllabus: 88, risk: 1, teacher: 'Mr. Vikram Verma' },
-                { class: 'Class 10-B (Secondary)', attendance: 92, syllabus: 85, risk: 3, teacher: 'Ms. Sunita Rao' },
-                { class: 'Class 9-A (Secondary)', attendance: 94, syllabus: 80, risk: 2, teacher: 'Mr. Rajesh Sharma' },
-                { class: 'Class 12-Science (Senior)', attendance: 97, syllabus: 91, risk: 0, teacher: 'Dr. Sen Gupta' },
-                { class: 'Class 12-Commerce (Senior)', attendance: 89, syllabus: 78, risk: 4, teacher: 'Mrs. Neha Mehta' },
-              ].map((item, idx) => (
-                <div key={idx} className="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-slate-900 dark:text-white">{item.class}</span>
-                      {item.risk > 0 && (
-                        <span className="text-[11px] bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 px-1.5 py-0.2 rounded font-medium border border-rose-200 dark:border-rose-800">
-                          {item.risk} At Risk
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-slate-500 mt-0.5">Advisor: {item.teacher}</p>
+              {statusItems.map((item) => (
+                <Link
+                  key={item.id}
+                  href="/dashboard/homework"
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAFBFD] hover:bg-[#F5F6FA] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-[13.5px] font-semibold text-[#14142B] truncate">{item.subject}</p>
+                    <p className="text-[11px] text-[#A0A4B0] mt-0.5 truncate">{item.dueLabel}</p>
                   </div>
-
-                  <div className="flex items-center gap-4">
-                    <div className="text-right">
-                      <span className="text-slate-400 text-[11px]">Attendance</span>
-                      <p className="font-semibold text-emerald-600">{item.attendance}%</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-slate-400 text-[11px]">Syllabus</span>
-                      <p className="font-semibold text-emerald-700 dark:text-emerald-400">{item.syllabus}%</p>
-                    </div>
-                    <Link href="/dashboard/academic-intelligence">
-                      <Button variant="outline" size="xs">Audit</Button>
-                    </Link>
-                  </div>
-                </div>
+                  <Badge variant={item.status === 'Submitted' ? 'success' : 'pending'} size="xs">
+                    {item.status}
+                  </Badge>
+                </Link>
               ))}
             </div>
-          </Card>
-        </div>
+          </div>
 
-        {/* Academic Risk Students & Action Items */}
-        <div className="lg:col-span-5 space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-rose-600" />
-                <span>Intervention Watchlist</span>
-              </CardTitle>
-              <Badge variant="rose" size="xs">Priority</Badge>
-            </CardHeader>
-            <div className="space-y-2.5">
-              {[
-                { name: 'Karan Malhotra', class: 'Class 10-B', issue: 'Math score dropped to 38%', tag: 'Needs Remedial' },
-                { name: 'Riya Singhania', class: 'Class 9-A', issue: 'Attendance 68% (< 75% CBSE)', tag: 'Parent Call' },
-                { name: 'Devendra Patel', class: 'Class 12-Commerce', issue: 'Failed Unit Test 2 Accountancy', tag: 'Doubt Clearing' },
-              ].map((student, idx) => (
-                <div key={idx} className="p-3 bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 rounded-lg flex items-center justify-between text-xs">
-                  <div>
-                    <p className="font-semibold text-slate-900 dark:text-white">{student.name}</p>
-                    <p className="text-rose-700 dark:text-rose-400 font-medium mt-0.5">{student.issue}</p>
-                    <p className="text-slate-500 mt-0.5">{student.class}</p>
-                  </div>
-                  <Badge variant="rose" size="xs">{student.tag}</Badge>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          {/* Pending Executive Approvals */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-teal-600" />
-                <span>Pending Approvals</span>
-              </CardTitle>
-              <Badge variant="teal" size="xs">3 Pending</Badge>
-            </CardHeader>
-            <div className="space-y-2.5 text-xs">
-              <div className="p-2.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-lg flex items-center justify-between">
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">Staff Medical Leave (2 Days)</p>
-                  <p className="text-slate-500 mt-0.5">Mrs. Anjali Rao • Biology Dept</p>
-                </div>
-                <Button variant="success" size="xs">Approve</Button>
-              </div>
-              <div className="p-2.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-lg flex items-center justify-between">
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">Science Lab Reagents Purchase</p>
-                  <p className="text-slate-500 mt-0.5">Voucher #VCH-2026-081 • ₹14,200</p>
-                </div>
-                <Button variant="success" size="xs">Approve</Button>
-              </div>
-            </div>
-          </Card>
-        </div>
+          <div className="pt-4 border-t border-[#F0F2F7] flex items-center gap-2">
+            <Link
+              href="/dashboard/attendance"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#F2545B] hover:bg-[#E0434A] text-white text-xs font-semibold transition-colors"
+            >
+              <CalendarCheck className="w-3.5 h-3.5" />
+              <span>Attendance</span>
+            </Link>
+            <Link
+              href="/dashboard/exams"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#F5F6FA] hover:bg-[#ECEEF4] text-[#14142B] text-xs font-semibold transition-colors"
+            >
+              <Award className="w-3.5 h-3.5 text-[#F2545B]" />
+              <span>Results</span>
+            </Link>
+          </div>
+        </Card>
       </div>
     </div>
   );

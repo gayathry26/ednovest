@@ -23,7 +23,7 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
   if (!config) return null;
 
   return (
-    <div className="space-y-3 mb-6">
+    <div className="space-y-4 mb-6">
       <ModuleHubHeader
         icon={config.icon}
         title={config.title}
@@ -33,10 +33,10 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-xl transition-colors border border-slate-200 dark:border-slate-800 cursor-pointer shadow-2xs"
+            className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-[#6B7280] hover:text-[#F2545B] bg-white hover:bg-[#FFF0F1] rounded-full transition-all shadow-[0_2px_10px_rgba(20,20,43,0.05)] cursor-pointer"
           >
-            <LayoutGrid className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span>{isOpen ? 'Hide Cards' : 'Feature Cards'}</span>
+            <LayoutGrid className="w-3.5 h-3.5 text-[#F2545B]" />
+            <span>{isOpen ? 'Hide Cards' : 'Show Modules'}</span>
             {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
         }
@@ -47,7 +47,7 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
           items={config.items}
           userRole={userRole}
           columns={4}
-          className="animate-in fade-in duration-200"
+          className="animate-in fade-in duration-150"
         />
       )}
 

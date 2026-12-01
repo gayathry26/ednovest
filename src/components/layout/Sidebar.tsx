@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  LayoutDashboard,
+  LayoutGrid,
   Users,
   CalendarCheck,
   BookOpen,
@@ -17,12 +17,10 @@ import {
   Package,
   ShieldCheck,
   MessageSquare,
-  BrainCircuit,
   Settings,
   PanelLeftClose,
   PanelLeftOpen,
   LogOut,
-  Sparkles,
 } from 'lucide-react';
 import { UserRole, SessionUser } from '@/lib/auth';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
@@ -32,34 +30,33 @@ export interface NavModuleItem {
   id: string;
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   module?: AppModule;
   roles?: UserRole[];
-  badge?: string;
   description: string;
   subRoutes?: string[];
-  section: 'Core' | 'Academics' | 'Operations' | 'Campus' | 'Intelligence' | 'Administration';
+  section: 'CORE' | 'ACADEMICS' | 'OPERATIONS' | 'CAMPUS' | 'ADMINISTRATION';
 }
 
 const PRIMARY_MODULES: NavModuleItem[] = [
-  // 1. Core
+  // 1. CORE
   {
     id: 'dashboard',
     label: 'Dashboard',
     href: '/dashboard',
-    icon: LayoutDashboard,
+    icon: LayoutGrid,
     module: 'DASHBOARD',
-    description: 'Executive analytics and institutional health metrics',
+    description: 'Overview dashboard and daily schedule',
     subRoutes: ['/dashboard/command-centre'],
-    section: 'Core',
+    section: 'CORE',
   },
   {
     id: 'students',
-    label: 'Students (SIS)',
+    label: 'Students',
     href: '/dashboard/students',
     icon: Users,
     module: 'STUDENTS',
-    description: 'Student directory, admissions, digital profiles and TCs',
+    description: 'Student directory, admissions, profiles and TCs',
     subRoutes: [
       '/dashboard/students',
       '/dashboard/admissions',
@@ -68,7 +65,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
       '/dashboard/lifecycle',
       '/dashboard/portfolio',
     ],
-    section: 'Core',
+    section: 'CORE',
   },
   {
     id: 'attendance',
@@ -76,38 +73,39 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     href: '/dashboard/attendance',
     icon: CalendarCheck,
     module: 'ATTENDANCE',
-    description: 'Classroom roll call register, absentee tracking & logs',
+    description: 'Classroom roll call register and tracking',
     subRoutes: ['/dashboard/attendance'],
-    section: 'Core',
+    section: 'CORE',
   },
   {
     id: 'hr',
-    label: 'Staff & HR',
+    label: 'Teachers & HR',
     href: '/dashboard/hr',
     icon: UsersRound,
     module: 'HR_MANAGEMENT',
     roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'HR_MANAGER'],
     description: 'Faculty directory, designations, attendance and leave',
     subRoutes: ['/dashboard/hr'],
-    section: 'Core',
+    section: 'CORE',
   },
 
-  // 2. Academics
+  // 2. ACADEMICS
   {
     id: 'academics',
     label: 'Academics',
     href: '/dashboard/academics',
     icon: BookOpen,
     module: 'ACADEMICS',
-    description: 'Classes, sections, timetable, syllabus pacing & homework',
+    description: 'Classes, sections, timetable, syllabus & homework',
     subRoutes: [
       '/dashboard/academics',
       '/dashboard/timetable',
       '/dashboard/lesson-plans',
       '/dashboard/homework',
       '/dashboard/ai-learning',
+      '/dashboard/academic-intelligence',
     ],
-    section: 'Academics',
+    section: 'ACADEMICS',
   },
   {
     id: 'exams',
@@ -115,21 +113,21 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     href: '/dashboard/exams',
     icon: ClipboardList,
     module: 'EXAMINATIONS',
-    description: 'Assessment schedule, mark entry register and report cards',
+    description: 'Assessment schedule, mark entry and report cards',
     subRoutes: ['/dashboard/exams', '/dashboard/question-bank'],
-    section: 'Academics',
+    section: 'ACADEMICS',
   },
 
-  // 3. Operations
+  // 3. OPERATIONS
   {
     id: 'fees',
     label: 'Finance & Fees',
     href: '/dashboard/fees',
     icon: Wallet,
     module: 'FEES_FINANCE',
-    description: 'Fee collection, POS receipts, dues ledger & accounting',
+    description: 'Fee collection, receipts, dues ledger & accounting',
     subRoutes: ['/dashboard/fees', '/dashboard/finance'],
-    section: 'Operations',
+    section: 'OPERATIONS',
   },
   {
     id: 'transport',
@@ -137,9 +135,9 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     href: '/dashboard/transport',
     icon: Bus,
     module: 'TRANSPORT',
-    description: 'GPS fleet tracking, bus routes, stops & bus passes',
+    description: 'Bus routes, stops, vehicle tracking & passes',
     subRoutes: ['/dashboard/transport'],
-    section: 'Operations',
+    section: 'OPERATIONS',
   },
   {
     id: 'library',
@@ -147,9 +145,9 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     href: '/dashboard/library',
     icon: Library,
     module: 'LIBRARY',
-    description: 'Book catalog, ISBN lookup, issue/returns & fine audits',
+    description: 'Book catalog, issue/returns & fine records',
     subRoutes: ['/dashboard/library'],
-    section: 'Operations',
+    section: 'OPERATIONS',
   },
   {
     id: 'inventory',
@@ -157,21 +155,21 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     href: '/dashboard/inventory',
     icon: Package,
     module: 'INVENTORY',
-    description: 'Supplies, consumables, purchase requisitions & assets',
+    description: 'Supplies, purchase requisitions & campus assets',
     subRoutes: ['/dashboard/inventory'],
-    section: 'Operations',
+    section: 'OPERATIONS',
   },
 
-  // 4. Campus
+  // 4. CAMPUS
   {
     id: 'hostel',
     label: 'Hostel',
     href: '/dashboard/hostel',
     icon: Building2,
     module: 'HOSTEL',
-    description: 'Residential wings, dorm rooms, bed allocation & roll calls',
+    description: 'Residential wings, dorm rooms & bed allocation',
     subRoutes: ['/dashboard/hostel'],
-    section: 'Campus',
+    section: 'CAMPUS',
   },
   {
     id: 'safety',
@@ -179,9 +177,9 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     href: '/dashboard/campus-safety',
     icon: ShieldCheck,
     module: 'CAMPUS_SAFETY',
-    description: 'Gate security, visitor badge generation & health logs',
+    description: 'Gate security, visitor passes & clinic logs',
     subRoutes: ['/dashboard/campus-safety', '/dashboard/health'],
-    section: 'Campus',
+    section: 'CAMPUS',
   },
   {
     id: 'communication',
@@ -189,30 +187,12 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     href: '/dashboard/communication',
     icon: MessageSquare,
     module: 'COMMUNICATION',
-    description: 'Circulars, parent broadcasts, PTM scheduling & alerts',
-    subRoutes: ['/dashboard/communication', '/dashboard/ptm', '/dashboard/events'],
-    section: 'Campus',
+    description: 'Circulars, parent notices, PTM & events',
+    subRoutes: ['/dashboard/communication', '/dashboard/ptm', '/dashboard/events', '/dashboard/parent-portal'],
+    section: 'CAMPUS',
   },
 
-  // 5. Intelligence
-  {
-    id: 'ai',
-    label: 'AI Intelligence',
-    href: '/dashboard/academic-intelligence',
-    icon: BrainCircuit,
-    module: 'ACADEMIC_INTELLIGENCE',
-    badge: 'AI',
-    description: 'Risk detection, exam predictions & question generator',
-    subRoutes: [
-      '/dashboard/academic-intelligence',
-      '/dashboard/question-bank',
-      '/dashboard/ai-learning',
-      '/dashboard/ai-assistant',
-    ],
-    section: 'Intelligence',
-  },
-
-  // 6. Administration
+  // 5. ADMINISTRATION
   {
     id: 'settings',
     label: 'Settings',
@@ -220,7 +200,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     icon: Settings,
     module: 'SETTINGS',
     roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'],
-    description: 'School profile, academic years, user roles & audit logs',
+    description: 'School profile, academic years, roles & reports',
     subRoutes: [
       '/dashboard/settings',
       '/dashboard/audit-logs',
@@ -230,7 +210,7 @@ const PRIMARY_MODULES: NavModuleItem[] = [
       '/dashboard/components-showcase',
       '/dashboard/multi-campus',
     ],
-    section: 'Administration',
+    section: 'ADMINISTRATION',
   },
 ];
 
@@ -243,7 +223,6 @@ export interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({
   currentRole,
-  user,
   isCollapsed = false,
   onToggleCollapse,
 }) => {
@@ -260,7 +239,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }
   };
 
-  // Filter modules based on user permissions
   const authorizedModules = useMemo(() => {
     return PRIMARY_MODULES.filter((item) => {
       if (item.roles && !item.roles.includes(currentRole)) return false;
@@ -269,60 +247,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
     });
   }, [currentRole]);
 
-  // Group modules by section
-  const sections: Array<'Core' | 'Academics' | 'Operations' | 'Campus' | 'Intelligence' | 'Administration'> = [
-    'Core',
-    'Academics',
-    'Operations',
-    'Campus',
-    'Intelligence',
-    'Administration',
+  const sections: Array<'CORE' | 'ACADEMICS' | 'OPERATIONS' | 'CAMPUS' | 'ADMINISTRATION'> = [
+    'CORE',
+    'ACADEMICS',
+    'OPERATIONS',
+    'CAMPUS',
+    'ADMINISTRATION',
   ];
 
   return (
     <aside
-      className={`fixed top-0 bottom-0 left-0 z-30 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition-all duration-300 select-none shadow-2xs ${
-        isCollapsed ? 'w-[72px]' : 'w-[260px]'
+      className={`fixed top-0 bottom-0 left-0 z-30 flex flex-col bg-white transition-all duration-200 select-none ${
+        isCollapsed ? 'w-[76px]' : 'w-[230px]'
       }`}
     >
-      {/* 1. Header with Logo & Collapse Toggle */}
-      <div className="h-16 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+      {/* School Logo Header */}
+      <div className="h-[72px] px-5 flex items-center justify-between shrink-0">
         <Link href="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
           {isCollapsed ? (
             <EdvoNestLogo variant="icon-only" size="sm" />
           ) : (
-            <div className="flex items-center gap-2">
-              <EdvoNestLogo variant="icon-only" size="sm" />
-              <div className="flex flex-col">
-                <span className="text-base font-bold text-slate-900 dark:text-white tracking-tight font-heading leading-none">
-                  Edvo<span className="text-[#4F46E5] dark:text-indigo-400">Nest</span>
-                </span>
-                <span className="text-[10px] text-slate-400 font-semibold tracking-wider uppercase mt-0.5">
-                  School ERP
-                </span>
-              </div>
-            </div>
+            <EdvoNestLogo variant="full" size="sm" showTagline={false} />
           )}
         </Link>
 
         {onToggleCollapse && (
           <button
             onClick={onToggleCollapse}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-            title={isCollapsed ? 'Expand sidebar (260px)' : 'Collapse sidebar (72px)'}
+            className="p-1.5 rounded-xl text-[#A0A4B0] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {isCollapsed ? (
-              <PanelLeftOpen className="w-4 h-4" />
+              <PanelLeftOpen className="w-4 h-4" strokeWidth={1.75} />
             ) : (
-              <PanelLeftClose className="w-4 h-4" />
+              <PanelLeftClose className="w-4 h-4" strokeWidth={1.75} />
             )}
           </button>
         )}
       </div>
 
-      {/* 2. Navigation Link Groups */}
-      <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
+      {/* Navigation Groups */}
+      <nav className="flex-1 overflow-y-auto px-3.5 py-2 space-y-5" aria-label="Main navigation">
         {sections.map((sectionName) => {
           const sectionItems = authorizedModules.filter((m) => m.section === sectionName);
           if (sectionItems.length === 0) return null;
@@ -330,7 +296,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           return (
             <div key={sectionName} className="space-y-1">
               {!isCollapsed && (
-                <div className="px-2.5 py-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                <div className="px-3 pb-1 text-[10.5px] font-semibold text-[#A0A4B0] uppercase tracking-wider">
                   {sectionName}
                 </div>
               )}
@@ -348,13 +314,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       key={item.id}
                       href={item.href}
                       title={item.label}
-                      className={`w-11 h-11 mx-auto flex items-center justify-center rounded-xl transition-all relative group ${
+                      className={`w-11 h-11 mx-auto flex items-center justify-center rounded-full transition-all duration-150 ${
                         isActive
-                          ? 'bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 font-semibold shadow-2xs before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3.5px] before:bg-[#4F46E5] before:rounded-r'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60'
+                          ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
+                          : 'text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA]'
                       }`}
                     >
-                      <Icon className={`w-5 h-5 ${isActive ? 'text-[#4F46E5] dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200'}`} />
+                      <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </Link>
                   );
                 }
@@ -363,68 +329,39 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <Link
                     key={item.id}
                     href={item.href}
-                    className={`flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-all group relative ${
+                    className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-[14px] transition-all duration-150 ${
                       isActive
-                        ? 'bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 font-semibold shadow-2xs before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[3.5px] before:bg-[#4F46E5] before:rounded-r'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60'
+                        ? 'bg-[#F2545B] text-white font-semibold shadow-[0_6px_16px_rgba(242,84,91,0.28)]'
+                        : 'text-[#6B7280] font-medium hover:text-[#14142B] hover:bg-[#F5F6FA]'
                     }`}
                   >
-                    <div className="flex items-center gap-3 truncate">
-                      <Icon
-                        className={`w-4.5 h-4.5 shrink-0 transition-colors ${
-                          isActive ? 'text-[#4F46E5] dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300'
-                        }`}
-                      />
-                      <span className="truncate">{item.label}</span>
-                    </div>
-
-                    {item.badge && (
-                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-100/70 text-[#4F46E5] border border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/50">
-                        {item.badge}
-                      </span>
-                    )}
+                    <Icon
+                      className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-[#6B7280]'}`}
+                      strokeWidth={1.75}
+                    />
+                    <span className="truncate">{item.label}</span>
                   </Link>
                 );
               })}
             </div>
           );
         })}
-      </div>
+      </nav>
 
-      {/* 3. Sticky Bottom Area: Profile & Logout */}
-      <div className="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 shrink-0 space-y-2">
-        {!isCollapsed && user && (
-          <div className="flex items-center gap-3 px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs">
-            <div className="w-8 h-8 rounded-full bg-[#4F46E5] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
-              {user.firstName[0]}
-              {user.lastName[0]}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
-                {user.firstName} {user.lastName}
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                {currentRole.replace(/_/g, ' ')}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Sign Out Button */}
+      {/* Subtle Bottom Logout */}
+      <div className="p-3.5 shrink-0">
         <button
           onClick={handleLogout}
-          className={`flex items-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer ${
+          className={`flex items-center rounded-full text-[#6B7280] hover:text-[#F2545B] hover:bg-[#FFF0F1] transition-colors cursor-pointer ${
             isCollapsed
               ? 'w-11 h-11 mx-auto justify-center'
-              : 'w-full px-3 py-2 text-xs font-medium justify-between'
+              : 'w-full px-4 py-2.5 text-[13.5px] font-medium gap-3'
           }`}
-          title="Sign out of EdvoNest"
+          title="Sign out"
           aria-label="Sign out"
         >
-          <div className="flex items-center gap-2.5">
-            <LogOut className="w-4 h-4 shrink-0" />
-            {!isCollapsed && <span>Sign Out</span>}
-          </div>
+          <LogOut className="w-[18px] h-[18px] shrink-0" strokeWidth={1.75} />
+          {!isCollapsed && <span>Sign Out</span>}
         </button>
       </div>
     </aside>

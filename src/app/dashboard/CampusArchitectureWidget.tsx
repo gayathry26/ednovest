@@ -34,7 +34,7 @@ const NODES: EcosystemNode[] = [
     title: 'Academic Intelligence',
     category: 'Academics • AI',
     icon: BrainCircuit,
-    iconClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/40',
+    iconClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-[#F2545B] border-emerald-100 dark:border-emerald-900/40',
     metric: '94.2% Class Average',
     status: 'Active',
     link: '/dashboard/academic-intelligence',
@@ -94,7 +94,7 @@ const NODES: EcosystemNode[] = [
     title: 'Fee Counter & POS',
     category: 'Admin • Finance',
     icon: DollarSign,
-    iconClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/40',
+    iconClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-[#F2545B] border-emerald-100 dark:border-emerald-900/40',
     metric: '₹5.60L Realized',
     status: 'Active',
     link: '/dashboard/fees',
@@ -131,7 +131,7 @@ export const CampusArchitectureWidget: React.FC = () => {
             <h3 className="text-base font-semibold text-slate-900 dark:text-white font-heading">
               Smart Operating Ecosystem
             </h3>
-            <span className="text-xs bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-medium px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5">
+            <span className="text-xs bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-medium px-2 py-0.5 rounded-full border border-emerald-200 dark:border-[#2E2E52] flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               16 Modules Active
             </span>
@@ -149,7 +149,7 @@ export const CampusArchitectureWidget: React.FC = () => {
               onClick={() => setFilter(cat)}
               className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer capitalize ${
                 filter === cat
-                  ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-xs font-semibold'
+                  ? 'bg-white dark:bg-slate-900 text-[#F2545B] shadow-xs font-semibold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -167,7 +167,7 @@ export const CampusArchitectureWidget: React.FC = () => {
             <Link
               key={node.title}
               href={node.link}
-              className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-emerald-300 dark:hover:border-emerald-700/60 transition-all duration-180 group flex flex-col justify-between hover-lift shadow-soft"
+              className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-[#F2545B]/40 dark:hover:border-[#F2545B]/60 transition-all duration-180 group flex flex-col justify-between hover-lift shadow-soft"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -181,7 +181,7 @@ export const CampusArchitectureWidget: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-500 transition-colors leading-snug font-heading">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#F2545B] dark:group-hover:text-emerald-500 transition-colors leading-snug font-heading">
                     {node.title}
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
@@ -194,7 +194,7 @@ export const CampusArchitectureWidget: React.FC = () => {
                 <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
                   {node.metric}
                 </span>
-                <span className="font-medium text-emerald-700 dark:text-emerald-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                <span className="font-medium text-[#F2545B] group-hover:translate-x-1 transition-transform flex items-center gap-1">
                   Open <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>

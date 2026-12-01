@@ -62,7 +62,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               <button
                 type="button"
                 onClick={onPhotoEdit}
-                className="absolute -bottom-1.5 -right-1.5 p-1.5 bg-[#065F46] text-white rounded-full shadow-md hover:bg-[#065F46] transition-transform hover:scale-110 cursor-pointer border-2 border-white"
+                className="absolute -bottom-1.5 -right-1.5 p-1.5 bg-[#F2545B] text-white rounded-full shadow-md hover:bg-[#F2545B] transition-transform hover:scale-110 cursor-pointer border-2 border-white"
                 title="Change photo"
               >
                 <Camera className="w-3.5 h-3.5" />

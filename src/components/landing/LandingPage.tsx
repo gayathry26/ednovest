@@ -15,7 +15,7 @@ import { GraduationCap, ShieldCheck, Award } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-white text-[#171717] flex flex-col font-sans selection:bg-[#065F46] selection:text-white">
+    <div className="min-h-screen bg-white text-[#171717] flex flex-col font-sans selection:bg-[#F2545B] selection:text-white">
       {/* 1. Translucent Sticky Glass Navbar */}
       <LandingNavbar />
 

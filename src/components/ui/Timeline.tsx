@@ -47,7 +47,7 @@ export const Timeline: React.FC<TimelineProps> = ({
           {/* Timeline node icon / bullet */}
           <div
             className="absolute -left-6 top-0.5 w-5 h-5 rounded-full border-2 border-white shadow-xs flex items-center justify-center text-white"
-            style={{ backgroundColor: item.iconBgColor || '#065F46' }}
+            style={{ backgroundColor: item.iconBgColor || '#F2545B' }}
           >
             {item.icon ? (
               <span className="w-2.5 h-2.5 flex items-center justify-center">{item.icon}</span>

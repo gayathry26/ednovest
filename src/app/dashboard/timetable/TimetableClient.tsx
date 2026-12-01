@@ -220,7 +220,7 @@ export const TimetableClient: React.FC<{
                       <td
                         key={p.index}
                         onClick={() => handleOpenSlot(day, p.index)}
-                        className="p-2 border-r border-slate-200 align-top cursor-pointer hover:bg-emerald-50/40 transition-colors group"
+                        className="p-2 border-r border-slate-200 align-top cursor-pointer hover:bg-[#FFF0F1]/40 transition-colors group"
                       >
                         {slot ? (
                           <div className="p-2 bg-emerald-50/70 border border-emerald-200 rounded-lg space-y-1">
@@ -236,7 +236,7 @@ export const TimetableClient: React.FC<{
                             </div>
                           </div>
                         ) : (
-                          <div className="h-16 rounded-lg border border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-400 group-hover:border-emerald-400 group-hover:text-emerald-700 transition-all">
+                          <div className="h-16 rounded-lg border border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-400 group-hover:border-[#F2545B]/50 group-hover:text-[#F2545B] transition-all">
                             <Plus className="w-3.5 h-3.5" />
                             <span className="text-xs mt-0.5">Assign</span>
                           </div>

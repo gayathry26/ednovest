@@ -37,7 +37,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
     ? 'bg-rose-600 hover:bg-rose-700 text-white'
     : isWarning
     ? 'bg-amber-600 hover:bg-amber-700 text-white'
-    : 'bg-[#065F46] hover:bg-[#044E39] text-white';
+    : 'bg-[#F2545B] hover:bg-[#E0434A] text-white';
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title}>

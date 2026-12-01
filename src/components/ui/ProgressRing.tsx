@@ -16,7 +16,7 @@ export interface ProgressRingProps {
 const VARIANT_COLORS: Record<string, { stroke: string; track: string; text: string }> = {
   emerald: { stroke: '#16A34A', track: '#DCFCE7', text: 'text-emerald-700' },
   ocean: { stroke: '#0D9488', track: '#CCFBF1', text: 'text-teal-700' },
-  indigo: { stroke: '#065F46', track: '#ECFDF5', text: 'text-emerald-800' },
+  indigo: { stroke: '#F2545B', track: '#ECFDF5', text: 'text-emerald-800' },
   purple: { stroke: '#7C3AED', track: '#FAF5FF', text: 'text-purple-700' },
   amber: { stroke: '#D97706', track: '#FEF3C7', text: 'text-amber-700' },
   rose: { stroke: '#DC2626', track: '#FEE2E2', text: 'text-rose-700' },

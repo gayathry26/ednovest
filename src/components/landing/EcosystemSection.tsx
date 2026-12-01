@@ -33,7 +33,7 @@ export const EcosystemSection: React.FC = () => {
       category: 'Curriculum & Grading',
       badge: 'CBSE Compliant',
       icon: BrainCircuit,
-      color: '#065F46',
+      color: '#F2545B',
       metric: '94.8% Syllabus On-Track',
       desc: 'Predictive performance analytics, adaptive question banks, CBSE/ICSE smart syllabus tracking, and automated term gradebooks.',
       highlights: [
@@ -65,7 +65,7 @@ export const EcosystemSection: React.FC = () => {
       category: 'Counter & Invoicing',
       badge: '100% Reconciliation',
       icon: DollarSign,
-      color: '#065F46',
+      color: '#F2545B',
       metric: '₹ 48.5L Q3 Realized',
       desc: 'Counter collections via Cash, Cheque, and UPI with idempotency protection. Instant printable receipts, fee concession rules, and cash-book balancing.',
       highlights: [
@@ -106,7 +106,7 @@ export const EcosystemSection: React.FC = () => {
           </span>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#171717] tracking-tight leading-[1.12]">
             Everything connected.{' '}
-            <span className="bg-gradient-to-r from-[#065F46] via-emerald-800 to-teal-800 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#F2545B] via-emerald-800 to-teal-800 bg-clip-text text-transparent">
               Nothing complicated.
             </span>
           </h2>
@@ -127,7 +127,7 @@ export const EcosystemSection: React.FC = () => {
                 type="button"
                 onClick={() => setActivePillarId(pillar.id)}
                 className={`text-left p-6 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${isSelected
-                  ? 'bg-white border-[#065F46] shadow-md ring-2 ring-emerald-100'
+                  ? 'bg-white border-[#F2545B] shadow-md ring-2 ring-emerald-100'
                   : 'bg-white border-[#E5E5E5] hover:border-emerald-200 hover:shadow-xs'
                   }`}
               >

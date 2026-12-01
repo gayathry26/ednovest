@@ -1,167 +1,55 @@
 /**
- * EdvoNest Centralized Design System & Design Tokens
- * 
- * Theme: Modern Light SaaS Education Management Platform
- * Palette:
- *  - Main Background: #F8FAFC
- *  - Card Surface: #FFFFFF
- *  - Primary: Indigo #4F46E5 (Hover: #4338CA, Tint: #EEF2FF)
- *  - Primary Text: #0F172A
- *  - Secondary Text: #64748B
- *  - Borders: #E2E8F0
- *  - Soft Pastel Accents: Blue, Lavender, Mint, Peach, Light Yellow
+ * EdvoNest Centralized Design System Tokens
+ * Clean light school ERP aesthetic with Coral Red accent (#F2545B),
+ * rounded white cards (#FFFFFF) on cool light grey (#F5F6FA),
+ * and soft pastel category blocks.
  */
 
-export const designTokens = {
-  colors: {
-    // Primary Brand
-    primary: {
-      DEFAULT: '#4F46E5', // Indigo 600
-      hover: '#4338CA',   // Indigo 700
-      light: '#6366F1',   // Indigo 500
-      tint: '#EEF2FF',    // Indigo 50
-      border: '#C7D2FE',  // Indigo 200
-    },
+export const COLORS = {
+  bgApp: '#F5F6FA',
+  bgSurface: '#FFFFFF',
+  border: '#ECEEF4',
+  borderStrong: '#E2E5EE',
 
-    // Surfaces & Canvas
-    background: {
-      app: '#F8FAFC',     // Slate 50
-      card: '#FFFFFF',    // Pure White
-      subtle: '#F1F5F9',  // Slate 100
-      hover: '#F8FAFC',
-    },
+  primary: '#F2545B',
+  primaryHover: '#E0434A',
+  primaryTint: '#FFF0F1',
 
-    // Typography & Neutrals
-    text: {
-      primary: '#0F172A',   // Slate 900
-      secondary: '#64748B', // Slate 500
-      muted: '#94A3B8',     // Slate 400
-      inverse: '#FFFFFF',
-    },
+  textPrimary: '#14142B',
+  textSecondary: '#6B7280',
+  textMuted: '#A0A4B0',
 
-    // Structural Borders
-    border: {
-      DEFAULT: '#E2E8F0', // Slate 200
-      subtle: '#F1F5F9',  // Slate 100
-      strong: '#CBD5E1',  // Slate 300
-    },
-
-    // 5 Signature Soft Pastel Accents
-    pastels: {
-      blue: {
-        bg: '#F0F9FF',      // sky-50
-        border: '#BAE6FD',  // sky-200
-        text: '#0284C7',    // sky-600
-        solid: '#0284C7',
-      },
-      lavender: {
-        bg: '#FAF5FF',      // purple-50
-        border: '#E9D5FF',  // purple-200
-        text: '#7E22CE',    // purple-700
-        solid: '#9333EA',
-      },
-      mint: {
-        bg: '#F0FDF4',      // emerald-50
-        border: '#BBF7D0',  // emerald-200
-        text: '#15803D',    // emerald-700
-        solid: '#16A34A',
-      },
-      peach: {
-        bg: '#FFF7ED',      // orange-50
-        border: '#FED7AA',  // orange-200
-        text: '#C2410C',    // orange-700
-        solid: '#EA580C',
-      },
-      yellow: {
-        bg: '#FEFCE8',      // yellow-50
-        border: '#FEF08A',  // yellow-200
-        text: '#A16207',    // yellow-700
-        solid: '#CA8A04',
-      },
-    },
-
-    // Semantic Signals
-    semantic: {
-      success: {
-        bg: '#F0FDF4',
-        border: '#BBF7D0',
-        text: '#16A34A',
-      },
-      warning: {
-        bg: '#FEFCE8',
-        border: '#FEF08A',
-        text: '#D97706',
-      },
-      danger: {
-        bg: '#FEF2F2',
-        border: '#FECACA',
-        text: '#DC2626',
-      },
-      info: {
-        bg: '#F0F9FF',
-        border: '#BAE6FD',
-        text: '#0284C7',
-      },
-    },
-
-    // Sidebar - Crisp Modern Light Theme
-    sidebar: {
-      bg: '#FFFFFF',
-      border: '#E2E8F0',
-      text: '#64748B',
-      hoverBg: '#F8FAFC',
-      hoverText: '#0F172A',
-      activeBg: '#EEF2FF',
-      activeText: '#4F46E5',
-      indicator: '#4F46E5',
-    },
+  pastels: {
+    cyan: { solid: '#8EDDE6', bg: '#E6F8FA', text: '#0E7490', border: '#CBEFF3' },
+    yellow: { solid: '#F3F28A', bg: '#FEF9C3', text: '#A16207', border: '#F5EE9E' },
+    lavender: { solid: '#C9B8F5', bg: '#F3EEFE', text: '#6D28D9', border: '#DFD4FA' },
+    mint: { solid: '#BFEBD0', bg: '#E7F8EE', text: '#15803D', border: '#C9F0D8' },
+    peach: { solid: '#FFD9C7', bg: '#FFF1EB', text: '#C2410C', border: '#FFE2D4' },
+    pink: { solid: '#FFD6DC', bg: '#FFF0F2', text: '#BE123C', border: '#FFE0E5' },
   },
 
-  // Typography Scale (Inter UI / Plus Jakarta Sans headings)
-  typography: {
-    fontSans: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    fontHeading: '"Plus Jakarta Sans", "Inter", -apple-system, sans-serif',
-    scale: {
-      display: 'text-3xl sm:text-4xl font-extrabold tracking-tight',
-      h1: 'text-2xl sm:text-[26px] font-bold tracking-tight',
-      h2: 'text-xl sm:text-[22px] font-bold tracking-tight',
-      h3: 'text-base sm:text-lg font-semibold tracking-tight',
-      h4: 'text-sm sm:text-base font-semibold',
-      body: 'text-sm font-normal leading-relaxed',
-      bodyMedium: 'text-sm font-medium leading-relaxed',
-      caption: 'text-xs font-medium leading-normal',
-      meta: 'text-[11px] font-medium tracking-wide uppercase',
-    },
-  },
-
-  // Spacing & Border Radius
-  radii: {
-    xs: 'rounded-md',    // 6px
-    sm: 'rounded-lg',    // 8px
-    md: 'rounded-xl',    // 12px - Card standard
-    lg: 'rounded-2xl',   // 16px - Card standard
-    full: 'rounded-full', // Pills & badges
-  },
-
-  // Shadows: Clean, Minimal, Elevated
-  shadows: {
-    subtle: 'shadow-[0_1px_3px_0_rgba(15,23,42,0.04),0_1px_2px_-1px_rgba(15,23,42,0.04)]',
-    card: 'shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.06)]',
-    lift: 'hover:shadow-[0_8px_20px_-4px_rgba(15,23,42,0.08),0_4px_8px_-2px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 transition-all duration-200',
-    popover: 'shadow-[0_12px_32px_-4px_rgba(15,23,42,0.12),0_4px_12px_-2px_rgba(15,23,42,0.06)]',
-  },
-
-  // Standard Preset Class Strings for Reusable Components
-  presets: {
-    card: 'bg-white border border-[#E2E8F0] rounded-2xl shadow-[0_1px_3px_0_rgba(15,23,42,0.05)] p-5 sm:p-6 transition-all',
-    cardInteractive: 'bg-white border border-[#E2E8F0] hover:border-indigo-200 rounded-2xl shadow-[0_1px_3px_0_rgba(15,23,42,0.05)] hover:shadow-[0_8px_20px_-4px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 p-5 sm:p-6 transition-all cursor-pointer',
-    input: 'w-full h-10 px-3.5 text-sm bg-white border border-[#E2E8F0] rounded-xl text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[#4F46E5] transition-all',
-    select: 'w-full h-10 px-3.5 text-sm bg-white border border-[#E2E8F0] rounded-xl text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-[#4F46E5] transition-all',
-    tableHeader: 'px-4 py-3 text-left text-xs font-semibold text-[#64748B] uppercase tracking-wider bg-[#F8FAFC] border-b border-[#E2E8F0]',
-    tableRow: 'hover:bg-[#F8FAFC]/80 transition-colors border-b border-[#E2E8F0] text-sm text-[#0F172A]',
-    modalBackdrop: 'fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4',
-    modalSurface: 'w-full max-w-lg bg-white rounded-2xl shadow-xl border border-[#E2E8F0] p-6 relative overflow-hidden',
+  semantic: {
+    success: '#22C55E',
+    warning: '#EAB308',
+    danger: '#F2545B',
+    info: '#38BDF8',
   },
 } as const;
 
-export type PastelColor = keyof typeof designTokens.colors.pastels;
+export const PASTEL_TILE_CLASSES = [
+  { bg: 'bg-[#FFF0F1]', text: 'text-[#F2545B]', hoverBg: 'group-hover:bg-[#F2545B] group-hover:text-white' },
+  { bg: 'bg-[#E6F8FA]', text: 'text-[#0E7490]', hoverBg: 'group-hover:bg-[#8EDDE6] group-hover:text-[#14142B]' },
+  { bg: 'bg-[#F3EEFE]', text: 'text-[#6D28D9]', hoverBg: 'group-hover:bg-[#C9B8F5] group-hover:text-[#14142B]' },
+  { bg: 'bg-[#E7F8EE]', text: 'text-[#15803D]', hoverBg: 'group-hover:bg-[#BFEBD0] group-hover:text-[#14142B]' },
+  { bg: 'bg-[#FFF1EB]', text: 'text-[#C2410C]', hoverBg: 'group-hover:bg-[#FFD9C7] group-hover:text-[#14142B]' },
+  { bg: 'bg-[#FEF9C3]', text: 'text-[#A16207]', hoverBg: 'group-hover:bg-[#F3F28A] group-hover:text-[#14142B]' },
+] as const;
+
+export const FORM_STYLES = {
+  input:
+    'w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E5EE] rounded-xl text-[#14142B] placeholder:text-[#A0A4B0] focus:outline-none focus:border-[#F2545B] focus:ring-2 focus:ring-[#F2545B]/20 transition-all',
+  select:
+    'w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E5EE] rounded-xl text-[#14142B] focus:outline-none focus:border-[#F2545B] focus:ring-2 focus:ring-[#F2545B]/20 transition-all',
+  label: 'block text-[13px] font-semibold text-[#14142B] mb-1.5',
+  card: 'bg-white rounded-[18px] shadow-[0_4px_20px_rgba(20,20,43,0.06)] p-5 sm:p-6',
+} as const;

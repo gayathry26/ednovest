@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { SessionUser } from '@/lib/auth';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
@@ -17,6 +18,7 @@ interface DashboardShellProps {
 }
 
 export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }) => {
+  const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
@@ -26,10 +28,9 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
       if (saved !== null) {
         setIsSidebarCollapsed(JSON.parse(saved));
       } else {
-        // Default expanded on wide desktop, collapsible to 72px
-        setIsSidebarCollapsed(window.innerWidth < 1280);
+        setIsSidebarCollapsed(window.innerWidth < 1180);
       }
-    } catch (e) {
+    } catch {
       // ignore
     }
   }, []);
@@ -39,14 +40,16 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
       const next = !prev;
       try {
         localStorage.setItem('edvonest_sidebar_collapsed', JSON.stringify(next));
-      } catch (e) { }
+      } catch {}
       return next;
     });
   };
 
+  const isDashboardHome = pathname === '/dashboard';
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#334155] dark:text-[#E2E8F0] flex flex-col md:flex-row antialiased">
-      {/* Desktop Fixed Left Navigation Sidebar */}
+    <div className="min-h-screen bg-white text-[#14142B] flex flex-col md:flex-row antialiased">
+      {/* Desktop Fixed Left White Sidebar (~230px) */}
       <div className="hidden md:block">
         <Sidebar
           user={user}
@@ -63,17 +66,20 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
         user={user}
       />
 
-      {/* Main Content Area */}
+      {/* Right Main Canvas sitting inside a large rounded cool-grey container */}
       <div
-        className={`flex-1 ml-0 transition-all duration-300 flex flex-col min-h-screen ${isSidebarCollapsed ? 'md:ml-[72px]' : 'md:ml-[260px]'
-          }`}
+        className={`flex-1 ml-0 transition-all duration-200 flex flex-col min-h-screen p-0 md:p-3.5 md:pl-0 ${
+          isSidebarCollapsed ? 'md:ml-[76px]' : 'md:ml-[230px]'
+        }`}
       >
-        <Header user={user} onOpenDrawer={() => setIsDrawerOpen(true)} />
+        <div className="flex-1 bg-[#F5F6FA] md:rounded-[28px] flex flex-col min-h-full overflow-x-clip">
+          <Header user={user} onOpenDrawer={() => setIsDrawerOpen(true)} />
 
-        <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-[1440px] w-full mx-auto space-y-6 pb-24 md:pb-8">
-          <Breadcrumbs userRole={user.role} />
-          {children}
-        </main>
+          <main className="flex-1 px-5 sm:px-7 pb-24 md:pb-8 pt-2 max-w-[1440px] w-full mx-auto space-y-6">
+            {!isDashboardHome && <Breadcrumbs userRole={user.role} />}
+            {children}
+          </main>
+        </div>
       </div>
 
       {/* Global Quick Action Launcher Modal Engine */}
