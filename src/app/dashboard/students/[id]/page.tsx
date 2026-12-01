@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import { notFound, redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { canAccessModule } from '@/lib/permissions';
+import { assertStudentAccess } from '@/services/studentAccess.service';
 import QRCode from 'qrcode';
 import { StudentProfileClient } from './StudentProfileClient';
 
@@ -19,7 +20,14 @@ export default async function StudentProfilePage({
   if (user.role === 'STUDENT' && user.studentProfileId !== id) {
     redirect('/dashboard');
   }
-  if (!canAccessModule(user.role, 'STUDENTS')) {
+  if (!canAccessModule(user.role, 'STUDENTS') && user.role !== 'STUDENT') {
+    redirect('/dashboard');
+  }
+
+  // Enforce role-scoped access: Teacher (assigned class only), Parent (linked children only), Institution isolation
+  try {
+    await assertStudentAccess(user, id);
+  } catch {
     redirect('/dashboard');
   }
 
@@ -70,6 +78,15 @@ export default async function StudentProfilePage({
         },
         achievements: {
           orderBy: { achievementDate: 'desc' },
+        },
+        housePoints: {
+          orderBy: { awardedDate: 'desc' },
+        },
+        disciplineIncidents: {
+          orderBy: { incidentDate: 'desc' },
+        },
+        previousSchools: {
+          orderBy: { createdAt: 'desc' },
         },
         authorizedPickups: true,
         concessions: true,

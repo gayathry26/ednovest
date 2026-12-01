@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import {
   UserPlus,
   Share2,
@@ -9,6 +10,10 @@ import {
   BarChart3,
   Printer,
   Layers,
+  PhoneCall,
+  FileCheck2,
+  ExternalLink,
+  Plus,
 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { StatCard } from '@/components/ui/StatCard';
@@ -25,9 +30,29 @@ export const AdmissionsV2Client: React.FC = () => {
   const [activeTab, setActiveTab] = useState('leads');
   const [loading, setLoading] = useState(true);
   const [leads, setLeads] = useState<any[]>([]);
+  const [classes, setClasses] = useState<any[]>([]);
   const [seatMatrix, setSeatMatrix] = useState<any[]>([]);
   const [sourceAnalytics, setSourceAnalytics] = useState<any[]>([]);
   const [editLead, setEditLead] = useState<any | null>(null);
+  const [crmLead, setCrmLead] = useState<any | null>(null);
+  const [convertLead, setConvertLead] = useState<any | null>(null);
+  const [convertForm, setConvertForm] = useState({ classId: '', sectionId: '', bloodGroup: 'O+', house: 'Emerald' });
+  const [enquiryModal, setEnquiryModal] = useState(false);
+  const [enquiryForm, setEnquiryForm] = useState({
+    studentName: '',
+    dob: '2015-06-15',
+    gender: 'MALE',
+    applyingClass: 'Class 1',
+    boardPreference: 'CBSE',
+    quotaCategory: 'GENERAL',
+    parentName: '',
+    parentPhone: '',
+    parentEmail: '',
+    leadSource: 'WALK_IN',
+    previousSchool: '',
+    notes: '',
+  });
+  const [followUpForm, setFollowUpForm] = useState({ mode: 'CALL', outcome: 'INTERESTED', notes: '', nextFollowUpDate: '' });
   const [saving, setSaving] = useState(false);
 
   const [leadUpdate, setLeadUpdate] = useState({
@@ -44,6 +69,7 @@ export const AdmissionsV2Client: React.FC = () => {
       const data = await res.json();
       if (res.ok) {
         setLeads(data.leads || []);
+        setClasses(data.classes || []);
         setSeatMatrix(data.seatMatrix || []);
         setSourceAnalytics(data.sourceAnalytics || []);
       }
@@ -85,17 +111,76 @@ export const AdmissionsV2Client: React.FC = () => {
     }
   };
 
-  const handleConvert = async (id: string) => {
+  const handleCreateEnquiry = async (e: React.FormEvent) => {
+    e.preventDefault();
     setSaving(true);
     try {
       const res = await fetch('/api/admissions-v2', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'CONVERT_TO_STUDENT', id }),
+        body: JSON.stringify({ action: 'CREATE_ENQUIRY', ...enquiryForm }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Failed to register enquiry');
+      showToast(`Registered Enquiry #${json.lead.applicationNo}`, 'success');
+      setEnquiryModal(false);
+      setEnquiryForm({
+        studentName: '',
+        dob: '2015-06-15',
+        gender: 'MALE',
+        applyingClass: classes[0]?.name || 'Class 1',
+        boardPreference: 'CBSE',
+        quotaCategory: 'GENERAL',
+        parentName: '',
+        parentPhone: '',
+        parentEmail: '',
+        leadSource: 'WALK_IN',
+        previousSchool: '',
+        notes: '',
+      });
+      loadData();
+    } catch (err: any) {
+      showToast(err.message, 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCrmAction = async (action: string, payload: Record<string, any>) => {
+    setSaving(true);
+    try {
+      const res = await fetch('/api/admissions-v2', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, ...payload }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Workflow action failed');
+      showToast(`Updated: ${action.replace(/_/g, ' ')}`, 'success');
+      if (action === 'ADD_FOLLOW_UP') {
+        setFollowUpForm({ mode: 'CALL', outcome: 'INTERESTED', notes: '', nextFollowUpDate: '' });
+      }
+      await loadData();
+      setCrmLead(null);
+    } catch (err: any) {
+      showToast(err.message, 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleConvert = async (id: string, extra?: { classId?: string; sectionId?: string; bloodGroup?: string; house?: string }) => {
+    setSaving(true);
+    try {
+      const res = await fetch('/api/admissions-v2', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'CONVERT_TO_STUDENT', id, ...extra }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Conversion failed');
-      showToast(`Converted to Student! Admission #${json.admissionNumber}`, 'success');
+      showToast(`Converted to Student #${json.admissionNumber} (${json.className}-${json.sectionName})!`, 'success');
+      setConvertLead(null);
       loadData();
     } catch (err: any) {
       showToast(err.message, 'error');
@@ -193,6 +278,14 @@ export const AdmissionsV2Client: React.FC = () => {
               <Button
                 size="xs"
                 variant="outline"
+                leftIcon={<PhoneCall className="w-3 h-3" />}
+                onClick={() => setCrmLead(r)}
+              >
+                CRM ({r.followUps?.length || 0})
+              </Button>
+              <Button
+                size="xs"
+                variant="outline"
                 onClick={() => {
                   setEditLead(r);
                   setLeadUpdate({
@@ -208,12 +301,36 @@ export const AdmissionsV2Client: React.FC = () => {
               <Button size="xs" variant="soft" onClick={() => printOfferLetter(r)} leftIcon={<Printer className="w-3 h-3" />}>
                 Offer
               </Button>
-              <Button size="xs" variant="primary" onClick={() => handleConvert(r.id)}>
+              <Button
+                size="xs"
+                variant="primary"
+                onClick={() => {
+                  const matchedCls = classes.find((c) => c.name === r.applyingClass) || classes[0];
+                  setConvertForm({
+                    classId: matchedCls?.id || '',
+                    sectionId: matchedCls?.sections?.[0]?.id || '',
+                    bloodGroup: 'O+',
+                    house: 'Emerald',
+                  });
+                  setConvertLead(r);
+                }}
+              >
                 Convert
               </Button>
             </>
           )}
-          {r.status === 'CONVERTED' && <Badge variant="success" size="xs">Enrolled</Badge>}
+          {r.status === 'CONVERTED' && (
+            r.convertedStudentId ? (
+              <Link
+                href={`/dashboard/students/${r.convertedStudentId}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E7F8EE] text-[#15803D] text-[11px] font-bold hover:underline"
+              >
+                View Student <ExternalLink className="w-3 h-3" />
+              </Link>
+            ) : (
+              <Badge variant="success" size="xs">Enrolled</Badge>
+            )
+          )}
         </div>
       ),
     },
@@ -229,11 +346,14 @@ export const AdmissionsV2Client: React.FC = () => {
           </p>
         </div>
         <div className="flex items-center gap-2.5 flex-wrap">
+          <Button variant="primary" size="sm" leftIcon={<Plus className="w-4 h-4" />} onClick={() => setEnquiryModal(true)}>
+            New Enquiry
+          </Button>
           <Button variant="outline" size="sm" leftIcon={<Share2 className="w-4 h-4 text-[#F2545B]" />} onClick={copyShareableLink}>
             Copy Public /apply Link
           </Button>
           <a href="/apply" target="_blank" rel="noreferrer">
-            <Button variant="primary" size="sm" leftIcon={<UserPlus className="w-4 h-4" />}>
+            <Button variant="outline" size="sm" leftIcon={<UserPlus className="w-4 h-4" />}>
               Open Public Form
             </Button>
           </a>
@@ -344,6 +464,197 @@ export const AdmissionsV2Client: React.FC = () => {
             <Button type="submit" isLoading={saving}>Save Evaluation</Button>
           </div>
         </form>
+      </Modal>
+
+      {/* New Walk-In / CRM Enquiry Modal */}
+      <Modal isOpen={enquiryModal} onClose={() => setEnquiryModal(false)} title="Register Admission Enquiry">
+        <form onSubmit={handleCreateEnquiry} className="space-y-3 text-xs">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={FORM_STYLES.label}>Student Name *</label>
+              <input required value={enquiryForm.studentName} onChange={(e) => setEnquiryForm({ ...enquiryForm, studentName: e.target.value })} className={FORM_STYLES.input} />
+            </div>
+            <div>
+              <label className={FORM_STYLES.label}>Applying Class *</label>
+              <select value={enquiryForm.applyingClass} onChange={(e) => setEnquiryForm({ ...enquiryForm, applyingClass: e.target.value })} className={FORM_STYLES.input}>
+                {classes.length > 0 ? classes.map((c) => <option key={c.id} value={c.name}>{c.name}</option>) : <option value="Class 1">Class 1</option>}
+              </select>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className={FORM_STYLES.label}>DOB</label>
+              <input type="date" value={enquiryForm.dob} onChange={(e) => setEnquiryForm({ ...enquiryForm, dob: e.target.value })} className={FORM_STYLES.input} />
+            </div>
+            <div>
+              <label className={FORM_STYLES.label}>Gender</label>
+              <select value={enquiryForm.gender} onChange={(e) => setEnquiryForm({ ...enquiryForm, gender: e.target.value })} className={FORM_STYLES.input}>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+              </select>
+            </div>
+            <div>
+              <label className={FORM_STYLES.label}>Lead Source</label>
+              <select value={enquiryForm.leadSource} onChange={(e) => setEnquiryForm({ ...enquiryForm, leadSource: e.target.value })} className={FORM_STYLES.input}>
+                <option value="WALK_IN">Walk-In</option>
+                <option value="WEBSITE">Website</option>
+                <option value="REFERRAL">Referral</option>
+                <option value="SOCIAL">Social</option>
+              </select>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className={FORM_STYLES.label}>Parent Name *</label>
+              <input required value={enquiryForm.parentName} onChange={(e) => setEnquiryForm({ ...enquiryForm, parentName: e.target.value })} className={FORM_STYLES.input} />
+            </div>
+            <div>
+              <label className={FORM_STYLES.label}>Parent Phone *</label>
+              <input required value={enquiryForm.parentPhone} onChange={(e) => setEnquiryForm({ ...enquiryForm, parentPhone: e.target.value })} className={FORM_STYLES.input} />
+            </div>
+            <div>
+              <label className={FORM_STYLES.label}>Parent Email *</label>
+              <input type="email" required value={enquiryForm.parentEmail} onChange={(e) => setEnquiryForm({ ...enquiryForm, parentEmail: e.target.value })} className={FORM_STYLES.input} />
+            </div>
+          </div>
+          <div>
+            <label className={FORM_STYLES.label}>Previous School</label>
+            <input placeholder="Optional previous school name" value={enquiryForm.previousSchool} onChange={(e) => setEnquiryForm({ ...enquiryForm, previousSchool: e.target.value })} className={FORM_STYLES.input} />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button type="button" variant="outline" size="sm" onClick={() => setEnquiryModal(false)}>Cancel</Button>
+            <Button type="submit" variant="primary" size="sm" isLoading={saving}>Save Enquiry</Button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* CRM Follow-up, Document Verification, Approval & Fee Confirmation Modal */}
+      <Modal
+        isOpen={Boolean(crmLead)}
+        onClose={() => setCrmLead(null)}
+        title={`Admission CRM — ${crmLead?.studentName || ''}`}
+        subtitle={crmLead ? `${crmLead.applicationNo} • Current Stage: ${crmLead.status}` : ''}
+      >
+        {crmLead && (
+          <div className="space-y-4 text-xs">
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" isLoading={saving} leftIcon={<FileCheck2 className="w-3.5 h-3.5" />} onClick={() => handleCrmAction('VERIFY_DOCUMENTS', { id: crmLead.id })}>
+                Verify Documents
+              </Button>
+              <Button size="sm" variant="outline" isLoading={saving} leftIcon={<CheckCircle2 className="w-3.5 h-3.5" />} onClick={() => handleCrmAction('APPROVE_ADMISSION', { id: crmLead.id })}>
+                Approve Admission
+              </Button>
+              <Button size="sm" variant="primary" isLoading={saving} onClick={() => handleCrmAction('CONFIRM_FEE', { id: crmLead.id, amount: 500 })}>
+                Confirm Admission Fee
+              </Button>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#ECEEF4] space-y-2.5">
+              <p className="font-bold text-[#14142B]">Log Follow-Up Call / Visit</p>
+              <div className="grid grid-cols-2 gap-2">
+                <select value={followUpForm.mode} onChange={(e) => setFollowUpForm({ ...followUpForm, mode: e.target.value })} className={FORM_STYLES.input}>
+                  <option value="CALL">Phone Call</option>
+                  <option value="VISIT">Campus Visit</option>
+                  <option value="WHATSAPP">WhatsApp</option>
+                  <option value="EMAIL">Email</option>
+                </select>
+                <select value={followUpForm.outcome} onChange={(e) => setFollowUpForm({ ...followUpForm, outcome: e.target.value })} className={FORM_STYLES.input}>
+                  <option value="INTERESTED">Interested</option>
+                  <option value="VISIT_BOOKED">Visit Booked</option>
+                  <option value="CALLBACK">Callback Requested</option>
+                  <option value="NOT_INTERESTED">Not Interested</option>
+                </select>
+              </div>
+              <textarea
+                rows={2}
+                placeholder="Summary of conversation with parent..."
+                value={followUpForm.notes}
+                onChange={(e) => setFollowUpForm({ ...followUpForm, notes: e.target.value })}
+                className={FORM_STYLES.input}
+              />
+              <Button
+                size="sm"
+                variant="primary"
+                isLoading={saving}
+                disabled={!followUpForm.notes.trim()}
+                onClick={() => handleCrmAction('ADD_FOLLOW_UP', { leadId: crmLead.id, ...followUpForm })}
+              >
+                Save Follow-Up
+              </Button>
+            </div>
+
+            {crmLead.followUps?.length > 0 && (
+              <div className="space-y-1.5">
+                <p className="font-bold text-[#14142B]">Recent Follow-Ups</p>
+                {crmLead.followUps.slice(0, 4).map((f: any) => (
+                  <div key={f.id} className="p-2.5 rounded-lg bg-white border border-[#ECEEF4]">
+                    <span className="font-bold text-[#F2545B]">{f.mode} ({f.outcome})</span> — {f.notes}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </Modal>
+
+      {/* Class & Section Allocation Modal on Convert to Student */}
+      <Modal
+        isOpen={Boolean(convertLead)}
+        onClose={() => setConvertLead(null)}
+        title={`Enroll Student — ${convertLead?.studentName || ''}`}
+        subtitle="Atomically creates Student Profile, Guardian link, Health profile, Previous School & Section Enrollment"
+      >
+        {convertLead && (
+          <div className="space-y-3 text-xs">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={FORM_STYLES.label}>Allocate Class *</label>
+                <select
+                  value={convertForm.classId}
+                  onChange={(e) => {
+                    const cls = classes.find((c) => c.id === e.target.value);
+                    setConvertForm({ ...convertForm, classId: e.target.value, sectionId: cls?.sections?.[0]?.id || '' });
+                  }}
+                  className={FORM_STYLES.input}
+                >
+                  {classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className={FORM_STYLES.label}>Allocate Section *</label>
+                <select
+                  value={convertForm.sectionId}
+                  onChange={(e) => setConvertForm({ ...convertForm, sectionId: e.target.value })}
+                  className={FORM_STYLES.input}
+                >
+                  {(classes.find((c) => c.id === convertForm.classId)?.sections || []).map((s: any) => (
+                    <option key={s.id} value={s.id}>Section {s.name}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={FORM_STYLES.label}>House</label>
+                <select value={convertForm.house} onChange={(e) => setConvertForm({ ...convertForm, house: e.target.value })} className={FORM_STYLES.input}>
+                  {['Emerald', 'Ruby', 'Sapphire', 'Topaz'].map((h) => <option key={h} value={h}>{h}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className={FORM_STYLES.label}>Blood Group</label>
+                <select value={convertForm.bloodGroup} onChange={(e) => setConvertForm({ ...convertForm, bloodGroup: e.target.value })} className={FORM_STYLES.input}>
+                  {['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map((bg) => <option key={bg} value={bg}>{bg}</option>)}
+                </select>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <Button type="button" variant="outline" size="sm" onClick={() => setConvertLead(null)}>Cancel</Button>
+              <Button type="button" variant="primary" size="sm" isLoading={saving} onClick={() => handleConvert(convertLead.id, convertForm)}>
+                Confirm Registration &amp; Enroll
+              </Button>
+            </div>
+          </div>
+        )}
       </Modal>
     </div>
   );

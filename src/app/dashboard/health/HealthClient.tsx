@@ -79,14 +79,15 @@ export const HealthClient: React.FC<{
   const handleCreateVisit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('/api/health', {
+      const res = await fetch('/api/v1/health-clinic', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'LOG_CLINIC_VISIT', ...visitForm }),
       });
       const data = await res.json();
       if (res.ok) {
-        setVisits([data.visit, ...visits]);
+        const matchedStudent = students.find((s) => s.id === visitForm.studentId);
+        setVisits([{ ...data.visit, student: matchedStudent }, ...visits]);
         setIsVisitModalOpen(false);
         setVisitForm({
           studentId: students[0]?.id || '',
@@ -106,21 +107,23 @@ export const HealthClient: React.FC<{
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('/api/health', {
+      const res = await fetch('/api/v1/health-clinic', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'UPDATE_PROFILE', ...profileForm }),
+        body: JSON.stringify({ action: 'UPSERT_HEALTH_PROFILE', ...profileForm }),
       });
       const data = await res.json();
       if (res.ok) {
+        const matchedStudent = students.find((s) => s.id === profileForm.studentId);
+        const enriched = { ...data.profile, student: matchedStudent };
         setProfiles((prev) => {
           const idx = prev.findIndex((p) => p.studentId === data.profile.studentId);
           if (idx >= 0) {
             const next = [...prev];
-            next[idx] = data.profile;
+            next[idx] = enriched;
             return next;
           }
-          return [data.profile, ...prev];
+          return [enriched, ...prev];
         });
         setIsProfileModalOpen(false);
       } else {
@@ -134,10 +137,10 @@ export const HealthClient: React.FC<{
   const handleCreateSchedule = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('/api/health', {
+      const res = await fetch('/api/v1/health-clinic', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'CREATE_SCHEDULE', ...scheduleForm }),
+        body: JSON.stringify({ action: 'SCHEDULE_CHECKUP', ...scheduleForm }),
       });
       const data = await res.json();
       if (res.ok) {

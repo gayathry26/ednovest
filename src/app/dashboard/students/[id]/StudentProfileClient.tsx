@@ -58,6 +58,7 @@ import { Modal } from '@/components/ui/Modal';
 import { StatCard } from '@/components/ui/StatCard';
 import { formatCurrency, formatDate, calculateGrade } from '@/lib/formatters';
 import { SessionUser } from '@/lib/auth';
+import { StudentLifecycle360Section } from '@/components/students/StudentLifecycle360Section';
 
 export const StudentProfileClient: React.FC<{
   student: any;
@@ -678,6 +679,10 @@ export const StudentProfileClient: React.FC<{
       {/* ==================================================== */}
       {activeTab === 'overview' && (
         <div className="space-y-5">
+          <StudentLifecycle360Section
+            student={student}
+            canEdit={['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'CLASS_TEACHER'].includes(currentUser.role)}
+          />
           {/* 5 Vital KPI Stat Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             <StatCard

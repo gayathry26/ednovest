@@ -26,6 +26,8 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'nav.inventory': 'Inventory',
     'nav.hostel': 'Hostel',
     'nav.safety': 'Campus Safety',
+    'nav.discipline': 'Discipline',
+    'nav.alumni': 'Alumni',
     'nav.communication': 'Communication',
     'nav.notifications': 'Notifications',
     'nav.approvals': 'Approvals',

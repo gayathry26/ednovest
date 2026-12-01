@@ -32,6 +32,8 @@ import {
   UserPlus,
   UserCheck,
   MessagesSquare,
+  GraduationCap,
+  AlertTriangle,
 } from 'lucide-react';
 import { UserRole, SessionUser } from '@/lib/auth';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
@@ -237,6 +239,28 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     module: 'CAMPUS_SAFETY',
     description: 'Gate security, visitor passes & clinic logs',
     subRoutes: ['/dashboard/campus-safety', '/dashboard/health'],
+    section: 'CAMPUS',
+  },
+  {
+    id: 'discipline',
+    labelKey: 'nav.discipline',
+    label: 'Discipline',
+    href: '/dashboard/discipline',
+    icon: AlertTriangle,
+    module: 'STUDENTS',
+    description: 'Student conduct incidents, counselling & merit adjustments',
+    subRoutes: ['/dashboard/discipline'],
+    section: 'CAMPUS',
+  },
+  {
+    id: 'alumni',
+    labelKey: 'nav.alumni',
+    label: 'Alumni',
+    href: '/dashboard/alumni',
+    icon: GraduationCap,
+    module: 'LIFECYCLE',
+    description: 'Graduated student records & Alumni Directory',
+    subRoutes: ['/dashboard/alumni'],
     section: 'CAMPUS',
   },
   {

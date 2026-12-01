@@ -365,6 +365,9 @@ model StudentProfile {
   hostelOutpasses      HostelOutpass[]
   documents            StudentDocument[]
   transferCertificates TransferCertificateRecord[]
+  housePoints          HousePointRecord[]
+  disciplineIncidents  DisciplineIncident[]
+  previousSchools      PreviousSchoolRecord[]
 }
 
 model StudentDocument {
@@ -476,6 +479,8 @@ model StudentParentMap {
 
   student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
   parent  ParentProfile  @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, parentId])
 }
 
 // -------------------------------------------------------------
@@ -843,6 +848,9 @@ model StudentHealthProfile {
   allergies             String?
   chronicConditions     String?
   emergencyMedicalNotes String?
+  immunizationsJson     String?   @db.Text
+  doctorName            String?
+  doctorPhone           String?
   lastCheckupDate       DateTime?
   updatedAt             DateTime  @updatedAt
 
@@ -2724,11 +2732,112 @@ model OnlineAdmissionLead {
   entranceScore     Float?
   interviewDate     DateTime?
   meritRank         Int?
-  status            String    @default("APPLIED") // ENQUIRY, APPLIED, TEST_SCHEDULED, MERIT_LISTED, WAITLISTED, OFFERED, CONVERTED, REJECTED
+  status             String    @default("APPLIED") // ENQUIRY, FOLLOW_UP, APPLIED, DOCS_VERIFIED, APPROVED, FEE_CONFIRMED, CONVERTED, REJECTED, TEST_SCHEDULED, MERIT_LISTED, WAITLISTED, OFFERED
+  previousSchool     String?
+  documentsVerified  Boolean   @default(false)
+  verifiedById       String?
+  approvedById       String?
+  approvedAt         DateTime?
+  assignedSectionId  String?
   convertedStudentId String?
-  notes             String?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  notes              String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  followUps     AdmissionEnquiryFollowUp[]
+  statusHistory AdmissionStatusHistory[]
+}
+
+// -------------------------------------------------------------
+// PHASE 2 LIFECYCLE EXTENSIONS: CRM FOLLOW-UPS, HISTORY, PREVIOUS SCHOOLS, HOUSE POINTS & DISCIPLINE
+// -------------------------------------------------------------
+
+model AdmissionEnquiryFollowUp {
+  id               String    @id @default(cuid())
+  leadId           String
+  followUpDate     DateTime  @default(now())
+  nextFollowUpDate DateTime?
+  mode             String    @default("CALL") @db.VarChar(24) // CALL, VISIT, EMAIL, WHATSAPP
+  notes            String    @db.Text
+  outcome          String    @default("INTERESTED") @db.VarChar(32) // INTERESTED, CALLBACK, VISIT_BOOKED, NOT_INTERESTED
+  counselorName    String?
+  createdById      String?
+  createdAt        DateTime  @default(now())
+
+  lead OnlineAdmissionLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId, followUpDate])
+}
+
+model AdmissionStatusHistory {
+  id          String   @id @default(cuid())
+  leadId      String
+  fromStatus  String?  @db.VarChar(40)
+  toStatus    String   @db.VarChar(40)
+  remarks     String?
+  changedById String?
+  changedAt   DateTime @default(now())
+
+  lead OnlineAdmissionLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId, changedAt])
+}
+
+model PreviousSchoolRecord {
+  id                String   @id @default(cuid())
+  studentId         String
+  schoolName        String
+  board             String   @default("CBSE") @db.VarChar(40)
+  lastClassAttended String?
+  yearOfLeaving     String?
+  tcNumber          String?
+  percentageOrGrade String?
+  city              String?
+  remarks           String?
+  createdAt         DateTime @default(now())
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+}
+
+model HousePointRecord {
+  id          String   @id @default(cuid())
+  studentId   String
+  house       String   @default("Emerald") @db.VarChar(32) // Emerald, Ruby, Sapphire, Topaz
+  points      Int      @default(10)
+  category    String   @default("ACADEMIC") @db.VarChar(32) // ACADEMIC, SPORTS, CULTURAL, LEADERSHIP, DISCIPLINE
+  reason      String
+  awardedDate DateTime @default(now())
+  awardedById String?
+  createdAt   DateTime @default(now())
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId, awardedDate])
+  @@index([house])
+}
+
+model DisciplineIncident {
+  id               String    @id @default(cuid())
+  studentId        String
+  incidentDate     DateTime  @default(now())
+  category         String    @default("BEHAVIOUR") @db.VarChar(40) // BEHAVIOUR, ATTENDANCE, UNIFORM, BULLYING, ACADEMIC_INTEGRITY, PROPERTY
+  severity         String    @default("MINOR") @db.VarChar(24) // MINOR, MODERATE, MAJOR, CRITICAL
+  description      String    @db.Text
+  actionTaken      String?
+  meritPointsDelta Int       @default(0)
+  parentNotified   Boolean   @default(false)
+  status           String    @default("OPEN") @db.VarChar(24) // OPEN, COUNSELLING, RESOLVED, ESCALATED
+  reportedById     String?
+  resolvedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId, incidentDate])
+  @@index([status, severity])
 }
 
 // -------------------------------------------------------------

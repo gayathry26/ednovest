@@ -23,6 +23,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Avatar } from '@/components/ui/Avatar';
 import { formatDate } from '@/lib/formatters';
+import { HousePointsPanel } from '@/components/portfolio/HousePointsPanel';
 
 export const PortfolioClient: React.FC<{
   initialAchievements: any[];
@@ -144,6 +145,9 @@ export const PortfolioClient: React.FC<{
           </Button>
         </div>
       </div>
+
+      {/* Inter-House Points Championship & Merit Ledger */}
+      <HousePointsPanel />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
