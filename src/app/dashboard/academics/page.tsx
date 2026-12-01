@@ -47,7 +47,11 @@ export default async function AcademicsPage() {
         orderBy: [{ class: { numericOrder: 'asc' } }, { name: 'asc' }],
       }),
       prisma.studyMaterial.findMany({
-        include: { subject: true },
+        where: { isActive: true },
+        include: {
+          subject: { include: { class: { select: { id: true, name: true } } } },
+        },
+        orderBy: { createdAt: 'desc' },
       }),
       prisma.teacherProfile.findMany({
         where: { status: 'ACTIVE', user: { isActive: true } },

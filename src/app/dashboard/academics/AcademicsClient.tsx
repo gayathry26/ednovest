@@ -46,10 +46,32 @@ export const AcademicsClient: React.FC<{
   const [activeTab, setActiveTab] = useState('classes');
   const [subjects, setSubjects] = useState<any[]>(initialSubjects);
   const [classrooms, setClassrooms] = useState<any[]>(initialClassrooms);
+  const [materials, setMaterials] = useState<any[]>(studyMaterials || []);
   const [subjectClassFilter, setSubjectClassFilter] = useState('');
+  const [materialClassFilter, setMaterialClassFilter] = useState('');
 
   const isAdmin = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'].includes(userRole);
+  const canUploadMaterials = [
+    'SUPER_ADMIN',
+    'SCHOOL_ADMIN',
+    'PRINCIPAL',
+    'VICE_PRINCIPAL',
+    'CLASS_TEACHER',
+    'TEACHER',
+  ].includes(userRole);
   const currentYearId = academicYears.find((y) => y.isCurrent)?.id || academicYears[0]?.id || '';
+
+  // Study Material Modal
+  const [materialModal, setMaterialModal] = useState(false);
+  const [editingMaterialId, setEditingMaterialId] = useState<string | null>(null);
+  const [materialForm, setMaterialForm] = useState({
+    subjectId: initialSubjects.find((s) => s.isActive)?.id || initialSubjects[0]?.id || '',
+    title: '',
+    chapterName: '',
+    description: '',
+    fileUrl: '',
+    fileType: 'PDF',
+  });
 
   // Subject Modal
   const [subjectModal, setSubjectModal] = useState(false);
@@ -106,6 +128,63 @@ export const AcademicsClient: React.FC<{
     if (res.ok) {
       const data = await res.json();
       setClassrooms(data.classrooms || []);
+    }
+  };
+
+  const refreshMaterials = async () => {
+    const res = await fetch('/api/study-materials', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      setMaterials(data.materials || []);
+    }
+  };
+
+  const handleSaveMaterial = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const method = editingMaterialId ? 'PATCH' : 'POST';
+      const payload = editingMaterialId ? { id: editingMaterialId, ...materialForm } : materialForm;
+      const res = await fetch('/api/study-materials', {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not save study material');
+      showToast(
+        editingMaterialId ? `Updated "${data.material.title}"` : `Uploaded "${data.material.title}"`,
+        'success'
+      );
+      setMaterialModal(false);
+      setEditingMaterialId(null);
+      setMaterialForm({
+        subjectId: subjects.find((s) => s.isActive)?.id || subjects[0]?.id || '',
+        title: '',
+        chapterName: '',
+        description: '',
+        fileUrl: '',
+        fileType: 'PDF',
+      });
+      await refreshMaterials();
+    } catch (err: any) {
+      showToast(err.message, 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDeleteMaterial = async (mat: any) => {
+    try {
+      const res = await fetch(`/api/study-materials?id=${encodeURIComponent(mat.id)}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not remove study material');
+      showToast(`Removed "${mat.title}"`, 'success');
+      await refreshMaterials();
+    } catch (err: any) {
+      showToast(err.message, 'error');
     }
   };
 
@@ -475,53 +554,143 @@ export const AcademicsClient: React.FC<{
         </Card>
       )}
 
-      {/* TAB 4: STUDY MATERIALS */}
+      {/* TAB 4: STUDY MATERIALS (100% Live DB-Backed CRUD) */}
       {activeTab === 'materials' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-[#E7F8EE] text-[#15803D] rounded-xl">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-[#14142B] text-xs">
-                    NCERT Mathematics Class 10 — Heights &amp; Trigonometry
-                  </h4>
-                  <p className="text-xs text-[#6B7280]">Subject: Mathematics • PDF Format • 4.2 MB</p>
-                </div>
-              </div>
-              <Button variant="outline" size="sm" leftIcon={<Download className="w-3.5 h-3.5" />}>
-                Download
-              </Button>
+        <Card className="p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <CardTitle>Digital Study Materials &amp; Chapter Notes</CardTitle>
+              <p className="text-xs text-[#6B7280] mt-0.5">
+                Subject-mapped notes, worksheets, lab manuals, and reference links stored in EdvoNest
+              </p>
             </div>
-            <p className="text-xs text-[#6B7280] leading-relaxed">
-              Complete chapter notes, solved trigonometric formula derivations, and past 10-year CBSE board questions.
-            </p>
-          </Card>
+            <div className="flex items-center gap-2 flex-wrap">
+              <select
+                value={materialClassFilter}
+                onChange={(e) => setMaterialClassFilter(e.target.value)}
+                className="h-9 px-3 rounded-xl border border-[#ECEEF4] bg-[#F5F6FA] text-xs font-semibold text-[#14142B]"
+              >
+                <option value="">All Classes</option>
+                {classes.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+              </select>
+              {canUploadMaterials && (
+                <Button
+                  size="sm"
+                  variant="primary"
+                  leftIcon={<Plus className="w-3.5 h-3.5" />}
+                  onClick={() => {
+                    setEditingMaterialId(null);
+                    setMaterialForm({
+                      subjectId: subjects.find((s) => s.isActive)?.id || subjects[0]?.id || '',
+                      title: '',
+                      chapterName: '',
+                      description: '',
+                      fileUrl: '',
+                      fileType: 'PDF',
+                    });
+                    setMaterialModal(true);
+                  }}
+                >
+                  Add Study Material
+                </Button>
+              )}
+            </div>
+          </div>
 
-          <Card className="p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-[#E6F8FA] text-[#0E7490] rounded-xl">
-                  <FileText className="w-5 h-5" />
+          {(() => {
+            const filtered = materialClassFilter
+              ? materials.filter((m) => m.subject?.classId === materialClassFilter)
+              : materials;
+
+            if (filtered.length === 0) {
+              return (
+                <div className="p-8 text-center rounded-2xl border border-dashed border-[#ECEEF4] bg-[#FAFBFD] text-xs text-[#6B7280]">
+                  No study materials uploaded for this filter yet. Click <strong>Add Study Material</strong> to publish notes or worksheets.
                 </div>
-                <div>
-                  <h4 className="font-bold text-[#14142B] text-xs">
-                    Physics Lab Manual &amp; Optics Ray Diagrams
-                  </h4>
-                  <p className="text-xs text-[#6B7280]">Subject: Science &amp; Tech • PDF Format • 6.8 MB</p>
-                </div>
+              );
+            }
+
+            return (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filtered.map((mat) => (
+                  <div
+                    key={mat.id}
+                    className="p-4 rounded-2xl border border-[#ECEEF4] bg-white hover:border-[#F2545B]/40 transition-colors space-y-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className="p-2.5 bg-[#E6F8FA] text-[#0E7490] rounded-xl shrink-0">
+                          <FileText className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="font-bold text-[#14142B] text-xs leading-snug">{mat.title}</h4>
+                          <p className="text-[11px] text-[#6B7280] mt-0.5">
+                            {mat.subject?.class?.name ? `${mat.subject.class.name} • ` : ''}
+                            {mat.subject?.name || 'Subject'}
+                            {mat.chapterName ? ` • ${mat.chapterName}` : ''}
+                          </p>
+                        </div>
+                      </div>
+                      <Badge variant="slate" size="xs">{mat.fileType || 'PDF'}</Badge>
+                    </div>
+                    {mat.description && (
+                      <p className="text-xs text-[#6B7280] leading-relaxed">{mat.description}</p>
+                    )}
+                    <div className="flex items-center justify-between pt-1 border-t border-[#F5F6FA]">
+                      <span className="text-[11px] text-[#94A3B8]">
+                        Added {formatDate(mat.createdAt)}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {mat.fileUrl && (
+                          <a
+                            href={mat.fileUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F5F6FA] text-[#14142B] hover:bg-[#ECEEF4] transition-colors"
+                          >
+                            <Download className="w-3 h-3" /> Open
+                          </a>
+                        )}
+                        {canUploadMaterials && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => {
+                              setEditingMaterialId(mat.id);
+                              setMaterialForm({
+                                subjectId: mat.subjectId,
+                                title: mat.title || '',
+                                chapterName: mat.chapterName || '',
+                                description: mat.description || '',
+                                fileUrl: mat.fileUrl || '',
+                                fileType: mat.fileType || 'PDF',
+                              });
+                              setMaterialModal(true);
+                            }}
+                          >
+                            Edit
+                          </Button>
+                        )}
+                        {isAdmin && (
+                          <Button
+                            size="sm"
+                            variant="danger"
+                            onClick={() => handleDeleteMaterial(mat)}
+                            leftIcon={<Trash2 className="w-3 h-3" />}
+                          >
+                            Remove
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <Button variant="outline" size="sm" leftIcon={<Download className="w-3.5 h-3.5" />}>
-                Download
-              </Button>
-            </div>
-            <p className="text-xs text-[#6B7280] leading-relaxed">
-              Step-by-step practical experiment procedures, lens formula verification, and circuit diagram guides.
-            </p>
-          </Card>
-        </div>
+            );
+          })()}
+        </Card>
       )}
 
       {/* TAB 5: ACADEMIC SESSIONS */}
@@ -763,6 +932,112 @@ export const AcademicsClient: React.FC<{
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" size="sm" onClick={() => setRoomModal(false)}>Cancel</Button>
             <Button type="submit" variant="primary" size="sm" isLoading={saving}>Register Room</Button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* ADD / EDIT STUDY MATERIAL MODAL */}
+      <Modal
+        isOpen={materialModal}
+        onClose={() => {
+          setMaterialModal(false);
+          setEditingMaterialId(null);
+        }}
+        title={editingMaterialId ? 'Edit Study Material' : 'Add Study Material'}
+      >
+        <form onSubmit={handleSaveMaterial} className="space-y-4 text-xs">
+          <div>
+            <label className={FORM_STYLES.label}>Subject (Master Curriculum) *</label>
+            <select
+              required
+              value={materialForm.subjectId}
+              onChange={(e) => setMaterialForm({ ...materialForm, subjectId: e.target.value })}
+              className={FORM_STYLES.input}
+            >
+              {subjects
+                .filter((s) => s.isActive !== false)
+                .map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.class?.name ? `${s.class.name} — ` : ''}
+                    {s.name}
+                    {s.code ? ` (${s.code})` : ''}
+                  </option>
+                ))}
+            </select>
+          </div>
+          <div>
+            <label className={FORM_STYLES.label}>Material Title *</label>
+            <input
+              type="text"
+              required
+              placeholder="e.g., Chapter 4 Quadratic Equations — Solved Notes"
+              value={materialForm.title}
+              onChange={(e) => setMaterialForm({ ...materialForm, title: e.target.value })}
+              className={FORM_STYLES.input}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={FORM_STYLES.label}>Chapter / Unit</label>
+              <input
+                type="text"
+                placeholder="e.g., Unit 4"
+                value={materialForm.chapterName}
+                onChange={(e) => setMaterialForm({ ...materialForm, chapterName: e.target.value })}
+                className={FORM_STYLES.input}
+              />
+            </div>
+            <div>
+              <label className={FORM_STYLES.label}>Format</label>
+              <select
+                value={materialForm.fileType}
+                onChange={(e) => setMaterialForm({ ...materialForm, fileType: e.target.value })}
+                className={FORM_STYLES.input}
+              >
+                <option value="PDF">PDF Document</option>
+                <option value="WORKSHEET">Worksheet</option>
+                <option value="PPTX">Presentation (PPTX)</option>
+                <option value="DOCX">Word Document</option>
+                <option value="VIDEO">Video Lesson</option>
+                <option value="LINK">External Reference Link</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label className={FORM_STYLES.label}>Resource URL / Path</label>
+            <input
+              type="text"
+              placeholder="https://... or /docs/chapter-4.pdf"
+              value={materialForm.fileUrl}
+              onChange={(e) => setMaterialForm({ ...materialForm, fileUrl: e.target.value })}
+              className={FORM_STYLES.input}
+            />
+          </div>
+          <div>
+            <label className={FORM_STYLES.label}>Description / Learning Notes</label>
+            <textarea
+              rows={3}
+              placeholder="Key formulas, syllabus coverage, or instructions..."
+              value={materialForm.description}
+              onChange={(e) => setMaterialForm({ ...materialForm, description: e.target.value })}
+              className={FORM_STYLES.input}
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setMaterialModal(false);
+                setEditingMaterialId(null);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" variant="primary" size="sm" isLoading={saving}>
+              {editingMaterialId ? 'Save Changes' : 'Publish Material'}
+            </Button>
           </div>
         </form>
       </Modal>

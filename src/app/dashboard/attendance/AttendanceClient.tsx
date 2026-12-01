@@ -15,6 +15,9 @@ import {
   Search,
   ShieldAlert,
   Users,
+  Fingerprint,
+  AlertTriangle,
+  Bell,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -22,6 +25,10 @@ import { Badge } from '@/components/ui/Badge';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { showToast } from '@/components/ui/Toast';
 import { useModuleAction } from '@/lib/useModuleAction';
+import {
+  BiometricPunchPanel,
+  ShortageReportPanel,
+} from '@/components/attendance/AttendanceEnterpriseTabs';
 import {
   isOnline,
   queueOfflineAttendance,
@@ -83,8 +90,25 @@ export const AttendanceClient: React.FC<{
     [currentClass, selectedSectionId]
   );
 
+  const [activeTab, setActiveTab] = useState<'rollcall' | 'biometric' | 'shortage'>('rollcall');
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().slice(0, 10));
+  const [selectedPeriod, setSelectedPeriod] = useState<string>('DAILY');
+  const [availablePeriods, setAvailablePeriods] = useState<
+    Array<{
+      periodIndex: number;
+      label: string;
+      startTime: string;
+      endTime: string;
+      timetableEntryId: string | null;
+      subjectName: string;
+      teacherName: string | null;
+    }>
+  >([]);
+  const [notifyParents, setNotifyParents] = useState(true);
+  const [loadingSaved, setLoadingSaved] = useState(false);
   const [attendanceState, setAttendanceState] = useState<Record<string, { status: string; remarks?: string }>>({});
+  const canManageBiometric = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'HR_MANAGER'].includes(userRole);
+  const canViewShortage = !['STUDENT', 'PARENT'].includes(userRole);
   const [studentFilter, setStudentFilter] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
@@ -125,7 +149,7 @@ export const AttendanceClient: React.FC<{
     );
   }, [initialStudents, selectedSectionId, selectedClassId]);
 
-  // Initialize attendance records to PRESENT by default whenever section students change
+  // Hydrate saved attendance records & published periods whenever section, date, or period changes
   useEffect(() => {
     const initialMap: Record<string, { status: string; remarks?: string }> = {};
     sectionStudents.forEach((s) => {
@@ -134,7 +158,59 @@ export const AttendanceClient: React.FC<{
     setAttendanceState(initialMap);
     setPendingSyncCount(getOfflineAttendanceCount());
     setSaveSuccess(false);
-  }, [sectionStudents]);
+
+    if (!selectedSectionId) {
+      setAvailablePeriods([]);
+      return;
+    }
+
+    let cancelled = false;
+    const loadExisting = async () => {
+      setLoadingSaved(true);
+      try {
+        const qs = new URLSearchParams({
+          sectionId: selectedSectionId,
+          date: selectedDate,
+          periodIndex: selectedPeriod,
+          includePeriods: '1',
+        });
+        const res = await fetch(`/api/attendance?${qs.toString()}`, { cache: 'no-store' });
+        if (!res.ok || cancelled) return;
+        const data = await res.json();
+        if (cancelled) return;
+
+        if (data.periodSchedule?.periods) {
+          setAvailablePeriods(data.periodSchedule.periods);
+        } else {
+          setAvailablePeriods([]);
+        }
+
+        if (Array.isArray(data.records) && data.records.length > 0) {
+          setAttendanceState((prev) => {
+            const next = { ...prev };
+            for (const rec of data.records) {
+              if (next[rec.studentId]) {
+                next[rec.studentId] = {
+                  status: rec.status,
+                  remarks: rec.remarks || '',
+                };
+              }
+            }
+            return next;
+          });
+        }
+      } catch {
+        // Offline or network error — keep default state
+      } finally {
+        if (!cancelled) setLoadingSaved(false);
+      }
+    };
+
+    loadExisting();
+    return () => {
+      cancelled = true;
+    };
+  }, [sectionStudents, selectedSectionId, selectedDate, selectedPeriod]);
 
   const handleStatusChange = (studentId: string, status: string) => {
     setAttendanceState((prev) => ({
@@ -186,6 +262,11 @@ export const AttendanceClient: React.FC<{
       return;
     }
 
+    const activePeriodObj =
+      selectedPeriod === 'DAILY'
+        ? null
+        : availablePeriods.find((p) => String(p.periodIndex) === selectedPeriod) || null;
+
     try {
       const res = await fetch('/api/attendance', {
         method: 'POST',
@@ -193,15 +274,24 @@ export const AttendanceClient: React.FC<{
         body: JSON.stringify({
           sectionId: selectedSectionId,
           dateStr: selectedDate,
+          periodIndex: activePeriodObj ? activePeriodObj.periodIndex : null,
+          timetableEntryId: activePeriodObj?.timetableEntryId || null,
+          notifyParents,
           records,
         }),
       });
 
       if (res.ok) {
+        const resData = await res.json().catch(() => ({}));
         setSaveSuccess(true);
         const pres = records.filter((s) => s.status === 'PRESENT').length;
         const abs = records.filter((s) => s.status === 'ABSENT').length;
-        showToast(`Attendance saved: ${pres} Present, ${abs} Absent. Synced to institutional register.`, 'success');
+        const notifiedMsg =
+          resData?.notifiedParents > 0 ? ` • ${resData.notifiedParents} parent(s) notified` : '';
+        showToast(
+          `${activePeriodObj ? activePeriodObj.label : 'Daily'} attendance saved: ${pres} Present, ${abs} Absent${notifiedMsg}.`,
+          'success'
+        );
       } else {
         const errData = await res.json().catch(() => null);
         queueOfflineAttendance(selectedSectionId, selectedDate, records);
@@ -258,6 +348,62 @@ export const AttendanceClient: React.FC<{
       {/* Module Feature Navigation Cards (CampusCorpo Inspired) */}
       <ModuleHubBanner moduleId="attendance" userRole={userRole} />
 
+      {/* Phase 2 Workspace Tabs: Daily/Period Roll Call | Biometric/RFID | CBSE Shortage */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab('rollcall')}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+            activeTab === 'rollcall'
+              ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
+              : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B]'
+          }`}
+        >
+          <CalendarCheck className="w-3.5 h-3.5" />
+          Daily &amp; Period Roll Call
+        </button>
+
+        {canManageBiometric && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('biometric')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'biometric'
+                ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
+                : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B]'
+            }`}
+          >
+            <Fingerprint className="w-3.5 h-3.5" />
+            Biometric / RFID Punch
+          </button>
+        )}
+
+        {canViewShortage && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('shortage')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'shortage'
+                ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
+                : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B]'
+            }`}
+          >
+            <AlertTriangle className="w-3.5 h-3.5" />
+            Shortage (&lt;75%) &amp; Compliance
+          </button>
+        )}
+      </div>
+
+      {activeTab === 'biometric' && canManageBiometric && (
+        <BiometricPunchPanel students={initialStudents} />
+      )}
+
+      {activeTab === 'shortage' && canViewShortage && (
+        <ShortageReportPanel classes={classes} />
+      )}
+
+      {activeTab === 'rollcall' && (
+        <>
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-[#EAEAEA] rounded-xl p-5 shadow-2xs">
         <div>
@@ -352,10 +498,40 @@ export const AttendanceClient: React.FC<{
               className="h-10 px-3 bg-[#F5F6FA] border border-[#ECEEF4] rounded-lg text-sm font-semibold text-[#14142B] focus:outline-none focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600"
             />
           </div>
+
+          {/* Period-Wise Session Selector */}
+          <div className="col-span-2 sm:col-span-1 flex flex-col sm:flex-row sm:items-center gap-2">
+            <label className="text-sm font-semibold text-[#14142B] whitespace-nowrap">Session:</label>
+            <select
+              value={selectedPeriod}
+              onChange={(e) => setSelectedPeriod(e.target.value)}
+              className="h-10 px-3 bg-[#F5F6FA] border border-[#ECEEF4] rounded-lg text-sm font-semibold text-[#14142B] focus:outline-none focus:border-[#F2545B] max-w-[240px]"
+            >
+              <option value="DAILY">Daily Morning Roll Call</option>
+              {availablePeriods.map((p) => (
+                <option key={p.periodIndex} value={String(p.periodIndex)}>
+                  {p.label}: {p.subjectName} ({p.startTime})
+                </option>
+              ))}
+            </select>
+            {loadingSaved && (
+              <span className="text-[11px] text-[#6B7280] font-medium">Loading...</span>
+            )}
+          </div>
         </div>
 
-        {/* 1-Tap Quick Action Buttons */}
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end border-t sm:border-t-0 pt-2 sm:pt-0">
+        {/* 1-Tap Quick Action Buttons + Parent Notification Toggle */}
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end border-t sm:border-t-0 pt-2 sm:pt-0">
+          <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14142B] bg-[#FAFBFD] border border-[#ECEEF4] px-2.5 py-1.5 rounded-lg cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={notifyParents}
+              onChange={(e) => setNotifyParents(e.target.checked)}
+              className="accent-[#F2545B] rounded"
+            />
+            <Bell className="w-3.5 h-3.5 text-[#F2545B]" />
+            Notify absent parents
+          </label>
           <span className="text-sm text-[#6B7280] font-medium mr-1">Quick:</span>
           <button
             type="button"
@@ -626,6 +802,8 @@ export const AttendanceClient: React.FC<{
           </>
         )}
       </Card>
+        </>
+      )}
     </div>
   );
 };

@@ -23,6 +23,8 @@ import {
   PlusCircle,
   Layers,
   ExternalLink,
+  UserCheck,
+  BarChart3,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -32,6 +34,10 @@ import { showToast } from '@/components/ui/Toast';
 import { TableSkeleton } from '@/components/ui/Skeleton';
 import { FORM_STYLES } from '@/lib/designSystem';
 import { formatDate } from '@/lib/formatters';
+import {
+  SubstitutionBoardView,
+  WorkloadMatrixView,
+} from '@/components/timetable/SubstitutionsWorkloadPanel';
 
 const ALL_DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'] as const;
 
@@ -97,6 +103,7 @@ function addMinutesToTime(time24: string, addMins: number): string {
 }
 
 export const TimetableClient: React.FC<{ userRole: string }> = () => {
+  const [workspaceTab, setWorkspaceTab] = useState<'matrix' | 'substitutions' | 'workload'>('matrix');
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState<any>({
     canEdit: false,
@@ -727,6 +734,43 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
         </div>
       </div>
 
+      {/* Phase 2 Workspace Tabs: Matrix | Daily Substitutions | Teacher Workload */}
+      <div className="flex flex-wrap items-center gap-2 no-print">
+        {[
+          { id: 'matrix', label: 'Timetable Matrix', icon: CalendarDays },
+          { id: 'substitutions', label: 'Daily Substitutions', icon: UserCheck },
+          { id: 'workload', label: 'Teacher Workload', icon: BarChart3 },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const active = workspaceTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setWorkspaceTab(tab.id as any)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                active
+                  ? 'bg-[#F2545B] text-white shadow-[0_6px_16px_rgba(242,84,91,0.25)]'
+                  : 'bg-white text-[#6B7280] border border-[#ECEEF4] hover:text-[#14142B] hover:bg-[#FAFBFD]'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {workspaceTab === 'substitutions' && (
+        <SubstitutionBoardView academicYearId={selectedYearId || undefined} />
+      )}
+
+      {workspaceTab === 'workload' && (
+        <WorkloadMatrixView academicYearId={selectedYearId || undefined} />
+      )}
+
+      {workspaceTab === 'matrix' && (
+        <>
       {/* Collapsible Class-by-Class Timetable Status Overview */}
       <AnimatePresence>
         {showCoverage && (
@@ -1647,6 +1691,8 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
           </div>
         </div>
       </Modal>
+        </>
+      )}
     </div>
   );
 };

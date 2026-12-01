@@ -240,6 +240,7 @@ model Subject {
   homeworks        Homework[]
   examSchedules    ExamSchedule[]
   teacherAllocations TeacherAllocation[]
+  substitutions    SubstituteAssignment[]
 
   // Module A, B, C, D
   chapters         Chapter[]
@@ -566,19 +567,27 @@ model StudentEnrollment {
 }
 
 model AttendanceRecord {
-  id             String   @id @default(cuid())
-  studentId      String
-  academicYearId String
-  sectionId      String
-  date           DateTime
-  status         String   @default("PRESENT")
-  remarks        String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                String   @id @default(cuid())
+  studentId         String
+  academicYearId    String
+  sectionId         String
+  date              DateTime
+  periodIndex       Int?     // null = Daily roll call; 1..12 = Period-wise attendance
+  timetableEntryId  String?
+  status            String   @default("PRESENT") // PRESENT, ABSENT, LATE, LEAVE
+  source            String   @default("MANUAL") // MANUAL, BIOMETRIC, RFID
+  biometricDeviceId String?
+  remarks           String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
-  student      StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  academicYear AcademicYear   @relation(fields: [academicYearId], references: [id])
-  section      Section        @relation(fields: [sectionId], references: [id])
+  student        StudentProfile  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  academicYear   AcademicYear    @relation(fields: [academicYearId], references: [id])
+  section        Section         @relation(fields: [sectionId], references: [id])
+  timetableEntry TimetableEntry? @relation(fields: [timetableEntryId], references: [id], onDelete: SetNull)
+
+  @@index([sectionId, date, periodIndex])
+  @@index([studentId, academicYearId, date])
 }
 
 // -------------------------------------------------------------
@@ -1289,14 +1298,24 @@ model SubstituteAssignment {
   absentTeacherId     String
   substituteTeacherId String
   sectionId           String
+  timetableEntryId    String?
+  academicYearId      String?
+  subjectId           String?
   periodIndex         Int      @default(1)
   date                DateTime
-  status              String   @default("ASSIGNED") // ASSIGNED, ACKNOWLEDGED, COMPLETED
+  status              String   @default("ASSIGNED") // ASSIGNED, ACKNOWLEDGED, COMPLETED, CANCELLED
+  reason              String?
+  assignedById        String?
   createdAt           DateTime @default(now())
 
-  absentTeacher     TeacherProfile @relation("AbsentTeacher", fields: [absentTeacherId], references: [id])
-  substituteTeacher TeacherProfile @relation("SubTeacher", fields: [substituteTeacherId], references: [id])
-  section           Section        @relation(fields: [sectionId], references: [id])
+  absentTeacher     TeacherProfile  @relation("AbsentTeacher", fields: [absentTeacherId], references: [id])
+  substituteTeacher TeacherProfile  @relation("SubTeacher", fields: [substituteTeacherId], references: [id])
+  section           Section         @relation(fields: [sectionId], references: [id])
+  timetableEntry    TimetableEntry? @relation(fields: [timetableEntryId], references: [id], onDelete: SetNull)
+  subject           Subject?        @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+
+  @@index([date, substituteTeacherId, periodIndex])
+  @@index([date, absentTeacherId, periodIndex])
 }
 
 model StaffAppraisal {
@@ -1745,6 +1764,8 @@ model TimetableEntry {
   subject      Subject        @relation(fields: [subjectId], references: [id])
   teacher      TeacherProfile @relation(fields: [teacherId], references: [id])
   classroom    Classroom?     @relation(fields: [classroomId], references: [id], onDelete: SetNull)
+  attendanceRecords AttendanceRecord[]
+  substitutions     SubstituteAssignment[]
 
   @@unique([timetableId, dayOfWeek, periodIndex])
   @@index([academicYearId, dayOfWeek, periodIndex, teacherId])
@@ -1786,13 +1807,16 @@ model HomeworkSubmission {
 }
 
 model StudyMaterial {
-  id          String   @id @default(cuid())
-  subjectId   String
-  title       String
-  description String?
-  fileUrl     String?
-  fileType    String?  @default("PDF")
-  createdAt   DateTime @default(now())
+  id           String   @id @default(cuid())
+  subjectId    String
+  title        String
+  chapterName  String?
+  description  String?
+  fileUrl      String?
+  fileType     String?  @default("PDF")
+  uploadedById String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
 
   subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
 }
