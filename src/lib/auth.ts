@@ -32,10 +32,17 @@ export interface SessionUser {
   lastName: string;
   name?: string;
   schoolId?: string | null;
+  branchId?: string | null;
+  sessionId?: string;
   studentProfileId?: string;
   teacherProfileId?: string;
   parentProfileId?: string;
   staffProfileId?: string;
+}
+
+export interface VerifiedSessionToken extends SessionUser {
+  iat?: number;
+  exp?: number;
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -50,10 +57,10 @@ export function signToken(payload: SessionUser): string {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
 }
 
-export function verifyToken(token: string): SessionUser | null {
+export function verifyToken(token: string): VerifiedSessionToken | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as SessionUser;
-  } catch (err) {
+    return jwt.verify(token, JWT_SECRET) as VerifiedSessionToken;
+  } catch {
     return null;
   }
 }
@@ -83,6 +90,24 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
 
     if (!user || !user.isActive) return null;
 
+    // Enforce password-change invalidation: tokens issued before passwordChangedAt are invalid
+    if (user.passwordChangedAt && payload.iat) {
+      const changedSec = Math.floor(user.passwordChangedAt.getTime() / 1000);
+      if (payload.iat < changedSec - 1) {
+        return null;
+      }
+    }
+
+    // Enforce server-side session revocation when sessionId is embedded in JWT
+    if (payload.sessionId) {
+      const session = await prisma.userSession.findUnique({
+        where: { id: payload.sessionId },
+        select: { isActive: true, expiresAt: true },
+      });
+      if (!session || !session.isActive) return null;
+      if (session.expiresAt && session.expiresAt < new Date()) return null;
+    }
+
     return {
       id: user.id,
       email: user.email,
@@ -92,6 +117,8 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
       lastName: user.lastName,
       name: `${user.firstName} ${user.lastName || ''}`.trim(),
       schoolId: user.schoolId,
+      branchId: user.branchId,
+      sessionId: payload.sessionId,
       studentProfileId: user.studentProfile?.id,
       teacherProfileId: user.teacherProfile?.id,
       parentProfileId: user.parentProfile?.id,

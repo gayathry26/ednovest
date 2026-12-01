@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
+import { hasEffectivePermission } from '@/lib/permissions';
+import { getInstitutionScope } from '@/lib/api/foundation';
 import { logAudit } from '@/lib/audit';
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const school = await prisma.school.findFirst();
+    const { schoolId } = getInstitutionScope(user);
+    const school =
+      (await prisma.school.findUnique({ where: { id: schoolId } })) ||
+      (await prisma.school.findFirst());
     return NextResponse.json({ success: true, school });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
@@ -21,18 +25,41 @@ export async function PUT(req: NextRequest) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    if (!canAccessModule(user.role, 'SETTINGS')) {
-      return NextResponse.json({ error: 'Forbidden: Insufficient permissions to modify school settings' }, { status: 403 });
+    const allowed = await hasEffectivePermission(user, 'SETTINGS', 'EDIT');
+    if (!allowed) {
+      return NextResponse.json(
+        { error: 'Forbidden: Insufficient permissions to modify school settings' },
+        { status: 403 }
+      );
     }
 
     const body = await req.json();
-    const { name, affiliationNo, board, email, phone, address, city, state, pincode, currencySymbol, currencyCode, attendanceThreshold } = body;
+    const {
+      name,
+      affiliationNo,
+      board,
+      email,
+      phone,
+      address,
+      city,
+      state,
+      pincode,
+      currencySymbol,
+      currencyCode,
+      attendanceThreshold,
+    } = body;
 
     if (!name || !affiliationNo) {
-      return NextResponse.json({ error: 'School name and affiliation number are required' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'School name and affiliation number are required' },
+        { status: 400 }
+      );
     }
 
-    const school = await prisma.school.findFirst();
+    const { schoolId } = getInstitutionScope(user);
+    const school =
+      (await prisma.school.findUnique({ where: { id: schoolId } })) ||
+      (await prisma.school.findFirst());
     if (!school) {
       return NextResponse.json({ error: 'School profile not found' }, { status: 404 });
     }

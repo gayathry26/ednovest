@@ -59,6 +59,10 @@ model School {
   timetables           Timetable[]
   feeStructures        FeeStructure[]
   subscriptionInvoices SubscriptionInvoice[]
+  departments          Department[]
+  rolePermissions      RolePermissionOverride[]
+  systemConfigs        SystemConfig[]
+  documentReferences   DocumentReference[]
 }
 
 model CampusBranch {
@@ -77,6 +81,8 @@ model CampusBranch {
   updatedAt       DateTime @updatedAt
 
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, isActive])
 }
 
 // -------------------------------------------------------------
@@ -93,13 +99,16 @@ model User {
   lastName     String
   phone        String?
   avatarUrl    String?
-  isActive          Boolean  @default(true)
+  isActive          Boolean   @default(true)
   schoolId          String?
-  preferredLanguage String   @default("en") // en, ta
-  twoFactorEnabled  Boolean  @default(false)
+  branchId          String?
+  preferredLanguage String    @default("en") // en, ta
+  twoFactorEnabled  Boolean   @default(false)
   twoFactorSecret   String?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  passwordChangedAt DateTime?
+  lastLoginAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   school           School?          @relation(fields: [schoolId], references: [id])
   studentProfile   StudentProfile?
@@ -118,6 +127,8 @@ model User {
   safetyIncidents  SafetyIncident[]
   assetIssues      AssetIssueRecord[]
   purchaseRequests PurchaseRequest[]
+
+  @@index([schoolId, role, isActive])
 }
 
 // -------------------------------------------------------------
@@ -473,12 +484,19 @@ model StudentParentMap {
 
 model Department {
   id        String   @id @default(cuid())
+  schoolId  String?  @default("edvonest-main-school")
   name      String
+  code      String?
+  headName  String?
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
 
+  school        School?          @relation(fields: [schoolId], references: [id])
   staffProfiles StaffProfile[]
   teachers      TeacherProfile[] @relation("TeacherDepartment")
   assets        AssetItem[]
+
+  @@index([schoolId, isActive])
 }
 
 model StaffProfile {
@@ -2437,15 +2455,19 @@ model DataRetentionPolicy {
 }
 
 model UserSession {
-  id           String   @id @default(cuid())
+  id           String    @id @default(cuid())
   userId       String
   deviceLabel  String
-  ipAddress    String   @default("127.0.0.1")
+  ipAddress    String    @default("127.0.0.1")
   userAgent    String?
-  isActive     Boolean  @default(true)
-  lastActiveAt DateTime @default(now())
-  createdAt    DateTime @default(now())
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isActive     Boolean   @default(true)
+  lastActiveAt DateTime  @default(now())
+  revokedAt    DateTime?
+  expiresAt    DateTime?
+  createdAt    DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
 }
 
 model LoginHistory {
@@ -2707,5 +2729,68 @@ model OnlineAdmissionLead {
   notes             String?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
+}
+
+// -------------------------------------------------------------
+// PHASE 1 CORE FOUNDATION: DB-BACKED RBAC, SYSTEM CONFIG & DOCUMENTS
+// -------------------------------------------------------------
+
+model RolePermissionOverride {
+  id          String   @id @default(cuid())
+  schoolId    String   @default("edvonest-main-school")
+  role        String   @db.VarChar(40)
+  module      String   @db.VarChar(64)
+  canView     Boolean  @default(true)
+  canCreate   Boolean  @default(false)
+  canEdit     Boolean  @default(false)
+  canDelete   Boolean  @default(false)
+  canApprove  Boolean  @default(false)
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, role, module])
+  @@index([schoolId, role])
+}
+
+model SystemConfig {
+  id          String   @id @default(cuid())
+  schoolId    String   @default("edvonest-main-school")
+  category    String   @default("GENERAL") @db.VarChar(40)
+  configKey   String   @db.VarChar(80)
+  configValue String   @db.VarChar(1000)
+  dataType    String   @default("STRING") @db.VarChar(20) // STRING, NUMBER, BOOLEAN, JSON
+  description String?
+  isSecret    Boolean  @default(false)
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, configKey])
+  @@index([schoolId, category])
+}
+
+model DocumentReference {
+  id             String   @id @default(cuid())
+  schoolId       String   @default("edvonest-main-school")
+  entityType     String   @default("GENERAL") @db.VarChar(40) // STUDENT, TEACHER, SCHOOL, ADMISSION, EXAM, GENERAL
+  entityId       String?  @db.VarChar(64)
+  title          String
+  fileName       String
+  mimeType       String
+  sizeBytes      Int
+  storageUrl     String
+  sha256Checksum String?
+  uploadedById   String?
+  isArchived     Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, entityType, entityId])
 }
 

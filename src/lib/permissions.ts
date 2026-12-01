@@ -1,4 +1,5 @@
 import { UserRole, SessionUser } from './auth';
+import { prisma } from './db';
 
 export type AppModule =
   | 'DASHBOARD'
@@ -153,4 +154,145 @@ export function hasPermission(
   }
 
   return false;
+}
+
+export interface ModulePermissionSet {
+  module: AppModule;
+  canView: boolean;
+  canCreate: boolean;
+  canEdit: boolean;
+  canDelete: boolean;
+  canApprove: boolean;
+  isOverridden: boolean;
+}
+
+export const ALL_APP_MODULES: AppModule[] = [
+  'DASHBOARD',
+  'STUDENTS',
+  'ADMISSIONS',
+  'ATTENDANCE',
+  'HR_MANAGEMENT',
+  'ACADEMICS',
+  'LESSON_PLANS',
+  'EXAMINATIONS',
+  'QUESTION_BANK',
+  'FEES_FINANCE',
+  'TRANSPORT',
+  'LIBRARY',
+  'INVENTORY',
+  'HOSTEL',
+  'CAMPUS_SAFETY',
+  'HEALTH_CLINIC',
+  'COMMUNICATION',
+  'EVENTS',
+  'PTM_MANAGEMENT',
+  'PARENT_PORTAL',
+  'STUDENT_PORTFOLIO',
+  'CERTIFICATES',
+  'LIFECYCLE',
+  'COMMAND_CENTRE',
+  'MULTI_CAMPUS',
+  'APPROVALS',
+  'NOTIFICATIONS_ENGINE',
+  'DOCUMENT_TEMPLATES',
+  'IMPORT_WIZARD',
+  'REPORTS',
+  'SECURITY_PRIVACY',
+  'SETTINGS',
+  'AUDIT_LOGS',
+  'PLATFORM_ADMIN',
+];
+
+export function getDefaultPermissionSet(role: UserRole, module: AppModule): ModulePermissionSet {
+  const dummyUser: SessionUser = {
+    id: 'default',
+    email: 'default@edvonest.com',
+    username: 'default',
+    role,
+    firstName: 'Default',
+    lastName: 'User',
+  };
+  return {
+    module,
+    canView: hasPermission(dummyUser, module, 'VIEW'),
+    canCreate: hasPermission(dummyUser, module, 'CREATE'),
+    canEdit: hasPermission(dummyUser, module, 'EDIT'),
+    canDelete: hasPermission(dummyUser, module, 'DELETE'),
+    canApprove: hasPermission(dummyUser, module, 'APPROVE'),
+    isOverridden: false,
+  };
+}
+
+/**
+ * Resolves effective role permissions by merging DB RolePermissionOverride rows
+ * with built-in ROLE_MODULE_PERMISSIONS defaults. SUPER_ADMIN is always unrestricted.
+ */
+export async function getEffectiveRoleMatrix(
+  schoolId: string,
+  role: UserRole
+): Promise<ModulePermissionSet[]> {
+  if (role === 'SUPER_ADMIN') {
+    return ALL_APP_MODULES.map((module) => ({
+      module,
+      canView: true,
+      canCreate: true,
+      canEdit: true,
+      canDelete: true,
+      canApprove: true,
+      isOverridden: false,
+    }));
+  }
+
+  const overrides = await prisma.rolePermissionOverride.findMany({
+    where: { schoolId, role },
+  });
+  const overrideMap = new Map(overrides.map((o) => [o.module, o]));
+
+  return ALL_APP_MODULES.map((module) => {
+    const ov = overrideMap.get(module);
+    if (ov) {
+      return {
+        module,
+        canView: ov.canView,
+        canCreate: ov.canCreate,
+        canEdit: ov.canEdit,
+        canDelete: ov.canDelete,
+        canApprove: ov.canApprove,
+        isOverridden: true,
+      };
+    }
+    return getDefaultPermissionSet(role, module);
+  });
+}
+
+export async function hasEffectivePermission(
+  user: SessionUser | null,
+  module: AppModule,
+  action: AppAction
+): Promise<boolean> {
+  if (!user) return false;
+  if (user.role === 'SUPER_ADMIN') return true;
+
+  const schoolId = user.schoolId || 'edvonest-main-school';
+  try {
+    const override = await prisma.rolePermissionOverride.findUnique({
+      where: {
+        schoolId_role_module: {
+          schoolId,
+          role: user.role,
+          module,
+        },
+      },
+    });
+    if (override) {
+      if (action === 'VIEW') return override.canView;
+      if (action === 'CREATE') return override.canCreate;
+      if (action === 'EDIT') return override.canEdit;
+      if (action === 'DELETE') return override.canDelete;
+      if (action === 'APPROVE') return override.canApprove;
+    }
+  } catch {
+    // Fallback safely to built-in matrix if table unavailable
+  }
+  return hasPermission(user, module, action);
 }

@@ -6,10 +6,11 @@ import {
   Building,
   ShieldCheck,
   Calendar,
-  DollarSign,
-  Bell,
   Save,
   CheckCircle2,
+  Users,
+  KeyRound,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { Tabs, TabItem } from '@/components/ui/Tabs';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -18,8 +19,18 @@ import { Badge } from '@/components/ui/Badge';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { Illustration } from '@/components/ui/Illustration';
 import { useModuleAction } from '@/lib/useModuleAction';
+import {
+  UserManagementPanel,
+  RolesPermissionsPanel,
+  AcademicYearsDepartmentsPanel,
+  SecuritySessionsPanel,
+  SystemConfigDocumentsPanel,
+} from '@/components/settings/FoundationAdminPanels';
 
-export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
+export const SettingsClient: React.FC<{ school: any; branches?: any[] }> = ({
+  school,
+  branches = [],
+}) => {
   const [activeTab, setActiveTab] = useState('school');
   const [formData, setFormData] = useState({
     name: school?.name || 'Edvonest Model International Academy',
@@ -45,23 +56,23 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
       if (tab === 'profile' || tab === 'branding' || tab === 'school' || tab === 'general' || tab === 'default') {
         setActiveTab('school');
       }
-      if (tab === 'academic' || tab === 'users' || tab === 'roles' || tab === 'permissions' || tab === 'data') {
-        setActiveTab('academic');
-      }
-      if (tab === 'financial') {
-        setActiveTab('financial');
-      }
-      if (tab === 'notifications') {
-        setActiveTab('notifications');
+      if (tab === 'academic' || tab === 'years') setActiveTab('academic');
+      if (tab === 'users') setActiveTab('users');
+      if (tab === 'roles' || tab === 'permissions') setActiveTab('roles');
+      if (tab === 'security' || tab === 'sessions') setActiveTab('security');
+      if (tab === 'config' || tab === 'documents' || tab === 'financial' || tab === 'notifications') {
+        setActiveTab('config');
       }
     },
   });
 
   const tabs: TabItem[] = [
-    { id: 'school', label: 'School Profile', icon: <Building className="w-4 h-4" /> },
-    { id: 'academic', label: 'Academic & Grading Rules', icon: <Calendar className="w-4 h-4" /> },
-    { id: 'financial', label: 'Finance & Payment Gateways', icon: <DollarSign className="w-4 h-4" /> },
-    { id: 'notifications', label: 'Notification Triggers', icon: <Bell className="w-4 h-4" /> },
+    { id: 'school', label: 'Institution Profile', icon: <Building className="w-4 h-4" /> },
+    { id: 'academic', label: 'Academic Years & Depts', icon: <Calendar className="w-4 h-4" /> },
+    { id: 'users', label: 'User Management', icon: <Users className="w-4 h-4" /> },
+    { id: 'roles', label: 'Roles & Permissions', icon: <ShieldCheck className="w-4 h-4" /> },
+    { id: 'security', label: 'Password & Sessions', icon: <KeyRound className="w-4 h-4" /> },
+    { id: 'config', label: 'System Config & Docs', icon: <SlidersHorizontal className="w-4 h-4" /> },
   ];
 
   const handleSave = async (e: React.FormEvent) => {
@@ -247,97 +258,20 @@ export const SettingsClient: React.FC<{ school: any }> = ({ school }) => {
         </Card>
       )}
 
-      {/* ---------------------------------------------------- */}
-      {/* TAB 2: ACADEMIC RULES */}
-      {/* ---------------------------------------------------- */}
-      {activeTab === 'academic' && (
-        <Card className="space-y-4">
-          <CardHeader>
-            <CardTitle>Grading Scales &amp; Attendance Thresholds</CardTitle>
-          </CardHeader>
-          <div className="space-y-4 text-xs">
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="font-bold text-slate-900">Minimum Exam Eligibility Attendance:</span>
-                <span className="font-bold text-emerald-700 text-sm font-mono">75.0%</span>
-              </div>
-              <p className="text-slate-500 text-xs">
-                Students falling below 75% attendance trigger automated parent alerts and administrative review for board exam roll numbers.
-              </p>
-            </div>
+      {/* TAB 2: ACADEMIC YEARS, DEPARTMENTS & HIERARCHY */}
+      {activeTab === 'academic' && <AcademicYearsDepartmentsPanel />}
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-              <span className="font-bold text-slate-900 block">CBSE 9-Point Grading Scale:</span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                <div className="p-2 bg-white rounded border border-slate-200">A1: 91% – 100%</div>
-                <div className="p-2 bg-white rounded border border-slate-200">A2: 81% – 90%</div>
-                <div className="p-2 bg-white rounded border border-slate-200">B1: 71% – 80%</div>
-                <div className="p-2 bg-white rounded border border-slate-200">B2: 61% – 70%</div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      )}
+      {/* TAB 3: USER MANAGEMENT */}
+      {activeTab === 'users' && <UserManagementPanel branches={branches} />}
 
-      {/* ---------------------------------------------------- */}
-      {/* TAB 3: FINANCIAL SETTINGS */}
-      {/* ---------------------------------------------------- */}
-      {activeTab === 'financial' && (
-        <Card className="space-y-4">
-          <CardHeader>
-            <CardTitle>Currency &amp; Razorpay Gateway Configuration</CardTitle>
-          </CardHeader>
-          <div className="space-y-4 text-xs">
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">Currency Symbol</label>
-                <input
-                  type="text"
-                  value="₹ (INR)"
-                  readOnly
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-bold"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">Default Payment Gateway</label>
-                <input
-                  type="text"
-                  value="Razorpay Gateway (Verified)"
-                  readOnly
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-bold text-emerald-700"
-                />
-              </div>
-            </div>
-          </div>
-        </Card>
-      )}
+      {/* TAB 4: ROLES & PERMISSIONS MATRIX */}
+      {activeTab === 'roles' && <RolesPermissionsPanel />}
 
-      {/* ---------------------------------------------------- */}
-      {/* TAB 4: NOTIFICATIONS */}
-      {/* ---------------------------------------------------- */}
-      {activeTab === 'notifications' && (
-        <Card className="space-y-4">
-          <CardHeader>
-            <CardTitle>Automated Event Triggers</CardTitle>
-          </CardHeader>
-          <div className="space-y-3 text-xs">
-            {[
-              { title: 'Student Absent Alert to Parent', desc: 'Dispatches instant push & SMS notice when child is marked absent', active: true },
-              { title: 'Fee Payment Received Confirmation', desc: 'Sends receipt number and amount breakdown to parent', active: true },
-              { title: 'New Homework & Deadline Reminder', desc: 'Alerts student & parent upon homework assignment creation', active: true },
-              { title: 'Examination Schedule & Result Published', desc: 'Notifies when marks are finalized and locked', active: true },
-            ].map((n, i) => (
-              <div key={i} className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-slate-900">{n.title}</h4>
-                  <p className="text-slate-500 text-xs">{n.desc}</p>
-                </div>
-                <Badge variant="emerald">Enabled</Badge>
-              </div>
-            ))}
-          </div>
-        </Card>
-      )}
+      {/* TAB 5: PASSWORD & ACTIVE SESSIONS */}
+      {activeTab === 'security' && <SecuritySessionsPanel />}
+
+      {/* TAB 6: SYSTEM CONFIG & DOCUMENT REFERENCES */}
+      {activeTab === 'config' && <SystemConfigDocumentsPanel />}
     </div>
   );
 };
