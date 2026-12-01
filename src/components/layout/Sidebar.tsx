@@ -27,6 +27,10 @@ import {
   FileText,
   Lock,
   BarChart3,
+  CreditCard,
+  UserPlus,
+  UserCheck,
+  MessagesSquare,
 } from 'lucide-react';
 import { UserRole, SessionUser } from '@/lib/auth';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
@@ -75,6 +79,17 @@ const PRIMARY_MODULES: NavModuleItem[] = [
       '/dashboard/lifecycle',
       '/dashboard/portfolio',
     ],
+    section: 'CORE',
+  },
+  {
+    id: 'admissions-v2',
+    labelKey: 'nav.admissionsV2',
+    label: 'Admissions 2.0',
+    href: '/dashboard/admissions-v2',
+    icon: UserPlus,
+    module: 'ADMISSIONS',
+    description: 'Online applications, merit list, RTE 25% quota & 1-click convert',
+    subRoutes: ['/dashboard/admissions-v2'],
     section: 'CORE',
   },
   {
@@ -145,6 +160,17 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     section: 'OPERATIONS',
   },
   {
+    id: 'fees-v2',
+    labelKey: 'nav.feesV2',
+    label: 'Fees 2.0',
+    href: '/dashboard/fees-v2',
+    icon: CreditCard,
+    module: 'FEES_FINANCE',
+    description: 'UPI/QR gateway, AutoPay mandates, cheques, day-book & Tally CSV',
+    subRoutes: ['/dashboard/fees-v2'],
+    section: 'OPERATIONS',
+  },
+  {
     id: 'transport',
     labelKey: 'nav.transport',
     label: 'Transport',
@@ -210,6 +236,28 @@ const PRIMARY_MODULES: NavModuleItem[] = [
     module: 'COMMUNICATION',
     description: 'Circulars, parent notices, PTM & events',
     subRoutes: ['/dashboard/communication', '/dashboard/ptm', '/dashboard/events', '/dashboard/parent-portal'],
+    section: 'CAMPUS',
+  },
+  {
+    id: 'parent-portal-v2',
+    labelKey: 'nav.parentPortalV2',
+    label: 'Parent Portal 2.0',
+    href: '/dashboard/parent-portal-v2',
+    icon: UserCheck,
+    module: 'PARENT_PORTAL',
+    description: 'Multi-child switcher, online fees, documents, polls & circular sign-offs',
+    subRoutes: ['/dashboard/parent-portal-v2'],
+    section: 'CAMPUS',
+  },
+  {
+    id: 'grievances',
+    labelKey: 'nav.grievances',
+    label: 'Grievances & Chat',
+    href: '/dashboard/grievances',
+    icon: MessagesSquare,
+    module: 'COMMUNICATION',
+    description: 'Moderated parent-teacher chat, anonymous grievances & surveys',
+    subRoutes: ['/dashboard/grievances'],
     section: 'CAMPUS',
   },
 
@@ -406,8 +454,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 const displayLabel = t(item.labelKey, item.label);
                 const isActive =
                   pathname === item.href ||
-                  (item.href !== '/dashboard' && pathname.startsWith(item.href)) ||
-                  Boolean(item.subRoutes && item.subRoutes.some((sub) => pathname.startsWith(sub)));
+                  (item.href !== '/dashboard' && pathname.startsWith(item.href + '/')) ||
+                  Boolean(
+                    item.subRoutes &&
+                      item.subRoutes.some((sub) => pathname === sub || pathname.startsWith(sub + '/'))
+                  );
 
                 if (isCollapsed) {
                   return (

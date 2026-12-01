@@ -1700,7 +1700,11 @@ async function main() {
   const { seedPhaseA } = await import('./seed-phase-a');
   await seedPhaseA();
 
-  console.log('✅ EDVONEST Database seeded successfully with all modules + Phase A!');
+  // Phase B: Money, Parent Experience, Grievances & Admissions 2.0
+  const { seedPhaseB } = await import('./seed-phase-b');
+  await seedPhaseB();
+
+  console.log('✅ EDVONEST Database seeded successfully with all modules + Phase A + Phase B!');
 }
 
 main()

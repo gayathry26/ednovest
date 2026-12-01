@@ -58,6 +58,10 @@ const ROUTE_LABELS: Record<string, string> = {
   security: 'Security & DPDP Privacy',
   'ai-assistant': 'Help Assistant',
   'multi-campus': 'Multi-Campus Network',
+  'fees-v2': 'Fees 2.0 (Gateway & Tally)',
+  'admissions-v2': 'Admissions 2.0 & RTE Quota',
+  'parent-portal-v2': 'Parent & Student Portal 2.0',
+  grievances: 'Chat, Grievances & Surveys',
 };
 
 export interface BreadcrumbsProps {

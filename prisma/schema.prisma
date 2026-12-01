@@ -2397,3 +2397,225 @@ model ImportJobLog {
   createdAt    DateTime @default(now())
 }
 
+// -------------------------------------------------------------
+// PHASE B: MONEY, PARENT EXPERIENCE, GRIEVANCES & ADMISSIONS 2.0
+// -------------------------------------------------------------
+
+model FeeAutopayMandate {
+  id             String   @id @default(cuid())
+  studentId      String?
+  studentName    String
+  parentName     String
+  mandateType    String   @default("UPI_AUTOPAY") // UPI_AUTOPAY, ENACH
+  handleOrBank   String
+  maxAmount      Float
+  frequency      String   @default("QUARTERLY") // MONTHLY, QUARTERLY, TERM
+  mandateRef     String   @unique
+  status         String   @default("ACTIVE") // ACTIVE, PAUSED, REVOKED
+  nextDebitDate  DateTime
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model LateFeeRule {
+  id          String   @id @default(cuid())
+  name        String
+  graceDays   Int      @default(10)
+  penaltyType String   @default("PER_DAY") // FLAT, PER_DAY, PERCENT
+  amount      Float    @default(50)
+  maxCap      Float    @default(1500)
+  isActive    Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
+model InstantFeeCharge {
+  id          String   @id @default(cuid())
+  title       String   // Relief Fund, Annual Day, Olympiad, Field Trip
+  category    String   @default("EVENT") // EVENT, RELIEF_FUND, EXAM_EXTRA, MISC
+  classScope  String   @default("ALL")
+  amount      Float
+  dueDate     DateTime
+  collected   Float    @default(0)
+  paidCount   Int      @default(0)
+  status      String   @default("ACTIVE") // ACTIVE, CLOSED
+  createdAt   DateTime @default(now())
+}
+
+model ChequeDdInstrument {
+  id             String    @id @default(cuid())
+  instrumentNo   String    @unique
+  instrumentType String    @default("CHEQUE") // CHEQUE, DD
+  bankName       String
+  studentName    String
+  invoiceNumber  String?
+  amount         Float
+  issueDate      DateTime
+  status         String    @default("RECEIVED") // RECEIVED, DEPOSITED, CLEARED, BOUNCED
+  bounceCharge   Float     @default(0)
+  remarks        String?
+  updatedAt      DateTime  @updatedAt
+  createdAt      DateTime  @default(now())
+}
+
+model ReceiptSeriesConfig {
+  id            String   @id @default(cuid())
+  campusCode    String   @unique
+  campusName    String
+  prefix        String   // e.g. EDV-CHN-26
+  nextNumber    Int      @default(1001)
+  financialYear String   @default("2026-27")
+  updatedAt     DateTime @updatedAt
+}
+
+model StudentAdvanceCredit {
+  id          String   @id @default(cuid())
+  studentName String
+  admissionNo String
+  amount      Float
+  remaining   Float
+  mode        String   @default("UPI")
+  referenceNo String
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model DocumentRequest {
+  id            String   @id @default(cuid())
+  requestNo     String   @unique
+  studentName   String
+  admissionNo   String
+  parentName    String
+  docType       String   // BONAFIDE, TC, MARKSHEET, STUDY_CERT, FEE_CERT
+  purpose       String
+  status        String   @default("PENDING") // PENDING, PROCESSING, READY, ISSUED, REJECTED
+  remarks       String?
+  requestedAt   DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model CircularAcknowledgement {
+  id             String   @id @default(cuid())
+  announcementId String
+  parentUserId   String
+  parentName     String
+  acknowledgedAt DateTime @default(now())
+
+  @@unique([announcementId, parentUserId])
+}
+
+model SchoolPoll {
+  id          String           @id @default(cuid())
+  question    String
+  optionsJson String           @db.Text // JSON string[]
+  audience    String           @default("PARENTS") // PARENTS, TEACHERS, ALL
+  closesAt    DateTime
+  isActive    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  votes       SchoolPollVote[]
+}
+
+model SchoolPollVote {
+  id          String     @id @default(cuid())
+  pollId      String
+  voterId     String
+  voterName   String
+  optionIndex Int
+  votedAt     DateTime   @default(now())
+  poll        SchoolPoll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+
+  @@unique([pollId, voterId])
+}
+
+model ModeratedChatMessage {
+  id               String   @id @default(cuid())
+  threadKey        String   // e.g. parent1-teacher_math
+  senderId         String
+  senderName       String
+  senderRole       String
+  recipientName    String
+  studentContext   String?
+  body             String   @db.Text
+  moderationStatus String   @default("APPROVED") // APPROVED, FLAGGED, HIDDEN
+  moderationNote   String?
+  createdAt        DateTime @default(now())
+}
+
+model GrievanceTicket {
+  id             String    @id @default(cuid())
+  ticketNo       String    @unique
+  category       String    // ACADEMICS, TRANSPORT, FEES, FACILITIES, SAFETY, OTHER
+  subject        String
+  description    String    @db.Text
+  submittedById  String
+  submittedBy    String
+  isAnonymous    Boolean   @default(false)
+  priority       String    @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  status         String    @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED, CLOSED
+  assignedTo     String?
+  resolutionNote String?   @db.Text
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model SchoolSurvey {
+  id            String           @id @default(cuid())
+  title         String
+  description   String?
+  questionsJson String           @db.Text // JSON array of { id, prompt, type }
+  audience      String           @default("PARENTS")
+  isActive      Boolean          @default(true)
+  createdAt     DateTime         @default(now())
+  responses     SurveyResponse[]
+}
+
+model SurveyResponse {
+  id             String       @id @default(cuid())
+  surveyId       String
+  respondentId   String
+  respondentName String
+  answersJson    String       @db.Text
+  rating         Int          @default(5)
+  submittedAt    DateTime     @default(now())
+  survey         SchoolSurvey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+}
+
+model ClassSeatMatrix {
+  id             String   @id @default(cuid())
+  className      String   @unique
+  academicYear   String   @default("2026-2027")
+  totalSeats     Int      @default(60)
+  generalSeats   Int      @default(40)
+  rteQuotaSeats  Int      @default(15)
+  staffWardSeats Int      @default(5)
+  filledSeats    Int      @default(0)
+  waitlistCount  Int      @default(0)
+  applicationFee Float    @default(500)
+  updatedAt      DateTime @updatedAt
+}
+
+model OnlineAdmissionLead {
+  id                String    @id @default(cuid())
+  applicationNo     String    @unique
+  studentName       String
+  dob               String
+  gender            String    @default("MALE")
+  applyingClass     String
+  boardPreference   String    @default("CBSE") // CBSE, ICSE, TN_STATE
+  quotaCategory     String    @default("GENERAL") // GENERAL, RTE, STAFF_WARD, SIBLING
+  parentName        String
+  parentPhone       String
+  parentEmail       String
+  leadSource        String    @default("WEBSITE") // WEBSITE, WALK_IN, REFERRAL, SOCIAL, NEWSPAPER
+  documentsJson     String?   @db.Text
+  applicationFeePaid Boolean  @default(false)
+  feePaymentRef     String?
+  entranceScore     Float?
+  interviewDate     DateTime?
+  meritRank         Int?
+  status            String    @default("APPLIED") // ENQUIRY, APPLIED, TEST_SCHEDULED, MERIT_LISTED, WAITLISTED, OFFERED, CONVERTED, REJECTED
+  convertedStudentId String?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
