@@ -153,22 +153,8 @@ export const MODULE_HUBS: Record<string, ModuleHubConfig> = {
     badge: 'Mobile Ready',
     items: [
       {
-        title: 'Mark Attendance',
-        description: 'Open the centralized attendance workspace to mark daily or period roll call.',
-        icon: CalendarCheck,
-        href: '/dashboard/attendance',
-        badge: 'Workspace',
-      },
-      {
-        title: 'Daily Attendance',
-        description: 'Mark and review daily attendance in the common attendance workspace.',
-        icon: CalendarDays,
-        href: '/dashboard/attendance',
-        badge: 'Workspace',
-      },
-      {
         title: 'Class Attendance',
-        description: 'Class and section attendance register in the common attendance workspace.',
+        description: 'Open the centralized attendance workspace for daily or period-wise class roll call.',
         icon: Users,
         href: '/dashboard/attendance',
         badge: 'Workspace',
