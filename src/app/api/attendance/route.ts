@@ -48,6 +48,7 @@ export async function GET(req: NextRequest) {
       },
       include: {
         student: { include: { user: true } },
+        section: { include: { class: true } },
         timetableEntry: { include: { subject: true } },
       },
       orderBy: [{ periodIndex: 'asc' }, { createdAt: 'asc' }],

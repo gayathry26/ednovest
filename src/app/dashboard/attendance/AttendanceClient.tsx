@@ -34,6 +34,10 @@ import {
   AttendanceCorrectionsPanel,
 } from '@/components/attendance/AttendanceMonthlyAndCorrections';
 import {
+  AttendanceActionModals,
+  AttendanceModalMode,
+} from '@/components/attendance/AttendanceActionModals';
+import {
   isOnline,
   queueOfflineAttendance,
   getOfflineAttendanceCount,
@@ -118,26 +122,26 @@ export const AttendanceClient: React.FC<{
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [offlineNotice, setOfflineNotice] = useState(false);
   const [pendingSyncCount, setPendingSyncCount] = useState(0);
+  const [activeModal, setActiveModal] = useState<AttendanceModalMode>(null);
+  const [refreshNonce, setRefreshNonce] = useState(0);
 
-  // Connect Module Hub Feature Cards with interactive client states
+  // Connect the 3 Attendance Module Cards to their dedicated modals
   useModuleAction({
     onAction: (action) => {
       if (action === 'save') handleSave();
     },
     onView: (view) => {
-      if (view === 'daily' || view === 'default') {
-        setSelectedDate(new Date().toISOString().slice(0, 10));
-        setStudentFilter('');
-        showToast('Viewing Daily Morning Attendance Register', 'info');
-      }
-      if (view === 'history') {
-        showToast('Historical Attendance Register Active', 'info');
+      if (view === 'mark' || view === 'default') {
+        setActiveModal('mark');
+      } else if (view === 'daily') {
+        setActiveModal('daily');
+      } else if (view === 'class') {
+        setActiveModal('class');
       }
     },
     onFilter: (filter) => {
       if (filter === 'absent') {
         setStudentFilter('Absent');
-        showToast('Filtered Absentees Record', 'info');
       }
       if (filter === 'ALL') {
         setStudentFilter('');
@@ -214,7 +218,7 @@ export const AttendanceClient: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [sectionStudents, selectedSectionId, selectedDate, selectedPeriod]);
+  }, [sectionStudents, selectedSectionId, selectedDate, selectedPeriod, refreshNonce]);
 
   const handleStatusChange = (studentId: string, status: string) => {
     setAttendanceState((prev) => ({
@@ -840,6 +844,29 @@ export const AttendanceClient: React.FC<{
       </Card>
         </>
       )}
+
+      {/* Dedicated Modals for Mark Attendance, Daily Attendance Summary, and Class Attendance */}
+      <AttendanceActionModals
+        activeModal={activeModal}
+        onClose={() => {
+          setActiveModal(null);
+          if (typeof window !== 'undefined' && window.location.search.includes('view=')) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        }}
+        onSwitchModal={(mode) => setActiveModal(mode)}
+        classes={classes}
+        allStudents={initialStudents}
+        selectedClassId={selectedClassId}
+        selectedSectionId={selectedSectionId}
+        selectedDate={selectedDate}
+        onSelectContext={(clsId, secId, date) => {
+          setSelectedClassId(clsId);
+          setSelectedSectionId(secId);
+          if (date) setSelectedDate(date);
+        }}
+        onSaved={() => setRefreshNonce((n) => n + 1)}
+      />
     </div>
   );
 };
