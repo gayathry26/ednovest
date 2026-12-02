@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { canAccessModule } from '@/lib/permissions';
 import { logAudit } from '@/lib/audit';
+import { dispatchNotification } from '@/lib/notifications';
 import { prisma } from '@/lib/db';
 import {
   getDailySubstitutionBoard,
@@ -101,6 +102,32 @@ export async function POST(req: NextRequest) {
         periodIndex: saved.periodIndex,
       }),
     });
+
+    // Notify substitute teacher (and absent teacher) immediately
+    const subDetails = await prisma.substituteAssignment.findUnique({
+      where: { id: saved.id },
+      include: {
+        substituteTeacher: { include: { user: { select: { id: true, firstName: true, lastName: true } } } },
+        absentTeacher: { include: { user: { select: { id: true, firstName: true, lastName: true } } } },
+        section: { include: { class: true } },
+        subject: true,
+        timetableEntry: { include: { classroom: true } },
+      },
+    });
+    if (subDetails?.substituteTeacher?.user?.id) {
+      const origName = `${subDetails.absentTeacher.user.firstName} ${subDetails.absentTeacher.user.lastName}`.trim();
+      const roomLabel = subDetails.timetableEntry?.classroom
+        ? `${subDetails.timetableEntry.classroom.name} (${subDetails.timetableEntry.classroom.roomNumber})`
+        : subDetails.timetableEntry?.roomNumber || subDetails.section.roomNo || 'Room TBA';
+      await dispatchNotification({
+        userId: subDetails.substituteTeacher.user.id,
+        title: `Substitute Duty Assigned: ${subDetails.subject?.name || 'Class'}`,
+        message: `Cover Period ${subDetails.periodIndex} on ${dateStr} for ${origName} in ${subDetails.section.class.name} – Section ${subDetails.section.name} (${roomLabel}).`,
+        type: 'SUBSTITUTE_ALERT',
+        link: '/dashboard/my-timetable',
+        channels: ['IN_APP'],
+      });
+    }
 
     return NextResponse.json({ success: true, assignment: saved });
   } catch (error: any) {

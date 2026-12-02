@@ -16,7 +16,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { TimetableGrid } from '@/components/ui/TimetableGrid';
+import { TeacherTimetableWidget } from '@/components/dashboard/TeacherTimetableWidget';
 import { CalendarWidget } from '@/components/ui/CalendarWidget';
 import { DonutChart } from '@/components/ui/DonutChart';
 import { AnnouncementsCard } from '@/components/dashboard/AnnouncementsCard';
@@ -80,10 +80,10 @@ export const TeacherDashboardView: React.FC<TeacherDashboardProps> = ({
         />
       </div>
 
-      {/* Row 2: 8-Col Live Teaching / Advisor Timetable + 4-Col Lesson Plans & Quick Actions */}
+      {/* Row 2: 8-Col Live Teacher Personal Timetable Widget + 4-Col Lesson Plans & Quick Actions */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
         <div className="xl:col-span-8">
-          <TimetableGrid actionHref="/dashboard/timetable" />
+          <TeacherTimetableWidget />
         </div>
 
         <div className="xl:col-span-4 flex flex-col gap-6">

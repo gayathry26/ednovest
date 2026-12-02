@@ -14,6 +14,10 @@ import {
   validateTimetableForPublish,
   validateTimetableSlot,
 } from '@/lib/timetable/validation';
+import {
+  loadTimetableSnapshot,
+  notifyTeachersOnTimetablePublish,
+} from '@/lib/timetable/notifications';
 
 const ADMIN_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'];
 
@@ -441,6 +445,11 @@ export async function POST(req: NextRequest) {
             continue;
           }
 
+          const prevSlots = existingPub
+            ? await loadTimetableSnapshot(existingPub.id)
+            : [];
+          const nextSlots = await loadTimetableSnapshot(targetDraft.id);
+
           const now = new Date();
           await prisma.$transaction(async (tx) => {
             await tx.timetable.updateMany({
@@ -456,6 +465,13 @@ export async function POST(req: NextRequest) {
                 updatedAt: now,
               },
             });
+          });
+
+          await notifyTeachersOnTimetablePublish({
+            className: section.class.name,
+            sectionName: targetSec.name,
+            previousSlots: prevSlots,
+            nextSlots,
           });
 
           results.push({
@@ -645,6 +661,15 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      const previousPublished = await prisma.timetable.findFirst({
+        where: { schoolId, academicYearId, sectionId, status: 'PUBLISHED' },
+        orderBy: { version: 'desc' },
+      });
+      const prevSlots = previousPublished
+        ? await loadTimetableSnapshot(previousPublished.id)
+        : [];
+      const nextSlots = await loadTimetableSnapshot(draft.id);
+
       const now = new Date();
       const published = await prisma.$transaction(async (tx) => {
         await tx.timetable.updateMany({
@@ -666,6 +691,13 @@ export async function POST(req: NextRequest) {
             updatedAt: now,
           },
         });
+      });
+
+      await notifyTeachersOnTimetablePublish({
+        className: section.class.name,
+        sectionName: section.name,
+        previousSlots: prevSlots,
+        nextSlots,
       });
 
       await logAudit({
