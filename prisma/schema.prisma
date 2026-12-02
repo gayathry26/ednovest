@@ -190,6 +190,8 @@ model Class {
   teacherAllocations TeacherAllocation[]
   promotionsFrom StudentPromotionLog[] @relation("FromClass")
   promotionsTo   StudentPromotionLog[] @relation("ToClass")
+  assessmentConfigurations AssessmentConfiguration[]
+  studentExamMarks         StudentExamMark[]
 }
 
 model Section {
@@ -216,6 +218,7 @@ model Section {
   substituteSlots   SubstituteAssignment[]
   teacherAllocations TeacherAllocation[]
   advisorLogs       ClassAdvisorAssignmentLog[]
+  studentExamMarks  StudentExamMark[]
 }
 
 model ClassAdvisorAssignmentLog {
@@ -261,6 +264,8 @@ model Subject {
   mockTests        MockTest[]
   learningPaths    LearningPath[]
   revisionSchedules RevisionSchedule[]
+  assessmentConfigurations AssessmentConfiguration[]
+  studentExamMarks         StudentExamMark[]
 }
 
 model Chapter {
@@ -373,6 +378,7 @@ model StudentProfile {
   lmsEnrollments       LmsEnrollment[]
   liveClassAttendances LiveClassAttendance[]
   skillEnrollments     SkillProgramEnrollment[]
+  studentExamMarks     StudentExamMark[]
 }
 
 model StudentDocument {
@@ -1742,9 +1748,11 @@ model Exam {
 
   academicYear       AcademicYear?       @relation(fields: [academicYearId], references: [id])
   gradingScheme      GradingScheme?      @relation(fields: [gradingSchemeId], references: [id], onDelete: SetNull)
-  schedules          ExamSchedule[]
-  coScholasticGrades CoScholasticGrade[]
-  results            ExamResultSummary[]
+  schedules                ExamSchedule[]
+  coScholasticGrades       CoScholasticGrade[]
+  results                  ExamResultSummary[]
+  assessmentConfigurations AssessmentConfiguration[]
+  studentExamMarks         StudentExamMark[]
 
   @@index([academicYearId, status])
 }
@@ -2990,8 +2998,9 @@ model GradingScheme {
   isDefault   Boolean  @default(false)
   createdAt   DateTime @default(now())
 
-  bands GradingScaleBand[]
-  exams Exam[]
+  bands                    GradingScaleBand[]
+  exams                    Exam[]
+  assessmentConfigurations AssessmentConfiguration[]
 
   @@unique([schoolId, code])
 }
@@ -3201,5 +3210,126 @@ model SkillProgramSession {
   program SkillProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
 
   @@index([programId, sessionDate])
+}
+
+// -------------------------------------------------------------
+// ENTERPRISE GRADEBOOK: DYNAMIC ASSESSMENT CONFIG & COMPONENT MARKS
+// -------------------------------------------------------------
+
+model AssessmentConfiguration {
+  id                String   @id @default(cuid())
+  schoolId          String   @default("edvonest-main-school")
+  examId            String
+  classId           String
+  subjectId         String
+  maximumMarks      Float    @default(100)
+  passingMarks      Float    @default(33)
+  calculationMethod String   @default("SUM") @db.VarChar(24) // SUM, WEIGHTED
+  roundingRule      String   @default("TWO_DECIMALS") @db.VarChar(24) // TWO_DECIMALS, NEAREST_INT, NEAREST_HALF, CEIL
+  gradingSchemeId   String?
+  isLocked          Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  exam          Exam                  @relation(fields: [examId], references: [id], onDelete: Cascade)
+  class         Class                 @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subject       Subject               @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  gradingScheme GradingScheme?        @relation(fields: [gradingSchemeId], references: [id], onDelete: SetNull)
+  components    AssessmentComponent[]
+  studentMarks  StudentExamMark[]
+
+  @@unique([examId, classId, subjectId])
+  @@index([schoolId, examId, classId])
+}
+
+model AssessmentComponent {
+  id                        String   @id @default(cuid())
+  assessmentConfigurationId String
+  componentName             String   @db.VarChar(64) // Theory, Practical, Internal Assessment, Project, Oral
+  componentType             String   @default("THEORY") @db.VarChar(24) // THEORY, PRACTICAL, INTERNAL, PROJECT, ORAL, CUSTOM
+  maximumMarks              Float    @default(100)
+  passingMarks              Float?
+  weightage                 Float    @default(100)
+  displayOrder              Int      @default(1)
+  isRequired                Boolean  @default(true)
+
+  configuration AssessmentConfiguration @relation(fields: [assessmentConfigurationId], references: [id], onDelete: Cascade)
+  studentMarks  StudentComponentMark[]
+
+  @@index([assessmentConfigurationId, displayOrder])
+}
+
+model StudentExamMark {
+  id                        String    @id @default(cuid())
+  schoolId                  String    @default("edvonest-main-school")
+  examId                    String
+  studentId                 String
+  classId                   String
+  sectionId                 String
+  subjectId                 String
+  assessmentConfigurationId String
+  status                    String    @default("DRAFT") @db.VarChar(24) // DRAFT, SUBMITTED, APPROVED, RETURNED, FINALIZED, PUBLISHED
+  attendanceStatus          String    @default("PRESENT") @db.VarChar(24) // PRESENT, ABSENT, EXEMPTED, MEDICAL_LEAVE, WITHHELD
+  totalMarks                Float?
+  maxMarks                  Float     @default(100)
+  percentage                Float?
+  grade                     String?   @db.VarChar(24)
+  gradePoint                Float?
+  isPassed                  Boolean?
+  remarks                   String?   @db.Text
+  returnReason              String?   @db.Text
+  enteredById               String?
+  submittedById             String?
+  submittedAt               DateTime?
+  approvedById              String?
+  approvedAt                DateTime?
+  finalizedById             String?
+  finalizedAt               DateTime?
+  createdAt                 DateTime  @default(now())
+  updatedAt                 DateTime  @updatedAt
+
+  exam          Exam                    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student       StudentProfile          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class         Class                   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  section       Section                 @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  subject       Subject                 @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  configuration AssessmentConfiguration @relation(fields: [assessmentConfigurationId], references: [id], onDelete: Cascade)
+  components    StudentComponentMark[]
+  auditLogs     MarksAuditLog[]
+
+  @@unique([examId, studentId, subjectId])
+  @@index([examId, classId, sectionId, subjectId])
+  @@index([examId, studentId])
+  @@index([status])
+}
+
+model StudentComponentMark {
+  id                    String  @id @default(cuid())
+  studentExamMarkId     String
+  assessmentComponentId String
+  marksObtained         Float?
+  attendanceStatus      String  @default("PRESENT") @db.VarChar(24) // PRESENT, ABSENT, EXEMPTED, MEDICAL_LEAVE
+  remarks               String?
+
+  studentExamMark StudentExamMark     @relation(fields: [studentExamMarkId], references: [id], onDelete: Cascade)
+  component       AssessmentComponent @relation(fields: [assessmentComponentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentExamMarkId, assessmentComponentId])
+}
+
+model MarksAuditLog {
+  id                String   @id @default(cuid())
+  studentExamMarkId String
+  action            String   @db.VarChar(32) // SAVE_DRAFT, SAVE_MARKS, SUBMIT, APPROVE, RETURN, FINALIZE, REOPEN, PUBLISH
+  previousValue     String?  @db.Text
+  updatedValue      String?  @db.Text
+  changedById       String
+  changedByName     String
+  reason            String?  @db.Text
+  changedAt         DateTime @default(now())
+
+  studentExamMark StudentExamMark @relation(fields: [studentExamMarkId], references: [id], onDelete: Cascade)
+
+  @@index([studentExamMarkId, changedAt])
 }
 

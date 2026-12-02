@@ -27,6 +27,7 @@ import { showToast } from '@/components/ui/Toast';
 import { formatDate, calculateGrade } from '@/lib/formatters';
 import { useModuleAction } from '@/lib/useModuleAction';
 import { ExamsEnterprisePanels } from '@/components/exams/ExamsEnterprisePanels';
+import { GradebookWorkspace } from '@/components/exams/GradebookWorkspace';
 
 export const ExamsClient: React.FC<{
   exams: any[];
@@ -34,7 +35,15 @@ export const ExamsClient: React.FC<{
   students: any[];
   subjects?: any[];
 }> = ({ exams: initialExams, userRole, students, subjects = [] }) => {
-  const [activeTab, setActiveTab] = useState('results');
+  const canUseGradebook = [
+    'SUPER_ADMIN',
+    'SCHOOL_ADMIN',
+    'PRINCIPAL',
+    'VICE_PRINCIPAL',
+    'TEACHER',
+    'CLASS_TEACHER',
+  ].includes(userRole);
+  const [activeTab, setActiveTab] = useState(canUseGradebook ? 'gradebook' : 'results');
   const [exams, setExams] = useState(initialExams);
   const [selectedExam, setSelectedExam] = useState<any>(exams[0] || null);
   const [activeSchedule, setActiveSchedule] = useState<any | null>(null);
@@ -55,11 +64,10 @@ export const ExamsClient: React.FC<{
       if (tab === 'completed' || tab === 'grades' || tab === 'report-cards') setActiveTab('completed');
       if (tab === 'upcoming' || tab === 'default') setActiveTab('upcoming');
       if (tab === 'marks') {
-        const withSched = exams.find((e) => e.schedules && e.schedules.length > 0);
-        if (withSched && withSched.schedules[0]) {
-          handleOpenMarksEntry(withSched.schedules[0]);
+        if (canUseGradebook) {
+          setActiveTab('gradebook');
         } else {
-          setActiveTab('upcoming');
+          setActiveTab('results');
         }
       }
     },
@@ -77,6 +85,9 @@ export const ExamsClient: React.FC<{
   });
 
   const tabs: TabItem[] = [
+    ...(canUseGradebook
+      ? [{ id: 'gradebook', label: 'Marks Entry & Gradebook', count: exams.length }]
+      : []),
     { id: 'results', label: 'Results, Rankings & Report Cards', count: exams.length },
     { id: 'upcoming', label: 'Upcoming Exams', count: exams.filter((e) => !e.isLocked && e.isPublished).length },
     { id: 'completed', label: 'Completed & Finalized', count: exams.filter((e) => e.isLocked).length },
@@ -90,20 +101,12 @@ export const ExamsClient: React.FC<{
     return true;
   });
 
-  const handleOpenMarksEntry = (schedule: any) => {
-    setActiveSchedule(schedule);
-    const initialMap: Record<string, { theory: number; practical: number; remarks: string }> = {};
-
-    students.forEach((s) => {
-      const existing = schedule.markEntries?.find((m: any) => m.studentId === s.id);
-      initialMap[s.id] = {
-        theory: existing?.theoryMarks || 0,
-        practical: existing?.practicalMarks || 0,
-        remarks: existing?.remarks || '',
-      };
-    });
-
-    setMarksState(initialMap);
+  const handleOpenMarksEntry = (_schedule: any) => {
+    if (canUseGradebook) {
+      setActiveTab('gradebook');
+      return;
+    }
+    setActiveSchedule(_schedule);
   };
 
   const handleCreateExam = async (e: React.FormEvent) => {
@@ -295,12 +298,17 @@ export const ExamsClient: React.FC<{
         )}
       </div>
 
-      {/* Tabs: Results & Report Cards, Upcoming, Completed, Drafts */}
+      {/* Tabs: Marks Entry & Gradebook, Results & Report Cards, Upcoming, Completed, Drafts */}
       <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
+
+      {activeTab === 'gradebook' && canUseGradebook && (
+        <GradebookWorkspace userRole={userRole} />
+      )}
 
       {activeTab === 'results' && <ExamsEnterprisePanels />}
 
       {/* Exam Cards Grid */}
+      {activeTab !== 'gradebook' && (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {filteredExams.length === 0 ? (
           <div className="col-span-3 p-8 bg-white border border-[#ECEEF4] rounded-xl text-center text-xs text-[#6B7280]">
@@ -343,9 +351,10 @@ export const ExamsClient: React.FC<{
           })
         )}
       </div>
+      )}
 
       {/* Active Exam Details & Subject Schedules */}
-      {selectedExam && (
+      {activeTab !== 'gradebook' && selectedExam && (
         <Card>
           <CardHeader>
             <div>

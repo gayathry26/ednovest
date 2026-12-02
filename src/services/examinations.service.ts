@@ -171,6 +171,22 @@ export async function publishExamResultsAtomic(params: {
       }
     >();
 
+    const gradebookRows = await tx.studentExamMark.findMany({
+      where: { examId: exam.id },
+      select: {
+        studentId: true,
+        subjectId: true,
+        attendanceStatus: true,
+        totalMarks: true,
+        maxMarks: true,
+        percentage: true,
+        isPassed: true,
+      },
+    });
+    const gbLookup = new Map(
+      gradebookRows.map((g) => [`${g.studentId}::${g.subjectId}`, g])
+    );
+
     for (const sched of exam.schedules) {
       for (const entry of sched.markEntries) {
         const cur = studentMap.get(entry.studentId) || {
@@ -187,17 +203,32 @@ export async function publishExamResultsAtomic(params: {
           subjectCount: 0,
         };
 
-        const obtained = entry.isAbsent
+        const gb = gbLookup.get(`${entry.studentId}::${sched.subjectId}`);
+        if (gb && (gb.attendanceStatus === 'EXEMPTED' || gb.attendanceStatus === 'MEDICAL_LEAVE')) {
+          studentMap.set(entry.studentId, cur);
+          continue; // Exempted subjects are never counted as 0 or failed
+        }
+
+        const effectiveMax = gb?.maxMarks && gb.maxMarks > 0 ? gb.maxMarks : sched.maxMarks;
+        const isAbsent = gb ? gb.attendanceStatus === 'ABSENT' : entry.isAbsent;
+        const obtained = isAbsent
           ? 0
+          : gb && gb.totalMarks !== null
+          ? gb.totalMarks
           : Math.min(sched.maxMarks, (entry.theoryMarks || 0) + (entry.practicalMarks || 0) + (entry.graceMarks || 0));
-        const subjPct = sched.maxMarks > 0 ? (obtained / sched.maxMarks) * 100 : 0;
+        const subjPct =
+          gb?.percentage !== null && gb?.percentage !== undefined
+            ? gb.percentage
+            : effectiveMax > 0
+            ? (obtained / effectiveMax) * 100
+            : 0;
         const g = resolveGrade(subjPct, bands);
 
         cur.totalObtained += obtained;
-        cur.totalMax += sched.maxMarks;
+        cur.totalMax += effectiveMax;
         cur.subjectCount += 1;
-        cur.gradePointsSum += g.gradePoint;
-        if (entry.isAbsent || obtained < sched.passMarks) {
+        cur.gradePointsSum += isAbsent ? 0 : g.gradePoint;
+        if (isAbsent || (gb?.isPassed === false) || (!gb && obtained < sched.passMarks)) {
           cur.failedSubjects += 1;
         }
         studentMap.set(entry.studentId, cur);
@@ -359,7 +390,7 @@ export async function getStudentReportCardPayload(examId: string, studentId: str
   const schemes = await ensureDefaultGradingSchemes(schoolId);
   const defaultScheme = schemes.find((s) => s.isDefault) || schemes[0];
 
-  const [school, exam, student, summary, coScholastic] = await Promise.all([
+  const [school, exam, student, summary, coScholastic, gradebookMarks] = await Promise.all([
     prisma.school.findUnique({ where: { id: schoolId } }).then((s) => s || prisma.school.findFirst()),
     prisma.exam.findUnique({
       where: { id: examId },
@@ -389,37 +420,68 @@ export async function getStudentReportCardPayload(examId: string, studentId: str
       where: { examId, studentId },
       orderBy: { areaName: 'asc' },
     }),
+    prisma.studentExamMark.findMany({
+      where: { examId, studentId },
+      include: {
+        components: {
+          include: { component: true },
+          orderBy: { component: { displayOrder: 'asc' } },
+        },
+      },
+    }),
   ]);
 
   if (!exam || !student) throw new Error('Exam or student record not found.');
 
   const bands = exam.gradingScheme?.bands || defaultScheme?.bands || [];
+  const gbBySub = new Map(gradebookMarks.map((g) => [g.subjectId, g]));
 
   const subjects = exam.schedules
-    .filter((s) => s.markEntries.length > 0)
+    .filter((s) => s.markEntries.length > 0 || gbBySub.has(s.subjectId))
     .map((sched) => {
       const m = sched.markEntries[0];
-      const totalObtained = m.isAbsent
-        ? 0
-        : Math.min(sched.maxMarks, (m.theoryMarks || 0) + (m.practicalMarks || 0) + (m.graceMarks || 0));
-      const pct = sched.maxMarks > 0 ? Number(((totalObtained / sched.maxMarks) * 100).toFixed(1)) : 0;
+      const gb = gbBySub.get(sched.subjectId);
+      const attendanceStatus = gb?.attendanceStatus || (m?.isAbsent ? 'ABSENT' : 'PRESENT');
+      const isAbsent = attendanceStatus === 'ABSENT';
+      const isExempted = attendanceStatus === 'EXEMPTED' || attendanceStatus === 'MEDICAL_LEAVE';
+      const maxMarks = gb?.maxMarks ?? sched.maxMarks;
+      const totalObtained =
+        isAbsent || isExempted
+          ? 0
+          : gb?.totalMarks !== null && gb?.totalMarks !== undefined
+          ? gb.totalMarks
+          : Math.min(sched.maxMarks, (m?.theoryMarks || 0) + (m?.practicalMarks || 0) + (m?.graceMarks || 0));
+      const pct =
+        gb?.percentage !== null && gb?.percentage !== undefined
+          ? gb.percentage
+          : maxMarks > 0
+          ? Number(((totalObtained / maxMarks) * 100).toFixed(1))
+          : 0;
       const g = resolveGrade(pct, bands);
       return {
         subjectId: sched.subjectId,
         subjectName: sched.subject.name,
         subjectCode: sched.subject.code || '',
-        maxMarks: sched.maxMarks,
+        maxMarks,
         passMarks: sched.passMarks,
-        theoryMarks: m.theoryMarks,
-        practicalMarks: m.practicalMarks,
-        graceMarks: m.graceMarks,
+        theoryMarks: m?.theoryMarks ?? 0,
+        practicalMarks: m?.practicalMarks ?? 0,
+        graceMarks: m?.graceMarks ?? 0,
         totalObtained,
-        isAbsent: m.isAbsent,
+        isAbsent,
+        attendanceStatus,
+        components: (gb?.components || []).map((c) => ({
+          name: c.component.componentName,
+          type: c.component.componentType,
+          maxMarks: c.component.maximumMarks,
+          marksObtained: c.marksObtained,
+          attendanceStatus: c.attendanceStatus,
+        })),
         percentage: pct,
-        grade: m.isAbsent ? 'AB' : g.grade,
-        gradePoint: m.isAbsent ? 0 : g.gradePoint,
-        passed: !m.isAbsent && totalObtained >= sched.passMarks,
-        remarks: m.remarks || '',
+        grade: gb?.grade || (isAbsent ? 'AB' : isExempted ? 'EX' : g.grade),
+        gradePoint: gb?.gradePoint ?? (isAbsent ? 0 : g.gradePoint),
+        passed: gb?.isPassed ?? (!isAbsent && totalObtained >= sched.passMarks),
+        remarks: gb?.remarks || m?.remarks || '',
       };
     });
 
