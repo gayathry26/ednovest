@@ -188,12 +188,21 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
 
   const [confirmDialog, setConfirmDialog] = useState<{
     title: string;
-    message: string;
+    message: React.ReactNode;
     confirmLabel: string;
     variant: 'danger' | 'warning';
     onConfirm: () => Promise<void>;
   } | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
+
+  // Admin Section Delete Modal (supports transferring students OR direct Admin force delete)
+  const [deleteSectionModal, setDeleteSectionModal] = useState<{
+    sectionId: string;
+    sectionFullName: string;
+    enrollmentCount: number;
+    siblingSections: Array<{ id: string; name: string }>;
+    transferToSectionId: string;
+  } | null>(null);
 
   const runConfirmedAction = async () => {
     if (!confirmDialog) return;
@@ -206,16 +215,52 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
     }
   };
 
+  const confirmDeleteSectionAction = async () => {
+    if (!deleteSectionModal) return;
+    setConfirmBusy(true);
+    setStatusMessage(null);
+    try {
+      const params = new URLSearchParams({ id: deleteSectionModal.sectionId });
+      if (deleteSectionModal.enrollmentCount > 0) {
+        if (deleteSectionModal.transferToSectionId) {
+          params.set('transferToSectionId', deleteSectionModal.transferToSectionId);
+        } else {
+          params.set('force', 'true');
+        }
+      } else {
+        params.set('force', 'true');
+      }
+      const res = await fetch(`/api/sections?${params.toString()}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to delete section');
+
+      setStatusMessage({ type: 'success', text: data.message });
+      setDeleteSectionModal(null);
+      await reloadData();
+    } catch (err: any) {
+      setStatusMessage({ type: 'error', text: err.message });
+      setDeleteSectionModal(null);
+    } finally {
+      setConfirmBusy(false);
+    }
+  };
+
   const handleDeleteClass = (classId: string, className: string) => {
+    const cls = classes.find((c) => c.id === classId);
+    const enrolled = cls?._count?.enrollments || 0;
+    const secCount = cls?.sections?.length || 0;
     setConfirmDialog({
       title: 'Delete Class',
-      message: `Are you sure you want to delete "${className}"? This action cannot be undone and requires no active student enrollments.`,
-      confirmLabel: 'Delete Class',
+      message:
+        enrolled > 0
+          ? `Class "${className}" currently has ${secCount} section(s) and ${enrolled} enrolled student(s). Confirming as Admin will permanently delete this class, its sections, and remove those enrollments.`
+          : `Are you sure you want to delete "${className}"? This action cannot be undone.`,
+      confirmLabel: enrolled > 0 ? 'Delete Class (Admin)' : 'Delete Class',
       variant: 'danger',
       onConfirm: async () => {
         setStatusMessage(null);
         try {
-          const res = await fetch(`/api/classes?id=${classId}`, { method: 'DELETE' });
+          const res = await fetch(`/api/classes?id=${classId}&force=true`, { method: 'DELETE' });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || 'Failed to delete class');
 
@@ -285,24 +330,24 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
   };
 
   const handleDeleteSection = (sectionId: string, sectionFullName: string) => {
-    setConfirmDialog({
-      title: 'Delete Section',
-      message: `Are you sure you want to delete section "${sectionFullName}"? This action cannot be undone.`,
-      confirmLabel: 'Delete Section',
-      variant: 'danger',
-      onConfirm: async () => {
-        setStatusMessage(null);
-        try {
-          const res = await fetch(`/api/sections?id=${sectionId}`, { method: 'DELETE' });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || 'Failed to delete section');
-
-          setStatusMessage({ type: 'success', text: data.message });
-          await reloadData();
-        } catch (err: any) {
-          setStatusMessage({ type: 'error', text: err.message });
-        }
-      },
+    let enrollmentCount = 0;
+    let siblingSections: Array<{ id: string; name: string }> = [];
+    for (const cls of classes) {
+      const found = (cls.sections || []).find((s: any) => s.id === sectionId);
+      if (found) {
+        enrollmentCount = found._count?.enrollments || 0;
+        siblingSections = (cls.sections || [])
+          .filter((s: any) => s.id !== sectionId)
+          .map((s: any) => ({ id: s.id, name: `${cls.name} – Section ${s.name}` }));
+        break;
+      }
+    }
+    setDeleteSectionModal({
+      sectionId,
+      sectionFullName,
+      enrollmentCount,
+      siblingSections,
+      transferToSectionId: '',
     });
   };
 
@@ -1397,6 +1442,58 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
         confirmLabel={confirmDialog?.confirmLabel || 'Confirm'}
         variant={confirmDialog?.variant || 'danger'}
         isLoading={confirmBusy}
+      />
+
+      <ConfirmationModal
+        isOpen={Boolean(deleteSectionModal)}
+        onClose={() => !confirmBusy && setDeleteSectionModal(null)}
+        onConfirm={confirmDeleteSectionAction}
+        title={`Delete Section "${deleteSectionModal?.sectionFullName || ''}"`}
+        confirmLabel={
+          deleteSectionModal?.enrollmentCount
+            ? deleteSectionModal.transferToSectionId
+              ? 'Transfer & Delete Section'
+              : 'Delete Section (Admin)'
+            : 'Delete Section'
+        }
+        variant="danger"
+        isLoading={confirmBusy}
+        message={
+          deleteSectionModal && deleteSectionModal.enrollmentCount > 0 ? (
+            <div className="space-y-3">
+              <p>
+                <strong>{deleteSectionModal.enrollmentCount} student(s)</strong> are currently enrolled in{' '}
+                <strong>{deleteSectionModal.sectionFullName}</strong>. Choose how to handle them before deleting:
+              </p>
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  Student Action (Admin Access)
+                </label>
+                <select
+                  value={deleteSectionModal.transferToSectionId}
+                  onChange={(e) =>
+                    setDeleteSectionModal({
+                      ...deleteSectionModal,
+                      transferToSectionId: e.target.value,
+                    })
+                  }
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#F2545B]"
+                >
+                  <option value="">
+                    Delete section &amp; unenroll {deleteSectionModal.enrollmentCount} student(s) directly
+                  </option>
+                  {deleteSectionModal.siblingSections.map((sib) => (
+                    <option key={sib.id} value={sib.id}>
+                      Transfer {deleteSectionModal.enrollmentCount} student(s) to {sib.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          ) : (
+            `Are you sure you want to delete section "${deleteSectionModal?.sectionFullName || ''}"? This action cannot be undone.`
+          )
+        }
       />
     </div>
   );

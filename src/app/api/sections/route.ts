@@ -299,40 +299,102 @@ export async function PUT(req: NextRequest) {
 
 /**
  * DELETE /api/sections
- * Deletes a section if no students are actively enrolled.
+ * Admin deletion of a section.
+ * - Supports `?transferToSectionId=<id>` to atomically transfer enrolled students to another section first.
+ * - Supports `?force=true` so Admins can delete a section cleanly even when students/records exist.
  */
 export async function DELETE(req: NextRequest) {
   try {
     const user = await getCurrentUser();
-    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role)) {
+    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role)) {
       return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
+    const force = searchParams.get('force') === 'true';
+    const transferToSectionId = searchParams.get('transferToSectionId') || '';
 
     if (!id) {
       return NextResponse.json({ error: 'Section ID is required' }, { status: 400 });
+    }
+
+    const section = await prisma.section.findUnique({
+      where: { id },
+      include: { class: true },
+    });
+    if (!section) {
+      return NextResponse.json({ error: 'Section not found' }, { status: 404 });
     }
 
     const enrollmentCount = await prisma.studentEnrollment.count({
       where: { sectionId: id },
     });
 
-    if (enrollmentCount > 0) {
+    if (enrollmentCount > 0 && !force && !transferToSectionId) {
       return NextResponse.json(
         {
-          error: `Cannot delete section: ${enrollmentCount} student(s) are actively enrolled in this section. Transfer students first.`,
+          error: `Cannot delete section: ${enrollmentCount} student(s) are actively enrolled in this section. Transfer students or confirm Admin Delete.`,
+          enrollmentCount,
         },
         { status: 400 }
       );
     }
 
-    await prisma.section.delete({
-      where: { id },
-    });
+    let transferredToName: string | null = null;
+    if (transferToSectionId) {
+      if (transferToSectionId === id) {
+        return NextResponse.json({ error: 'Cannot transfer students into the same section being deleted.' }, { status: 400 });
+      }
+      const targetSec = await prisma.section.findUnique({
+        where: { id: transferToSectionId },
+        include: { class: true },
+      });
+      if (!targetSec) {
+        return NextResponse.json({ error: 'Target transfer section not found.' }, { status: 404 });
+      }
+      transferredToName = `${targetSec.class.name} - Section ${targetSec.name}`;
 
-    return NextResponse.json({ message: 'Section deleted successfully.' });
+      await prisma.$transaction(async (tx) => {
+        await tx.studentEnrollment.updateMany({
+          where: { sectionId: id },
+          data: { sectionId: targetSec.id, classId: targetSec.classId },
+        });
+        await tx.studentExamMark.updateMany({
+          where: { sectionId: id },
+          data: { sectionId: targetSec.id, classId: targetSec.classId },
+        });
+        await tx.attendanceRecord.deleteMany({ where: { sectionId: id } });
+        await tx.timetableEntry.deleteMany({ where: { sectionId: id } });
+        await tx.timetable.deleteMany({ where: { sectionId: id } });
+        await tx.substituteAssignment.deleteMany({ where: { sectionId: id } });
+        await tx.teacherAllocation.deleteMany({ where: { sectionId: id } });
+        await tx.classAdvisorAssignmentLog.deleteMany({ where: { sectionId: id } });
+        await tx.homework.deleteMany({ where: { sectionId: id } });
+        await tx.lessonPlan.deleteMany({ where: { sectionId: id } });
+        await tx.section.delete({ where: { id } });
+      });
+    } else {
+      await prisma.$transaction(async (tx) => {
+        await tx.studentEnrollment.deleteMany({ where: { sectionId: id } });
+        await tx.studentExamMark.deleteMany({ where: { sectionId: id } });
+        await tx.attendanceRecord.deleteMany({ where: { sectionId: id } });
+        await tx.timetableEntry.deleteMany({ where: { sectionId: id } });
+        await tx.timetable.deleteMany({ where: { sectionId: id } });
+        await tx.substituteAssignment.deleteMany({ where: { sectionId: id } });
+        await tx.teacherAllocation.deleteMany({ where: { sectionId: id } });
+        await tx.classAdvisorAssignmentLog.deleteMany({ where: { sectionId: id } });
+        await tx.homework.deleteMany({ where: { sectionId: id } });
+        await tx.lessonPlan.deleteMany({ where: { sectionId: id } });
+        await tx.section.delete({ where: { id } });
+      });
+    }
+
+    return NextResponse.json({
+      message: transferredToName
+        ? `Section "${section.class.name} - ${section.name}" deleted and ${enrollmentCount} student(s) transferred to ${transferredToName}.`
+        : `Section "${section.class.name} - ${section.name}" deleted successfully.`,
+    });
   } catch (error: any) {
     console.error('Error deleting section:', error);
     return NextResponse.json({ error: error.message || 'Failed to delete section' }, { status: 500 });

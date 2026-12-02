@@ -253,40 +253,71 @@ export async function PUT(req: NextRequest) {
 
 /**
  * DELETE /api/classes
- * Deletes a class if no student enrollments exist.
+ * Admin deletion of a class. Supports `?force=true` for clean transactional removal.
  */
 export async function DELETE(req: NextRequest) {
   try {
     const user = await getCurrentUser();
-    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role)) {
+    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role)) {
       return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
+    const force = searchParams.get('force') === 'true';
 
     if (!id) {
       return NextResponse.json({ error: 'Class ID is required' }, { status: 400 });
+    }
+
+    const targetClass = await prisma.class.findUnique({
+      where: { id },
+      include: { sections: { select: { id: true } } },
+    });
+    if (!targetClass) {
+      return NextResponse.json({ error: 'Class not found' }, { status: 404 });
     }
 
     const enrollmentCount = await prisma.studentEnrollment.count({
       where: { classId: id },
     });
 
-    if (enrollmentCount > 0) {
+    if (enrollmentCount > 0 && !force) {
       return NextResponse.json(
         {
-          error: `Cannot delete class: ${enrollmentCount} student(s) are actively enrolled in this class. Transfer or promote students before deleting.`,
+          error: `Cannot delete class: ${enrollmentCount} student(s) are actively enrolled in this class.`,
+          enrollmentCount,
         },
         { status: 400 }
       );
     }
 
-    await prisma.class.delete({
-      where: { id },
+    const sectionIds = targetClass.sections.map((s) => s.id);
+
+    await prisma.$transaction(async (tx) => {
+      if (sectionIds.length > 0) {
+        await tx.attendanceRecord.deleteMany({ where: { sectionId: { in: sectionIds } } });
+        await tx.timetableEntry.deleteMany({ where: { sectionId: { in: sectionIds } } });
+        await tx.timetable.deleteMany({ where: { sectionId: { in: sectionIds } } });
+        await tx.substituteAssignment.deleteMany({ where: { sectionId: { in: sectionIds } } });
+        await tx.classAdvisorAssignmentLog.deleteMany({ where: { sectionId: { in: sectionIds } } });
+      }
+      await tx.studentExamMark.deleteMany({ where: { classId: id } });
+      await tx.assessmentConfiguration.deleteMany({ where: { classId: id } });
+      await tx.studentEnrollment.deleteMany({ where: { classId: id } });
+      await tx.teacherAllocation.deleteMany({ where: { classId: id } });
+      await tx.homework.deleteMany({ where: { classId: id } });
+      await tx.lessonPlan.deleteMany({ where: { classId: id } });
+      await tx.feeStructure.deleteMany({ where: { classId: id } });
+      await tx.studentPromotionLog.deleteMany({
+        where: { OR: [{ fromClassId: id }, { toClassId: id }] },
+      });
+      await tx.subject.updateMany({ where: { classId: id }, data: { classId: null } });
+      await tx.section.deleteMany({ where: { classId: id } });
+      await tx.class.delete({ where: { id } });
     });
 
-    return NextResponse.json({ message: 'Class deleted successfully.' });
+    return NextResponse.json({ message: `Class "${targetClass.name}" deleted successfully.` });
   } catch (error: any) {
     console.error('Error deleting class:', error);
     return NextResponse.json({ error: error.message || 'Failed to delete class' }, { status: 500 });
