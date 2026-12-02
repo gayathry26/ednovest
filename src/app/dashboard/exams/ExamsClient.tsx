@@ -28,6 +28,7 @@ import { formatDate, calculateGrade } from '@/lib/formatters';
 import { useModuleAction } from '@/lib/useModuleAction';
 import { ExamsEnterprisePanels } from '@/components/exams/ExamsEnterprisePanels';
 import { GradebookWorkspace } from '@/components/exams/GradebookWorkspace';
+import { ReportCardManagementClient } from '@/components/report-cards/ReportCardManagementClient';
 
 export const ExamsClient: React.FC<{
   exams: any[];
@@ -62,7 +63,8 @@ export const ExamsClient: React.FC<{
     },
     onTab: (tab) => {
       if (tab === 'schedules' || tab === 'drafts') setActiveTab('drafts');
-      if (tab === 'completed' || tab === 'grades' || tab === 'report-cards') setActiveTab('completed');
+      if (tab === 'completed' || tab === 'grades') setActiveTab('completed');
+      if (tab === 'report-cards') setActiveTab('report-cards');
       if (tab === 'upcoming' || tab === 'default') setActiveTab('upcoming');
       if (tab === 'marks') {
         if (canUseGradebook) {
@@ -89,7 +91,8 @@ export const ExamsClient: React.FC<{
     ...(canUseGradebook
       ? [{ id: 'gradebook', label: 'Marks Entry & Gradebook', count: exams.length }]
       : []),
-    { id: 'results', label: 'Results, Rankings & Report Cards', count: exams.length },
+    { id: 'report-cards', label: 'Report Cards', count: exams.length },
+    { id: 'results', label: 'Results & Rankings', count: exams.length },
     { id: 'upcoming', label: 'Upcoming Exams', count: exams.filter((e) => !e.isLocked && e.isPublished).length },
     { id: 'completed', label: 'Completed & Finalized', count: exams.filter((e) => e.isLocked).length },
     { id: 'drafts', label: 'Draft Schedules', count: exams.filter((e) => !e.isPublished).length },
@@ -307,10 +310,14 @@ export const ExamsClient: React.FC<{
         <GradebookWorkspace userRole={userRole} refreshSignal={gradebookRefreshSignal} />
       )}
 
+      {activeTab === 'report-cards' && (
+        <ReportCardManagementClient userRole={userRole} />
+      )}
+
       {activeTab === 'results' && <ExamsEnterprisePanels />}
 
       {/* Exam Cards Grid */}
-      {activeTab !== 'gradebook' && (
+      {activeTab !== 'gradebook' && activeTab !== 'report-cards' && (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {filteredExams.length === 0 ? (
           <div className="col-span-3 p-8 bg-white border border-[#ECEEF4] rounded-xl text-center text-xs text-[#6B7280]">

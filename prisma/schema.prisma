@@ -160,8 +160,11 @@ model AcademicYear {
   timetables        Timetable[]
   timetableEntries  TimetableEntry[]
   feeStructures     FeeStructure[]
-  exams             Exam[]
-  teacherAllocations TeacherAllocation[]
+  exams                    Exam[]
+  teacherAllocations       TeacherAllocation[]
+  reportCardConfigs        ReportCardConfiguration[]
+  reportCardBatches        ReportCardGenerationBatch[]
+  studentReportCards       StudentReportCard[]
   promotionsFrom    StudentPromotionLog[] @relation("FromYear")
   promotionsTo      StudentPromotionLog[] @relation("ToYear")
   closingLogs       YearEndClosingLog[]
@@ -196,6 +199,9 @@ model Class {
   promotionsTo   StudentPromotionLog[] @relation("ToClass")
   assessmentConfigurations AssessmentConfiguration[]
   studentExamMarks         StudentExamMark[]
+  reportCardConfigs        ReportCardConfiguration[]
+  reportCardBatches        ReportCardGenerationBatch[]
+  studentReportCards       StudentReportCard[]
 }
 
 model Section {
@@ -221,8 +227,10 @@ model Section {
   lessonPlans       LessonPlan[]
   substituteSlots   SubstituteAssignment[]
   teacherAllocations TeacherAllocation[]
-  advisorLogs       ClassAdvisorAssignmentLog[]
-  studentExamMarks  StudentExamMark[]
+  advisorLogs        ClassAdvisorAssignmentLog[]
+  studentExamMarks   StudentExamMark[]
+  reportCardBatches  ReportCardGenerationBatch[]
+  studentReportCards StudentReportCard[]
 }
 
 model ClassAdvisorAssignmentLog {
@@ -270,6 +278,7 @@ model Subject {
   revisionSchedules RevisionSchedule[]
   assessmentConfigurations AssessmentConfiguration[]
   studentExamMarks         StudentExamMark[]
+  reportCardSubjects       StudentReportCardSubject[]
 }
 
 model Chapter {
@@ -383,6 +392,8 @@ model StudentProfile {
   liveClassAttendances LiveClassAttendance[]
   skillEnrollments     SkillProgramEnrollment[]
   studentExamMarks     StudentExamMark[]
+  studentReportCards   StudentReportCard[]
+  reportCardPublications ReportCardPublication[]
 }
 
 model StudentDocument {
@@ -1757,6 +1768,10 @@ model Exam {
   results                  ExamResultSummary[]
   assessmentConfigurations AssessmentConfiguration[]
   studentExamMarks         StudentExamMark[]
+  reportCardConfigs        ReportCardConfiguration[]
+  reportCardBatches        ReportCardGenerationBatch[]
+  studentReportCards       StudentReportCard[]
+  reportCardPublications   ReportCardPublication[]
 
   @@index([academicYearId, status])
 }
@@ -3005,6 +3020,8 @@ model GradingScheme {
   bands                    GradingScaleBand[]
   exams                    Exam[]
   assessmentConfigurations AssessmentConfiguration[]
+  reportCardConfigs        ReportCardConfiguration[]
+  studentReportCards       StudentReportCard[]
 
   @@unique([schoolId, code])
 }
@@ -3444,5 +3461,280 @@ model RbacModuleConfig {
   @@index([schoolId, isEnabled])
   @@map("module_configurations")
 }
+
+// -------------------------------------------------------------
+// ENTERPRISE REPORT CARD MANAGEMENT SYSTEM (10 NORMALIZED TABLES)
+// -------------------------------------------------------------
+
+model ReportCardTemplate {
+  id                         String   @id @default(cuid())
+  schoolId                   String   @default("edvonest-main-school") @map("school_id") @db.VarChar(64)
+  name                       String   @db.VarChar(120)
+  code                       String   @db.VarChar(64)
+  board                      String   @default("CBSE") @db.VarChar(32) // CBSE, ICSE, STATE_BOARD
+  layoutType                 String   @default("BOARD_OFFICIAL") @map("layout_type") @db.VarChar(32)
+  headerTitle                String   @default("PROGRESS REPORT CARD") @map("header_title") @db.VarChar(160)
+  showLogo                   Boolean  @default(true) @map("show_logo")
+  showStudentPhoto           Boolean  @default(true) @map("show_student_photo")
+  showClassRank              Boolean  @default(true) @map("show_class_rank")
+  showAttendance             Boolean  @default(true) @map("show_attendance")
+  showCoScholastic           Boolean  @default(true) @map("show_co_scholastic")
+  showComponentBreakdown     Boolean  @default(true) @map("show_component_breakdown")
+  showTeacherRemarks         Boolean  @default(true) @map("show_teacher_remarks")
+  showSchoolSeal             Boolean  @default(true) @map("show_school_seal")
+  coScholasticCategoriesJson String   @db.Text @map("co_scholastic_categories_json")
+  footerNote                 String?  @db.Text @map("footer_note")
+  isDefault                  Boolean  @default(false) @map("is_default")
+  isActive                   Boolean  @default(true) @map("is_active")
+  createdAt                  DateTime @default(now()) @map("created_at")
+  updatedAt                  DateTime @updatedAt @map("updated_at")
+
+  configurations ReportCardConfiguration[]
+  batches        ReportCardGenerationBatch[]
+  reportCards    StudentReportCard[]
+
+  @@unique([schoolId, code])
+  @@index([schoolId, board, isActive])
+  @@map("report_card_templates")
+}
+
+model ReportCardConfiguration {
+  id                        String   @id @default(cuid())
+  schoolId                  String   @default("edvonest-main-school") @map("school_id") @db.VarChar(64)
+  academicYearId            String   @map("academic_year_id")
+  classId                   String?  @map("class_id")
+  examId                    String?  @map("exam_id")
+  board                     String   @default("CBSE") @db.VarChar(32)
+  templateId                String   @map("template_id")
+  gradingSchemeId           String?  @map("grading_scheme_id")
+  enableClassRank           Boolean  @default(true) @map("enable_class_rank")
+  passCriteriaMode          String   @default("ALL_SUBJECTS") @map("pass_criteria_mode") @db.VarChar(32) // ALL_SUBJECTS, OVERALL_PERCENT
+  minAttendancePercent      Float    @default(75) @map("min_attendance_percent")
+  requireAllSubjectsComplete Boolean @default(true) @map("require_all_subjects_complete")
+  requireAttendanceData     Boolean  @default(false) @map("require_attendance_data")
+  isActive                  Boolean  @default(true) @map("is_active")
+  createdAt                 DateTime @default(now()) @map("created_at")
+  updatedAt                 DateTime @updatedAt @map("updated_at")
+
+  academicYear  AcademicYear                    @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  class         Class?                          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  exam          Exam?                           @relation(fields: [examId], references: [id], onDelete: SetNull)
+  template      ReportCardTemplate              @relation(fields: [templateId], references: [id])
+  gradingScheme GradingScheme?                  @relation(fields: [gradingSchemeId], references: [id], onDelete: SetNull)
+  components    ReportCardAssessmentComponent[]
+
+  @@index([schoolId, academicYearId, examId, classId])
+  @@map("report_card_configurations")
+}
+
+model ReportCardAssessmentComponent {
+  id               String  @id @default(cuid())
+  configurationId  String  @map("configuration_id")
+  componentName    String  @map("component_name") @db.VarChar(64) // Theory, Practical, Internal Assessment, Assignment
+  componentType    String  @default("THEORY") @map("component_type") @db.VarChar(32)
+  weightagePercent Float   @default(100) @map("weightage_percent")
+  maxMarks         Float   @default(100) @map("max_marks")
+  sortOrder        Int     @default(1) @map("sort_order")
+  isRequired       Boolean @default(true) @map("is_required")
+
+  configuration ReportCardConfiguration @relation(fields: [configurationId], references: [id], onDelete: Cascade)
+
+  @@index([configurationId, sortOrder])
+  @@map("report_card_assessment_components")
+}
+
+model ReportCardGenerationBatch {
+  id                    String   @id @default(cuid())
+  schoolId              String   @default("edvonest-main-school") @map("school_id") @db.VarChar(64)
+  academicYearId        String   @map("academic_year_id")
+  examId                String   @map("exam_id")
+  classId               String   @map("class_id")
+  sectionId             String   @map("section_id")
+  templateId            String?  @map("template_id")
+  generatedById         String   @map("generated_by_id")
+  totalStudents         Int      @default(0) @map("total_students")
+  generatedCount        Int      @default(0) @map("generated_count")
+  incompleteCount       Int      @default(0) @map("incomplete_count")
+  status                String   @default("COMPLETED") @db.VarChar(24) // COMPLETED, PARTIAL, FAILED
+  validationSummaryJson String?  @db.Text @map("validation_summary_json")
+  createdAt             DateTime @default(now()) @map("created_at")
+
+  academicYear AcademicYear        @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  exam         Exam                @relation(fields: [examId], references: [id], onDelete: Cascade)
+  class        Class               @relation(fields: [classId], references: [id], onDelete: Cascade)
+  section      Section             @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  template     ReportCardTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  reportCards  StudentReportCard[]
+
+  @@index([schoolId, examId, classId, sectionId])
+  @@map("report_card_generation_batches")
+}
+
+model StudentReportCard {
+  id                    String    @id @default(cuid())
+  schoolId              String    @default("edvonest-main-school") @map("school_id") @db.VarChar(64)
+  academicYearId        String    @map("academic_year_id")
+  examId                String    @map("exam_id")
+  classId               String    @map("class_id")
+  sectionId             String    @map("section_id")
+  studentId             String    @map("student_id")
+  templateId            String?   @map("template_id")
+  batchId               String?   @map("batch_id")
+  gradingSchemeId       String?   @map("grading_scheme_id")
+  board                 String    @default("CBSE") @db.VarChar(32)
+  version               Int       @default(1)
+  status                String    @default("DRAFT") @db.VarChar(32) // DRAFT, MARKS_VERIFIED, TEACHER_APPROVED, PRINCIPAL_APPROVED, PUBLISHED, REJECTED, REVISION_REQUESTED
+  isLocked              Boolean   @default(false) @map("is_locked")
+  totalMaxMarks         Float     @default(0) @map("total_max_marks")
+  totalObtainedMarks    Float     @default(0) @map("total_obtained_marks")
+  percentage            Float     @default(0)
+  overallGrade          String    @default("-") @map("overall_grade") @db.VarChar(24)
+  overallGradePoint     Float     @default(0) @map("overall_grade_point")
+  resultStatus          String    @default("INCOMPLETE") @map("result_status") @db.VarChar(24) // PASS, FAIL, COMPARTMENT, INCOMPLETE
+  classRank             Int?      @map("class_rank")
+  workingDays           Int       @default(0) @map("working_days")
+  daysPresent           Int       @default(0) @map("days_present")
+  daysAbsent            Int       @default(0) @map("days_absent")
+  attendancePercent     Float     @default(0) @map("attendance_percent")
+  coScholasticJson      String?   @db.Text @map("co_scholastic_json")
+  issueDate             DateTime? @map("issue_date")
+  generatedById         String?   @map("generated_by_id")
+  generatedAt           DateTime  @default(now()) @map("generated_at")
+  verifiedById          String?   @map("verified_by_id")
+  verifiedAt            DateTime? @map("verified_at")
+  teacherApprovedById   String?   @map("teacher_approved_by_id")
+  teacherApprovedAt     DateTime? @map("teacher_approved_at")
+  principalApprovedById String?   @map("principal_approved_by_id")
+  principalApprovedAt   DateTime? @map("principal_approved_at")
+  publishedById         String?   @map("published_by_id")
+  publishedAt           DateTime? @map("published_at")
+  rejectionReason       String?   @db.Text @map("rejection_reason")
+  snapshotJson          String?   @db.LongText @map("snapshot_json")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  academicYear    AcademicYear                 @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  exam            Exam                         @relation(fields: [examId], references: [id], onDelete: Cascade)
+  class           Class                        @relation(fields: [classId], references: [id], onDelete: Cascade)
+  section         Section                      @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  student         StudentProfile               @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  template        ReportCardTemplate?          @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  batch           ReportCardGenerationBatch?   @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  gradingScheme   GradingScheme?               @relation(fields: [gradingSchemeId], references: [id], onDelete: SetNull)
+  subjects        StudentReportCardSubject[]
+  remarkRecord    StudentReportCardRemark?
+  approvals       ReportCardApproval[]
+  publication     ReportCardPublication?
+  revisionHistory ReportCardRevisionHistory[]
+
+  @@unique([schoolId, academicYearId, examId, studentId])
+  @@index([examId, classId, sectionId, status])
+  @@index([studentId, status])
+  @@map("student_report_cards")
+}
+
+model StudentReportCardSubject {
+  id               String  @id @default(cuid())
+  reportCardId     String  @map("report_card_id")
+  subjectId        String  @map("subject_id")
+  subjectName      String  @map("subject_name") @db.VarChar(120)
+  subjectCode      String? @map("subject_code") @db.VarChar(40)
+  maxMarks         Float   @default(100) @map("max_marks")
+  passingMarks     Float   @default(33) @map("passing_marks")
+  obtainedMarks    Float   @default(0) @map("obtained_marks")
+  percentage       Float   @default(0)
+  grade            String  @default("-") @db.VarChar(24)
+  gradePoint       Float   @default(0) @map("grade_point")
+  isPassed         Boolean @default(true) @map("is_passed")
+  attendanceStatus String  @default("PRESENT") @map("attendance_status") @db.VarChar(24)
+  componentsJson   String? @db.Text @map("components_json")
+  remarks          String? @db.Text
+  sortOrder        Int     @default(1) @map("sort_order")
+
+  reportCard StudentReportCard @relation(fields: [reportCardId], references: [id], onDelete: Cascade)
+  subject    Subject           @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@unique([reportCardId, subjectId])
+  @@index([reportCardId, sortOrder])
+  @@map("student_report_card_subjects")
+}
+
+model StudentReportCardRemark {
+  id                     String   @id @default(cuid())
+  reportCardId           String   @unique @map("report_card_id")
+  classTeacherRemark     String?  @db.Text @map("class_teacher_remark")
+  improvementSuggestions String?  @db.Text @map("improvement_suggestions")
+  strengthsAchievements  String?  @db.Text @map("strengths_achievements")
+  principalRemark        String?  @db.Text @map("principal_remark")
+  coScholasticJson       String?  @db.Text @map("co_scholastic_json")
+  updatedById            String?  @map("updated_by_id")
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  reportCard StudentReportCard @relation(fields: [reportCardId], references: [id], onDelete: Cascade)
+
+  @@map("student_report_card_remarks")
+}
+
+model ReportCardApproval {
+  id          String   @id @default(cuid())
+  reportCardId String  @map("report_card_id")
+  fromStatus  String   @map("from_status") @db.VarChar(32)
+  toStatus    String   @map("to_status") @db.VarChar(32)
+  action      String   @db.VarChar(32) // VERIFY_MARKS, TEACHER_APPROVE, PRINCIPAL_APPROVE, REJECT, PUBLISH, REQUEST_REVISION, REGENERATE
+  actedById   String   @map("acted_by_id")
+  actedByName String   @map("acted_by_name") @db.VarChar(120)
+  actedByRole String   @map("acted_by_role") @db.VarChar(48)
+  comments    String?  @db.Text
+  actedAt     DateTime @default(now()) @map("acted_at")
+
+  reportCard StudentReportCard @relation(fields: [reportCardId], references: [id], onDelete: Cascade)
+
+  @@index([reportCardId, actedAt])
+  @@map("report_card_approvals")
+}
+
+model ReportCardPublication {
+  id               String    @id @default(cuid())
+  schoolId         String    @default("edvonest-main-school") @map("school_id") @db.VarChar(64)
+  reportCardId     String    @unique @map("report_card_id")
+  studentId        String    @map("student_id")
+  examId           String    @map("exam_id")
+  publishedById    String    @map("published_by_id")
+  publishedAt      DateTime  @default(now()) @map("published_at")
+  parentVisible    Boolean   @default(true) @map("parent_visible")
+  parentNotified   Boolean   @default(false) @map("parent_notified")
+  downloadCount    Int       @default(0) @map("download_count")
+  lastDownloadedAt DateTime? @map("last_downloaded_at")
+  isRevoked        Boolean   @default(false) @map("is_revoked")
+  revokedAt        DateTime? @map("revoked_at")
+  revokedReason    String?   @db.Text @map("revoked_reason")
+
+  reportCard StudentReportCard @relation(fields: [reportCardId], references: [id], onDelete: Cascade)
+  student    StudentProfile    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  exam       Exam              @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, studentId, parentVisible, isRevoked])
+  @@map("report_card_publications")
+}
+
+model ReportCardRevisionHistory {
+  id                   String   @id @default(cuid())
+  reportCardId         String   @map("report_card_id")
+  version              Int
+  changeType           String   @map("change_type") @db.VarChar(32) // GENERATED, REMARKS_UPDATED, CORRECTION_REOPENED, REGENERATED, REPUBLISHED
+  reason               String?  @db.Text
+  previousSnapshotJson String?  @db.LongText @map("previous_snapshot_json")
+  newSnapshotJson      String?  @db.LongText @map("new_snapshot_json")
+  changedById          String   @map("changed_by_id")
+  changedByName        String   @map("changed_by_name") @db.VarChar(120)
+  changedAt            DateTime @default(now()) @map("changed_at")
+
+  reportCard StudentReportCard @relation(fields: [reportCardId], references: [id], onDelete: Cascade)
+
+  @@index([reportCardId, version])
+  @@map("report_card_revision_history")
+}
+
 
 

@@ -174,6 +174,12 @@ export const DASHBOARD_ROUTE_RULES: RoutePermissionRule[] = [
     message: 'Institutional analytics reports require Reports permission.',
   },
   {
+    prefix: '/dashboard/report-cards',
+    required: 'exams.view',
+    title: 'Report Cards Restricted',
+    message: 'Report Card Management requires Examinations permission.',
+  },
+  {
     prefix: '/dashboard/exams',
     required: 'exams.view',
     title: 'Examinations & Marks Restricted',

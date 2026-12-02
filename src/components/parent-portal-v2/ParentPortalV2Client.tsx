@@ -16,7 +16,15 @@ import {
   Printer,
   Clock,
   Image as ImageIcon,
+  Award,
+  Download,
+  Eye,
 } from 'lucide-react';
+import { ReportCardPreviewModal } from '@/components/report-cards/ReportCardPreviewModal';
+import {
+  PrintableReportCardData,
+  downloadIndividualReportCardPdf,
+} from '@/lib/report-cards/exportReportCardPdf';
 import { Card } from '@/components/ui/Card';
 import { StatCard } from '@/components/ui/StatCard';
 import { Button } from '@/components/ui/Button';
@@ -68,18 +76,29 @@ export const ParentPortalV2Client: React.FC<ParentPortalV2ClientProps> = ({ user
   });
 
   const [saving, setSaving] = useState(false);
+  const [publishedReportCards, setPublishedReportCards] = useState<any[]>([]);
+  const [rcPreviewOpen, setRcPreviewOpen] = useState(false);
+  const [rcPreviewDetail, setRcPreviewDetail] = useState<any>(null);
+  const [rcPreviewLoading, setRcPreviewLoading] = useState(false);
 
   const isStaff = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(userRole);
 
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/parent-portal-v2');
+      const [res, rcRes] = await Promise.all([
+        fetch('/api/parent-portal-v2'),
+        fetch('/api/v1/report-cards?mode=parent', { cache: 'no-store' }),
+      ]);
       if (res.ok) {
         const json = await res.json();
         setData(json);
       } else {
         showToast('Could not load parent portal data', 'error');
+      }
+      if (rcRes.ok) {
+        const rcJson = await rcRes.json();
+        setPublishedReportCards(rcJson.publishedReportCards || []);
       }
     } catch {
       showToast('Network error loading Parent Portal 2.0', 'error');
@@ -87,6 +106,37 @@ export const ParentPortalV2Client: React.FC<ParentPortalV2ClientProps> = ({ user
       setLoading(false);
     }
   }, []);
+
+  const handleOpenParentReportCard = async (reportCardId: string, downloadOnly = false) => {
+    if (!downloadOnly) {
+      setRcPreviewOpen(true);
+      setRcPreviewLoading(true);
+      setRcPreviewDetail(null);
+    }
+    try {
+      const res = await fetch(`/api/v1/report-cards?mode=detail&reportCardId=${reportCardId}`, {
+        cache: 'no-store',
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Unable to load published report card');
+      if (downloadOnly) {
+        await downloadIndividualReportCardPdf(json.reportCard as PrintableReportCardData);
+        fetch('/api/v1/report-cards', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'RECORD_DOWNLOAD', reportCardId }),
+        }).catch(() => {});
+        showToast('Official report card PDF downloaded.', 'success');
+      } else {
+        setRcPreviewDetail(json.reportCard);
+      }
+    } catch (e: any) {
+      showToast(e.message || 'Failed to open report card', 'error');
+      setRcPreviewOpen(false);
+    } finally {
+      setRcPreviewLoading(false);
+    }
+  };
 
   useEffect(() => {
     loadData();
@@ -396,6 +446,7 @@ export const ParentPortalV2Client: React.FC<ParentPortalV2ClientProps> = ({ user
         onChange={setActiveTab}
         tabs={[
           { id: 'fees', label: 'Online Fees & Receipts', count: wardInvoices.length },
+          { id: 'report-cards', label: 'Published Report Cards', count: publishedReportCards.length },
           { id: 'documents', label: 'Document Requests', count: data.docRequests.length },
           { id: 'polls', label: 'Polls & Circulars', count: data.polls.length + data.circulars.length },
           { id: 'diary', label: 'Class Diary, PTM & Gallery', count: data.diaryEntries.length },
@@ -406,6 +457,91 @@ export const ParentPortalV2Client: React.FC<ParentPortalV2ClientProps> = ({ user
         <TableSkeleton rows={5} columns={5} />
       ) : (
         <>
+          {/* PUBLISHED REPORT CARDS TAB */}
+          {activeTab === 'report-cards' && (
+            <Card className="p-6 space-y-4">
+              <div>
+                <h2 className="text-base font-bold text-[#14142B] flex items-center gap-2">
+                  <Award className="w-5 h-5 text-[#F2545B]" />
+                  Published Report Cards
+                </h2>
+                <p className="text-xs text-[#6B7280] mt-0.5">
+                  Official principal-approved and published academic progress reports available to view and download.
+                </p>
+              </div>
+
+              {publishedReportCards.length === 0 ? (
+                <EmptyState
+                  icon={<Award className="w-8 h-8" />}
+                  title="No published report cards yet"
+                  description="Once the Principal approves and publishes your child's examination results, their official report card will appear here."
+                />
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {publishedReportCards.map((rc: any) => (
+                    <div
+                      key={rc.reportCardId}
+                      className="p-5 rounded-2xl bg-[#FAFBFD] border border-[#ECEEF4] flex flex-col justify-between gap-4"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-[#14142B] text-sm">{rc.examName}</span>
+                            <Badge variant="success" size="xs">
+                              {rc.resultStatus}
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-[#6B7280] mt-0.5">
+                            {rc.studentName} • {rc.className} – Section {rc.sectionName} ({rc.academicYear})
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-lg font-extrabold text-[#F2545B]">{rc.percentage}%</p>
+                          <p className="text-[11px] font-bold text-[#14142B]">Grade {rc.overallGrade}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between text-xs text-[#6B7280] border-t border-[#ECEEF4] pt-3">
+                        <span>
+                          Marks: <strong className="text-[#14142B]">{rc.totalObtainedMarks}/{rc.totalMaxMarks}</strong>
+                        </span>
+                        <span>Attendance: {rc.attendancePercent}%</span>
+                        <span>Published: {new Date(rc.publishedAt).toLocaleDateString()}</span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleOpenParentReportCard(rc.reportCardId, false)}
+                          leftIcon={<Eye className="w-3.5 h-3.5" />}
+                        >
+                          View Report Card
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          onClick={() => handleOpenParentReportCard(rc.reportCardId, true)}
+                          leftIcon={<Download className="w-3.5 h-3.5" />}
+                        >
+                          Download PDF
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <ReportCardPreviewModal
+                isOpen={rcPreviewOpen}
+                onClose={() => setRcPreviewOpen(false)}
+                detail={rcPreviewDetail}
+                loading={rcPreviewLoading}
+                canEditRemarks={false}
+              />
+            </Card>
+          )}
+
           {/* TAB 1: ONLINE FEES */}
           {activeTab === 'fees' && (
             <Card className="p-6 space-y-4">
