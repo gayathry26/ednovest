@@ -905,6 +905,32 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
                   </div>
                 )}
 
+                {/* Quick Class Subject Pills + Search, Sort, Pagination & Progress Bar */}
+                {(currentClass?.subjects || []).length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F0F2F7] text-xs">
+                    <span className="font-bold text-[#6B7280] text-[11px] uppercase tracking-wider">
+                      Subjects:
+                    </span>
+                    {(currentClass?.subjects || []).map((sub: any) => {
+                      const active = sub.id === selectedSubjectId;
+                      return (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => setSelectedSubjectId(sub.id)}
+                          className={`px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                            active
+                              ? 'bg-[#FFF0F1] border-[#F2545B] text-[#B91C1C]'
+                              : 'bg-[#F5F6FA] border-[#E2E5EE] text-[#4B5563] hover:border-[#F2545B]/50 hover:text-[#14142B]'
+                          }`}
+                        >
+                          {sub.name} {sub.code ? `(${sub.code})` : ''}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
                 {/* Search, Sort, Pagination & Progress Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F0F2F7] text-xs">
                   <div className="flex flex-wrap items-center gap-2">
@@ -991,6 +1017,7 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
                               Student Name <ArrowUpDown className="w-3 h-3 opacity-60" />
                             </button>
                           </th>
+                          <th className="p-3 min-w-[150px]">Subject</th>
                           <th className="p-3 w-36">Attendance / Status</th>
                           {componentsDef.map((comp) => (
                             <th key={comp.id} className="p-3 min-w-[130px] text-center">
@@ -1043,6 +1070,18 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
                                     {live.error}
                                   </span>
                                 )}
+                              </td>
+                              <td className="p-3">
+                                <span className="inline-flex flex-col">
+                                  <span className="font-bold text-[#14142B] capitalize">
+                                    {entryData.context.subjectName}
+                                  </span>
+                                  {entryData.context.subjectCode && (
+                                    <span className="text-[10.5px] font-mono text-[#6B7280]">
+                                      {entryData.context.subjectCode}
+                                    </span>
+                                  )}
+                                </span>
                               </td>
                               <td className="p-3">
                                 <select
