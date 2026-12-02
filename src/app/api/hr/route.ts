@@ -541,21 +541,50 @@ export async function POST(req: NextRequest) {
 
     if (action === 'ALLOCATE_TEACHING_ASSIGNMENT') {
       const { teacherId, academicYearId, classId, sectionId, subjectId, role, periodsPerWeek } = body;
-      if (!teacherId || !academicYearId || !classId || !sectionId) {
-        return NextResponse.json({ error: 'Teacher, Academic Year, Class, and Section are required' }, { status: 400 });
+      if (!teacherId || !academicYearId || !sectionId) {
+        return NextResponse.json({ error: 'Teacher, Academic Year, and Section are required' }, { status: 400 });
       }
 
       const teacher = await prisma.teacherProfile.findUnique({
         where: { id: teacherId },
         include: { user: true },
       });
-      if (!teacher) return NextResponse.json({ error: 'Teacher not found' }, { status: 404 });
+      if (!teacher || teacher.status !== 'ACTIVE' || !teacher.user?.isActive) {
+        return NextResponse.json({ error: 'Selected teacher was not found or is inactive' }, { status: 404 });
+      }
 
       const targetSection = await prisma.section.findUnique({
         where: { id: sectionId },
         include: { class: true },
       });
       if (!targetSection) return NextResponse.json({ error: 'Section not found' }, { status: 404 });
+
+      const resolvedClassId = targetSection.classId;
+      if (classId && classId !== resolvedClassId) {
+        return NextResponse.json(
+          { error: 'Selected section does not belong to the chosen class.' },
+          { status: 400 }
+        );
+      }
+
+      const normalizedSubjectId = subjectId && String(subjectId).trim() ? String(subjectId).trim() : null;
+      if (normalizedSubjectId) {
+        const targetSubject = await prisma.subject.findUnique({
+          where: { id: normalizedSubjectId },
+          include: { class: { select: { name: true } } },
+        });
+        if (!targetSubject || !targetSubject.isActive) {
+          return NextResponse.json({ error: 'Selected subject does not exist or is inactive.' }, { status: 400 });
+        }
+        if (targetSubject.classId !== resolvedClassId) {
+          return NextResponse.json(
+            {
+              error: `Subject "${targetSubject.name}" belongs to ${targetSubject.class?.name || 'another class'}, not ${targetSection.class.name}. Please select a subject configured for ${targetSection.class.name}.`,
+            },
+            { status: 400 }
+          );
+        }
+      }
 
       // If assigning as Class Teacher, update section
       if (role === 'CLASS_TEACHER') {
@@ -571,8 +600,14 @@ export async function POST(req: NextRequest) {
           academicYearId,
           teacherId,
           sectionId,
-          subjectId: subjectId || null,
+          subjectId: normalizedSubjectId,
           role: role || 'SUBJECT_TEACHER',
+        },
+        include: {
+          class: true,
+          section: true,
+          subject: true,
+          academicYear: true,
         },
       });
 
@@ -582,9 +617,9 @@ export async function POST(req: NextRequest) {
           data: {
             academicYearId,
             teacherId,
-            classId,
+            classId: resolvedClassId,
             sectionId,
-            subjectId: subjectId || null,
+            subjectId: normalizedSubjectId,
             role: role || 'SUBJECT_TEACHER',
             periodsPerWeek: parseInt(periodsPerWeek) || 5,
           },
@@ -598,13 +633,13 @@ export async function POST(req: NextRequest) {
       }
 
       // If subject was assigned, ensure TeacherSubject mapping exists
-      if (subjectId) {
+      if (normalizedSubjectId) {
         const existingTS = await prisma.teacherSubject.findFirst({
-          where: { teacherId, subjectId },
+          where: { teacherId, subjectId: normalizedSubjectId },
         });
         if (!existingTS) {
           await prisma.teacherSubject.create({
-            data: { teacherId, subjectId },
+            data: { teacherId, subjectId: normalizedSubjectId },
           });
         }
       }

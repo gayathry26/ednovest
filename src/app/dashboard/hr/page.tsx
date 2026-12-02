@@ -10,6 +10,8 @@ export default async function HrPage() {
   if (!user) redirect('/login');
   if (!canAccessModule(user.role, 'HR_MANAGEMENT')) redirect('/dashboard');
 
+  const schoolId = user.schoolId || 'edvonest-main-school';
+
   const [
     teachersData,
     staffData,
@@ -25,6 +27,7 @@ export default async function HrPage() {
     subjectsData,
   ] = await Promise.all([
     prisma.teacherProfile.findMany({
+      where: { user: { schoolId } },
       include: {
         user: true,
         department: true,
@@ -102,20 +105,26 @@ export default async function HrPage() {
       orderBy: { createdAt: 'desc' },
     }),
     prisma.section.findMany({
+      where: { isActive: true, class: { schoolId, isActive: true } },
       include: { class: true },
       orderBy: { name: 'asc' },
     }),
     prisma.academicYear.findMany({
-      orderBy: { startDate: 'desc' },
+      where: { schoolId },
+      orderBy: [{ isCurrent: 'desc' }, { startDate: 'desc' }],
     }),
     prisma.class.findMany({
-      include: { sections: true },
+      where: { schoolId, isActive: true },
+      include: { sections: { where: { isActive: true }, orderBy: { name: 'asc' } } },
       orderBy: { numericOrder: 'asc' },
     }),
     prisma.department.findMany({
+      where: { schoolId },
       orderBy: { name: 'asc' },
     }),
     prisma.subject.findMany({
+      where: { isActive: true, class: { schoolId, isActive: true } },
+      include: { class: { select: { id: true, name: true } } },
       orderBy: { name: 'asc' },
     }),
   ]);

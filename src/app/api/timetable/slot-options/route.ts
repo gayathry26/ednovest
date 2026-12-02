@@ -77,37 +77,62 @@ export async function GET(req: NextRequest) {
     const endMin = parseTimeToMinutes(periodDef.end) ?? 0;
 
     // Fetch strictly preconfigured master data in parallel
-    const [classSubjects, allocations, allClassrooms, otherEntries] = await Promise.all([
-      // 1. ONLY active subjects explicitly mapped to this class
-      prisma.subject.findMany({
-        where: { classId: section.classId, isActive: true },
-        orderBy: { name: 'asc' },
-      }),
-      // 2. ONLY active teachers explicitly allocated to this class (preferring current academic year)
-      prisma.teacherAllocation.findMany({
-        where: {
-          classId: section.classId,
-          academicYearId,
-          subjectId: { not: null },
-          teacher: { status: 'ACTIVE', user: { isActive: true } },
-        },
-        include: {
-          teacher: {
-            include: {
-              user: { select: { id: true, firstName: true, lastName: true, email: true } },
+    const [classSubjects, allocations, teacherSubjects, activeTeachers, allClassrooms, otherEntries] =
+      await Promise.all([
+        // 1. ONLY active subjects explicitly mapped to this class
+        prisma.subject.findMany({
+          where: { classId: section.classId, isActive: true },
+          orderBy: { name: 'asc' },
+        }),
+        // 2. Active teachers allocated to this class (subject-specific OR class-wide General/Class Teacher)
+        prisma.teacherAllocation.findMany({
+          where: {
+            classId: section.classId,
+            academicYearId,
+            teacher: { status: 'ACTIVE', user: { isActive: true } },
+          },
+          include: {
+            teacher: {
+              include: {
+                user: { select: { id: true, firstName: true, lastName: true, email: true } },
+              },
+            },
+            section: { select: { id: true, name: true } },
+          },
+        }),
+        // 2b. Active TeacherSubject mappings for subjects of this class
+        prisma.teacherSubject.findMany({
+          where: {
+            subject: { classId: section.classId, isActive: true },
+            teacher: { status: 'ACTIVE', user: { isActive: true } },
+          },
+          include: {
+            teacher: {
+              include: {
+                user: { select: { id: true, firstName: true, lastName: true, email: true } },
+              },
             },
           },
-          section: { select: { id: true, name: true } },
-        },
-      }),
-      // 3. ONLY active registered classrooms/labs for this institution
-      prisma.classroom.findMany({
-        where: { schoolId, isActive: true },
-        orderBy: [{ roomType: 'asc' }, { roomNumber: 'asc' }],
-      }),
-      // 4. Other sections' entries on the same day to compute real-time teacher & room availability
-      getActiveOtherSectionEntries(schoolId, academicYearId, sectionId, dayOfWeek),
-    ]);
+        }),
+        // 2c. All active master faculty in this institution (for quick master-data allocation)
+        prisma.teacherProfile.findMany({
+          where: {
+            status: 'ACTIVE',
+            user: { schoolId, isActive: true },
+          },
+          include: {
+            user: { select: { id: true, firstName: true, lastName: true, email: true } },
+          },
+          orderBy: { employeeCode: 'asc' },
+        }),
+        // 3. ONLY active registered classrooms/labs for this institution
+        prisma.classroom.findMany({
+          where: { schoolId, isActive: true },
+          orderBy: [{ roomType: 'asc' }, { roomNumber: 'asc' }],
+        }),
+        // 4. Other sections' entries on the same day to compute real-time teacher & room availability
+        getActiveOtherSectionEntries(schoolId, academicYearId, sectionId, dayOfWeek),
+      ]);
 
     // Determine busy teachers and busy classrooms during this exact period window
     const busyTeachers = new Map<string, string>();
@@ -142,7 +167,11 @@ export async function GET(req: NextRequest) {
     > = {};
 
     for (const sub of classSubjects) {
-      const subAllocs = allocations.filter((a) => a.subjectId === sub.id);
+      // Eligible: exact subject allocation, class-wide (subjectId === null) allocation, OR TeacherSubject mapping
+      const subAllocs = allocations.filter(
+        (a) => a.subjectId === sub.id || a.subjectId === null
+      );
+      const subMappings = teacherSubjects.filter((ts) => ts.subjectId === sub.id);
       const dedup = new Map<
         string,
         {
@@ -172,6 +201,20 @@ export async function GET(req: NextRequest) {
         });
       }
 
+      for (const mapping of subMappings) {
+        const t = mapping.teacher;
+        if (dedup.has(t.id)) continue;
+        const busyReason = busyTeachers.get(t.id) || null;
+        dedup.set(t.id, {
+          id: t.id,
+          name: `${t.user.firstName} ${t.user.lastName}`.trim(),
+          specialization: t.specialization || 'Faculty',
+          sectionMatch: false,
+          isAvailable: !busyReason,
+          busyReason,
+        });
+      }
+
       // Sort: exact section match first, available first, then alphabetical
       teachersBySubject[sub.id] = Array.from(dedup.values()).sort((a, b) => {
         if (a.isAvailable !== b.isAvailable) return a.isAvailable ? -1 : 1;
@@ -179,6 +222,23 @@ export async function GET(req: NextRequest) {
         return a.name.localeCompare(b.name);
       });
     }
+
+    const allActiveTeachers = activeTeachers
+      .map((t) => {
+        const busyReason = busyTeachers.get(t.id) || null;
+        return {
+          id: t.id,
+          employeeCode: t.employeeCode,
+          name: `${t.user.firstName} ${t.user.lastName}`.trim(),
+          specialization: t.specialization || 'Faculty',
+          isAvailable: !busyReason,
+          busyReason,
+        };
+      })
+      .sort((a, b) => {
+        if (a.isAvailable !== b.isAvailable) return a.isAvailable ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
 
     // Filter & annotate registered classrooms with live period availability
     const classrooms = allClassrooms.map((room) => {
@@ -219,6 +279,7 @@ export async function GET(req: NextRequest) {
         type: s.type,
       })),
       teachersBySubject,
+      allActiveTeachers,
       classrooms: availableClassrooms,
       allClassroomsCount: allClassrooms.length,
       occupiedClassroomsCount: allClassrooms.length - availableClassrooms.length,

@@ -161,6 +161,14 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
         busyReason: string | null;
       }>
     >;
+    allActiveTeachers?: Array<{
+      id: string;
+      employeeCode: string;
+      name: string;
+      specialization: string;
+      isAvailable: boolean;
+      busyReason: string | null;
+    }>;
     classrooms: Array<{
       id: string;
       name: string;
@@ -184,6 +192,8 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
   });
   const [modalError, setModalError] = useState<string | null>(null);
   const [savingSlot, setSavingSlot] = useState(false);
+  const [quickAllocTeacherId, setQuickAllocTeacherId] = useState('');
+  const [quickAllocating, setQuickAllocating] = useState(false);
 
   // Period Structure / Extension modal state
   const [structureModalOpen, setStructureModalOpen] = useState(false);
@@ -525,11 +535,14 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
 
       setSlotOptions(data);
 
-      // Auto-select valid existing IDs if still eligible, otherwise select first available option
+      // Auto-select valid existing IDs if still eligible, otherwise prefer a subject that already has an available allocated teacher
+      const subjectWithTeacher = data.subjects.find((s: any) =>
+        (data.teachersBySubject?.[s.id] || []).some((t: any) => t.isAvailable)
+      );
       const validSubjectId =
         existing?.subjectId && data.subjects.some((s: any) => s.id === existing.subjectId)
           ? existing.subjectId
-          : data.subjects[0]?.id || '';
+          : subjectWithTeacher?.id || data.subjects[0]?.id || '';
 
       const subjectTeachers = validSubjectId ? data.teachersBySubject?.[validSubjectId] || [] : [];
       const validTeacherId =
@@ -543,6 +556,12 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
           ? existing.classroomId
           : data.classrooms[0]?.id || '';
 
+      setQuickAllocTeacherId(
+        (data.allActiveTeachers || []).find((t: any) => t.isAvailable)?.id ||
+          data.allActiveTeachers?.[0]?.id ||
+          ''
+      );
+
       setSlotForm({
         dayOfWeek: day,
         periodIndex,
@@ -554,6 +573,61 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
       setModalError('Network error loading master data options.');
     } finally {
       setLoadingSlotOptions(false);
+    }
+  };
+
+  const handleQuickAllocateTeacher = async () => {
+    if (!quickAllocTeacherId || !slotForm.subjectId || !selectedYearId || !selectedClassId || !selectedSectionId) {
+      return;
+    }
+    setQuickAllocating(true);
+    setModalError(null);
+    try {
+      const res = await fetch('/api/hr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'ALLOCATE_TEACHING_ASSIGNMENT',
+          teacherId: quickAllocTeacherId,
+          academicYearId: selectedYearId,
+          classId: selectedClassId,
+          sectionId: selectedSectionId,
+          subjectId: slotForm.subjectId,
+          role: 'SUBJECT_TEACHER',
+          periodsPerWeek: 5,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setModalError(data.error || 'Could not allocate teacher to this subject.');
+        return;
+      }
+
+      // Refresh slot options from MySQL so the teacher dropdown updates immediately
+      const params = new URLSearchParams({
+        academicYearId: selectedYearId,
+        sectionId: selectedSectionId,
+        dayOfWeek: slotForm.dayOfWeek,
+        periodIndex: String(slotForm.periodIndex),
+      });
+      const optRes = await fetch(`/api/timetable/slot-options?${params.toString()}`, {
+        cache: 'no-store',
+      });
+      const optData = await optRes.json();
+      if (optRes.ok) {
+        setSlotOptions(optData);
+        const refreshedTeachers = optData.teachersBySubject?.[slotForm.subjectId] || [];
+        const picked =
+          refreshedTeachers.find((t: any) => t.id === quickAllocTeacherId && t.isAvailable)?.id ||
+          refreshedTeachers.find((t: any) => t.isAvailable)?.id ||
+          '';
+        setSlotForm((prev) => ({ ...prev, teacherId: picked }));
+      }
+      showToast('Faculty allocated to subject & ready to assign!', 'success');
+    } catch {
+      setModalError('Network error allocating faculty.');
+    } finally {
+      setQuickAllocating(false);
     }
   };
 
@@ -1310,11 +1384,15 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
                   className={FORM_STYLES.input}
                 >
                   <option value="">Select configured subject...</option>
-                  {slotOptions.subjects.map((sub) => (
-                    <option key={sub.id} value={sub.id}>
-                      {sub.name} {sub.code ? `(${sub.code})` : ''} · {sub.type}
-                    </option>
-                  ))}
+                  {slotOptions.subjects.map((sub) => {
+                    const tCount = (slotOptions.teachersBySubject?.[sub.id] || []).length;
+                    return (
+                      <option key={sub.id} value={sub.id}>
+                        {sub.name} {sub.code ? `(${sub.code})` : ''} · {sub.type} ({tCount}{' '}
+                        {tCount === 1 ? 'faculty' : 'faculty'})
+                      </option>
+                    );
+                  })}
                 </select>
               )}
             </div>
@@ -1328,17 +1406,45 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
                 </div>
               ) : (() => {
                   const eligible = slotOptions?.teachersBySubject?.[slotForm.subjectId] || [];
+                  const masterFaculty = slotOptions?.allActiveTeachers || [];
                   if (eligible.length === 0) {
                     return (
-                      <div className="p-3 rounded-xl bg-[#FEF9C3]/50 border border-[#FDE047] text-[#854D0E] space-y-1.5">
+                      <div className="p-3 rounded-xl bg-[#FEF9C3]/50 border border-[#FDE047] text-[#854D0E] space-y-2.5">
                         <p className="font-semibold">
-                          No eligible teachers allocated. Please configure teacher-subject allocations.
+                          No faculty allocated to this subject for {currentClass?.name} yet.
                         </p>
+                        {masterFaculty.length > 0 && (
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            <select
+                              aria-label="Quick Allocate Faculty"
+                              value={quickAllocTeacherId}
+                              onChange={(e) => setQuickAllocTeacherId(e.target.value)}
+                              className="flex-1 text-xs bg-white border border-[#EAB308]/50 rounded-lg px-2.5 py-2 text-[#14142B] focus:outline-none focus:border-[#F2545B]"
+                            >
+                              {masterFaculty.map((t) => (
+                                <option key={t.id} value={t.id}>
+                                  {t.name} ({t.employeeCode}) · {t.specialization}
+                                  {!t.isAvailable ? ` — Busy in ${t.busyReason}` : ''}
+                                </option>
+                              ))}
+                            </select>
+                            <Button
+                              type="button"
+                              size="xs"
+                              variant="primary"
+                              isLoading={quickAllocating}
+                              disabled={!quickAllocTeacherId}
+                              onClick={handleQuickAllocateTeacher}
+                            >
+                              Allocate &amp; Select
+                            </Button>
+                          </div>
+                        )}
                         <Link
-                          href="/dashboard/academics?tab=subjects"
+                          href="/dashboard/hr?tab=allocations"
                           className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F2545B] hover:underline"
                         >
-                          <span>Configure Teacher-Subject Allocations</span>
+                          <span>Manage All Teacher-Subject Allocations in Teachers &amp; HR</span>
                           <ExternalLink className="w-3 h-3" />
                         </Link>
                       </div>

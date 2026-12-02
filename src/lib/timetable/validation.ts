@@ -361,6 +361,7 @@ export async function validateTimetableSlot(
       include: {
         user: true,
         teacherAllocations: true,
+        teacherSubjects: true,
       },
     }),
     classroomId ? prisma.classroom.findUnique({ where: { id: classroomId } }) : Promise.resolve(null),
@@ -418,12 +419,13 @@ export async function validateTimetableSlot(
   }
 
   if (strictMasterData) {
-    const isAllocated = teacher.teacherAllocations.some(
-      (a) =>
-        a.subjectId === subject.id &&
-        a.classId === section.classId &&
-        (a.academicYearId === academicYearId || !a.academicYearId)
-    );
+    const isAllocated =
+      teacher.teacherAllocations.some(
+        (a) =>
+          (a.subjectId === subject.id || a.subjectId === null) &&
+          a.classId === section.classId &&
+          (a.academicYearId === academicYearId || !a.academicYearId)
+      ) || teacher.teacherSubjects.some((ts) => ts.subjectId === subject.id);
     if (!isAllocated) {
       conflicts.push({
         code: 'TEACHER_INELIGIBLE',

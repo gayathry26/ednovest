@@ -158,15 +158,22 @@ export const HrClient: React.FC<HrClientProps> = ({
   });
 
   // Teaching Allocation Form
+  const initialClassId = classes[0]?.id || '';
+  const initialClassSubjects = subjects.filter((s) => s.classId === initialClassId);
   const [allocForm, setAllocForm] = useState({
     teacherId: teachers[0]?.id || '',
     academicYearId: defaultYearId,
-    classId: classes[0]?.id || '',
+    classId: initialClassId,
     sectionId: classes[0]?.sections?.[0]?.id || sections[0]?.id || '',
-    subjectId: subjects[0]?.id || '',
+    subjectId: initialClassSubjects[0]?.id || '',
     role: 'SUBJECT_TEACHER',
     periodsPerWeek: 5,
   });
+
+  const subjectsForAllocClass = useMemo(
+    () => subjects.filter((s) => s.classId === allocForm.classId),
+    [subjects, allocForm.classId]
+  );
 
   // Timetable Clash Check State
   const [clashCheckState, setClashCheckState] = useState<{
@@ -2052,10 +2059,12 @@ export const HrClient: React.FC<HrClientProps> = ({
                 onChange={(e) => {
                   const newClassId = e.target.value;
                   const targetClass = classes.find((c) => c.id === newClassId);
+                  const classSubjects = subjects.filter((s) => s.classId === newClassId);
                   setAllocForm({
                     ...allocForm,
                     classId: newClassId,
                     sectionId: targetClass?.sections?.[0]?.id || '',
+                    subjectId: classSubjects[0]?.id || '',
                   });
                 }}
                 className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 outline-none"
@@ -2085,19 +2094,26 @@ export const HrClient: React.FC<HrClientProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Subject</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Subject {selectedClass?.name ? `(${selectedClass.name} Curriculum)` : ''}
+              </label>
               <select
                 value={allocForm.subjectId}
                 onChange={(e) => setAllocForm({ ...allocForm, subjectId: e.target.value })}
                 className="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:border-[#F2545B] focus:ring-1 focus:ring-emerald-600 outline-none"
               >
-                <option value="">General / All Subjects</option>
-                {subjects.map((sub) => (
+                <option value="">General / All Subjects (Class-Level)</option>
+                {subjectsForAllocClass.map((sub) => (
                   <option key={sub.id} value={sub.id}>
                     {sub.name} ({sub.code || 'Core'})
                   </option>
                 ))}
               </select>
+              {subjectsForAllocClass.length === 0 && (
+                <p className="text-[11px] text-amber-700 mt-1">
+                  No subjects mapped to {selectedClass?.name || 'this class'} yet. You can still assign as General / All Subjects or add subjects in Academics.
+                </p>
+              )}
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Periods Per Week</label>
