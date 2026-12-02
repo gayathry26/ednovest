@@ -26,6 +26,7 @@ import {
   UserCheck,
   BarChart3,
   Download,
+  GraduationCap,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -39,6 +40,7 @@ import {
   SubstitutionBoardView,
   WorkloadMatrixView,
 } from '@/components/timetable/SubstitutionsWorkloadPanel';
+import { FacultyTimetablePanel } from '@/components/timetable/FacultyTimetablePanel';
 import { downloadTimetablePdf } from '@/lib/timetable/exportPdf';
 
 const ALL_DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'] as const;
@@ -105,7 +107,7 @@ function addMinutesToTime(time24: string, addMins: number): string {
 }
 
 export const TimetableClient: React.FC<{ userRole: string }> = () => {
-  const [workspaceTab, setWorkspaceTab] = useState<'matrix' | 'substitutions' | 'workload'>('matrix');
+  const [workspaceTab, setWorkspaceTab] = useState<'matrix' | 'substitutions' | 'workload' | 'faculty'>('matrix');
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState<any>({
     canEdit: false,
@@ -875,50 +877,53 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant={showCoverage ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => setShowCoverage((v) => !v)}
-            leftIcon={<Layers className="w-3.5 h-3.5" />}
-          >
-            All Classes ({coverageStats.published}/{coverageStats.total} Published)
-          </Button>
-          {publishedTimetable && (
+        {workspaceTab === 'matrix' && (
+          <div className="flex flex-wrap items-center gap-2">
             <Button
-              variant={viewMode === 'published' ? 'primary' : 'secondary'}
+              variant={showCoverage ? 'primary' : 'secondary'}
               size="sm"
-              onClick={() => setViewMode(viewMode === 'published' ? 'working' : 'published')}
-              leftIcon={<Eye className="w-3.5 h-3.5" />}
+              onClick={() => setShowCoverage((v) => !v)}
+              leftIcon={<Layers className="w-3.5 h-3.5" />}
             >
-              {viewMode === 'published' ? 'Back to Editor' : 'View Published Timetable'}
+              All Classes ({coverageStats.published}/{coverageStats.total} Published)
             </Button>
-          )}
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={handleDownloadPdf}
-            leftIcon={<Download className="w-3.5 h-3.5" />}
-          >
-            Download PDF
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => window.print()}
-            leftIcon={<Printer className="w-3.5 h-3.5" />}
-          >
-            Print Timetable
-          </Button>
-        </div>
+            {publishedTimetable && (
+              <Button
+                variant={viewMode === 'published' ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => setViewMode(viewMode === 'published' ? 'working' : 'published')}
+                leftIcon={<Eye className="w-3.5 h-3.5" />}
+              >
+                {viewMode === 'published' ? 'Back to Editor' : 'View Published Timetable'}
+              </Button>
+            )}
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={handleDownloadPdf}
+              leftIcon={<Download className="w-3.5 h-3.5" />}
+            >
+              Download PDF
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => window.print()}
+              leftIcon={<Printer className="w-3.5 h-3.5" />}
+            >
+              Print Timetable
+            </Button>
+          </div>
+        )}
       </div>
 
-      {/* Phase 2 Workspace Tabs: Matrix | Daily Substitutions | Teacher Workload */}
+      {/* Phase 2 Workspace Tabs: Matrix | Daily Substitutions | Teacher Workload | Faculty Timetable */}
       <div className="flex flex-wrap items-center gap-2 no-print">
         {[
           { id: 'matrix', label: 'Timetable Matrix', icon: CalendarDays },
           { id: 'substitutions', label: 'Daily Substitutions', icon: UserCheck },
           { id: 'workload', label: 'Teacher Workload', icon: BarChart3 },
+          { id: 'faculty', label: 'Faculty Timetable', icon: GraduationCap },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = workspaceTab === tab.id;
@@ -946,6 +951,10 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
 
       {workspaceTab === 'workload' && (
         <WorkloadMatrixView academicYearId={selectedYearId || undefined} />
+      )}
+
+      {workspaceTab === 'faculty' && (
+        <FacultyTimetablePanel initialAcademicYearId={selectedYearId || undefined} />
       )}
 
       {workspaceTab === 'matrix' && (
