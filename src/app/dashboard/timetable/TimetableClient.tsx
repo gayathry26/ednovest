@@ -25,6 +25,7 @@ import {
   ExternalLink,
   UserCheck,
   BarChart3,
+  Download,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -38,6 +39,7 @@ import {
   SubstitutionBoardView,
   WorkloadMatrixView,
 } from '@/components/timetable/SubstitutionsWorkloadPanel';
+import { downloadTimetablePdf } from '@/lib/timetable/exportPdf';
 
 const ALL_DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'] as const;
 
@@ -826,6 +828,37 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
   const cellHasConflict = (day: string, periodIndex: number) =>
     conflicts.find((c) => c.dayOfWeek === day && c.periodIndex === periodIndex);
 
+  const handleDownloadPdf = () => {
+    try {
+      const selectedYearObj = (meta.academicYears || []).find((y: any) => y.id === selectedYearId);
+      const statusLabel =
+        viewMode === 'published' && publishedTimetable
+          ? `Official Published v${publishedTimetable.version}`
+          : draftTimetable
+          ? `Draft v${draftTimetable.version}`
+          : publishedTimetable
+          ? `Published v${publishedTimetable.version}`
+          : 'Schedule';
+
+      const fileName = downloadTimetablePdf({
+        className: currentClass?.name || 'Class',
+        sectionName: currentSection?.name || 'A',
+        academicYearName: selectedYearObj?.name || 'Current Session',
+        statusLabel,
+        days: displayedDays,
+        columns: matrixColumns.map((col) =>
+          col.type === 'BREAK'
+            ? { type: 'BREAK', label: col.label, start: col.start, end: col.end }
+            : { type: 'PERIOD', index: col.index, label: col.label, start: col.start, end: col.end }
+        ),
+        entries: displayedEntries,
+      });
+      showToast(`Downloaded ${fileName}`, 'success');
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to generate timetable PDF', 'error');
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -861,6 +894,14 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
               {viewMode === 'published' ? 'Back to Editor' : 'View Published Timetable'}
             </Button>
           )}
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={handleDownloadPdf}
+            leftIcon={<Download className="w-3.5 h-3.5" />}
+          >
+            Download PDF
+          </Button>
           <Button
             variant="outline"
             size="sm"
@@ -1218,9 +1259,21 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
                     : 'Read-only preview of the official published timetable.'}
                 </p>
               </div>
-              <div className="text-xs font-semibold text-[#6B7280]">
-                {displayedEntries.length} slot{displayedEntries.length === 1 ? '' : 's'} ·{' '}
-                {displayedPeriods.length} period{displayedPeriods.length === 1 ? '' : 's'}/day
+              <div className="flex items-center gap-3">
+                <div className="text-xs font-semibold text-[#6B7280]">
+                  {displayedEntries.length} slot{displayedEntries.length === 1 ? '' : 's'} ·{' '}
+                  {displayedPeriods.length} period{displayedPeriods.length === 1 ? '' : 's'}/day
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  onClick={handleDownloadPdf}
+                  leftIcon={<Download className="w-3.5 h-3.5 text-[#F2545B]" />}
+                  className="no-print"
+                >
+                  Download PDF
+                </Button>
               </div>
             </CardHeader>
 
