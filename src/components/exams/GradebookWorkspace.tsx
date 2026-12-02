@@ -75,7 +75,9 @@ function statusBadgeVariant(status: string): 'success' | 'info' | 'amber' | 'dan
   }
 }
 
-export const GradebookWorkspace: React.FC<{ userRole: string }> = () => {
+export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: number }> = ({
+  refreshSignal = 0,
+}) => {
   const [view, setView] = useState<WorkspaceView>('entry');
   const [loadingMeta, setLoadingMeta] = useState(true);
   const [meta, setMeta] = useState<any>({
@@ -192,8 +194,9 @@ export const GradebookWorkspace: React.FC<{ userRole: string }> = () => {
   }, []);
 
   useEffect(() => {
-    loadMeta();
-  }, [loadMeta]);
+    loadMeta(selectedYearId || undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refreshSignal]);
 
   const currentClass = useMemo(
     () => (meta.classes || []).find((c: any) => c.id === selectedClassId) || null,
@@ -202,8 +205,20 @@ export const GradebookWorkspace: React.FC<{ userRole: string }> = () => {
 
   // Fetch data for active view whenever hierarchical selection or tab changes
   const loadActiveView = useCallback(async () => {
-    if (!selectedClassId || !selectedSectionId || !selectedExamId) return;
-    if ((view === 'entry' || view === 'analytics' || view === 'config') && !selectedSubjectId) return;
+    if (!selectedClassId || !selectedSectionId || !selectedExamId) {
+      setEntryData(null);
+      setEditableRows([]);
+      setOverviewData(null);
+      setStudentData(null);
+      setAnalyticsData(null);
+      return;
+    }
+    if ((view === 'entry' || view === 'analytics' || view === 'config') && !selectedSubjectId) {
+      setEntryData(null);
+      setEditableRows([]);
+      setAnalyticsData(null);
+      return;
+    }
 
     setLoadingView(true);
     try {

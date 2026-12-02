@@ -63,7 +63,7 @@ export async function getEnrolledStudentsForSection(params: {
     student: { isArchived: false },
   };
 
-  let enrollments = await prisma.studentEnrollment.findMany({
+  const enrollments = await prisma.studentEnrollment.findMany({
     where: academicYearId ? { ...baseWhere, academicYearId } : baseWhere,
     include: {
       student: {
@@ -74,22 +74,6 @@ export async function getEnrolledStudentsForSection(params: {
     },
     orderBy: [{ student: { rollNumber: 'asc' } }, { student: { admissionNumber: 'asc' } }],
   });
-
-  // If the selected academic year has no fresh enrollment roll-over yet for this exact section,
-  // check active enrollments strictly within this SAME classId & sectionId so existing cohorts work cleanly
-  if (enrollments.length === 0 && academicYearId) {
-    enrollments = await prisma.studentEnrollment.findMany({
-      where: baseWhere,
-      include: {
-        student: {
-          include: {
-            user: { select: { id: true, firstName: true, lastName: true, email: true } },
-          },
-        },
-      },
-      orderBy: [{ student: { rollNumber: 'asc' } }, { student: { admissionNumber: 'asc' } }],
-    });
-  }
 
   // Deduplicate by studentId preserving order
   const seen = new Set<string>();

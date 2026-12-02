@@ -21,11 +21,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Name, start date, and end date are required' }, { status: 400 });
     }
 
-    // Default current academic year if not provided
+    // Default current academic year for this institution if not provided
+    const schoolId = user.schoolId || 'edvonest-main-school';
     let yearId = academicYearId;
     if (!yearId) {
       const currentYear = await prisma.academicYear.findFirst({
-        where: { isCurrent: true },
+        where: { schoolId, isCurrent: true },
+        orderBy: { startDate: 'desc' },
       });
       yearId = currentYear?.id;
     }

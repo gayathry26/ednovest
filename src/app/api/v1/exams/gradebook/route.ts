@@ -338,18 +338,13 @@ export async function GET(req: NextRequest) {
         );
       }
 
-      const [exam, section, classSubjects, students, allocations, timetableEntries] =
+      const [exam, section, classSubjects, allocations, timetableEntries] =
         await Promise.all([
           prisma.exam.findUnique({ where: { id: examId } }),
           prisma.section.findUnique({ where: { id: sectionId }, include: { class: true } }),
           prisma.subject.findMany({
             where: { classId, isActive: true },
             orderBy: { name: 'asc' },
-          }),
-          getEnrolledStudentsForSection({
-            classId,
-            sectionId,
-            academicYearId: requestedYearId || undefined,
           }),
           prisma.teacherAllocation.findMany({
             where: {
@@ -370,6 +365,12 @@ export async function GET(req: NextRequest) {
       if (!exam || !section) {
         return NextResponse.json({ error: 'Exam or section not found.' }, { status: 404 });
       }
+
+      const students = await getEnrolledStudentsForSection({
+        classId,
+        sectionId,
+        academicYearId: requestedYearId || exam.academicYearId,
+      });
 
       const teacherScope = await getTeacherAuthorizedScope(user, requestedYearId || exam.academicYearId);
       const visibleSubjects = isAdmin
@@ -458,24 +459,25 @@ export async function GET(req: NextRequest) {
         );
       }
 
-      const [exam, section, classSubjects, students, schemes] = await Promise.all([
+      const [exam, section, classSubjects, schemes] = await Promise.all([
         prisma.exam.findUnique({
           where: { id: examId },
           include: { gradingScheme: { include: { bands: { orderBy: { minPercent: 'desc' } } } } },
         }),
         prisma.section.findUnique({ where: { id: sectionId }, include: { class: true } }),
         prisma.subject.findMany({ where: { classId, isActive: true }, orderBy: { name: 'asc' } }),
-        getEnrolledStudentsForSection({
-          classId,
-          sectionId,
-          academicYearId: requestedYearId || undefined,
-        }),
         ensureDefaultGradingSchemes(schoolId),
       ]);
 
       if (!exam || !section) {
         return NextResponse.json({ error: 'Exam or section not found.' }, { status: 404 });
       }
+
+      const students = await getEnrolledStudentsForSection({
+        classId,
+        sectionId,
+        academicYearId: requestedYearId || exam.academicYearId,
+      });
 
       const selectedStudent =
         (studentId && students.find((s) => s.id === studentId)) || students[0] || null;
@@ -618,20 +620,21 @@ export async function GET(req: NextRequest) {
         );
       }
 
-      const [exam, section, subject, students] = await Promise.all([
+      const [exam, section, subject] = await Promise.all([
         prisma.exam.findUnique({ where: { id: examId } }),
         prisma.section.findUnique({ where: { id: sectionId }, include: { class: true } }),
         prisma.subject.findUnique({ where: { id: subjectId } }),
-        getEnrolledStudentsForSection({
-          classId,
-          sectionId,
-          academicYearId: requestedYearId || undefined,
-        }),
       ]);
 
       if (!exam || !section || !subject) {
         return NextResponse.json({ error: 'Exam, section, or subject not found.' }, { status: 404 });
       }
+
+      const students = await getEnrolledStudentsForSection({
+        classId,
+        sectionId,
+        academicYearId: requestedYearId || exam.academicYearId,
+      });
 
       const config = await getOrCreateAssessmentConfig({ schoolId, examId, classId, subjectId });
       const marks = await prisma.studentExamMark.findMany({

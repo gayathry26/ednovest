@@ -53,6 +53,7 @@ export const ExamsClient: React.FC<{
   const [isPublishing, setIsPublishing] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isCreatingExam, setIsCreatingExam] = useState(false);
+  const [gradebookRefreshSignal, setGradebookRefreshSignal] = useState(0);
 
   // Connect Module Hub Feature Cards with interactive client states
   useModuleAction({
@@ -145,6 +146,7 @@ export const ExamsClient: React.FC<{
       if (res.ok && data.exam) {
         setExams((prev) => [data.exam, ...prev]);
         setSelectedExam(data.exam);
+        setGradebookRefreshSignal((n) => n + 1);
         setIsCreateModalOpen(false);
         showToast(`Examination "${data.exam.name}" created successfully!`, 'success');
       } else {
@@ -302,7 +304,7 @@ export const ExamsClient: React.FC<{
       <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
 
       {activeTab === 'gradebook' && canUseGradebook && (
-        <GradebookWorkspace userRole={userRole} />
+        <GradebookWorkspace userRole={userRole} refreshSignal={gradebookRefreshSignal} />
       )}
 
       {activeTab === 'results' && <ExamsEnterprisePanels />}
