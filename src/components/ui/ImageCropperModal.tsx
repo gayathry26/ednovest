@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Modal } from './Modal';
 import { Button } from './Button';
+import { ConfirmationModal } from './ConfirmationModal';
 
 export interface ImageCropperModalProps {
   isOpen: boolean;
@@ -197,13 +198,18 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
     }
   };
 
-  const handleRemovePhoto = async () => {
-    if (confirm('Are you sure you want to remove the current profile picture?')) {
-      await onSave(null);
-      setImageSrc(null);
-      setSelectedFile(null);
-      onClose();
-    }
+  const [confirmRemoveOpen, setConfirmRemoveOpen] = useState(false);
+
+  const handleRemovePhoto = () => {
+    setConfirmRemoveOpen(true);
+  };
+
+  const confirmRemovePhoto = async () => {
+    setConfirmRemoveOpen(false);
+    await onSave(null);
+    setImageSrc(null);
+    setSelectedFile(null);
+    onClose();
   };
 
   return (
@@ -383,6 +389,16 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
           </Button>
         </div>
       </div>
+
+      <ConfirmationModal
+        isOpen={confirmRemoveOpen}
+        onClose={() => setConfirmRemoveOpen(false)}
+        onConfirm={confirmRemovePhoto}
+        title="Remove Profile Photo"
+        message="Are you sure you want to remove the current profile picture?"
+        confirmLabel="Remove Photo"
+        variant="danger"
+      />
     </Modal>
   );
 };

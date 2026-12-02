@@ -41,6 +41,7 @@ import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
+import { ConfirmationModal } from '@/components/ui/ConfirmationModal';
 import { Avatar } from '@/components/ui/Avatar';
 import { showToast } from '@/components/ui/Toast';
 import { formatCurrency, formatDate } from '@/lib/formatters';
@@ -503,11 +504,21 @@ export const HrClient: React.FC<HrClientProps> = ({
     }
   };
 
+  const [pendingRemoveAlloc, setPendingRemoveAlloc] = useState<{
+    allocationId: string;
+    teacherId: string;
+  } | null>(null);
+  const [removingAlloc, setRemovingAlloc] = useState(false);
+
   // 3. Remove Teaching Assignment
-  const handleRemoveAssignment = async (allocationId: string, teacherId: string) => {
-    if (!confirm('Are you sure you want to remove this teaching assignment? Previous academic year allocations will remain archived.')) {
-      return;
-    }
+  const handleRemoveAssignment = (allocationId: string, teacherId: string) => {
+    setPendingRemoveAlloc({ allocationId, teacherId });
+  };
+
+  const confirmRemoveAssignment = async () => {
+    if (!pendingRemoveAlloc) return;
+    const { allocationId, teacherId } = pendingRemoveAlloc;
+    setRemovingAlloc(true);
     try {
       const res = await fetch('/api/hr', {
         method: 'POST',
@@ -536,12 +547,15 @@ export const HrClient: React.FC<HrClientProps> = ({
             teacherAllocations: (prev.teacherAllocations || []).filter((a: any) => a.id !== allocationId),
           }));
         }
+        setPendingRemoveAlloc(null);
         showToast('Teaching assignment removed', 'success');
       } else {
         showToast(data.error || 'Failed to remove assignment', 'error');
       }
     } catch (e: any) {
       showToast(e.message, 'error');
+    } finally {
+      setRemovingAlloc(false);
     }
   };
 
@@ -2859,6 +2873,17 @@ export const HrClient: React.FC<HrClientProps> = ({
           </div>
         </form>
       </Modal>
+
+      <ConfirmationModal
+        isOpen={Boolean(pendingRemoveAlloc)}
+        onClose={() => !removingAlloc && setPendingRemoveAlloc(null)}
+        onConfirm={confirmRemoveAssignment}
+        title="Remove Teaching Assignment"
+        message="Are you sure you want to remove this teaching assignment? Previous academic year allocations will remain archived."
+        confirmLabel="Remove Assignment"
+        variant="danger"
+        isLoading={removingAlloc}
+      />
     </div>
   );
 };

@@ -30,6 +30,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Tabs, TabItem } from '@/components/ui/Tabs';
+import { ConfirmationModal } from '@/components/ui/ConfirmationModal';
 import { exportToCSV } from '@/lib/export';
 
 interface LifecycleClientProps {
@@ -435,22 +436,33 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
     }
   };
 
-  const handleRemoveAllocation = async (allocationId: string) => {
-    if (!confirm('Are you sure you want to remove this teacher allocation?')) return;
+  const [pendingRemoveAllocId, setPendingRemoveAllocId] = useState<string | null>(null);
+  const [removingAlloc, setRemovingAlloc] = useState(false);
+
+  const handleRemoveAllocation = (allocationId: string) => {
+    setPendingRemoveAllocId(allocationId);
+  };
+
+  const confirmRemoveAllocation = async () => {
+    if (!pendingRemoveAllocId) return;
+    setRemovingAlloc(true);
     try {
       const res = await fetch('/api/lifecycle', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'REMOVE_TEACHER_ALLOCATION',
-          allocationId,
+          allocationId: pendingRemoveAllocId,
         }),
       });
       if (!res.ok) throw new Error('Failed to delete allocation');
-      setAllocations(allocations.filter((a) => a.id !== allocationId));
+      setAllocations(allocations.filter((a) => a.id !== pendingRemoveAllocId));
       setFeedbackMessage({ type: 'success', text: 'Allocation removed successfully.' });
+      setPendingRemoveAllocId(null);
     } catch (err: any) {
       setFeedbackMessage({ type: 'error', text: err.message });
+    } finally {
+      setRemovingAlloc(false);
     }
   };
 
@@ -1808,6 +1820,17 @@ export const LifecycleClient: React.FC<LifecycleClientProps> = ({
           </div>
         </div>
       )}
+
+      <ConfirmationModal
+        isOpen={Boolean(pendingRemoveAllocId)}
+        onClose={() => !removingAlloc && setPendingRemoveAllocId(null)}
+        onConfirm={confirmRemoveAllocation}
+        title="Remove Teacher Allocation"
+        message="Are you sure you want to remove this teacher allocation?"
+        confirmLabel="Remove Allocation"
+        variant="danger"
+        isLoading={removingAlloc}
+      />
     </div>
   );
 };

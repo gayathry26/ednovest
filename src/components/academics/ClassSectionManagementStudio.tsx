@@ -28,6 +28,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
+import { ConfirmationModal } from '@/components/ui/ConfirmationModal';
 import { formatDate } from '@/lib/formatters';
 
 export interface ClassSectionStudioProps {
@@ -185,19 +186,46 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
     }
   };
 
-  const handleDeleteClass = async (classId: string, className: string) => {
-    if (!confirm(`Are you sure you want to delete "${className}"? This action cannot be undone.`)) return;
-    setStatusMessage(null);
-    try {
-      const res = await fetch(`/api/classes?id=${classId}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to delete class');
+  const [confirmDialog, setConfirmDialog] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant: 'danger' | 'warning';
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
-      setStatusMessage({ type: 'success', text: data.message });
-      await reloadData();
-    } catch (err: any) {
-      setStatusMessage({ type: 'error', text: err.message });
+  const runConfirmedAction = async () => {
+    if (!confirmDialog) return;
+    setConfirmBusy(true);
+    try {
+      await confirmDialog.onConfirm();
+      setConfirmDialog(null);
+    } finally {
+      setConfirmBusy(false);
     }
+  };
+
+  const handleDeleteClass = (classId: string, className: string) => {
+    setConfirmDialog({
+      title: 'Delete Class',
+      message: `Are you sure you want to delete "${className}"? This action cannot be undone and requires no active student enrollments.`,
+      confirmLabel: 'Delete Class',
+      variant: 'danger',
+      onConfirm: async () => {
+        setStatusMessage(null);
+        try {
+          const res = await fetch(`/api/classes?id=${classId}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Failed to delete class');
+
+          setStatusMessage({ type: 'success', text: data.message });
+          await reloadData();
+        } catch (err: any) {
+          setStatusMessage({ type: 'error', text: err.message });
+        }
+      },
+    });
   };
 
   // -------------------------------------------------------------
@@ -256,19 +284,26 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
     }
   };
 
-  const handleDeleteSection = async (sectionId: string, sectionFullName: string) => {
-    if (!confirm(`Are you sure you want to delete section "${sectionFullName}"?`)) return;
-    setStatusMessage(null);
-    try {
-      const res = await fetch(`/api/sections?id=${sectionId}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to delete section');
+  const handleDeleteSection = (sectionId: string, sectionFullName: string) => {
+    setConfirmDialog({
+      title: 'Delete Section',
+      message: `Are you sure you want to delete section "${sectionFullName}"? This action cannot be undone.`,
+      confirmLabel: 'Delete Section',
+      variant: 'danger',
+      onConfirm: async () => {
+        setStatusMessage(null);
+        try {
+          const res = await fetch(`/api/sections?id=${sectionId}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Failed to delete section');
 
-      setStatusMessage({ type: 'success', text: data.message });
-      await reloadData();
-    } catch (err: any) {
-      setStatusMessage({ type: 'error', text: err.message });
-    }
+          setStatusMessage({ type: 'success', text: data.message });
+          await reloadData();
+        } catch (err: any) {
+          setStatusMessage({ type: 'error', text: err.message });
+        }
+      },
+    });
   };
 
   // -------------------------------------------------------------
@@ -313,18 +348,25 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
     }
   };
 
-  const handleRelieveAdvisor = async (sectionId: string) => {
-    if (!confirm('Are you sure you want to relieve the current Class Advisor from this section?')) return;
-    try {
-      const res = await fetch(`/api/classes/advisors?sectionId=${sectionId}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to relieve advisor');
+  const handleRelieveAdvisor = (sectionId: string) => {
+    setConfirmDialog({
+      title: 'Relieve Class Advisor',
+      message: 'Are you sure you want to relieve the current Class Advisor from this section?',
+      confirmLabel: 'Relieve Advisor',
+      variant: 'warning',
+      onConfirm: async () => {
+        try {
+          const res = await fetch(`/api/classes/advisors?sectionId=${sectionId}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Failed to relieve advisor');
 
-      setStatusMessage({ type: 'success', text: data.message });
-      await reloadData();
-    } catch (err: any) {
-      setStatusMessage({ type: 'error', text: err.message });
-    }
+          setStatusMessage({ type: 'success', text: data.message });
+          await reloadData();
+        } catch (err: any) {
+          setStatusMessage({ type: 'error', text: err.message });
+        }
+      },
+    });
   };
 
   // -------------------------------------------------------------
@@ -1345,6 +1387,17 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
           </div>
         </div>
       )}
+
+      <ConfirmationModal
+        isOpen={Boolean(confirmDialog)}
+        onClose={() => !confirmBusy && setConfirmDialog(null)}
+        onConfirm={runConfirmedAction}
+        title={confirmDialog?.title || 'Confirm Action'}
+        message={confirmDialog?.message || ''}
+        confirmLabel={confirmDialog?.confirmLabel || 'Confirm'}
+        variant={confirmDialog?.variant || 'danger'}
+        isLoading={confirmBusy}
+      />
     </div>
   );
 };

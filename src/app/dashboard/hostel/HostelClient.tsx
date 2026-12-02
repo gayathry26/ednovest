@@ -21,6 +21,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { ConfirmationModal } from '@/components/ui/ConfirmationModal';
 import { ModuleHubBanner } from '@/components/ui/ModuleHubBanner';
 import { useModuleAction } from '@/lib/useModuleAction';
 
@@ -188,25 +189,32 @@ export const HostelClient: React.FC<HostelClientProps> = ({
     }
   };
 
+  const [pendingVacateId, setPendingVacateId] = useState<string | null>(null);
+
   // 3. Handle Vacate Bed
-  const handleVacateBed = async (allocationId: string) => {
-    if (!confirm('Are you sure you want to mark this student bed as vacated?')) return;
+  const handleVacateBed = (allocationId: string) => {
+    setPendingVacateId(allocationId);
+  };
+
+  const confirmVacateBed = async () => {
+    if (!pendingVacateId) return;
     setIsLoading(true);
     try {
       const res = await fetch('/api/hostel', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'vacate_bed', allocationId }),
+        body: JSON.stringify({ action: 'vacate_bed', allocationId: pendingVacateId }),
       });
       const data = await res.json();
       if (res.ok) {
-        setAllocations((prev) => prev.filter((a) => a.id !== allocationId));
+        setAllocations((prev) => prev.filter((a) => a.id !== pendingVacateId));
         showToast('Bed vacated and updated in inventory.');
+        setPendingVacateId(null);
       } else {
-        alert(data.error || 'Failed to vacate bed');
+        showToast(data.error || 'Failed to vacate bed');
       }
     } catch (err: any) {
-      alert(err.message);
+      showToast(err.message || 'Failed to vacate bed');
     } finally {
       setIsLoading(false);
     }
@@ -1028,6 +1036,17 @@ export const HostelClient: React.FC<HostelClientProps> = ({
           </div>
         </div>
       )}
+
+      <ConfirmationModal
+        isOpen={Boolean(pendingVacateId)}
+        onClose={() => !isLoading && setPendingVacateId(null)}
+        onConfirm={confirmVacateBed}
+        title="Vacate Hostel Bed"
+        message="Are you sure you want to mark this student bed as vacated?"
+        confirmLabel="Vacate Bed"
+        variant="warning"
+        isLoading={isLoading}
+      />
     </div>
   );
 };
