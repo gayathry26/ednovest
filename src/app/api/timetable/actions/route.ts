@@ -12,6 +12,7 @@ import {
   TimetablePeriod,
   validatePeriodDefinitions,
   validateTimetableForPublish,
+  validateTimetableSlot,
 } from '@/lib/timetable/validation';
 
 const ADMIN_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'];
@@ -242,6 +243,267 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: true,
         message: `Applied ${periodsToApply.length}-period structure to ${updatedCount} section(s) of ${section.class.name}.${skipNote}`,
+      });
+    }
+
+    // 1c. SAVE_TO_SECTIONS: Saves timetable (and optionally publishes) to one or more chosen sections of this class
+    if (action === 'SAVE_TO_SECTIONS') {
+      const requestedIds: string[] =
+        Array.isArray(body.targetSectionIds) && body.targetSectionIds.length > 0
+          ? Array.from(new Set(body.targetSectionIds.map((id: any) => String(id))))
+          : [sectionId];
+      const publishAfterSave = Boolean(body.publishAfterSave);
+
+      const validClassSections = section.class.sections.filter((s) =>
+        requestedIds.includes(s.id)
+      );
+      if (validClassSections.length === 0) {
+        return NextResponse.json(
+          { error: 'Please select at least one valid section of this class to save to.' },
+          { status: 400 }
+        );
+      }
+
+      const periodsToApply = cleanPeriods || DEFAULT_PERIOD_TIMES;
+      const daysToApply = workingDays || DEFAULT_WORKING_DAYS;
+      const breaksToApply = breaks || DEFAULT_BREAKS;
+
+      // Load source section's working entries (draft preferred, else published)
+      const sourceTimetable =
+        (timetableId
+          ? await prisma.timetable.findFirst({
+              where: { id: timetableId, schoolId },
+              include: { entries: true },
+            })
+          : null) ||
+        (await prisma.timetable.findFirst({
+          where: { schoolId, academicYearId, sectionId, status: 'DRAFT' },
+          include: { entries: true },
+          orderBy: { updatedAt: 'desc' },
+        })) ||
+        (await prisma.timetable.findFirst({
+          where: { schoolId, academicYearId, sectionId, status: 'PUBLISHED' },
+          include: { entries: true },
+          orderBy: { version: 'desc' },
+        }));
+
+      const sourceEntries = sourceTimetable?.entries || [];
+
+      const results: Array<{
+        sectionId: string;
+        sectionName: string;
+        status: 'SAVED_DRAFT' | 'PUBLISHED' | 'SKIPPED_PUBLISHED' | 'PUBLISH_BLOCKED';
+        copiedSlots: number;
+        skippedClashes: number;
+        note: string;
+      }> = [];
+
+      // Process the current/source section FIRST so its draft is persisted before clash-checking other sections
+      const orderedTargets = [
+        ...validClassSections.filter((s) => s.id === sectionId),
+        ...validClassSections.filter((s) => s.id !== sectionId),
+      ];
+
+      for (const targetSec of orderedTargets) {
+        let targetDraft = await prisma.timetable.findFirst({
+          where: { schoolId, academicYearId, sectionId: targetSec.id, status: 'DRAFT' },
+          include: { entries: true },
+          orderBy: { updatedAt: 'desc' },
+        });
+        const existingPub = await prisma.timetable.findFirst({
+          where: { schoolId, academicYearId, sectionId: targetSec.id, status: 'PUBLISHED' },
+          orderBy: { version: 'desc' },
+        });
+
+        if (!targetDraft) {
+          if (existingPub && targetSec.id === sectionId) {
+            results.push({
+              sectionId: targetSec.id,
+              sectionName: targetSec.name,
+              status: 'SKIPPED_PUBLISHED',
+              copiedSlots: 0,
+              skippedClashes: 0,
+              note: `Section ${targetSec.name} is already Published — click "Edit Timetable" first.`,
+            });
+            continue;
+          }
+          targetDraft = await prisma.timetable.create({
+            data: {
+              schoolId,
+              academicYearId,
+              classId: section.classId,
+              sectionId: targetSec.id,
+              timetableName:
+                targetSec.id === sectionId && timetableName
+                  ? timetableName
+                  : `${section.class.name} - Section ${targetSec.name} Timetable`,
+              status: 'DRAFT',
+              version: existingPub ? existingPub.version + 1 : 1,
+              workingDaysJson: JSON.stringify(daysToApply),
+              periodsJson: JSON.stringify(periodsToApply),
+              breaksJson: JSON.stringify(breaksToApply),
+              createdById: user.id,
+            },
+            include: { entries: true },
+          });
+        } else {
+          await prisma.timetable.update({
+            where: { id: targetDraft.id },
+            data: {
+              timetableName:
+                targetSec.id === sectionId && timetableName
+                  ? timetableName
+                  : targetDraft.timetableName,
+              workingDaysJson: JSON.stringify(daysToApply),
+              periodsJson: JSON.stringify(periodsToApply),
+              breaksJson: JSON.stringify(breaksToApply),
+              updatedAt: new Date(),
+            },
+          });
+
+          const validIndexes = periodsToApply.map((p) => p.index);
+          await prisma.timetableEntry.deleteMany({
+            where: { timetableId: targetDraft.id, periodIndex: { notIn: validIndexes } },
+          });
+          if (syncEntryTimings) {
+            for (const p of periodsToApply) {
+              await prisma.timetableEntry.updateMany({
+                where: { timetableId: targetDraft.id, periodIndex: p.index },
+                data: { startTime: p.start, endTime: p.end },
+              });
+            }
+          }
+        }
+
+        let copiedSlots = 0;
+        let skippedClashes = 0;
+
+        // Copy non-clashing slots to other selected sections of the same class
+        if (targetSec.id !== sectionId && sourceEntries.length > 0) {
+          const existingKeys = new Set(
+            targetDraft.entries.map((e) => `${e.dayOfWeek}::${e.periodIndex}`)
+          );
+          for (const entry of sourceEntries) {
+            const key = `${entry.dayOfWeek}::${entry.periodIndex}`;
+            if (existingKeys.has(key)) continue;
+
+            const slotCheck = await validateTimetableSlot({
+              schoolId,
+              academicYearId,
+              sectionId: targetSec.id,
+              timetableId: targetDraft.id,
+              subjectId: entry.subjectId,
+              teacherId: entry.teacherId,
+              classroomId: entry.classroomId,
+              dayOfWeek: entry.dayOfWeek,
+              periodIndex: entry.periodIndex,
+              configuredPeriods: periodsToApply,
+              strictMasterData: Boolean(entry.classroomId),
+            });
+
+            if (slotCheck.conflicts.length === 0 && slotCheck.resolvedPeriod) {
+              await prisma.timetableEntry.create({
+                data: {
+                  timetableId: targetDraft.id,
+                  academicYearId,
+                  sectionId: targetSec.id,
+                  subjectId: entry.subjectId,
+                  teacherId: entry.teacherId,
+                  classroomId: entry.classroomId,
+                  dayOfWeek: entry.dayOfWeek,
+                  periodIndex: entry.periodIndex,
+                  startTime: slotCheck.resolvedPeriod.start,
+                  endTime: slotCheck.resolvedPeriod.end,
+                  roomNumber: slotCheck.resolvedClassroom
+                    ? `${slotCheck.resolvedClassroom.name} (${slotCheck.resolvedClassroom.roomNumber})`
+                    : entry.roomNumber,
+                },
+              });
+              existingKeys.add(key);
+              copiedSlots++;
+            } else {
+              skippedClashes++;
+            }
+          }
+        }
+
+        if (publishAfterSave) {
+          const validation = await validateTimetableForPublish(targetDraft.id, schoolId);
+          if (!validation.valid) {
+            results.push({
+              sectionId: targetSec.id,
+              sectionName: targetSec.name,
+              status: 'PUBLISH_BLOCKED',
+              copiedSlots,
+              skippedClashes,
+              note: `Section ${targetSec.name} saved as Draft (not published: ${validation.conflicts[0]?.message || 'needs valid slots'}).`,
+            });
+            continue;
+          }
+
+          const now = new Date();
+          await prisma.$transaction(async (tx) => {
+            await tx.timetable.updateMany({
+              where: { schoolId, academicYearId, sectionId: targetSec.id, status: 'PUBLISHED' },
+              data: { status: 'ARCHIVED' },
+            });
+            await tx.timetable.update({
+              where: { id: targetDraft!.id },
+              data: {
+                status: 'PUBLISHED',
+                publishedAt: now,
+                publishedById: user.id,
+                updatedAt: now,
+              },
+            });
+          });
+
+          results.push({
+            sectionId: targetSec.id,
+            sectionName: targetSec.name,
+            status: 'PUBLISHED',
+            copiedSlots,
+            skippedClashes,
+            note: `Section ${targetSec.name} published`,
+          });
+        } else {
+          const extra =
+            targetSec.id !== sectionId
+              ? skippedClashes > 0
+                ? ` (${copiedSlots} slots copied, ${skippedClashes} skipped due to same-period teacher/room clash)`
+                : copiedSlots > 0
+                ? ` (${copiedSlots} slots copied)`
+                : ' (period structure synced)'
+              : '';
+          results.push({
+            sectionId: targetSec.id,
+            sectionName: targetSec.name,
+            status: 'SAVED_DRAFT',
+            copiedSlots,
+            skippedClashes,
+            note: `Section ${targetSec.name} saved${extra}`,
+          });
+        }
+      }
+
+      await logAudit({
+        schoolId,
+        userId: user.id,
+        action: publishAfterSave ? 'SAVE_AND_PUBLISH_SECTIONS' : 'SAVE_TIMETABLE_TO_SECTIONS',
+        module: 'TIMETABLE',
+        recordId: section.classId,
+        newValue: JSON.stringify({
+          className: section.class.name,
+          sourceSection: section.name,
+          results,
+        }),
+      });
+
+      const summaryMessage = results.map((r) => r.note).join(' · ');
+      return NextResponse.json({
+        success: true,
+        message: `${section.class.name}: ${summaryMessage}`,
+        results,
       });
     }
 

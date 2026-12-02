@@ -209,6 +209,27 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
   const [actionBusy, setActionBusy] = useState<string | null>(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
+  // Target sections chosen in the Weekly Schedule save footer
+  const [saveTargetSectionIds, setSaveTargetSectionIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (selectedSectionId) {
+      setSaveTargetSectionIds([selectedSectionId]);
+    } else {
+      setSaveTargetSectionIds([]);
+    }
+  }, [selectedClassId, selectedSectionId]);
+
+  const toggleSaveTargetSection = (secId: string) => {
+    setSaveTargetSectionIds((prev) => {
+      if (prev.includes(secId)) {
+        if (prev.length === 1) return prev; // Keep at least one section selected
+        return prev.filter((id) => id !== secId);
+      }
+      return [...prev, secId];
+    });
+  };
+
   const fetchTimetableData = useCallback(async (yearId?: string, sectionId?: string) => {
     setLoading(true);
     try {
@@ -712,6 +733,49 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
       setModalError(err.message || 'Delete failed');
     } finally {
       setSavingSlot(false);
+    }
+  };
+
+  const handleSaveToSelectedSections = async (publishAfterSave: boolean) => {
+    const targets =
+      saveTargetSectionIds.length > 0 ? saveTargetSectionIds : [selectedSectionId];
+    if (!targets.length || !selectedYearId || !selectedSectionId) return;
+
+    const busyKey = publishAfterSave ? 'PUBLISH_SECTIONS' : 'SAVE_SECTIONS';
+    setActionBusy(busyKey);
+    setConflicts([]);
+    try {
+      const res = await fetch('/api/timetable/actions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'SAVE_TO_SECTIONS',
+          academicYearId: selectedYearId,
+          sectionId: selectedSectionId,
+          targetSectionIds: targets,
+          timetableId: draftTimetable?.id || null,
+          workingDays,
+          periods,
+          breaks,
+          publishAfterSave,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (Array.isArray(data.conflicts)) setConflicts(data.conflicts);
+        showToast(data.error || 'Could not save timetable to selected sections', 'error');
+        return;
+      }
+
+      const hasBlocked = Array.isArray(data.results)
+        ? data.results.some((r: any) => r.status === 'PUBLISH_BLOCKED' || r.skippedClashes > 0)
+        : false;
+      showToast(data.message || 'Timetable saved successfully', hasBlocked ? 'info' : 'success');
+      await fetchTimetableData(selectedYearId, selectedSectionId);
+    } catch {
+      showToast('Network error saving timetable', 'error');
+    } finally {
+      setActionBusy(null);
     }
   };
 
@@ -1296,6 +1360,112 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
                 </tbody>
               </table>
             </div>
+
+            {/* Bottom Save & Target Section Bar right inside Weekly Schedule */}
+            {meta.canEdit && viewMode === 'working' && (
+              <div className="px-5 py-4 bg-[#FAFBFD] border-t border-[#ECEEF4] flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-[#14142B]">
+                      Save / Apply to Section(s):
+                    </span>
+                    {(currentClass?.sections || []).map((sec: any) => {
+                      const isChecked = saveTargetSectionIds.includes(sec.id);
+                      const isCurrent = sec.id === selectedSectionId;
+                      return (
+                        <label
+                          key={sec.id}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer select-none transition-all ${
+                            isChecked
+                              ? 'bg-[#FFF0F1] border-[#F2545B] text-[#B91C1C]'
+                              : 'bg-white border-[#E2E5EE] text-[#4B5563] hover:border-[#F2545B]/50'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => toggleSaveTargetSection(sec.id)}
+                            className="accent-[#F2545B] rounded"
+                          />
+                          <span>
+                            {currentClass?.name} – Section {sec.name}
+                            {isCurrent ? ' (Current)' : ''}
+                          </span>
+                        </label>
+                      );
+                    })}
+                    {(currentClass?.sections || []).length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const allIds = (currentClass?.sections || []).map((s: any) => s.id);
+                          setSaveTargetSectionIds(
+                            saveTargetSectionIds.length === allIds.length
+                              ? [selectedSectionId]
+                              : allIds
+                          );
+                        }}
+                        className="text-[11px] font-bold text-[#F2545B] hover:underline ml-1 cursor-pointer"
+                      >
+                        {saveTargetSectionIds.length === (currentClass?.sections || []).length
+                          ? 'Only Current'
+                          : 'Select All Sections'}
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[#6B7280]">
+                    {saveTargetSectionIds.length > 1 ||
+                    (saveTargetSectionIds.length === 1 &&
+                      saveTargetSectionIds[0] !== selectedSectionId)
+                      ? `Saves ${currentClass?.name} period timings & copies non-clashing slots to all checked sections (same-period teacher/room clashes are skipped safely).`
+                      : `Saving directly to ${currentClass?.name || 'Class'} – Section ${currentSection?.name || 'A'}. Check other sections to apply this schedule to them too.`}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {isLockedPublished ? (
+                    <Button
+                      type="button"
+                      variant="primary"
+                      size="sm"
+                      isLoading={actionBusy === 'START_EDIT'}
+                      onClick={() => runLifecycleAction('START_EDIT')}
+                      leftIcon={<Edit2 className="w-3.5 h-3.5" />}
+                    >
+                      Edit Timetable
+                    </Button>
+                  ) : (
+                    <>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        isLoading={actionBusy === 'SAVE_SECTIONS'}
+                        disabled={saveTargetSectionIds.length === 0}
+                        onClick={() => handleSaveToSelectedSections(false)}
+                        leftIcon={<Save className="w-3.5 h-3.5" />}
+                      >
+                        Save Timetable
+                        {saveTargetSectionIds.length > 1
+                          ? ` (${saveTargetSectionIds.length} Sections)`
+                          : ''}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="sm"
+                        isLoading={actionBusy === 'PUBLISH_SECTIONS'}
+                        disabled={displayedEntries.length === 0 || saveTargetSectionIds.length === 0}
+                        onClick={() => handleSaveToSelectedSections(true)}
+                        leftIcon={<Send className="w-3.5 h-3.5" />}
+                      >
+                        Save &amp; Publish
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
           </Card>
         </motion.div>
       )}
