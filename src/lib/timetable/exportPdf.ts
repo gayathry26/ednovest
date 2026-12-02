@@ -30,6 +30,38 @@ export interface ExportTimetablePdfOptions {
   entries: PdfTimetableEntry[];
 }
 
+// Cache fetched TTF base64 fonts in memory so repeat exports are instant
+let cachedFontsPromise: Promise<{ regular: string; bold: string } | null> | null = null;
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function loadEmbeddedFonts(): Promise<{ regular: string; bold: string } | null> {
+  if (typeof window === 'undefined') return null;
+  if (!cachedFontsPromise) {
+    cachedFontsPromise = Promise.all([
+      fetch('/fonts/PlusJakartaSans-Regular.ttf').then((r) => (r.ok ? r.arrayBuffer() : null)),
+      fetch('/fonts/PlusJakartaSans-Bold.ttf').then((r) => (r.ok ? r.arrayBuffer() : null)),
+    ])
+      .then(([regBuf, boldBuf]) => {
+        if (!regBuf || !boldBuf) return null;
+        return {
+          regular: arrayBufferToBase64(regBuf),
+          bold: arrayBufferToBase64(boldBuf),
+        };
+      })
+      .catch(() => null);
+  }
+  return cachedFontsPromise;
+}
+
 function formatTime12(time24: string): string {
   if (!time24) return '';
   const [hStr, mStr] = time24.split(':');
@@ -38,6 +70,22 @@ function formatTime12(time24: string): string {
   const suffix = h >= 12 ? 'PM' : 'AM';
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return `${String(h12).padStart(2, '0')}:${mStr || '00'} ${suffix}`;
+}
+
+function formatDayName(day: string): string {
+  const clean = (day || '').trim();
+  if (!clean) return '';
+  return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+}
+
+function formatSubjectTitle(name: string): string {
+  const clean = (name || '').trim();
+  if (!clean) return 'Subject';
+  // If user entered all lowercase (e.g. "english"), title-case cleanly; preserve mixed case/acronyms
+  if (clean === clean.toLowerCase()) {
+    return clean.replace(/\b\w/g, (ch) => ch.toUpperCase());
+  }
+  return clean;
 }
 
 function sanitizeFileSegment(val: string): string {
@@ -58,84 +106,97 @@ function fitText(doc: jsPDF, text: string, maxWidth: number): string {
   return `${truncated}...`;
 }
 
-export function downloadTimetablePdf(opts: ExportTimetablePdfOptions): string {
+export async function downloadTimetablePdf(opts: ExportTimetablePdfOptions): Promise<string> {
   const doc = new jsPDF({
     orientation: 'landscape',
     unit: 'mm',
     format: 'a4',
+    compress: true,
   });
 
-  const pageW = doc.internal.pageSize.getWidth(); // 297
-  const pageH = doc.internal.pageSize.getHeight(); // 210
-  const margin = 10;
+  // Register embedded Plus Jakarta Sans TTF font so PDF viewers render crisp vector text
+  let fontFamily = 'helvetica';
+  const embedded = await loadEmbeddedFonts();
+  if (embedded) {
+    doc.addFileToVFS('PlusJakartaSans-Regular.ttf', embedded.regular);
+    doc.addFont('PlusJakartaSans-Regular.ttf', 'PlusJakartaSans', 'normal');
+    doc.addFileToVFS('PlusJakartaSans-Bold.ttf', embedded.bold);
+    doc.addFont('PlusJakartaSans-Bold.ttf', 'PlusJakartaSans', 'bold');
+    fontFamily = 'PlusJakartaSans';
+  }
+
+  const pageW = doc.internal.pageSize.getWidth(); // 297mm
+  const pageH = doc.internal.pageSize.getHeight(); // 210mm
+  const margin = 11;
   const usableW = pageW - margin * 2;
 
   // 1. Top Coral Brand Header Banner
+  const bannerH = 22;
   doc.setFillColor(242, 84, 91); // #F2545B EdvoNest Coral
-  doc.roundedRect(margin, margin, usableW, 20, 3, 3, 'F');
+  doc.roundedRect(margin, margin, usableW, bannerH, 3.5, 3.5, 'F');
 
   doc.setTextColor(255, 255, 255);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
-  doc.text('EDVONEST SCHOOL ERP', margin + 6, margin + 8.5);
+  doc.setFont(fontFamily, 'bold');
+  doc.setFontSize(15);
+  doc.text('EDVONEST SCHOOL ERP', margin + 7, margin + 9.5);
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.5);
+  doc.setFont(fontFamily, 'normal');
+  doc.setFontSize(10);
   doc.text(
     `Weekly Class Timetable  |  ${opts.className} - Section ${opts.sectionName}`,
-    margin + 6,
-    margin + 15
+    margin + 7,
+    margin + 16.5
   );
 
   // Right-aligned metadata inside header
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.5);
-  doc.text(`Academic Session: ${opts.academicYearName}`, pageW - margin - 6, margin + 8.5, {
+  const periodCols = opts.columns.filter((c) => c.type === 'PERIOD');
+  doc.setFont(fontFamily, 'bold');
+  doc.setFontSize(10);
+  doc.text(`Academic Session: ${opts.academicYearName}`, pageW - margin - 7, margin + 9.5, {
     align: 'right',
   });
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  const periodCols = opts.columns.filter((c) => c.type === 'PERIOD');
+  doc.setFont(fontFamily, 'normal');
+  doc.setFontSize(9);
   doc.text(
     `${opts.statusLabel}  |  ${opts.entries.length} Assigned Slots  |  ${periodCols.length} Periods/Day`,
-    pageW - margin - 6,
-    margin + 15,
+    pageW - margin - 7,
+    margin + 16.5,
     { align: 'right' }
   );
 
   // 2. Grid Dimensions Calculation
-  const tableTop = margin + 25;
-  const footerReserve = 20;
+  const tableTop = margin + bannerH + 6;
+  const footerReserve = 24;
   const maxTableH = pageH - tableTop - footerReserve;
 
-  const dayColW = 24;
+  const dayColW = 28;
   const breakCount = opts.columns.filter((c) => c.type === 'BREAK').length;
   const periodCount = Math.max(1, periodCols.length);
-  const breakColW = breakCount > 0 ? Math.min(16, Math.max(11, 22 - periodCount)) : 0;
+  const breakColW = breakCount > 0 ? Math.min(18, Math.max(12, 24 - periodCount)) : 0;
   const remainingW = usableW - dayColW - breakColW * breakCount;
   const periodColW = remainingW / periodCount;
 
-  const headerH = 15;
+  const headerH = 16;
   const rowCount = Math.max(1, opts.days.length);
-  const rowH = Math.min(24, Math.max(15, (maxTableH - headerH) / rowCount));
+  const rowH = Math.min(25, Math.max(17, (maxTableH - headerH) / rowCount));
 
   const compact = periodCount >= 9;
-  const titleFontSize = compact ? 7 : 8.5;
-  const subFontSize = compact ? 6 : 7.2;
-  const metaFontSize = compact ? 5.5 : 6.5;
+  const subjectFontSize = compact ? 8 : 10;
+  const teacherFontSize = compact ? 7 : 8.5;
+  const roomFontSize = compact ? 6.3 : 7.5;
 
   // 3. Draw Table Header Row
   let cursorX = margin;
   doc.setDrawColor(218, 222, 232);
-  doc.setLineWidth(0.25);
+  doc.setLineWidth(0.3);
 
   // Day/Period Corner Header
   doc.setFillColor(20, 20, 43); // #14142B
   doc.rect(cursorX, tableTop, dayColW, headerH, 'FD');
   doc.setTextColor(255, 255, 255);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.5);
-  doc.text('DAY / PERIOD', cursorX + dayColW / 2, tableTop + headerH / 2 + 1, {
+  doc.setFont(fontFamily, 'bold');
+  doc.setFontSize(8.5);
+  doc.text('DAY / PERIOD', cursorX + dayColW / 2, tableTop + headerH / 2 + 1.2, {
     align: 'center',
   });
   cursorX += dayColW;
@@ -144,33 +205,35 @@ export function downloadTimetablePdf(opts: ExportTimetablePdfOptions): string {
     const colW = col.type === 'BREAK' ? breakColW : periodColW;
     if (col.type === 'BREAK') {
       doc.setFillColor(254, 249, 195); // #FEF9C3 soft amber
+      doc.setDrawColor(235, 224, 150);
       doc.rect(cursorX, tableTop, colW, headerH, 'FD');
       doc.setTextColor(133, 77, 14);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(6.2);
+      doc.setFont(fontFamily, 'bold');
+      doc.setFontSize(7.2);
       const shortBreak = col.label.split(' ')[0].toUpperCase();
-      doc.text(fitText(doc, shortBreak, colW - 2), cursorX + colW / 2, tableTop + 6.5, {
+      doc.text(fitText(doc, shortBreak, colW - 2.5), cursorX + colW / 2, tableTop + 6.8, {
         align: 'center',
       });
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(5.5);
-      doc.text(fitText(doc, formatTime12(col.start), colW - 2), cursorX + colW / 2, tableTop + 11.5, {
+      doc.setFont(fontFamily, 'normal');
+      doc.setFontSize(6.5);
+      doc.text(fitText(doc, formatTime12(col.start), colW - 2), cursorX + colW / 2, tableTop + 12.2, {
         align: 'center',
       });
     } else {
       doc.setFillColor(245, 246, 250); // #F5F6FA
+      doc.setDrawColor(218, 222, 232);
       doc.rect(cursorX, tableTop, colW, headerH, 'FD');
       doc.setTextColor(20, 20, 43);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(compact ? 7 : 8);
-      doc.text(fitText(doc, col.label, colW - 3), cursorX + colW / 2, tableTop + 6.5, {
+      doc.setFont(fontFamily, 'bold');
+      doc.setFontSize(compact ? 8 : 9.5);
+      doc.text(fitText(doc, col.label, colW - 3), cursorX + colW / 2, tableTop + 6.8, {
         align: 'center',
       });
-      doc.setTextColor(107, 114, 128);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(compact ? 5.6 : 6.4);
+      doc.setTextColor(92, 99, 114);
+      doc.setFont(fontFamily, 'normal');
+      doc.setFontSize(compact ? 6.2 : 7.3);
       const timeRange = `${formatTime12(col.start)} - ${formatTime12(col.end)}`;
-      doc.text(fitText(doc, timeRange, colW - 2.5), cursorX + colW / 2, tableTop + 11.8, {
+      doc.text(fitText(doc, timeRange, colW - 2.5), cursorX + colW / 2, tableTop + 12.4, {
         align: 'center',
       });
     }
@@ -183,13 +246,13 @@ export function downloadTimetablePdf(opts: ExportTimetablePdfOptions): string {
     let x = margin;
 
     // Day cell
-    doc.setFillColor(250, 251, 253);
+    doc.setFillColor(248, 249, 252);
     doc.setDrawColor(218, 222, 232);
     doc.rect(x, rowY, dayColW, rowH, 'FD');
     doc.setTextColor(20, 20, 43);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
-    doc.text(day.slice(0, 3) + day.slice(3).toLowerCase(), x + dayColW / 2, rowY + rowH / 2 + 1, {
+    doc.setFont(fontFamily, 'bold');
+    doc.setFontSize(9);
+    doc.text(formatDayName(day), x + dayColW / 2, rowY + rowH / 2 + 1.2, {
       align: 'center',
     });
     x += dayColW;
@@ -199,13 +262,13 @@ export function downloadTimetablePdf(opts: ExportTimetablePdfOptions): string {
 
       if (col.type === 'BREAK') {
         doc.setFillColor(254, 252, 232);
-        doc.setDrawColor(235, 226, 170);
+        doc.setDrawColor(235, 224, 150);
         doc.rect(x, rowY, colW, rowH, 'FD');
-        doc.setTextColor(161, 98, 7);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(6);
+        doc.setTextColor(146, 84, 14);
+        doc.setFont(fontFamily, 'bold');
+        doc.setFontSize(7.2);
         doc.text(
-          fitText(doc, col.label.split(' ')[0], colW - 2),
+          fitText(doc, formatDayName(col.label.split(' ')[0]), colW - 2),
           x + colW / 2,
           rowY + rowH / 2 + 1,
           { align: 'center' }
@@ -220,43 +283,43 @@ export function downloadTimetablePdf(opts: ExportTimetablePdfOptions): string {
 
       if (slot) {
         doc.setFillColor(255, 245, 246); // soft coral-white tint
-        doc.setDrawColor(242, 180, 184);
+        doc.setDrawColor(242, 178, 182);
         doc.rect(x, rowY, colW, rowH, 'FD');
 
-        // Small coral left accent bar inside assigned cell
+        // Crisp coral left accent stripe
         doc.setFillColor(242, 84, 91);
-        doc.rect(x, rowY, 1.3, rowH, 'F');
+        doc.rect(x, rowY, 1.6, rowH, 'F');
 
-        const padX = 2.6;
-        const maxTextW = colW - padX - 1.5;
+        const padX = 3.4;
+        const maxTextW = colW - padX - 2;
 
-        const subjectName = slot.subject?.name || 'Subject';
+        const subjectName = formatSubjectTitle(slot.subject?.name || 'Subject');
         const teacherName = slot.teacher?.user
           ? `${slot.teacher.user.firstName || ''} ${slot.teacher.user.lastName || ''}`.trim()
           : 'Faculty';
         const roomLabel = slot.roomNumber || 'Room TBA';
 
         doc.setTextColor(20, 20, 43);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(titleFontSize);
-        doc.text(fitText(doc, subjectName, maxTextW), x + padX, rowY + rowH * 0.32);
+        doc.setFont(fontFamily, 'bold');
+        doc.setFontSize(subjectFontSize);
+        doc.text(fitText(doc, subjectName, maxTextW), x + padX, rowY + rowH * 0.31);
 
         doc.setTextColor(55, 65, 81);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(subFontSize);
+        doc.setFont(fontFamily, 'normal');
+        doc.setFontSize(teacherFontSize);
         doc.text(fitText(doc, teacherName, maxTextW), x + padX, rowY + rowH * 0.58);
 
         doc.setTextColor(107, 114, 128);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(metaFontSize);
+        doc.setFont(fontFamily, 'normal');
+        doc.setFontSize(roomFontSize);
         doc.text(fitText(doc, roomLabel, maxTextW), x + padX, rowY + rowH * 0.82);
       } else {
         doc.setFillColor(255, 255, 255);
-        doc.setDrawColor(228, 231, 239);
+        doc.setDrawColor(226, 229, 238);
         doc.rect(x, rowY, colW, rowH, 'FD');
-        doc.setTextColor(180, 185, 198);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(7);
+        doc.setTextColor(186, 191, 204);
+        doc.setFont(fontFamily, 'normal');
+        doc.setFontSize(9);
         doc.text('-', x + colW / 2, rowY + rowH / 2 + 1, { align: 'center' });
       }
 
@@ -264,15 +327,18 @@ export function downloadTimetablePdf(opts: ExportTimetablePdfOptions): string {
     }
   });
 
-  // 5. Footer & Signature Strip
-  const footerY = pageH - 12;
-  doc.setDrawColor(230, 232, 240);
+  // 5. Clean Footer & Properly Aligned Vector Signature Strip
+  const dividerY = pageH - 20;
+  const sigLineY = pageH - 12.5;
+  const sigLabelY = pageH - 8;
+
+  doc.setDrawColor(226, 229, 238);
   doc.setLineWidth(0.3);
-  doc.line(margin, footerY - 5, pageW - margin, footerY - 5);
+  doc.line(margin, dividerY, pageW - margin, dividerY);
 
   doc.setTextColor(107, 114, 128);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.5);
+  doc.setFont(fontFamily, 'normal');
+  doc.setFontSize(8);
   const generatedStr = new Date().toLocaleString('en-IN', {
     day: '2-digit',
     month: 'short',
@@ -280,12 +346,29 @@ export function downloadTimetablePdf(opts: ExportTimetablePdfOptions): string {
     hour: '2-digit',
     minute: '2-digit',
   });
-  doc.text(`Generated by EdvoNest Enterprise School ERP  |  ${generatedStr}`, margin, footerY);
+  doc.text(`Generated by EdvoNest Enterprise School ERP  |  ${generatedStr}`, margin, sigLabelY);
+
+  // Two clean right-aligned signature blocks well within page margins
+  const sigW = 46;
+  const principalX2 = pageW - margin;
+  const principalX1 = principalX2 - sigW;
+  const teacherX2 = principalX1 - 14;
+  const teacherX1 = teacherX2 - sigW;
+
+  doc.setDrawColor(148, 163, 184);
+  doc.setLineWidth(0.35);
+  doc.line(teacherX1, sigLineY, teacherX2, sigLineY);
+  doc.line(principalX1, sigLineY, principalX2, sigLineY);
 
   doc.setTextColor(20, 20, 43);
-  doc.setFont('helvetica', 'bold');
-  doc.text('Class Teacher Signature: ___________________', pageW - margin - 115, footerY);
-  doc.text('Principal Signature: ___________________', pageW - margin - 52, footerY);
+  doc.setFont(fontFamily, 'bold');
+  doc.setFontSize(8);
+  doc.text('Class Teacher Signature', (teacherX1 + teacherX2) / 2, sigLabelY, {
+    align: 'center',
+  });
+  doc.text('Principal Signature', (principalX1 + principalX2) / 2, sigLabelY, {
+    align: 'center',
+  });
 
   const fileName = `EdvoNest_Timetable_${sanitizeFileSegment(opts.className)}_Section_${sanitizeFileSegment(
     opts.sectionName

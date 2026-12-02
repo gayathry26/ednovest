@@ -828,7 +828,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
   const cellHasConflict = (day: string, periodIndex: number) =>
     conflicts.find((c) => c.dayOfWeek === day && c.periodIndex === periodIndex);
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     try {
       const selectedYearObj = (meta.academicYears || []).find((y: any) => y.id === selectedYearId);
       const statusLabel =
@@ -840,7 +840,7 @@ export const TimetableClient: React.FC<{ userRole: string }> = () => {
           ? `Published v${publishedTimetable.version}`
           : 'Schedule';
 
-      const fileName = downloadTimetablePdf({
+      const fileName = await downloadTimetablePdf({
         className: currentClass?.name || 'Class',
         sectionName: currentSection?.name || 'A',
         academicYearName: selectedYearObj?.name || 'Current Session',
