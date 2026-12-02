@@ -24,6 +24,9 @@ import {
   Edit3,
   Award,
   Users,
+  Table2,
+  Printer,
+  Download,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -32,7 +35,7 @@ import { TableSkeleton } from '@/components/ui/Skeleton';
 import { showToast } from '@/components/ui/Toast';
 import { formatDate } from '@/lib/formatters';
 
-type WorkspaceView = 'entry' | 'overview' | 'student' | 'analytics' | 'config';
+type WorkspaceView = 'entry' | 'overview' | 'matrix' | 'student' | 'analytics' | 'config';
 
 interface EditableRow {
   studentId: string;
@@ -101,6 +104,8 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
   const [entryData, setEntryData] = useState<any>(null);
   const [editableRows, setEditableRows] = useState<EditableRow[]>([]);
   const [overviewData, setOverviewData] = useState<any>(null);
+  const [matrixData, setMatrixData] = useState<any>(null);
+  const [matrixSearch, setMatrixSearch] = useState('');
   const [studentData, setStudentData] = useState<any>(null);
   const [analyticsData, setAnalyticsData] = useState<any>(null);
 
@@ -209,6 +214,7 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
       setEntryData(null);
       setEditableRows([]);
       setOverviewData(null);
+      setMatrixData(null);
       setStudentData(null);
       setAnalyticsData(null);
       return;
@@ -306,6 +312,8 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
         setCurrentPage(1);
       } else if (view === 'overview') {
         setOverviewData(data);
+      } else if (view === 'matrix') {
+        setMatrixData(data);
       } else if (view === 'student') {
         setStudentData(data);
         if (data.selectedStudent?.id && data.selectedStudent.id !== selectedStudentId) {
@@ -817,6 +825,7 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
           {[
             { id: 'entry', label: 'Marks Entry', icon: Edit3 },
             { id: 'overview', label: 'Subject-wise Overview', icon: BookOpen },
+            { id: 'matrix', label: 'All Students × All Subjects', icon: Table2 },
             { id: 'student', label: 'Student-wise Performance', icon: UserCheck },
             { id: 'analytics', label: 'Subject Analytics', icon: BarChart3 },
             ...(meta.permissions?.canConfigure
@@ -1545,6 +1554,282 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
                   </tbody>
                 </table>
               </div>
+            </Card>
+          )}
+        </motion.div>
+      )}
+
+      {/* ================================================================= */}
+      {/* VIEW B2: ALL STUDENTS × ALL SUBJECTS MARKS BROADSHEET             */}
+      {/* ================================================================= */}
+      {view === 'matrix' && (
+        <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}>
+          {loadingView ? (
+            <TableSkeleton rows={6} columns={8} />
+          ) : !matrixData ? (
+            <Card className="p-10 text-center text-sm text-[#6B7280]">
+              Select Class, Section, and Examination above to view all students&apos; marks across every subject.
+            </Card>
+          ) : (
+            <Card className="overflow-hidden print-container">
+              <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <CardTitle className="text-[#14142B]">
+                    All Subjects Marks Sheet — {matrixData.className} (Section {matrixData.sectionName})
+                  </CardTitle>
+                  <p className="text-xs text-[#6B7280] mt-0.5">
+                    Exam: <strong className="text-[#14142B]">{matrixData.examName}</strong> ·{' '}
+                    {matrixData.totalStudents} students · {(matrixData.subjects || []).length} subjects (Click any subject header to edit marks or any student to open their full report)
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 no-print">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={matrixSearch}
+                      onChange={(e) => setMatrixSearch(e.target.value)}
+                      placeholder="Filter student..."
+                      className="pl-8 pr-3 py-1.5 bg-[#F5F6FA] border border-[#E2E5EE] rounded-xl text-xs w-48 focus:outline-none focus:border-[#F2545B]"
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    size="xs"
+                    variant="outline"
+                    onClick={() => {
+                      const subs: any[] = matrixData.subjects || [];
+                      const headers = [
+                        'Roll No',
+                        'Admission No',
+                        'Student Name',
+                        ...subs.map((s) => `${s.subjectName} (/${s.maxMarks})`),
+                        'Grand Total',
+                        'Overall %',
+                        'Grade',
+                        'Status',
+                      ];
+                      const csvRows = (matrixData.rows || []).map((r: any) => [
+                        r.rollNumber,
+                        r.admissionNumber,
+                        `"${String(r.studentName).replace(/"/g, '""')}"`,
+                        ...subs.map((s) => {
+                          const cell = r.subjectMarks?.[s.subjectId];
+                          if (!cell || cell.attendanceStatus === 'PENDING') return '';
+                          if (cell.attendanceStatus !== 'PRESENT') return cell.grade;
+                          return cell.totalMarks ?? '';
+                        }),
+                        r.enteredObtained !== null ? `${r.enteredObtained}/${r.enteredMax}` : '',
+                        r.overallPercentage !== null ? `${r.overallPercentage}%` : '',
+                        r.overallGrade || '',
+                        r.resultStatus || '',
+                      ]);
+                      const csv = [headers.join(','), ...csvRows.map((row: any[]) => row.join(','))].join('\n');
+                      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = `EdvoNest_MarksSheet_${matrixData.className}_Sec_${matrixData.sectionName}_${matrixData.examName}.csv`.replace(
+                        /\s+/g,
+                        '_'
+                      );
+                      a.click();
+                      URL.revokeObjectURL(url);
+                      showToast('Exported All-Subjects Marks Sheet CSV', 'success');
+                    }}
+                    leftIcon={<Download className="w-3.5 h-3.5 text-[#F2545B]" />}
+                  >
+                    Export CSV
+                  </Button>
+                  <Button
+                    type="button"
+                    size="xs"
+                    variant="outline"
+                    onClick={() => window.print()}
+                    leftIcon={<Printer className="w-3.5 h-3.5" />}
+                  >
+                    Print Sheet
+                  </Button>
+                </div>
+              </CardHeader>
+
+              {(matrixData.rows || []).length === 0 ? (
+                <div className="p-12 text-center text-xs text-[#6B7280]">
+                  No enrolled students found in {matrixData.className} – Section {matrixData.sectionName}.
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead className="bg-[#FAFBFD] text-[#14142B] font-bold border-y border-[#ECEEF4]">
+                      <tr>
+                        <th className="p-3 w-16">Roll No</th>
+                        <th className="p-3 w-32">Admission No</th>
+                        <th className="p-3 min-w-[170px] border-r border-[#ECEEF4]">Student Name</th>
+                        {(matrixData.subjects || []).map((sub: any) => (
+                          <th key={sub.subjectId} className="p-3 min-w-[130px] text-center border-r border-[#ECEEF4]">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedSubjectId(sub.subjectId);
+                                setView('entry');
+                              }}
+                              className="hover:text-[#F2545B] cursor-pointer capitalize block mx-auto"
+                              title="Click to open Marks Entry for this subject"
+                            >
+                              {sub.subjectName}
+                            </button>
+                            <span className="block text-[10.5px] font-semibold text-[#F2545B] mt-0.5">
+                              Max {sub.maxMarks} ({sub.enteredCount}/{matrixData.totalStudents})
+                            </span>
+                          </th>
+                        ))}
+                        <th className="p-3 w-28 text-center">Grand Total</th>
+                        <th className="p-3 w-20 text-center">Overall %</th>
+                        <th className="p-3 w-20 text-center">Grade</th>
+                        <th className="p-3 w-28 text-center">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#ECEEF4]">
+                      {(matrixData.rows || [])
+                        .filter((r: any) => {
+                          const q = matrixSearch.trim().toLowerCase();
+                          return (
+                            !q ||
+                            r.studentName.toLowerCase().includes(q) ||
+                            r.admissionNumber.toLowerCase().includes(q) ||
+                            r.rollNumber.toLowerCase().includes(q)
+                          );
+                        })
+                        .map((row: any) => (
+                          <tr key={row.studentId} className="hover:bg-[#FAFBFD]">
+                            <td className="p-3 font-bold text-[#14142B] tabular-nums">{row.rollNumber}</td>
+                            <td className="p-3 font-mono text-[11px] text-[#6B7280]">{row.admissionNumber}</td>
+                            <td className="p-3 border-r border-[#ECEEF4]">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSelectedStudentId(row.studentId);
+                                  setView('student');
+                                }}
+                                className="font-bold text-[13px] text-[#14142B] hover:text-[#F2545B] text-left cursor-pointer"
+                              >
+                                {row.studentName}
+                              </button>
+                            </td>
+
+                            {(matrixData.subjects || []).map((sub: any) => {
+                              const cell = row.subjectMarks?.[sub.subjectId];
+                              if (!cell || cell.attendanceStatus === 'PENDING') {
+                                return (
+                                  <td
+                                    key={sub.subjectId}
+                                    className="p-3 text-center border-r border-[#ECEEF4] text-[#9CA3AF]"
+                                  >
+                                    <span className="text-[11px]">—</span>
+                                  </td>
+                                );
+                              }
+                              const isSpecial = cell.attendanceStatus !== 'PRESENT';
+                              return (
+                                <td
+                                  key={sub.subjectId}
+                                  className="p-2.5 text-center border-r border-[#ECEEF4]"
+                                >
+                                  {isSpecial ? (
+                                    <Badge
+                                      variant={cell.attendanceStatus === 'ABSENT' ? 'danger' : 'amber'}
+                                      size="xs"
+                                    >
+                                      {cell.grade}
+                                    </Badge>
+                                  ) : (
+                                    <div className="space-y-0.5">
+                                      <div className="flex items-center justify-center gap-1.5">
+                                        <span className="font-bold text-[13px] text-[#14142B] tabular-nums">
+                                          {cell.totalMarks}
+                                        </span>
+                                        <Badge
+                                          variant={cell.isPassed === false ? 'danger' : 'success'}
+                                          size="xs"
+                                        >
+                                          {cell.grade}
+                                        </Badge>
+                                      </div>
+                                      {cell.componentSummary && (
+                                        <span className="block text-[10px] text-[#6B7280] font-mono">
+                                          {cell.componentSummary}
+                                        </span>
+                                      )}
+                                    </div>
+                                  )}
+                                </td>
+                              );
+                            })}
+
+                            <td className="p-3 text-center font-bold text-[#14142B] tabular-nums">
+                              {row.enteredObtained !== null
+                                ? `${row.enteredObtained}/${row.enteredMax}`
+                                : '—'}
+                            </td>
+                            <td className="p-3 text-center font-bold text-[#F2545B] tabular-nums">
+                              {row.overallPercentage !== null ? `${row.overallPercentage}%` : '—'}
+                            </td>
+                            <td className="p-3 text-center">
+                              <Badge
+                                variant={
+                                  row.overallGrade === '-'
+                                    ? 'slate'
+                                    : row.failedCount > 0
+                                    ? 'danger'
+                                    : 'success'
+                                }
+                              >
+                                {row.overallGrade}
+                              </Badge>
+                            </td>
+                            <td className="p-3 text-center">
+                              <Badge
+                                variant={
+                                  row.resultStatus === 'PASS'
+                                    ? 'success'
+                                    : row.resultStatus === 'IN_PROGRESS'
+                                    ? 'amber'
+                                    : row.resultStatus === 'PENDING'
+                                    ? 'slate'
+                                    : 'danger'
+                                }
+                                size="xs"
+                              >
+                                {row.resultStatus === 'IN_PROGRESS'
+                                  ? `${row.enteredSubjectsCount}/${row.totalSubjectsCount} Subj`
+                                  : row.resultStatus}
+                              </Badge>
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                    <tfoot className="bg-[#FAFBFD] border-t-2 border-[#E2E5EE] font-bold">
+                      <tr>
+                        <td colSpan={3} className="p-3 text-[#14142B] border-r border-[#ECEEF4]">
+                          Class Subject Average
+                        </td>
+                        {(matrixData.subjects || []).map((sub: any) => (
+                          <td
+                            key={sub.subjectId}
+                            className="p-3 text-center text-[#14142B] tabular-nums border-r border-[#ECEEF4]"
+                          >
+                            {sub.averageMarks !== null ? `${sub.averageMarks} / ${sub.maxMarks}` : '—'}
+                          </td>
+                        ))}
+                        <td colSpan={4} className="p-3 text-center text-[11px] text-[#6B7280] font-semibold">
+                          Synced live from Gradebook
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              )}
             </Card>
           )}
         </motion.div>

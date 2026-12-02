@@ -449,6 +449,211 @@ export async function GET(req: NextRequest) {
     }
 
     // -------------------------------------------------------------
+    // MODE: MATRIX — Each Student × All Subjects Marks Broadsheet
+    // -------------------------------------------------------------
+    if (mode === 'matrix') {
+      if (!classId || !sectionId || !examId) {
+        return NextResponse.json(
+          { error: 'classId, sectionId, and examId are required.' },
+          { status: 400 }
+        );
+      }
+
+      const [exam, section, classSubjects, schemes] = await Promise.all([
+        prisma.exam.findUnique({
+          where: { id: examId },
+          include: { gradingScheme: { include: { bands: { orderBy: { minPercent: 'desc' } } } } },
+        }),
+        prisma.section.findUnique({ where: { id: sectionId }, include: { class: true } }),
+        prisma.subject.findMany({
+          where: { classId, isActive: true },
+          orderBy: { name: 'asc' },
+        }),
+        ensureDefaultGradingSchemes(schoolId),
+      ]);
+
+      if (!exam || !section) {
+        return NextResponse.json({ error: 'Exam or section not found.' }, { status: 404 });
+      }
+
+      const students = await getEnrolledStudentsForSection({
+        classId,
+        sectionId,
+        academicYearId: requestedYearId || exam.academicYearId,
+      });
+
+      const teacherScope = await getTeacherAuthorizedScope(user, requestedYearId || exam.academicYearId);
+      const visibleSubjects = isAdmin
+        ? classSubjects
+        : classSubjects.filter((sub) =>
+            isTeacherAuthorizedForSubject(teacherScope, classId, sectionId, sub.id)
+          );
+
+      const [configs, allMarks] = await Promise.all([
+        prisma.assessmentConfiguration.findMany({
+          where: { examId, classId, subjectId: { in: visibleSubjects.map((s) => s.id) } },
+          include: { components: { orderBy: { displayOrder: 'asc' } } },
+        }),
+        prisma.studentExamMark.findMany({
+          where: {
+            examId,
+            classId,
+            sectionId,
+            subjectId: { in: visibleSubjects.map((s) => s.id) },
+            studentId: { in: students.map((s) => s.id) },
+          },
+          include: {
+            components: { include: { component: true }, orderBy: { component: { displayOrder: 'asc' } } },
+          },
+        }),
+      ]);
+
+      const configBySub = new Map(configs.map((c) => [c.subjectId, c]));
+      const markByKey = new Map(allMarks.map((m) => [`${m.studentId}::${m.subjectId}`, m]));
+      const bands =
+        exam.gradingScheme?.bands ||
+        (schemes.find((s) => s.isDefault) || schemes[0])?.bands ||
+        [];
+
+      const subjectsMeta = visibleSubjects.map((sub) => {
+        const cfg = configBySub.get(sub.id);
+        const subScored = allMarks.filter(
+          (m) => m.subjectId === sub.id && m.attendanceStatus === 'PRESENT' && m.totalMarks !== null
+        );
+        const avg =
+          subScored.length > 0
+            ? Number(
+                (subScored.reduce((acc, m) => acc + (m.totalMarks || 0), 0) / subScored.length).toFixed(1)
+              )
+            : null;
+        return {
+          subjectId: sub.id,
+          subjectName: sub.name,
+          subjectCode: sub.code || '',
+          maxMarks: cfg?.maximumMarks ?? 100,
+          passingMarks: cfg?.passingMarks ?? 33,
+          averageMarks: avg,
+          enteredCount: allMarks.filter(
+            (m) => m.subjectId === sub.id && (m.attendanceStatus !== 'PRESENT' || m.totalMarks !== null)
+          ).length,
+        };
+      });
+
+      const finalizedSet = new Set(['FINALIZED', 'PUBLISHED']);
+
+      const rows = students.map((stu) => {
+        const subjectMarks: Record<
+          string,
+          {
+            totalMarks: number | null;
+            maxMarks: number;
+            percentage: number | null;
+            grade: string;
+            attendanceStatus: string;
+            status: string;
+            isPassed: boolean | null;
+            componentSummary: string;
+          }
+        > = {};
+
+        let enteredObtained = 0;
+        let enteredMax = 0;
+        let enteredSubjectsCount = 0;
+        let passedCount = 0;
+        let failedCount = 0;
+        let allFinalized = visibleSubjects.length > 0;
+
+        for (const sub of visibleSubjects) {
+          const cfg = configBySub.get(sub.id);
+          const m = markByKey.get(`${stu.id}::${sub.id}`);
+          const maxM = m?.maxMarks ?? cfg?.maximumMarks ?? 100;
+
+          if (!m || (m.attendanceStatus === 'PRESENT' && m.totalMarks === null)) {
+            allFinalized = false;
+            subjectMarks[sub.id] = {
+              totalMarks: null,
+              maxMarks: maxM,
+              percentage: null,
+              grade: '-',
+              attendanceStatus: 'PENDING',
+              status: 'PENDING',
+              isPassed: null,
+              componentSummary: '',
+            };
+            continue;
+          }
+
+          enteredSubjectsCount++;
+          if (!finalizedSet.has(m.status)) allFinalized = false;
+          if (m.isPassed === true) passedCount++;
+          if (m.isPassed === false) failedCount++;
+
+          if (m.attendanceStatus === 'PRESENT' && m.totalMarks !== null) {
+            enteredObtained += m.totalMarks;
+            enteredMax += maxM;
+          } else if (m.attendanceStatus === 'ABSENT') {
+            enteredMax += maxM;
+          }
+
+          subjectMarks[sub.id] = {
+            totalMarks: m.totalMarks,
+            maxMarks: maxM,
+            percentage: m.percentage,
+            grade: m.grade || '-',
+            attendanceStatus: m.attendanceStatus,
+            status: m.status,
+            isPassed: m.isPassed,
+            componentSummary: m.components
+              .map((c) => `${c.component.componentName.slice(0, 1)}:${c.marksObtained ?? c.attendanceStatus}`)
+              .join(' '),
+          };
+        }
+
+        const overallPct =
+          enteredMax > 0 ? Number(((enteredObtained / enteredMax) * 100).toFixed(1)) : null;
+        const overallGrade = overallPct !== null ? resolveGrade(overallPct, bands).grade : '-';
+
+        const resultStatus =
+          enteredSubjectsCount === 0
+            ? 'PENDING'
+            : !allFinalized
+            ? 'IN_PROGRESS'
+            : failedCount === 0
+            ? 'PASS'
+            : failedCount <= 2
+            ? 'COMPARTMENT'
+            : 'FAIL';
+
+        return {
+          studentId: stu.id,
+          rollNumber: stu.rollNumber,
+          admissionNumber: stu.admissionNumber,
+          studentName: stu.name,
+          subjectMarks,
+          enteredSubjectsCount,
+          totalSubjectsCount: visibleSubjects.length,
+          enteredObtained: enteredSubjectsCount > 0 ? Number(enteredObtained.toFixed(1)) : null,
+          enteredMax,
+          overallPercentage: overallPct,
+          overallGrade,
+          passedCount,
+          failedCount,
+          allFinalized,
+          resultStatus,
+        };
+      });
+
+      return NextResponse.json({
+        examName: exam.name,
+        className: section.class.name,
+        sectionName: section.name,
+        totalStudents: students.length,
+        subjects: subjectsMeta,
+        rows,
+      });
+    }
+
+    // -------------------------------------------------------------
     // MODE: STUDENT — Student-wise Complete Marks View (Phase 4)
     // -------------------------------------------------------------
     if (mode === 'student') {
