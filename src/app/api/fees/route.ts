@@ -1,17 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { getCurrentUser } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
+import { assertTenantIsolation, requireRbacPermission } from '@/lib/rbac';
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const auth = await requireRbacPermission('fees.view', {
+      resourceLabel: 'FEES_VIEW',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const { searchParams } = new URL(req.url);
+    const requestedSchoolId = searchParams.get('schoolId');
+    const tenantError = assertTenantIsolation(auth.rbac, requestedSchoolId);
+    if (tenantError) return tenantError;
+
     const classId = searchParams.get('classId');
     const status = searchParams.get('status');
-    const schoolId = user.role === 'SUPER_ADMIN' ? searchParams.get('schoolId') || user.schoolId || 'edvonest-main-school' : user.schoolId || 'edvonest-main-school';
+    const schoolId = auth.rbac.isSuperAdmin
+      ? requestedSchoolId || auth.rbac.schoolId
+      : auth.rbac.schoolId;
 
     // Base filter for invoices
     const invoiceWhere: any = { schoolId };
@@ -136,17 +145,16 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const ALLOWED_STAFF = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'];
-    if (!ALLOWED_STAFF.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Insufficient privileges.' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['fees.create', 'fees.edit'], {
+      mode: 'any',
+      resourceLabel: 'FEES_MUTATE',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const { action } = body;
-    const schoolId = user.schoolId || 'edvonest-main-school';
+    const schoolId = auth.rbac.schoolId;
 
     // ----------------------------------------------------
     // ACTION 1: GENERATE_BATCH_INVOICES

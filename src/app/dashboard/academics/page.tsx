@@ -1,14 +1,25 @@
 import React from 'react';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
+import { hasRbacPermission, resolveUserRbacContext } from '@/lib/rbac';
+import { AccessDenied } from '@/components/rbac/AccessDenied';
 import { redirect } from 'next/navigation';
 import { AcademicsClient } from './AcademicsClient';
 
 export default async function AcademicsPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
-  if (!canAccessModule(user.role, 'ACADEMICS')) redirect('/dashboard');
+  const rbac = await resolveUserRbacContext(user);
+  if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, 'academics.view')) {
+    return (
+      <AccessDenied
+        title="Academic Configuration Restricted"
+        message="Class, section, subject, and faculty master setup is restricted to Academic Administrators. Teachers can access their classes from My Classes and My Subjects."
+        requiredPermission="academics.view"
+        currentRole={rbac.roleLabels.join(', ')}
+      />
+    );
+  }
 
   const schoolId = user.schoolId || 'edvonest-main-school';
 

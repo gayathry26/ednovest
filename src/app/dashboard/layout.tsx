@@ -1,6 +1,7 @@
 import React from 'react';
 import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
+import { resolveUserRbacContext } from '@/lib/rbac';
 import { DashboardShell } from '@/components/layout/DashboardShell';
 
 export const dynamic = 'force-dynamic';
@@ -21,8 +22,11 @@ export default async function DashboardLayout({
     redirect('/login');
   }
 
+  // Server-side RBAC resolution guarantees ZERO flash of unauthorized navigation items
+  const rbac = await resolveUserRbacContext(user);
+
   return (
-    <DashboardShell user={user}>
+    <DashboardShell user={user} initialRbac={rbac}>
       {children}
     </DashboardShell>
   );

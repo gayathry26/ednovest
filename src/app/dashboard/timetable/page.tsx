@@ -1,16 +1,24 @@
 import React from 'react';
 import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
+import { hasRbacPermission, resolveUserRbacContext } from '@/lib/rbac';
+import { AccessDenied } from '@/components/rbac/AccessDenied';
 import { redirect } from 'next/navigation';
 import { TimetableClient } from './TimetableClient';
 
 export default async function TimetablePage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
-  if (user.role === 'TEACHER' || user.role === 'CLASS_TEACHER') {
-    redirect('/dashboard/my-timetable');
+  const rbac = await resolveUserRbacContext(user);
+  if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, 'timetable.view')) {
+    return (
+      <AccessDenied
+        title="Master Timetable Restricted"
+        message="Master class timetable configuration is restricted to Administrators and Principals. Teachers can view their schedule in My Timetable."
+        requiredPermission="timetable.view"
+        currentRole={rbac.roleLabels.join(', ')}
+      />
+    );
   }
-  if (!canAccessModule(user.role, 'ACADEMICS')) redirect('/dashboard');
 
   return <TimetableClient userRole={user.role} />;
 }

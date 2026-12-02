@@ -128,6 +128,10 @@ model User {
   assetIssues      AssetIssueRecord[]
   purchaseRequests PurchaseRequest[]
 
+  // Enterprise RBAC Relations
+  rbacUserRoles       RbacUserRole[]
+  rbacUserPermissions RbacUserPermission[]
+
   @@index([schoolId, role, isActive])
 }
 
@@ -3332,4 +3336,113 @@ model MarksAuditLog {
 
   @@index([studentExamMarkId, changedAt])
 }
+
+// -------------------------------------------------------------
+// ENTERPRISE ROLE-BASED ACCESS CONTROL (RBAC) ARCHITECTURE
+// -------------------------------------------------------------
+
+model RbacRole {
+  id           String   @id @default(cuid())
+  schoolId     String   @default("edvonest-main-school") @map("school_id")
+  roleName     String   @map("role_name") @db.VarChar(100)
+  roleCode     String   @map("role_code") @db.VarChar(64)
+  description  String?  @db.Text
+  isSystemRole Boolean  @default(true) @map("is_system_role")
+  status       String   @default("ACTIVE") @db.VarChar(24) // ACTIVE, INACTIVE
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  rolePermissions RbacRolePermission[]
+  userRoles       RbacUserRole[]
+
+  @@unique([schoolId, roleCode])
+  @@index([schoolId, status])
+  @@map("roles")
+}
+
+model RbacPermission {
+  id             String   @id @default(cuid())
+  permissionCode String   @unique @map("permission_code") @db.VarChar(100)
+  moduleName     String   @map("module_name") @db.VarChar(64)
+  action         String   @db.VarChar(32) // view, create, edit, delete, approve, export, manage
+  description    String?  @db.Text
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  rolePermissions RbacRolePermission[]
+  userPermissions RbacUserPermission[]
+
+  @@index([moduleName, action])
+  @@map("permissions")
+}
+
+model RbacRolePermission {
+  id           String   @id @default(cuid())
+  roleId       String   @map("role_id")
+  permissionId String   @map("permission_id")
+  isAllowed    Boolean  @default(true) @map("is_allowed")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  role       RbacRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission RbacPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([roleId, isAllowed])
+  @@map("role_permissions")
+}
+
+model RbacUserRole {
+  id             String   @id @default(cuid())
+  userId         String   @map("user_id")
+  roleId         String   @map("role_id")
+  institutionId  String   @default("edvonest-main-school") @map("institution_id")
+  academicYearId String?  @map("academic_year_id")
+  assignedById   String?  @map("assigned_by_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role RbacRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId, institutionId])
+  @@index([userId, institutionId])
+  @@map("user_roles")
+}
+
+model RbacUserPermission {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  permissionId String   @map("permission_id")
+  isAllowed    Boolean  @default(true) @map("is_allowed")
+  reason       String?  @db.Text
+  grantedById  String?  @map("granted_by_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission RbacPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, permissionId])
+  @@index([userId, isAllowed])
+  @@map("user_permissions")
+}
+
+model RbacModuleConfig {
+  id          String   @id @default(cuid())
+  schoolId    String   @default("edvonest-main-school") @map("school_id")
+  moduleKey   String   @map("module_key") @db.VarChar(64)
+  displayName String   @map("display_name") @db.VarChar(100)
+  section     String   @db.VarChar(32)
+  routePath   String   @map("route_path") @db.VarChar(160)
+  isEnabled   Boolean  @default(true) @map("is_enabled")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([schoolId, moduleKey])
+  @@index([schoolId, isEnabled])
+  @@map("module_configurations")
+}
+
 

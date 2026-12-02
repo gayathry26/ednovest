@@ -6,17 +6,17 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutGrid,
   CalendarCheck,
+  CalendarDays,
   DollarSign,
   BookOpen,
   Award,
   HeartHandshake,
   GraduationCap,
-  ShieldCheck,
-  ClipboardList,
-  Compass,
+  Library,
   Menu,
 } from 'lucide-react';
 import { UserRole } from '@/lib/auth';
+import { useRbac } from '@/components/rbac/RbacProvider';
 
 interface MobileBottomNavProps {
   currentRole: UserRole;
@@ -25,40 +25,54 @@ interface MobileBottomNavProps {
 
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentRole, onOpenDrawer }) => {
   const pathname = usePathname();
+  const { can } = useRbac();
 
   const getNavTabs = () => {
     switch (currentRole) {
       case 'PARENT':
         return [
-          { label: 'Portal', href: '/dashboard/parent-portal', icon: HeartHandshake },
+          { label: 'Portal', href: '/dashboard/parent-portal-v2', icon: HeartHandshake },
           { label: 'Fees', href: '/dashboard/fees', icon: DollarSign },
           { label: 'Attendance', href: '/dashboard/attendance', icon: CalendarCheck },
-          { label: 'Homework', href: '/dashboard/homework', icon: BookOpen },
           { label: 'Results', href: '/dashboard/exams', icon: Award },
+          { label: 'Menu', href: '#menu', icon: Menu, isAction: true },
         ];
       case 'STUDENT':
         return [
           { label: 'Home', href: '/dashboard', icon: LayoutGrid },
-          { label: 'Timetable', href: '/dashboard/timetable', icon: CalendarCheck },
+          { label: 'Timetable', href: '/dashboard/my-timetable', icon: CalendarDays },
           { label: 'Homework', href: '/dashboard/homework', icon: BookOpen },
           { label: 'Exams', href: '/dashboard/exams', icon: Award },
-          { label: 'Portfolio', href: '/dashboard/portfolio', icon: Compass },
+          { label: 'Menu', href: '#menu', icon: Menu, isAction: true },
         ];
       case 'TEACHER':
       case 'CLASS_TEACHER':
         return [
           { label: 'Home', href: '/dashboard', icon: LayoutGrid },
+          { label: 'Classes', href: '/dashboard/my-classes', icon: GraduationCap },
+          { label: 'Timetable', href: '/dashboard/my-timetable', icon: CalendarDays },
           { label: 'Attendance', href: '/dashboard/attendance', icon: CalendarCheck },
-          { label: 'Homework', href: '/dashboard/homework', icon: BookOpen },
-          { label: 'Lessons', href: '/dashboard/lesson-plans', icon: ClipboardList },
-          { label: 'Students', href: '/dashboard/students', icon: GraduationCap },
+          { label: 'Menu', href: '#menu', icon: Menu, isAction: true },
+        ];
+      case 'LIBRARIAN':
+        return [
+          { label: 'Home', href: '/dashboard', icon: LayoutGrid },
+          { label: 'Library', href: '/dashboard/library', icon: Library },
+          { label: 'Menu', href: '#menu', icon: Menu, isAction: true },
+        ];
+      case 'ACCOUNTANT':
+        return [
+          { label: 'Home', href: '/dashboard', icon: LayoutGrid },
+          { label: 'Fees', href: '/dashboard/fees', icon: DollarSign },
+          { label: 'Fees 2.0', href: '/dashboard/fees-v2', icon: DollarSign },
+          { label: 'Menu', href: '#menu', icon: Menu, isAction: true },
         ];
       default:
         return [
           { label: 'Home', href: '/dashboard', icon: LayoutGrid },
-          { label: 'Fees', href: '/dashboard/fees', icon: DollarSign },
-          { label: 'Attendance', href: '/dashboard/attendance', icon: CalendarCheck },
-          { label: 'Safety', href: '/dashboard/campus-safety', icon: ShieldCheck },
+          ...(can('fees.view') ? [{ label: 'Fees', href: '/dashboard/fees', icon: DollarSign }] : []),
+          ...(can('attendance.view') ? [{ label: 'Attendance', href: '/dashboard/attendance', icon: CalendarCheck }] : []),
+          ...(can('exams.view') ? [{ label: 'Exams', href: '/dashboard/exams', icon: Award }] : []),
           { label: 'Menu', href: '#menu', icon: Menu, isAction: true },
         ];
     }

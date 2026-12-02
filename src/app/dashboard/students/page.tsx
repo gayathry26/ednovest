@@ -1,7 +1,8 @@
 import React from 'react';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
+import { hasRbacPermission, resolveUserRbacContext } from '@/lib/rbac';
+import { AccessDenied } from '@/components/rbac/AccessDenied';
 import { redirect } from 'next/navigation';
 import { getTeacherAuthorizedSections } from '@/lib/classAdvisorGuard';
 import { StudentsClient } from './StudentsClient';
@@ -11,7 +12,17 @@ export const dynamic = 'force-dynamic';
 export default async function StudentsPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
-  if (!canAccessModule(user.role, 'STUDENTS')) redirect('/dashboard');
+  const rbac = await resolveUserRbacContext(user);
+  if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, 'students.view')) {
+    return (
+      <AccessDenied
+        title="Student Directory Restricted"
+        message="School-wide student directory is restricted. Subject teachers can view their assigned students under My Classes."
+        requiredPermission="students.view"
+        currentRole={rbac.roleLabels.join(', ')}
+      />
+    );
+  }
 
   const [
     studentsData,

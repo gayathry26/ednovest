@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
 import { logAudit } from '@/lib/audit';
+import { requireRbacPermission } from '@/lib/rbac';
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const auth = await requireRbacPermission('library.view', {
+      resourceLabel: 'LIBRARY_VIEW',
+    });
+    if (auth.error) return auth.error;
 
     const [books, issues] = await Promise.all([
       prisma.libraryBook.findMany({ orderBy: { title: 'asc' } }),
@@ -28,12 +29,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    if (!canAccessModule(user.role, 'LIBRARY') || ['STUDENT', 'PARENT'].includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Only library staff and admins can perform circulation actions' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['library.create', 'library.edit'], {
+      mode: 'any',
+      resourceLabel: 'LIBRARY_MUTATE',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const { action } = body;

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Plus,
   ChevronDown,
@@ -13,26 +13,79 @@ import {
   Megaphone,
 } from 'lucide-react';
 import { triggerQuickAction, QuickActionKey } from './QuickActionLauncher';
+import { useRbac } from '@/components/rbac/RbacProvider';
 
 interface ActionItem {
   key: QuickActionKey;
   label: string;
   desc: string;
+  requiredPermission: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 const CREATE_ACTIONS: ActionItem[] = [
-  { key: 'ADD_STUDENT', label: 'Enroll New Student', desc: 'Admission & profile setup', icon: UserPlus },
-  { key: 'RECORD_PAYMENT', label: 'Collect Student Fee', desc: 'Receipt & dues clearance', icon: Receipt },
-  { key: 'MARK_ATTENDANCE', label: 'Mark Attendance', desc: 'Classroom daily roll call', icon: CalendarCheck },
-  { key: 'CREATE_EXAM', label: 'Create Assessment', desc: 'Schedules & mark entries', icon: ClipboardList },
-  { key: 'ADD_TEACHER', label: 'Add Teacher / Staff', desc: 'Faculty & designations', icon: UsersRound },
-  { key: 'CREATE_HOMEWORK', label: 'Assign Homework', desc: 'Class tasks & submissions', icon: BookMarked },
-  { key: 'SEND_ANNOUNCEMENT', label: 'Publish Notice', desc: 'Parent & staff circulars', icon: Megaphone },
+  {
+    key: 'ADD_STUDENT',
+    label: 'Enroll New Student',
+    desc: 'Admission & profile setup',
+    requiredPermission: 'students.create',
+    icon: UserPlus,
+  },
+  {
+    key: 'RECORD_PAYMENT',
+    label: 'Collect Student Fee',
+    desc: 'Receipt & dues clearance',
+    requiredPermission: 'fees.create',
+    icon: Receipt,
+  },
+  {
+    key: 'MARK_ATTENDANCE',
+    label: 'Mark Attendance',
+    desc: 'Classroom daily roll call',
+    requiredPermission: 'attendance.create',
+    icon: CalendarCheck,
+  },
+  {
+    key: 'CREATE_EXAM',
+    label: 'Create Assessment',
+    desc: 'Schedules & mark entries',
+    requiredPermission: 'exams.create',
+    icon: ClipboardList,
+  },
+  {
+    key: 'ADD_TEACHER',
+    label: 'Add Teacher / Staff',
+    desc: 'Faculty & designations',
+    requiredPermission: 'hr.create',
+    icon: UsersRound,
+  },
+  {
+    key: 'CREATE_HOMEWORK',
+    label: 'Assign Homework',
+    desc: 'Class tasks & submissions',
+    requiredPermission: 'assignments.create',
+    icon: BookMarked,
+  },
+  {
+    key: 'SEND_ANNOUNCEMENT',
+    label: 'Publish Notice',
+    desc: 'Parent & staff circulars',
+    requiredPermission: 'communication.create',
+    icon: Megaphone,
+  },
 ];
 
 export const CreateMenuDropdown: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { can } = useRbac();
+
+  const allowedActions = useMemo(
+    () => CREATE_ACTIONS.filter((item) => can(item.requiredPermission)),
+    [can]
+  );
+
+  // Hide the "+ Create" menu entirely if user has no create actions
+  if (allowedActions.length === 0) return null;
 
   const handleSelect = (key: QuickActionKey) => {
     setIsOpen(false);
@@ -49,14 +102,13 @@ export const CreateMenuDropdown: React.FC = () => {
       >
         <Plus className="w-4 h-4 stroke-[2.5]" />
         <span>Create</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-white/80 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown
+          className={`w-3.5 h-3.5 text-white/80 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+        />
       </button>
 
       {isOpen && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={() => setIsOpen(false)}
-        />
+        <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
       )}
 
       {isOpen && (
@@ -68,7 +120,7 @@ export const CreateMenuDropdown: React.FC = () => {
           </div>
 
           <div className="space-y-0.5">
-            {CREATE_ACTIONS.map((item) => {
+            {allowedActions.map((item) => {
               const Icon = item.icon;
               return (
                 <button
@@ -83,9 +135,7 @@ export const CreateMenuDropdown: React.FC = () => {
                     <p className="text-xs font-semibold text-[#14142B] group-hover:text-[#F2545B] truncate">
                       {item.label}
                     </p>
-                    <p className="text-[11px] text-[#6B7280] truncate">
-                      {item.desc}
-                    </p>
+                    <p className="text-[11px] text-[#6B7280] truncate">{item.desc}</p>
                   </div>
                 </button>
               );

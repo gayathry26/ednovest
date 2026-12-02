@@ -3,19 +3,43 @@ import { prisma } from '@/lib/db';
 import { getCurrentUser, hashPassword } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
 import { getTeacherAuthorizedSections } from '@/lib/classAdvisorGuard';
+import {
+  assertTeacherScopeAccess,
+  assertTenantIsolation,
+  hasRbacPermission,
+  resolveUserRbacContext,
+} from '@/lib/rbac';
 
 export const dynamic = 'force-dynamic';
 
 /**
  * GET /api/students
- * Retrieves students with multi-filter and strict role-based access control.
+ * Retrieves students with multi-filter and strict 3-level RBAC + tenant isolation.
  */
 export async function GET(req: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
+    const rbac = await resolveUserRbacContext(user);
+    const isSelfOrParent = user.role === 'STUDENT' || user.role === 'PARENT';
+    const canViewStudents =
+      isSelfOrParent ||
+      rbac.isSuperAdmin ||
+      hasRbacPermission(rbac.permissions, ['students.view', 'my_classes.view'], 'any');
+
+    if (!canViewStudents) {
+      return NextResponse.json(
+        { error: 'Forbidden: You do not have permission to view student records.' },
+        { status: 403 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
+    const requestedSchoolId = searchParams.get('schoolId');
+    const tenantError = assertTenantIsolation(rbac, requestedSchoolId);
+    if (tenantError) return tenantError;
+
     const classId = searchParams.get('classId');
     const sectionId = searchParams.get('sectionId');
     const academicYearId = searchParams.get('academicYearId');
@@ -38,21 +62,34 @@ export async function GET(req: NextRequest) {
         where: { userId: user.id },
       });
       selfStudentId = studentProfile?.id || '__NONE__';
-    } else if (user.role === 'TEACHER') {
+    } else if (rbac.dataScope.level === 'ASSIGNED_CLASSES') {
       const authSections = await getTeacherAuthorizedSections(user.id);
-      teacherSectionIds = authSections.allSectionIds;
+      const mergedSections = new Set<string>([
+        ...authSections.allSectionIds,
+        ...rbac.dataScope.assignedSectionIds,
+      ]);
+      teacherSectionIds = Array.from(mergedSections);
 
-      // If querying a specific section outside authorization
+      // Enforce Level 3 scope on both sectionId and classId parameters
       if (sectionId && !teacherSectionIds.includes(sectionId)) {
         return NextResponse.json(
           { error: 'Forbidden: You are not authorized to view students in this class section.' },
           { status: 403 }
         );
       }
+      if (classId) {
+        const scopeErr = assertTeacherScopeAccess(rbac, { classId });
+        if (scopeErr) return scopeErr;
+      }
     }
 
-    // Build base where clause
+    // Build base where clause (with institution isolation)
     const whereClause: any = {};
+    if (!rbac.isSuperAdmin) {
+      whereClause.user = { schoolId: rbac.schoolId };
+    } else if (requestedSchoolId) {
+      whereClause.user = { schoolId: requestedSchoolId };
+    }
 
     if (selfStudentId) {
       whereClause.id = selfStudentId;

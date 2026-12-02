@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { getCurrentUser } from '@/lib/auth';
-import { hasEffectivePermission } from '@/lib/permissions';
 import { getInstitutionScope } from '@/lib/api/foundation';
 import { logAudit } from '@/lib/audit';
+import { requireRbacPermission } from '@/lib/rbac';
 
 export async function GET() {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const auth = await requireRbacPermission('settings.view', {
+      resourceLabel: 'SCHOOL_SETTINGS_VIEW',
+    });
+    if (auth.error) return auth.error;
 
-    const { schoolId } = getInstitutionScope(user);
+    const { schoolId } = getInstitutionScope(auth.user);
     const school =
       (await prisma.school.findUnique({ where: { id: schoolId } })) ||
       (await prisma.school.findFirst());
@@ -22,16 +23,11 @@ export async function GET() {
 
 export async function PUT(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const allowed = await hasEffectivePermission(user, 'SETTINGS', 'EDIT');
-    if (!allowed) {
-      return NextResponse.json(
-        { error: 'Forbidden: Insufficient permissions to modify school settings' },
-        { status: 403 }
-      );
-    }
+    const auth = await requireRbacPermission('settings.edit', {
+      resourceLabel: 'SCHOOL_SETTINGS_EDIT',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const {

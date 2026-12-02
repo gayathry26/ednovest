@@ -15,6 +15,7 @@ import {
   validateRequiredString,
   validateRole,
 } from '@/lib/api/foundation';
+import { assertLastSuperAdminSafe, invalidateRbacCache } from '@/lib/rbac';
 
 export async function GET(req: NextRequest) {
   try {
@@ -168,6 +169,9 @@ export async function PATCH(req: NextRequest) {
       throw new ApiError(400, 'VALIDATION_ERROR', 'You cannot deactivate your own active account.');
     }
 
+    const lastAdminErr = await assertLastSuperAdminSafe(id, { nextRole, nextIsActive });
+    if (lastAdminErr) return lastAdminErr;
+
     const updated = await prisma.$transaction(async (tx) => {
       const u = await tx.user.update({
         where: { id },
@@ -213,6 +217,8 @@ export async function PATCH(req: NextRequest) {
       newValue: JSON.stringify({ role: updated.role, isActive: updated.isActive }),
     });
 
+    invalidateRbacCache(existing.schoolId || undefined, id);
+
     return apiOk({ user: updated });
   } catch (error) {
     return handleApiError(error, 'PATCH /api/v1/users');
@@ -234,6 +240,9 @@ export async function DELETE(req: NextRequest) {
     if (!existing) throw new ApiError(404, 'NOT_FOUND', 'User not found.');
     assertInstitutionAccess(admin, existing.schoolId);
 
+    const lastAdminErr = await assertLastSuperAdminSafe(id, { nextIsActive: false });
+    if (lastAdminErr) return lastAdminErr;
+
     await prisma.$transaction([
       prisma.user.update({ where: { id }, data: { isActive: false } }),
       prisma.userSession.updateMany({
@@ -241,6 +250,8 @@ export async function DELETE(req: NextRequest) {
         data: { isActive: false, revokedAt: new Date() },
       }),
     ]);
+
+    invalidateRbacCache(existing.schoolId || undefined, id);
 
     await logAudit({
       schoolId: admin.schoolId,

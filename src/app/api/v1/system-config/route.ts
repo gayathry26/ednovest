@@ -5,10 +5,9 @@ import {
   apiOk,
   getInstitutionScope,
   handleApiError,
-  requireAuth,
-  requireEffectivePermission,
   validateRequiredString,
 } from '@/lib/api/foundation';
+import { requireRbacPermission } from '@/lib/rbac';
 
 const DEFAULT_CONFIGS = [
   {
@@ -50,9 +49,11 @@ const DEFAULT_CONFIGS = [
 
 export async function GET() {
   try {
-    const user = await requireAuth();
-    await requireEffectivePermission(user, 'SETTINGS', 'VIEW');
-    const { schoolId } = getInstitutionScope(user);
+    const auth = await requireRbacPermission('settings.view', {
+      resourceLabel: 'SYSTEM_CONFIG_VIEW',
+    });
+    if (auth.error) return auth.error;
+    const { schoolId } = getInstitutionScope(auth.user);
 
     const saved = await prisma.systemConfig.findMany({
       where: { schoolId },
@@ -83,8 +84,11 @@ export async function GET() {
 
 export async function PUT(req: NextRequest) {
   try {
-    const admin = await requireAuth();
-    await requireEffectivePermission(admin, 'SETTINGS', 'EDIT');
+    const auth = await requireRbacPermission('settings.edit', {
+      resourceLabel: 'SYSTEM_CONFIG_EDIT',
+    });
+    if (auth.error) return auth.error;
+    const admin = auth.user;
     const { schoolId } = getInstitutionScope(admin);
 
     const body = await req.json();

@@ -3,6 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { SessionUser } from '@/lib/auth';
+import { UserRbacContext } from '@/lib/rbac-types';
+import { matchRoutePermissionRule } from '@/lib/rbac-routes';
+import { RbacProvider, useRbac } from '@/components/rbac/RbacProvider';
+import { AccessDenied } from '@/components/rbac/AccessDenied';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -15,11 +19,16 @@ import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 
 interface DashboardShellProps {
   user: SessionUser;
+  initialRbac: UserRbacContext;
   children: React.ReactNode;
 }
 
-export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }) => {
+const ShellContent: React.FC<{ user: SessionUser; children: React.ReactNode }> = ({
+  user,
+  children,
+}) => {
   const pathname = usePathname();
+  const { rbac, can } = useRbac();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
@@ -41,15 +50,20 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
       const next = !prev;
       try {
         localStorage.setItem('edvonest_sidebar_collapsed', JSON.stringify(next));
-      } catch { }
+      } catch {}
       return next;
     });
   };
 
   const isDashboardHome = pathname === '/dashboard';
 
+  // Fail-closed route guard on direct URL access
+  const routeRule = matchRoutePermissionRule(pathname);
+  const isRouteDenied = Boolean(
+    routeRule && (!rbac || !can(routeRule.required, routeRule.mode || 'any'))
+  );
+
   return (
-    <LanguageProvider>
     <div className="min-h-screen bg-white text-[#14142B] flex flex-col md:flex-row antialiased">
       {/* Desktop Fixed Left White Sidebar (~230px) */}
       <div className="hidden md:block">
@@ -70,15 +84,25 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
 
       {/* Right Main Canvas sitting inside a large rounded cool-grey container */}
       <div
-        className={`flex-1 ml-0 transition-all duration-200 flex flex-col min-h-screen p-0 md:p-3.5 md:pl-0 ${isSidebarCollapsed ? 'md:ml-[76px]' : 'md:ml-[230px]'
-          }`}
+        className={`flex-1 ml-0 transition-all duration-200 flex flex-col min-h-screen p-0 md:p-3.5 md:pl-0 ${
+          isSidebarCollapsed ? 'md:ml-[76px]' : 'md:ml-[230px]'
+        }`}
       >
         <div className="flex-1 bg-[#F5F6FA] md:rounded-[28px] flex flex-col min-h-full overflow-x-clip">
           <Header user={user} onOpenDrawer={() => setIsDrawerOpen(true)} />
 
           <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-24 md:pb-8 pt-2 max-w-[1440px] w-full mx-auto space-y-6">
             {!isDashboardHome && <Breadcrumbs userRole={user.role} />}
-            {children}
+            {isRouteDenied && routeRule ? (
+              <AccessDenied
+                title={routeRule.title}
+                message={routeRule.message}
+                requiredPermission={routeRule.required}
+                currentRole={rbac?.roleLabels?.join(', ') || user.role}
+              />
+            ) : (
+              children
+            )}
           </main>
         </div>
       </div>
@@ -98,6 +122,19 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, children }
         onOpenDrawer={() => setIsDrawerOpen(true)}
       />
     </div>
-    </LanguageProvider>
+  );
+};
+
+export const DashboardShell: React.FC<DashboardShellProps> = ({
+  user,
+  initialRbac,
+  children,
+}) => {
+  return (
+    <RbacProvider initialRbac={initialRbac}>
+      <LanguageProvider>
+        <ShellContent user={user}>{children}</ShellContent>
+      </LanguageProvider>
+    </RbacProvider>
   );
 };

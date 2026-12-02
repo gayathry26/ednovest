@@ -1,14 +1,25 @@
 import React from 'react';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
+import { hasRbacPermission, resolveUserRbacContext } from '@/lib/rbac';
+import { AccessDenied } from '@/components/rbac/AccessDenied';
 import { redirect } from 'next/navigation';
 import { FeesClient } from './FeesClient';
 
 export default async function FeesPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
-  if (!canAccessModule(user.role, 'FEES_FINANCE')) redirect('/dashboard');
+  const rbac = await resolveUserRbacContext(user);
+  if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, 'fees.view')) {
+    return (
+      <AccessDenied
+        title="Finance & Fees Restricted"
+        message="Fee structures, receipts, and financial ledgers require Finance & Fees permission."
+        requiredPermission="fees.view"
+        currentRole={rbac.roleLabels.join(', ')}
+      />
+    );
+  }
 
   const schoolId = user.schoolId || 'edvonest-main-school';
 

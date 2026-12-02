@@ -1,18 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { getCurrentUser, hashPassword } from '@/lib/auth';
+import { hashPassword } from '@/lib/auth';
 import { dispatchNotification } from '@/lib/notifications';
 import { logAudit } from '@/lib/audit';
+import { requireRbacPermission } from '@/lib/rbac';
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const HR_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'HR_MANAGER'];
-    if (!HR_ROLES.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission('hr.view', {
+      resourceLabel: 'HR_DIRECTORY_VIEW',
+    });
+    if (auth.error) return auth.error;
 
     const [teachers, staff, leaves, salarySlips, substitutes, attendance, appraisals] = await Promise.all([
       prisma.teacherProfile.findMany({ include: { user: true } }),
@@ -60,13 +58,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-    const HR_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'HR_MANAGER'];
-    if (!HR_ROLES.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['hr.create', 'hr.edit', 'hr.approve'], {
+      mode: 'any',
+      resourceLabel: 'HR_MUTATE',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const { action } = body;

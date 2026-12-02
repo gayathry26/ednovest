@@ -1,14 +1,25 @@
 import React from 'react';
 import { prisma } from '@/lib/prisma';
 import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
+import { hasRbacPermission, resolveUserRbacContext } from '@/lib/rbac';
+import { AccessDenied } from '@/components/rbac/AccessDenied';
 import { redirect } from 'next/navigation';
 import { HrClient } from './HrClient';
 
 export default async function HrPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
-  if (!canAccessModule(user.role, 'HR_MANAGEMENT')) redirect('/dashboard');
+  const rbac = await resolveUserRbacContext(user);
+  if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, 'hr.view')) {
+    return (
+      <AccessDenied
+        title="Teachers & HR Restricted"
+        message="Staff directory, payroll, and HR workflows require HR permission."
+        requiredPermission="hr.view"
+        currentRole={rbac.roleLabels.join(', ')}
+      />
+    );
+  }
 
   const schoolId = user.schoolId || 'edvonest-main-school';
 

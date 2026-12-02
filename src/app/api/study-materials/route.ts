@@ -1,27 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { getCurrentUser } from '@/lib/auth';
-import { canAccessModule } from '@/lib/permissions';
 import { logAudit } from '@/lib/audit';
+import { requireRbacPermission } from '@/lib/rbac';
 
-const CREATE_ROLES = [
-  'SUPER_ADMIN',
-  'SCHOOL_ADMIN',
-  'PRINCIPAL',
-  'VICE_PRINCIPAL',
-  'CLASS_TEACHER',
-  'TEACHER',
-];
-const DELETE_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'];
 const ALLOWED_FILE_TYPES = ['PDF', 'DOCX', 'PPTX', 'VIDEO', 'LINK', 'WORKSHEET'];
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    if (!canAccessModule(user.role, 'ACADEMICS')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['study_materials.view', 'academics.view'], {
+      mode: 'any',
+      resourceLabel: 'STUDY_MATERIALS_VIEW',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const { searchParams } = new URL(req.url);
     const subjectId = searchParams.get('subjectId') || undefined;
@@ -74,11 +65,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    if (!CREATE_ROLES.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Only faculty and admins can upload study materials.' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['study_materials.create', 'academics.create'], {
+      mode: 'any',
+      resourceLabel: 'STUDY_MATERIALS_CREATE',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const subjectId = String(body.subjectId || '').trim();
@@ -135,11 +127,12 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    if (!CREATE_ROLES.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['study_materials.edit', 'academics.edit'], {
+      mode: 'any',
+      resourceLabel: 'STUDY_MATERIALS_EDIT',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const id = String(body.id || '').trim();
@@ -190,11 +183,12 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    if (!DELETE_ROLES.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Only Admin or Principal can remove study materials.' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['study_materials.delete', 'academics.delete'], {
+      mode: 'any',
+      resourceLabel: 'STUDY_MATERIALS_DELETE',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');

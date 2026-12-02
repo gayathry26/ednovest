@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { signToken, SessionUser, UserRole } from '@/lib/auth';
+import { getCurrentUser, signToken, SessionUser, UserRole } from '@/lib/auth';
+import { logRbacAudit } from '@/lib/rbac';
 
 const ROLE_USER_MAP: Record<string, string> = {
   SUPER_ADMIN: 'superadmin@edvonest.com',
@@ -23,8 +24,41 @@ const ROLE_USER_MAP: Record<string, string> = {
 
 export async function POST(req: NextRequest) {
   try {
+    const currentUser = await getCurrentUser();
+    if (!currentUser) {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+    }
+
+    // Security: Prevent privilege escalation — only SUPER_ADMIN or SCHOOL_ADMIN may impersonate/switch role views
+    if (!['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(currentUser.role)) {
+      await logRbacAudit(currentUser, 'ACCESS_DENIED', 'ROLE_SWITCH_BLOCKED', currentUser.id, {
+        currentRole: currentUser.role,
+        reason: 'Non-admin attempted role switch',
+      });
+      return NextResponse.json(
+        { error: 'Forbidden: Role switching is restricted to School Administrators.' },
+        { status: 403 }
+      );
+    }
+
     const { role } = await req.json();
-    const targetEmail = ROLE_USER_MAP[role] || 'admin@edvonest.com';
+    const requestedRole = String(role || '').toUpperCase();
+
+    if (requestedRole === 'SUPER_ADMIN' && currentUser.role !== 'SUPER_ADMIN') {
+      await logRbacAudit(currentUser, 'ACCESS_DENIED', 'PRIVILEGE_ESCALATION_BLOCKED', currentUser.id, {
+        currentRole: currentUser.role,
+        requestedRole,
+      });
+      return NextResponse.json(
+        { error: 'Forbidden: Cannot escalate to SUPER_ADMIN.' },
+        { status: 403 }
+      );
+    }
+
+    const targetEmail = ROLE_USER_MAP[requestedRole];
+    if (!targetEmail) {
+      return NextResponse.json({ error: 'Invalid target role' }, { status: 400 });
+    }
 
     const user = await prisma.user.findUnique({
       where: { email: targetEmail },
@@ -55,6 +89,12 @@ export async function POST(req: NextRequest) {
     };
 
     const token = signToken(payload);
+
+    await logRbacAudit(currentUser, 'ADMIN_SWITCH_ROLE_VIEW', 'User', user.id, {
+      fromRole: currentUser.role,
+      toRole: user.role,
+      targetEmail: user.email,
+    });
 
     const response = NextResponse.json({
       success: true,

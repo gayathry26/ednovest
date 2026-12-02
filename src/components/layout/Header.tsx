@@ -13,12 +13,14 @@ import {
   Check,
   Settings,
   Languages,
+  KeyRound,
 } from 'lucide-react';
 import { OmniSearch } from './OmniSearch';
 import { NotificationCenter } from './NotificationCenter';
 import { CreateMenuDropdown } from './CreateMenuDropdown';
 import { ROLES_LIST } from './RoleSwitcher';
 import { SessionUser } from '@/lib/auth';
+import { useRbac } from '@/components/rbac/RbacProvider';
 import { EdvoNestLogo } from '@/components/ui/EdvoNestLogo';
 import { Avatar } from '@/components/ui/Avatar';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
@@ -31,6 +33,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
   const router = useRouter();
   const { locale, setLocale, t } = useLanguage();
+  const { rbac, can } = useRbac();
   const [online, setOnline] = useState(true);
   const [profileOpen, setProfileOpen] = useState(false);
   const [rolesExpanded, setRolesExpanded] = useState(false);
@@ -224,45 +227,47 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                 </div>
               </div>
 
-              {/* Switch Role Accordion */}
-              <div className="py-1.5 border-b border-[#F0F2F7]">
-                <button
-                  type="button"
-                  onClick={() => setRolesExpanded(!rolesExpanded)}
-                  disabled={isSwitching}
-                  className="w-full px-3 py-2 rounded-xl flex items-center justify-between text-xs font-semibold text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
-                >
-                  <span>Switch Role View</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 text-[#6B7280] transition-transform ${
-                      rolesExpanded ? 'rotate-180 text-[#F2545B]' : ''
-                    }`}
-                  />
-                </button>
+              {/* Switch Role Accordion (Administrators only — prevents privilege escalation) */}
+              {rbac?.isSchoolAdmin && (
+                <div className="py-1.5 border-b border-[#F0F2F7]">
+                  <button
+                    type="button"
+                    onClick={() => setRolesExpanded(!rolesExpanded)}
+                    disabled={isSwitching}
+                    className="w-full px-3 py-2 rounded-xl flex items-center justify-between text-xs font-semibold text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
+                  >
+                    <span>Switch Role View</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-[#6B7280] transition-transform ${
+                        rolesExpanded ? 'rotate-180 text-[#F2545B]' : ''
+                      }`}
+                    />
+                  </button>
 
-                {rolesExpanded && (
-                  <div className="mt-1 max-h-48 overflow-y-auto space-y-0.5 px-1">
-                    {ROLES_LIST.map((role) => {
-                      const isSelected = role.id === user.role;
-                      return (
-                        <button
-                          key={role.id}
-                          type="button"
-                          onClick={() => handleSwitchRole(role.id)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-[#FFF0F1] text-[#F2545B] font-semibold'
-                              : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
-                          }`}
-                        >
-                          <span className="truncate">{role.label}</span>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-[#F2545B] shrink-0" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+                  {rolesExpanded && (
+                    <div className="mt-1 max-h-48 overflow-y-auto space-y-0.5 px-1">
+                      {ROLES_LIST.filter((r) => rbac.isSuperAdmin || r.id !== 'SUPER_ADMIN').map((role) => {
+                        const isSelected = role.id === user.role;
+                        return (
+                          <button
+                            key={role.id}
+                            type="button"
+                            onClick={() => handleSwitchRole(role.id)}
+                            className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#FFF0F1] text-[#F2545B] font-semibold'
+                                : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
+                            }`}
+                          >
+                            <span className="truncate">{role.label}</span>
+                            {isSelected && <Check className="w-3.5 h-3.5 text-[#F2545B] shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Utility Actions */}
               <div className="py-1 space-y-0.5">
@@ -278,17 +283,33 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                   <span>Guided Tour</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setProfileOpen(false);
-                    router.push('/dashboard/settings');
-                  }}
-                  className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-medium text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
-                >
-                  <Settings className="w-4 h-4 text-[#6B7280]" strokeWidth={1.75} />
-                  <span>School Settings</span>
-                </button>
+                {can('roles.view') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      router.push('/dashboard/roles');
+                    }}
+                    className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-medium text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
+                  >
+                    <KeyRound className="w-4 h-4 text-[#6B7280]" strokeWidth={1.75} />
+                    <span>Roles & Permissions</span>
+                  </button>
+                )}
+
+                {can('settings.view') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      router.push('/dashboard/settings');
+                    }}
+                    className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-medium text-[#6B7280] hover:text-[#14142B] hover:bg-[#F5F6FA] transition-colors cursor-pointer"
+                  >
+                    <Settings className="w-4 h-4 text-[#6B7280]" strokeWidth={1.75} />
+                    <span>School Settings</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
