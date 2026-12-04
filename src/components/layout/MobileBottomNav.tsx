@@ -31,10 +31,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentRole, o
     switch (currentRole) {
       case 'PARENT':
         return [
-          { label: 'Portal', href: '/dashboard/parent-portal-v2', icon: HeartHandshake },
-          { label: 'Fees', href: '/dashboard/fees', icon: DollarSign },
-          { label: 'Attendance', href: '/dashboard/attendance', icon: CalendarCheck },
-          { label: 'Results', href: '/dashboard/exams', icon: Award },
+          { label: 'Portal', href: '/dashboard/parent', icon: HeartHandshake },
+          { label: 'Attendance', href: '/dashboard/parent?view=attendance', icon: CalendarCheck },
+          { label: 'Fees', href: '/dashboard/parent?view=fees', icon: DollarSign },
+          { label: 'Reports', href: '/dashboard/parent?view=report-cards', icon: Award },
           { label: 'Menu', href: '#menu', icon: Menu, isAction: true },
         ];
       case 'STUDENT':

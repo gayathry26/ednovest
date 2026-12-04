@@ -8,6 +8,7 @@ import {
   FACULTY_NAVIGATION,
   MATRIX_ACTIONS,
   MATRIX_MODULES,
+  PARENT_NAVIGATION,
   PRINCIPAL_NAVIGATION,
   RbacDataScope,
   RbacNavItem,
@@ -78,7 +79,30 @@ const GRANULAR_PERMISSIONS: PermissionDef[] = [
   { code: 'alumni.view', moduleName: 'alumni', action: 'view', description: 'View alumni directory' },
   { code: 'alumni.edit', moduleName: 'alumni', action: 'edit', description: 'Manage alumni records' },
 
-  { code: 'parent_portal.view', moduleName: 'parent_portal', action: 'view', description: 'Access Parent Portal 2.0' },
+  { code: 'parent_portal.view', moduleName: 'parent_portal', action: 'view', description: 'Access Parent Portal' },
+
+  // Dedicated Parent / Guardian Portal Permissions (strictly isolated from Admin/Staff ERP permissions)
+  { code: 'parent.dashboard.view', moduleName: 'parent_portal', action: 'view', description: 'View dedicated Parent Dashboard' },
+  { code: 'parent.children.view', moduleName: 'parent_portal', action: 'view', description: 'View linked children profiles' },
+  { code: 'parent.attendance.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child daily attendance' },
+  { code: 'parent.timetable.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child weekly timetable' },
+  { code: 'parent.homework.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child homework & assignments' },
+  { code: 'parent.activities.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child class activities & syllabus' },
+  { code: 'parent.exams.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child examination schedule' },
+  { code: 'parent.results.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child published exam results' },
+  { code: 'parent.report_cards.view', moduleName: 'parent_portal', action: 'view', description: 'View and download linked child published report cards' },
+  { code: 'parent.progress.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child academic progress analytics' },
+  { code: 'parent.fees.view', moduleName: 'parent_portal', action: 'view', description: 'View linked child fee balances and payment history' },
+  { code: 'parent.fees.pay', moduleName: 'parent_portal', action: 'create', description: 'Pay linked child fee dues online' },
+  { code: 'parent.receipts.download', moduleName: 'parent_portal', action: 'export', description: 'Download official child fee receipts' },
+  { code: 'parent.announcements.view', moduleName: 'parent_portal', action: 'view', description: 'View school announcements and circulars' },
+  { code: 'parent.events.view', moduleName: 'parent_portal', action: 'view', description: 'View school events and holidays' },
+  { code: 'parent.communication.manage', moduleName: 'parent_portal', action: 'create', description: 'Send/receive school communication and submit leave applications' },
+  { code: 'parent.leave.submit', moduleName: 'parent_portal', action: 'create', description: 'Submit leave applications for linked children' },
+  { code: 'parent.grievances.manage', moduleName: 'parent_portal', action: 'create', description: 'Submit and track parent grievances and requests' },
+  { code: 'parent.transport.view', moduleName: 'parent_portal', action: 'view', description: 'View assigned route and school bus details for linked children' },
+  { code: 'parent.transport.gps', moduleName: 'parent_portal', action: 'view', description: 'View live bus GPS tracking when configured and enabled' },
+  { code: 'parent.profile.manage', moduleName: 'parent_portal', action: 'edit', description: 'Manage guardian profile, notification preferences and password' },
 
   { code: 'approvals.view', moduleName: 'approvals', action: 'view', description: 'View approval workflow inbox' },
   { code: 'approvals.approve', moduleName: 'approvals', action: 'approve', description: 'Approve or reject workflow items' },
@@ -275,15 +299,30 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
     'safety.view', 'safety.create',
   ],
 
+  // STRICT POLICY: PARENT = DEDICATED GUARDIAN PORTAL ONLY (ZERO ADMIN/STAFF ERP PERMISSIONS)
   PARENT: [
     'dashboard.view',
     'parent_portal.view',
-    'attendance.view',
-    'exams.view',
-    'fees.view',
-    'transport.view',
-    'communication.view',
-    'grievances.view', 'grievances.create',
+    'parent.dashboard.view',
+    'parent.children.view',
+    'parent.attendance.view',
+    'parent.timetable.view',
+    'parent.homework.view',
+    'parent.activities.view',
+    'parent.exams.view',
+    'parent.results.view',
+    'parent.report_cards.view',
+    'parent.progress.view',
+    'parent.fees.view',
+    'parent.fees.pay',
+    'parent.receipts.download',
+    'parent.announcements.view',
+    'parent.events.view',
+    'parent.communication.manage',
+    'parent.leave.submit',
+    'parent.grievances.manage',
+    'parent.transport.view',
+    'parent.profile.manage',
   ],
 
   STUDENT: [
@@ -542,7 +581,9 @@ function filterNavigationForPermissions(
     isSuperAdmin: boolean;
     isPrincipalReadOnly: boolean;
     isAccountant: boolean;
+    isParent: boolean;
     isTeacherLike: boolean;
+    gpsEnabled?: boolean;
   }
 ): RbacNavItem[] {
   // Select exact role-specific navigation layout so unauthorized modules never appear in UI
@@ -551,12 +592,15 @@ function filterNavigationForPermissions(
     sourceNav = PRINCIPAL_NAVIGATION;
   } else if (opts.isAccountant) {
     sourceNav = ACCOUNTANT_NAVIGATION;
+  } else if (opts.isParent) {
+    sourceNav = PARENT_NAVIGATION;
   } else if (opts.isTeacherLike) {
     sourceNav = FACULTY_NAVIGATION;
   }
 
   return sourceNav
     .filter((item) => {
+      if (item.id === 'parent-bus-tracking' && !opts.gpsEnabled) return false;
       if (!opts.isSuperAdmin && disabledModuleKeys.has(item.id)) return false;
       if (opts.isSuperAdmin) {
         if (item.excludePermissions && item.excludePermissions.length > 0) return false;
@@ -619,6 +663,7 @@ export async function resolveUserRbacContext(
   const isSchoolAdmin = isSuperAdmin || effectiveRoles.includes('SCHOOL_ADMIN');
   const isPrincipalReadOnly = !isSchoolAdmin && effectiveRoles.includes('PRINCIPAL');
   const isAccountant = !isSchoolAdmin && !isPrincipalReadOnly && effectiveRoles.includes('ACCOUNTANT');
+  const isParent = !isSchoolAdmin && !isPrincipalReadOnly && !isAccountant && effectiveRoles.includes('PARENT');
 
   // Resolve Level 1 (Role Permissions from DB)
   const permSet = new Set<string>();
@@ -671,6 +716,15 @@ export async function resolveUserRbacContext(
         }
       }
     }
+
+    // Hard server-side invariant: PARENT holds ONLY parent.* permissions (ZERO Admin/Staff ERP permissions)
+    if (isParent) {
+      for (const p of Array.from(permSet)) {
+        if (p !== 'dashboard.view' && p !== 'parent_portal.view' && !p.startsWith('parent.')) {
+          permSet.delete(p);
+        }
+      }
+    }
   }
 
   // Resolve Level 3 (Data Scope — live DB query for faculty class/section/subject assignments)
@@ -684,15 +738,34 @@ export async function resolveUserRbacContext(
     !isSchoolAdmin &&
     !isPrincipalReadOnly &&
     !isAccountant &&
+    !isParent &&
     !effectiveRoles.includes('VICE_PRINCIPAL') &&
     effectiveRoles.some((r) => ['TEACHER', 'CLASS_TEACHER', 'CLASS_ADVISOR'].includes(r));
+
+  // Check if school has GPS bus tracking configured & enabled when resolving Parent navigation
+  let gpsEnabled = false;
+  if (isParent) {
+    const gpsCount = await prisma.vehicle.count({
+      where: {
+        gpsDeviceId: { not: null },
+      },
+    });
+    gpsEnabled = gpsCount > 0;
+    if (gpsEnabled) {
+      permSet.add('parent.transport.gps');
+    } else {
+      permSet.delete('parent.transport.gps');
+    }
+  }
 
   const disabledModuleKeys = new Set(moduleConfigs.map((m) => m.moduleKey));
   const navigation = filterNavigationForPermissions(permSet, disabledModuleKeys, {
     isSuperAdmin,
     isPrincipalReadOnly,
     isAccountant,
+    isParent,
     isTeacherLike,
+    gpsEnabled,
   });
 
   const ctx: UserRbacContext = {
@@ -705,6 +778,7 @@ export async function resolveUserRbacContext(
     isSchoolAdmin,
     isPrincipalReadOnly,
     isAccountant,
+    isParent,
     isTeacherLike,
     isClassAdvisor,
     permissions: Array.from(permSet).filter((p) => p !== '*').sort(),

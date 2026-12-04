@@ -13,6 +13,11 @@ export default async function DashboardPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
 
+  // STRICT PORTAL ISOLATION: Parents have a dedicated Parent Portal at /dashboard/parent
+  if (user.role === 'PARENT') {
+    redirect('/dashboard/parent');
+  }
+
   // STRICT DATABASE SCOPING: Accountant queries ONLY financial & fee tables (zero academic/attendance/HR queries)
   if (user.role === 'ACCOUNTANT') {
     const [
@@ -245,9 +250,9 @@ export default async function DashboardPage() {
 
   // Role-specific live queries
   let studentData: any = null;
-  if (user.role === 'STUDENT' || user.role === 'PARENT') {
+  if (user.role === 'STUDENT') {
     studentData = await prisma.studentProfile.findFirst({
-      where: user.role === 'STUDENT' ? { userId: user.id } : { isArchived: false },
+      where: { userId: user.id },
       include: {
         user: true,
         enrollments: {
@@ -373,13 +378,6 @@ export default async function DashboardPage() {
           recentHomeworks={recentHomeworks}
           assignmentStats={assignmentStats}
           studyMaterialCount={studyMaterialCount}
-        />
-      ) : user.role === 'PARENT' ? (
-        <ParentDashboardView
-          studentData={studentData}
-          announcements={announcements}
-          recentHomeworks={recentHomeworks}
-          assignmentStats={assignmentStats}
         />
       ) : (
         <AdminDashboardView

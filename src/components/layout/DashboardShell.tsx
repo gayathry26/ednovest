@@ -55,7 +55,7 @@ const ShellContent: React.FC<{ user: SessionUser; children: React.ReactNode }> =
     });
   };
 
-  const isDashboardHome = pathname === '/dashboard';
+  const isDashboardHome = pathname === '/dashboard' || pathname === '/dashboard/parent';
 
   // Fail-closed route guard on direct URL access
   const routeRule = matchRoutePermissionRule(pathname);
@@ -121,8 +121,8 @@ const ShellContent: React.FC<{ user: SessionUser; children: React.ReactNode }> =
         </div>
       </div>
 
-      {/* Global Quick Action Launcher Modal Engine */}
-      <QuickActionLauncher currentRole={user.role} />
+      {/* Global Quick Action Launcher Modal Engine (Staff/Admin only — never rendered for Parent) */}
+      {!rbac?.isParent && <QuickActionLauncher currentRole={user.role} />}
 
       {/* Role-Specific Lightweight Walkthrough Companion */}
       <UserWalkthrough userRole={user.role} />

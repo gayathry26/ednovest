@@ -4,11 +4,15 @@ export type RbacAction = 'view' | 'create' | 'edit' | 'delete' | 'approve' | 'ex
 
 export type NavSection =
   | 'CORE'
+  | 'MY CHILDREN'
   | 'TEACHING'
   | 'ACADEMICS'
+  | 'FINANCE'
   | 'OPERATIONS'
   | 'CAMPUS'
+  | 'TRANSPORT'
   | 'PLATFORM'
+  | 'ACCOUNT'
   | 'ADMINISTRATION';
 
 export interface RbacNavItem {
@@ -51,6 +55,7 @@ export interface UserRbacContext {
   isSchoolAdmin: boolean;
   isPrincipalReadOnly: boolean;
   isAccountant: boolean;
+  isParent: boolean;
   isTeacherLike: boolean;
   isClassAdvisor: boolean;
   permissions: string[];
@@ -158,6 +163,51 @@ export const FACULTY_NAVIGATION: RbacNavItem[] = [
   { id: 'study-materials', labelKey: 'nav.studyMaterials', label: 'Study Materials', href: '/dashboard/study-materials', iconName: 'FolderOpen', requiredPermission: 'study_materials.view', description: 'Upload notes & resources for assigned subjects', subRoutes: ['/dashboard/study-materials'], section: 'TEACHING', sortOrder: 70 },
   { id: 'assessments', labelKey: 'nav.assessments', label: 'Assessments', href: '/dashboard/lms', iconName: 'MonitorPlay', requiredPermission: 'lms.view', description: 'Quizzes & assessments for assigned students', subRoutes: ['/dashboard/lms'], section: 'TEACHING', sortOrder: 80 },
   { id: 'class-reports', labelKey: 'nav.classReports', label: 'Class Reports', href: '/dashboard/report-cards', iconName: 'BarChart3', requiredPermission: 'exams.view', description: 'Classroom performance & report cards for assigned sections', subRoutes: ['/dashboard/report-cards', '/dashboard/my-subjects'], section: 'TEACHING', sortOrder: 90 },
+];
+
+/**
+ * Dedicated Parent / Guardian Portal Navigation — ZERO Admin or Staff ERP modules.
+ * Every module is permission-gated and scoped exclusively to the authenticated parent's linked children.
+ */
+export const PARENT_NAVIGATION: RbacNavItem[] = [
+  // CORE
+  { id: 'parent-dashboard', labelKey: 'nav.parentDashboard', label: 'Parent Dashboard', href: '/dashboard/parent', iconName: 'LayoutGrid', requiredPermission: 'parent.dashboard.view', description: 'Child overview, attendance, fees & updates', subRoutes: ['/dashboard/parent'], section: 'CORE', sortOrder: 10 },
+
+  // MY CHILDREN
+  { id: 'parent-children', labelKey: 'nav.myChildren', label: 'My Children', href: '/dashboard/parent?view=children', iconName: 'Users', requiredPermission: 'parent.children.view', description: 'Linked children profiles and active enrollments', section: 'MY CHILDREN', sortOrder: 20 },
+  { id: 'parent-attendance', labelKey: 'nav.dailyAttendance', label: 'Daily Attendance', href: '/dashboard/parent?view=attendance', iconName: 'CalendarCheck', requiredPermission: 'parent.attendance.view', description: 'Daily attendance register and leave applications', section: 'MY CHILDREN', sortOrder: 25 },
+  { id: 'parent-timetable', labelKey: 'nav.childTimetable', label: 'Timetable', href: '/dashboard/parent?view=timetable', iconName: 'CalendarDays', requiredPermission: 'parent.timetable.view', description: 'Weekly class period schedule', section: 'MY CHILDREN', sortOrder: 30 },
+  { id: 'parent-homework', labelKey: 'nav.childHomework', label: 'Homework & Assignments', href: '/dashboard/parent?view=homework', iconName: 'BookOpen', requiredPermission: 'parent.homework.view', description: 'Assigned homework and submission status', section: 'MY CHILDREN', sortOrder: 35 },
+  { id: 'parent-activities', labelKey: 'nav.classActivities', label: 'Class Activities', href: '/dashboard/parent?view=activities', iconName: 'FolderOpen', requiredPermission: 'parent.activities.view', description: 'Classroom updates, syllabus & achievements', section: 'MY CHILDREN', sortOrder: 40 },
+
+  // ACADEMICS
+  { id: 'parent-exams', labelKey: 'nav.examSchedule', label: 'Examination Schedule', href: '/dashboard/parent?view=examinations', iconName: 'ClipboardList', requiredPermission: 'parent.exams.view', description: 'Upcoming exam timetable & datesheets', section: 'ACADEMICS', sortOrder: 50 },
+  { id: 'parent-results', labelKey: 'nav.examResults', label: 'Exam Results', href: '/dashboard/parent?view=results', iconName: 'Award', requiredPermission: 'parent.results.view', description: 'Published subject marks & grades', section: 'ACADEMICS', sortOrder: 55 },
+  { id: 'parent-report-cards', labelKey: 'nav.parentReportCards', label: 'Report Cards', href: '/dashboard/parent?view=report-cards', iconName: 'FileCheck2', requiredPermission: 'parent.report_cards.view', description: 'Official published report cards (PDF download)', section: 'ACADEMICS', sortOrder: 60 },
+  { id: 'parent-progress', labelKey: 'nav.academicProgress', label: 'Academic Progress', href: '/dashboard/parent?view=progress', iconName: 'BarChart3', requiredPermission: 'parent.progress.view', description: 'Term-wise performance trends', section: 'ACADEMICS', sortOrder: 65 },
+
+  // FINANCE
+  { id: 'parent-fees', labelKey: 'nav.feeDetails', label: 'Fee Details', href: '/dashboard/parent?view=fees', iconName: 'Wallet', requiredPermission: 'parent.fees.view', description: 'Child fee invoices, due dates & balances', section: 'FINANCE', sortOrder: 70 },
+  { id: 'parent-fee-pay', labelKey: 'nav.feePayment', label: 'Fee Payment', href: '/dashboard/parent?view=pay', iconName: 'CreditCard', requiredPermission: 'parent.fees.pay', description: 'Pay child fee dues online securely', section: 'FINANCE', sortOrder: 75 },
+  { id: 'parent-payment-history', labelKey: 'nav.parentPaymentHistory', label: 'Payment History', href: '/dashboard/parent?view=payment-history', iconName: 'FileText', requiredPermission: 'parent.fees.view', description: 'Complete fee payment transactions', section: 'FINANCE', sortOrder: 80 },
+  { id: 'parent-receipts', labelKey: 'nav.downloadReceipts', label: 'Download Fee Receipts', href: '/dashboard/parent?view=receipts', iconName: 'CheckSquare', requiredPermission: 'parent.receipts.download', description: 'Official printable fee receipts', section: 'FINANCE', sortOrder: 85 },
+
+  // CAMPUS
+  { id: 'parent-announcements', labelKey: 'nav.schoolAnnouncements', label: 'School Announcements', href: '/dashboard/parent?view=announcements', iconName: 'BellRing', requiredPermission: 'parent.announcements.view', description: 'Latest institutional announcements', section: 'CAMPUS', sortOrder: 90 },
+  { id: 'parent-circulars', labelKey: 'nav.circularsNotices', label: 'Circulars & Notices', href: '/dashboard/parent?view=circulars', iconName: 'FileText', requiredPermission: 'parent.announcements.view', description: 'Official school circulars & acknowledgements', section: 'CAMPUS', sortOrder: 95 },
+  { id: 'parent-events', labelKey: 'nav.eventsHolidays', label: 'Events & Holidays', href: '/dashboard/parent?view=events', iconName: 'CalendarDays', requiredPermission: 'parent.events.view', description: 'School calendar, events & holidays', section: 'CAMPUS', sortOrder: 100 },
+  { id: 'parent-communication', labelKey: 'nav.schoolCommunication', label: 'Communication with School', href: '/dashboard/parent?view=communication', iconName: 'MessageSquare', requiredPermission: 'parent.communication.manage', description: 'Leave applications & parent-school communication', section: 'CAMPUS', sortOrder: 105 },
+  { id: 'parent-grievances', labelKey: 'nav.grievancesRequests', label: 'Grievances & Requests', href: '/dashboard/parent?view=grievances', iconName: 'MessagesSquare', requiredPermission: 'parent.grievances.manage', description: 'Submit and track parent grievances & requests', section: 'CAMPUS', sortOrder: 110 },
+
+  // TRANSPORT
+  { id: 'parent-transport', labelKey: 'nav.schoolTransport', label: 'School Transport', href: '/dashboard/parent?view=transport', iconName: 'Bus', requiredPermission: 'parent.transport.view', description: 'Assigned school transport status', section: 'TRANSPORT', sortOrder: 120 },
+  { id: 'parent-bus-tracking', labelKey: 'nav.busTracking', label: 'Bus Tracking', href: '/dashboard/parent?view=bus-tracking', iconName: 'ShieldCheck', requiredPermission: 'parent.transport.gps', description: 'Live GPS bus location (when GPS enabled)', section: 'TRANSPORT', sortOrder: 125 },
+  { id: 'parent-route-details', labelKey: 'nav.assignedRoute', label: 'Assigned Route & Bus Details', href: '/dashboard/parent?view=route-details', iconName: 'Bus', requiredPermission: 'parent.transport.view', description: 'Pickup stop, route timings & driver info', section: 'TRANSPORT', sortOrder: 130 },
+
+  // ACCOUNT
+  { id: 'parent-profile', labelKey: 'nav.myProfile', label: 'My Profile', href: '/dashboard/parent?view=profile', iconName: 'UserCheck', requiredPermission: 'parent.profile.manage', description: 'Guardian contact & account details', section: 'ACCOUNT', sortOrder: 140 },
+  { id: 'parent-notif-prefs', labelKey: 'nav.notificationPreferences', label: 'Notification Preferences', href: '/dashboard/parent?view=notifications', iconName: 'BellRing', requiredPermission: 'parent.profile.manage', description: 'Email, SMS & WhatsApp alert preferences', section: 'ACCOUNT', sortOrder: 145 },
+  { id: 'parent-change-password', labelKey: 'nav.changePassword', label: 'Change Password', href: '/dashboard/parent?view=password', iconName: 'Lock', requiredPermission: 'parent.profile.manage', description: 'Update your account password securely', section: 'ACCOUNT', sortOrder: 150 },
 ];
 
 /**

@@ -11,6 +11,7 @@ export default async function UnauthorizedPage() {
   if (!user) redirect('/login');
 
   const isAccountant = user.role === 'ACCOUNTANT';
+  const isParent = user.role === 'PARENT';
 
   return (
     <div className="min-h-[65vh] flex items-center justify-center p-4">
@@ -32,17 +33,19 @@ export default async function UnauthorizedPage() {
             authorized to open this module.
             {isAccountant
               ? ' Accountants have dedicated access to Student Accounts, Finance & Fees, Fees 2.0, Payment History, Receipts, and Fee Reports.'
-              : ' Please return to your authorized workspace or contact your School Administrator.'}
+              : isParent
+                ? ' Parents and Guardians can access their linked children’s records exclusively through the dedicated Parent Portal.'
+                : ' Please return to your authorized workspace or contact your School Administrator.'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
-            href="/dashboard"
+            href={isParent ? '/dashboard/parent' : '/dashboard'}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F5F6FA] hover:bg-[#ECEEF4] text-[#14142B] text-xs font-semibold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Dashboard</span>
+            <span>{isParent ? 'Back to Parent Portal' : 'Back to Dashboard'}</span>
           </Link>
 
           {isAccountant && (

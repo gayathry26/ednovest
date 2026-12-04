@@ -72,6 +72,12 @@ export const DASHBOARD_ROUTE_RULES: RoutePermissionRule[] = [
     message: 'Assigned subjects view is restricted to teaching faculty and administrators.',
   },
   {
+    prefix: '/dashboard/parent',
+    required: ['parent.dashboard.view', 'parent_portal.view'],
+    title: 'Parent Portal Restricted',
+    message: 'The Parent Portal is accessible exclusively to authenticated Parents and Guardians.',
+  },
+  {
     prefix: '/dashboard/student-accounts',
     required: ['student_accounts.view', 'fees.view'],
     title: 'Student Accounts Restricted',

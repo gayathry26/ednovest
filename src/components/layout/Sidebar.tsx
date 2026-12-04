@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   LayoutGrid,
   Users,
@@ -88,11 +88,15 @@ export const ICON_MAP: Record<string, React.ComponentType<{ className?: string; 
 
 const SECTION_KEYS: Record<NavSection, string> = {
   CORE: 'nav.core',
+  'MY CHILDREN': 'nav.myChildren',
   TEACHING: 'nav.teaching',
   ACADEMICS: 'nav.academics',
+  FINANCE: 'nav.finance',
   OPERATIONS: 'nav.operations',
   CAMPUS: 'nav.campus',
+  TRANSPORT: 'nav.transport',
   PLATFORM: 'nav.foundation',
+  ACCOUNT: 'nav.account',
   ADMINISTRATION: 'nav.administration',
 };
 
@@ -110,9 +114,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onToggleCollapse,
 }) => {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const router = useRouter();
   const { t } = useLanguage();
   const { rbac } = useRbac();
+  const currentView = searchParams?.get('view') || '';
+  const currentTab = searchParams?.get('tab') || '';
 
   const handleLogout = async () => {
     try {
@@ -131,11 +138,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const sections: NavSection[] = [
     'CORE',
+    'MY CHILDREN',
     'TEACHING',
     'ACADEMICS',
+    'FINANCE',
     'OPERATIONS',
     'CAMPUS',
+    'TRANSPORT',
     'PLATFORM',
+    'ACCOUNT',
     'ADMINISTRATION',
   ];
 
@@ -196,10 +207,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {sectionItems.map((item) => {
                 const Icon = ICON_MAP[item.iconName] || LayoutGrid;
                 const displayLabel = t(item.labelKey, item.label);
-                const isActive =
-                  pathname === item.href ||
-                  (item.href !== '/dashboard' && pathname.startsWith(item.href + '/')) ||
+                const [itemBasePath, itemQuery] = item.href.split('?');
+                const itemParams = new URLSearchParams(itemQuery || '');
+                const itemView = itemParams.get('view') || '';
+                const itemTab = itemParams.get('tab') || '';
+                const isActive = itemQuery
+                  ? pathname === itemBasePath &&
+                  ((itemView && currentView === itemView) || (itemTab && currentTab === itemTab))
+                  : (pathname === itemBasePath && !currentView && !currentTab) ||
+                  (itemBasePath !== '/dashboard' &&
+                    itemBasePath !== '/dashboard/parent' &&
+                    pathname.startsWith(itemBasePath + '/')) ||
                   Boolean(
+                    !currentView &&
+                    !currentTab &&
                     item.subRoutes &&
                     item.subRoutes.some(
                       (sub) => pathname === sub || pathname.startsWith(sub + '/')

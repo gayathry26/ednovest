@@ -19,11 +19,15 @@ interface MobileDrawerNavProps {
 
 const SECTIONS: NavSection[] = [
   'CORE',
+  'MY CHILDREN',
   'TEACHING',
   'ACADEMICS',
+  'FINANCE',
   'OPERATIONS',
   'CAMPUS',
+  'TRANSPORT',
   'PLATFORM',
+  'ACCOUNT',
   'ADMINISTRATION',
 ];
 

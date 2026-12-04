@@ -59,6 +59,11 @@ export function proxy(request: NextRequest) {
         if (matchesPrefix(PRINCIPAL_FORBIDDEN)) {
           return NextResponse.redirect(new URL('/dashboard/unauthorized', request.url));
         }
+      } else if (role === 'PARENT') {
+        const PARENT_ALLOWED = ['/dashboard/parent'];
+        if (!matchesPrefix(PARENT_ALLOWED)) {
+          return NextResponse.redirect(new URL('/dashboard/unauthorized', request.url));
+        }
       } else if (role === 'TEACHER' || role === 'CLASS_TEACHER') {
         const FACULTY_FORBIDDEN = [
           '/dashboard/fees',
@@ -77,6 +82,29 @@ export function proxy(request: NextRequest) {
         if (matchesPrefix(FACULTY_FORBIDDEN)) {
           return NextResponse.redirect(new URL('/dashboard/unauthorized', request.url));
         }
+      }
+    }
+  }
+
+  // Global defense-in-depth: PARENT can ONLY call dedicated /api/parent/*, /api/auth/*, /api/v1/rbac/me, and report card PDF download
+  if (pathname.startsWith('/api/') && sessionToken) {
+    const role = decodeJwtRoleEdge(sessionToken);
+    if (role === 'PARENT') {
+      const PARENT_API_ALLOWLIST = [
+        '/api/auth/',
+        '/api/v1/rbac/me',
+        '/api/parent/',
+      ];
+      const allowed = PARENT_API_ALLOWLIST.some((p) => pathname === p || pathname.startsWith(p));
+      if (!allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            code: 'PARENT_PORTAL_ONLY',
+            error: 'Forbidden: Parent accounts can only access dedicated Parent Portal APIs.',
+          },
+          { status: 403 }
+        );
       }
     }
   }

@@ -122,18 +122,17 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
         </div>
       </div>
 
-      {/* Right: Uncluttered 4-item toolbar (Create + Search + Bell + Avatar Dropdown) */}
+      {/* Right: Uncluttered toolbar (Admin/Staff Create + Search + Bell + Avatar; Parent has zero Admin search/create) */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        {/* Primary Coral Create Button */}
-        <div className="hidden sm:block">
-          <CreateMenuDropdown />
-        </div>
+        {!rbac?.isParent && (
+          <div className="hidden sm:block">
+            <CreateMenuDropdown />
+          </div>
+        )}
 
-        {/* Search Trigger Icon (opens Ctrl+K OmniSearch) */}
-        <OmniSearch userRole={user.role} compact />
+        {!rbac?.isParent && <OmniSearch userRole={user.role} compact />}
 
-        {/* Notification Bell with Badge */}
-        <NotificationCenter userRole={user.role} />
+        {!rbac?.isParent && <NotificationCenter userRole={user.role} />}
 
         {/* Single Avatar Dropdown (Language, Session, Role Switch, Settings, Sign Out) */}
         <div className="relative">
@@ -149,9 +148,8 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
               {user.firstName}
             </span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-[#6B7280] transition-transform duration-150 ${
-                profileOpen ? 'rotate-180 text-[#F2545B]' : ''
-              }`}
+              className={`w-3.5 h-3.5 text-[#6B7280] transition-transform duration-150 ${profileOpen ? 'rotate-180 text-[#F2545B]' : ''
+                }`}
               strokeWidth={1.75}
             />
           </button>
@@ -178,9 +176,8 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                   <p className="text-xs text-[#6B7280] truncate">{activeRoleLabel}</p>
                 </div>
                 <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
-                    online ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FFE4E6] text-[#E0434A]'
-                  }`}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${online ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FFE4E6] text-[#E0434A]'
+                    }`}
                 >
                   {online ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
                   {online ? 'Synced' : 'Offline'}
@@ -208,18 +205,16 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                     <button
                       type="button"
                       onClick={() => setLocale('en')}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
-                        locale === 'en' ? 'bg-[#14142B] text-white' : 'text-[#6B7280] hover:text-[#14142B]'
-                      }`}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${locale === 'en' ? 'bg-[#14142B] text-white' : 'text-[#6B7280] hover:text-[#14142B]'
+                        }`}
                     >
                       EN
                     </button>
                     <button
                       type="button"
                       onClick={() => setLocale('ta')}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
-                        locale === 'ta' ? 'bg-[#14142B] text-white' : 'text-[#6B7280] hover:text-[#14142B]'
-                      }`}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${locale === 'ta' ? 'bg-[#14142B] text-white' : 'text-[#6B7280] hover:text-[#14142B]'
+                        }`}
                     >
                       தமிழ்
                     </button>
@@ -238,9 +233,8 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                   >
                     <span>Switch Role View</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-[#6B7280] transition-transform ${
-                        rolesExpanded ? 'rotate-180 text-[#F2545B]' : ''
-                      }`}
+                      className={`w-3.5 h-3.5 text-[#6B7280] transition-transform ${rolesExpanded ? 'rotate-180 text-[#F2545B]' : ''
+                        }`}
                     />
                   </button>
 
@@ -253,11 +247,10 @@ export const Header: React.FC<HeaderProps> = ({ user, onOpenDrawer }) => {
                             key={role.id}
                             type="button"
                             onClick={() => handleSwitchRole(role.id)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${
-                              isSelected
-                                ? 'bg-[#FFF0F1] text-[#F2545B] font-semibold'
-                                : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
-                            }`}
+                            className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${isSelected
+                              ? 'bg-[#FFF0F1] text-[#F2545B] font-semibold'
+                              : 'text-[#6B7280] hover:bg-[#F5F6FA] hover:text-[#14142B]'
+                              }`}
                           >
                             <span className="truncate">{role.label}</span>
                             {isSelected && <Check className="w-3.5 h-3.5 text-[#F2545B] shrink-0" />}
