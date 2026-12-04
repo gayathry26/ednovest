@@ -81,14 +81,31 @@ export async function GET(req: NextRequest) {
         const scopeErr = assertTeacherScopeAccess(rbac, { classId });
         if (scopeErr) return scopeErr;
       }
+
+      // Assignment Rule 1: Faculty with NO class allocation must NEVER see any student records
+      if (teacherSectionIds.length === 0) {
+        return NextResponse.json({
+          students: [],
+          total: 0,
+          scopedToAssignedClasses: true,
+        });
+      }
     }
 
-    // Build base where clause (with institution isolation)
+    // Build base where clause (with institution isolation AND DB-level faculty section scoping)
     const whereClause: any = {};
     if (!rbac.isSuperAdmin) {
       whereClause.user = { schoolId: rbac.schoolId };
     } else if (requestedSchoolId) {
       whereClause.user = { schoolId: requestedSchoolId };
+    }
+    if (teacherSectionIds !== null) {
+      whereClause.enrollments = {
+        some: {
+          status: 'ACTIVE',
+          sectionId: { in: teacherSectionIds },
+        },
+      };
     }
 
     if (selfStudentId) {
@@ -121,6 +138,7 @@ export async function GET(req: NextRequest) {
       enrollmentWhere.status = 'ACTIVE';
     }
 
+    const includeInvoices = rbac.isAccountant || rbac.isSuperAdmin || hasRbacPermission(rbac.permissions, 'fees.view');
     const students = await prisma.studentProfile.findMany({
       where: whereClause,
       include: {
@@ -134,6 +152,13 @@ export async function GET(req: NextRequest) {
         documents: { select: { id: true, documentType: true, status: true } },
         transferCertificates: { select: { id: true, tcNumber: true, status: true, issuedAt: true } },
         transportAssign: { include: { route: true, stop: true } },
+        ...(includeInvoices && !rbac.isTeacherLike
+          ? {
+              invoices: {
+                select: { id: true, totalAmount: true, paidAmount: true, status: true, dueDate: true },
+              },
+            }
+          : {}),
       },
       orderBy: { createdAt: 'desc' },
     });
@@ -170,44 +195,70 @@ export async function GET(req: NextRequest) {
 
         return true;
       })
-      .map((s) => ({
-        id: s.id,
-        admissionNumber: s.admissionNumber,
-        rollNumber: s.rollNumber || s.enrollments[0]?.rollNumber || '-',
-        name: `${s.user.firstName} ${s.user.lastName}`,
-        email: s.user.email,
-        gender: s.gender,
-        dob: s.dob.toISOString().split('T')[0],
-        bloodGroup: s.bloodGroup || '-',
-        className: s.enrollments[0]?.class?.name || 'Unassigned',
-        sectionName: s.enrollments[0]?.section?.name || '-',
-        classId: s.enrollments[0]?.classId,
-        sectionId: s.enrollments[0]?.sectionId,
-        academicYearName: s.enrollments[0]?.academicYear?.name || 'Current Year',
-        parentName:
-          s.fatherName ||
-          (s.parents[0]?.parent?.user
-            ? `${s.parents[0].parent.user.firstName} ${s.parents[0].parent.user.lastName}`
-            : 'Guardian On File'),
-        parentPhone: s.fatherPhone || s.parents[0]?.parent?.phone || s.emergencyContact || '-',
-        fatherName: s.fatherName,
-        fatherPhone: s.fatherPhone,
-        motherName: s.motherName,
-        motherPhone: s.motherPhone,
-        guardianName: s.guardianName,
-        guardianPhone: s.guardianPhone,
-        address: s.address,
-        city: s.city,
-        state: s.state,
-        pincode: s.pincode,
-        house: s.house || 'General',
-        lifecycleStage: s.lifecycleStage,
-        isArchived: s.isArchived,
-        tcNumber: s.tcNumber || s.transferCertificates[0]?.tcNumber || null,
-        documentsCount: s.documents.length,
-        verifiedDocsCount: s.documents.filter((d) => d.status === 'VERIFIED').length,
-        admissionDate: s.admissionDate.toISOString().split('T')[0],
-      }));
+      .map((s: any) => {
+        const invoices = Array.isArray(s.invoices) ? s.invoices : [];
+        const totalFees = invoices.reduce((sum: number, inv: any) => sum + Number(inv.totalAmount || 0), 0);
+        const paidAmount = invoices.reduce((sum: number, inv: any) => sum + Number(inv.paidAmount || 0), 0);
+        const balanceDue = Math.max(0, totalFees - paidAmount);
+        const feeStatus =
+          invoices.length === 0
+            ? 'NO_INVOICES'
+            : balanceDue <= 0
+              ? 'PAID'
+              : paidAmount > 0
+                ? 'PARTIAL'
+                : 'PENDING';
+
+        return {
+          id: s.id,
+          admissionNumber: s.admissionNumber,
+          rollNumber: s.rollNumber || s.enrollments[0]?.rollNumber || '-',
+          name: `${s.user.firstName} ${s.user.lastName}`,
+          email: s.user.email,
+          gender: s.gender,
+          dob: s.dob.toISOString().split('T')[0],
+          bloodGroup: s.bloodGroup || '-',
+          className: s.enrollments[0]?.class?.name || 'Unassigned',
+          sectionName: s.enrollments[0]?.section?.name || '-',
+          classId: s.enrollments[0]?.classId,
+          sectionId: s.enrollments[0]?.sectionId,
+          academicYearName: s.enrollments[0]?.academicYear?.name || 'Current Year',
+          parentName:
+            s.fatherName ||
+            (s.parents[0]?.parent?.user
+              ? `${s.parents[0].parent.user.firstName} ${s.parents[0].parent.user.lastName}`
+              : 'Guardian On File'),
+          parentPhone: s.fatherPhone || s.parents[0]?.parent?.phone || s.emergencyContact || '-',
+          fatherName: s.fatherName,
+          fatherPhone: s.fatherPhone,
+          motherName: s.motherName,
+          motherPhone: s.motherPhone,
+          guardianName: s.guardianName,
+          guardianPhone: s.guardianPhone,
+          address: s.address,
+          city: s.city,
+          state: s.state,
+          pincode: s.pincode,
+          house: s.house || 'General',
+          lifecycleStage: s.lifecycleStage,
+          isArchived: s.isArchived,
+          tcNumber: s.tcNumber || s.transferCertificates[0]?.tcNumber || null,
+          documentsCount: s.documents.length,
+          verifiedDocsCount: s.documents.filter((d: any) => d.status === 'VERIFIED').length,
+          admissionDate: s.admissionDate.toISOString().split('T')[0],
+          ...(includeInvoices && !rbac.isTeacherLike
+            ? {
+                feeSummary: {
+                  invoiceCount: invoices.length,
+                  totalFees,
+                  paidAmount,
+                  balanceDue,
+                  feeStatus,
+                },
+              }
+            : {}),
+        };
+      });
 
     return NextResponse.json({
       students: formatted,
@@ -228,10 +279,10 @@ export async function POST(req: NextRequest) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const ALLOWED_STAFF = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'];
+    const ALLOWED_STAFF = ['SUPER_ADMIN', 'SCHOOL_ADMIN'];
     if (!ALLOWED_STAFF.includes(user.role)) {
       return NextResponse.json(
-        { error: 'Forbidden: Only authorized administrative staff can enroll students.' },
+        { error: 'Forbidden: Only School Administrators can enroll or create student records.' },
         { status: 403 }
       );
     }
@@ -484,6 +535,14 @@ export async function PUT(req: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    // STRICT POLICY: Principal (view-only), Accountant (finance-only), and Faculty cannot edit student master records
+    if (!['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role)) {
+      return NextResponse.json(
+        { error: 'Forbidden: Only School Administrators can update student master records.' },
+        { status: 403 }
+      );
+    }
 
     const body = await req.json();
     const {

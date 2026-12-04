@@ -2,10 +2,13 @@ import { NextResponse } from 'next/server';
 import { prisma } from './db';
 import { getCurrentUser, SessionUser, UserRole } from './auth';
 import {
+  ACCOUNTANT_NAVIGATION,
   ALL_SYSTEM_ROLES,
   CENTRAL_NAVIGATION,
+  FACULTY_NAVIGATION,
   MATRIX_ACTIONS,
   MATRIX_MODULES,
+  PRINCIPAL_NAVIGATION,
   RbacDataScope,
   RbacNavItem,
   UserRbacContext,
@@ -141,43 +144,43 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
 
   SCHOOL_ADMIN: [...ALL_PERMISSION_CODES],
 
+  // STRICT POLICY: PRINCIPAL = COMPLETE VIEW-ONLY ACCESS (ZERO WRITE PERMISSIONS)
   PRINCIPAL: [
     'dashboard.view',
-    // Oversight across students, admissions, attendance, academics, timetable, exams, hr, fees (view/approve/export), library, transport, communication
-    ...expandModuleActions(['students', 'admissions'], ['view', 'edit', 'approve', 'export']),
-    ...expandModuleActions(['attendance'], ['view', 'create', 'edit', 'approve', 'export']),
-    ...expandModuleActions(['academics', 'timetable'], ['view', 'edit', 'approve', 'export']),
-    ...expandModuleActions(['exams'], ['view', 'create', 'edit', 'approve', 'export']),
-    ...expandModuleActions(['fees'], ['view', 'approve', 'export']),
-    ...expandModuleActions(['hr'], ['view', 'approve', 'export']),
-    ...expandModuleActions(['library', 'transport'], ['view', 'export']),
-    ...expandModuleActions(['communication'], ['view', 'create', 'edit', 'approve', 'export']),
-    // Granular oversight (NO settings.view / settings.edit / roles.view / roles.edit / security.edit!)
-    'marks.enter', 'marks.edit', 'marks.approve',
-    'assignments.view', 'study_materials.view', 'lesson_plans.view', 'lms.view',
-    'inventory.view', 'hostel.view', 'safety.view', 'safety.edit',
-    'discipline.view', 'discipline.create', 'discipline.edit',
-    'alumni.view', 'grievances.view', 'grievances.create',
-    'approvals.view', 'approvals.approve',
-    'notifications.view', 'notifications.create',
-    'documents.view', 'documents.create',
-    'reports.view', 'reports.export',
+    'students.view',
+    'admissions.view',
+    'academics.view',
+    'attendance.view',
+    'timetable.view',
+    'exams.view',
+    'fees.view',
+    'hr.view',
+    'inventory.view',
+    'library.view',
+    'transport.view',
+    'hostel.view',
+    'safety.view',
+    'discipline.view',
+    'alumni.view',
+    'communication.view',
+    'documents.view',
+    'approvals.view',
+    'reports.view',
     'audit_logs.view',
   ],
 
   VICE_PRINCIPAL: [
     'dashboard.view',
-    ...expandModuleActions(['students', 'attendance', 'academics', 'timetable', 'exams'], ['view', 'edit', 'approve', 'export']),
-    ...expandModuleActions(['communication'], ['view', 'create', 'edit']),
-    'marks.approve',
-    'assignments.view', 'study_materials.view', 'lesson_plans.view', 'lms.view',
-    'safety.view', 'discipline.view', 'discipline.create', 'discipline.edit',
-    'grievances.view', 'grievances.create',
-    'approvals.view', 'approvals.approve',
-    'reports.view', 'reports.export',
+    'students.view',
+    'academics.view',
+    'attendance.view',
+    'timetable.view',
+    'exams.view',
+    'communication.view',
+    'reports.view',
   ],
 
-  // Strict teaching-only permissions for Subject Teacher (NO Admin/Principal modules!)
+  // STRICT POLICY: FACULTY = ASSIGNED CLASSROOM & SUBJECT ACCESS ONLY
   TEACHER: [
     'dashboard.view',
     'my_classes.view',
@@ -190,40 +193,27 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
     'exams.view', 'exams.create', 'exams.edit',
     'marks.enter', 'marks.edit',
     'lms.view', 'lms.create', 'lms.edit',
-    'communication.view', 'communication.create',
-    'grievances.view', 'grievances.create',
   ],
 
-  // Class Advisor = Teacher + advisor-section student view, discipline & student leave approvals
   CLASS_TEACHER: [
     'dashboard.view',
     'my_classes.view',
     'my_timetable.view',
     'my_subjects.view',
-    'students.view', 'students.edit', // Scoped strictly to advisor section in APIs!
-    'attendance.view', 'attendance.create', 'attendance.edit', 'attendance.export',
+    'attendance.view', 'attendance.create', 'attendance.edit',
     'assignments.view', 'assignments.create', 'assignments.edit',
     'study_materials.view', 'study_materials.create', 'study_materials.edit',
     'lesson_plans.view', 'lesson_plans.create', 'lesson_plans.edit',
-    'exams.view', 'exams.create', 'exams.edit', 'exams.export',
+    'exams.view', 'exams.create', 'exams.edit',
     'marks.enter', 'marks.edit',
     'lms.view', 'lms.create', 'lms.edit',
-    'discipline.view', 'discipline.create',
-    'communication.view', 'communication.create',
-    'grievances.view', 'grievances.create',
-    'approvals.view', 'approvals.approve',
   ],
 
+  // STRICT POLICY: ACCOUNTANT = STUDENT ACCOUNTS & FINANCE ONLY
   ACCOUNTANT: [
     'dashboard.view',
-    'students.view', // Read-only student lookup for billing & fee receipts
+    'students.view', // Strictly restricted to student account/fee lookup
     ...expandModuleActions(['fees'], ['view', 'create', 'edit', 'approve', 'export']),
-    'inventory.view', 'inventory.create', 'inventory.edit',
-    'communication.view',
-    'documents.view', 'documents.create',
-    'imports.view', 'imports.create',
-    'reports.view', 'reports.export',
-    'approvals.view',
   ],
 
   LIBRARIAN: [
@@ -509,25 +499,9 @@ async function resolveDataScope(
         classSet.add(sec.classId);
       }
 
-      // Also include active published timetable assignments so timetable & class scope stay 100% synced
-      const ttEntries = await prisma.timetableEntry.findMany({
-        where: {
-          teacherId: teacherProfile.id,
-          timetable: {
-            schoolId,
-            status: 'PUBLISHED',
-          },
-        },
-        select: {
-          subjectId: true,
-          timetable: { select: { classId: true, sectionId: true } },
-        },
-      });
-      for (const entry of ttEntries) {
-        if (entry.subjectId) subjectSet.add(entry.subjectId);
-        if (entry.timetable?.classId) classSet.add(entry.timetable.classId);
-        if (entry.timetable?.sectionId) sectionSet.add(entry.timetable.sectionId);
-      }
+      // Strict Assignment Rule: Faculty data scope derives exclusively from active TeacherAllocation
+      // and Section.classTeacherId (Class Advisor) assignments — never from historical timetable entries.
+      // Removing an allocation immediately revokes access on the very next request.
 
       assignedClassIds = Array.from(classSet);
       assignedSectionIds = Array.from(sectionSet);
@@ -561,23 +535,39 @@ async function resolveDataScope(
 function filterNavigationForPermissions(
   permSet: Set<string>,
   disabledModuleKeys: Set<string>,
-  isSuperAdmin: boolean
+  opts: {
+    isSuperAdmin: boolean;
+    isPrincipalReadOnly: boolean;
+    isAccountant: boolean;
+    isTeacherLike: boolean;
+  }
 ): RbacNavItem[] {
-  return CENTRAL_NAVIGATION.filter((item) => {
-    if (!isSuperAdmin && disabledModuleKeys.has(item.id)) return false;
-    if (!isSuperAdmin && item.excludePermissions && item.excludePermissions.some((p) => permSet.has(p))) {
-      return false;
-    }
-    if (isSuperAdmin) {
-      // Super admin sees master admin views (not teacher-only "My Classes/My Timetable" duplicates)
-      if (item.excludePermissions && item.excludePermissions.length > 0) return false;
-      return true;
-    }
-    if (item.anyPermissions && item.anyPermissions.length > 0) {
-      return hasRbacPermission(permSet, item.anyPermissions, 'any');
-    }
-    return hasRbacPermission(permSet, item.requiredPermission);
-  }).sort((a, b) => a.sortOrder - b.sortOrder);
+  // Select exact role-specific navigation layout so unauthorized modules never appear in UI
+  let sourceNav = CENTRAL_NAVIGATION;
+  if (opts.isPrincipalReadOnly) {
+    sourceNav = PRINCIPAL_NAVIGATION;
+  } else if (opts.isAccountant) {
+    sourceNav = ACCOUNTANT_NAVIGATION;
+  } else if (opts.isTeacherLike) {
+    sourceNav = FACULTY_NAVIGATION;
+  }
+
+  return sourceNav
+    .filter((item) => {
+      if (!opts.isSuperAdmin && disabledModuleKeys.has(item.id)) return false;
+      if (opts.isSuperAdmin) {
+        if (item.excludePermissions && item.excludePermissions.length > 0) return false;
+        return true;
+      }
+      if (item.excludePermissions && item.excludePermissions.some((p) => permSet.has(p))) {
+        return false;
+      }
+      if (item.anyPermissions && item.anyPermissions.length > 0) {
+        return hasRbacPermission(permSet, item.anyPermissions, 'any');
+      }
+      return hasRbacPermission(permSet, item.requiredPermission);
+    })
+    .sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export async function resolveUserRbacContext(
@@ -587,7 +577,10 @@ export async function resolveUserRbacContext(
   const schoolId = user.schoolId || 'edvonest-main-school';
   const cacheKey = `${schoolId}:${user.id}:${user.role}`;
 
-  if (!options?.bypassCache) {
+  // Note: For Faculty/Teachers we always refresh live assignment scope so removing an assignment revokes access immediately!
+  const isFacultyRole = ['TEACHER', 'CLASS_TEACHER'].includes(user.role);
+
+  if (!options?.bypassCache && !isFacultyRole) {
     const cached = rbacCache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) {
       return cached.ctx;
@@ -621,6 +614,8 @@ export async function resolveUserRbacContext(
   const effectiveRoles = Array.from(roleCodesSet);
   const isSuperAdmin = effectiveRoles.includes('SUPER_ADMIN');
   const isSchoolAdmin = isSuperAdmin || effectiveRoles.includes('SCHOOL_ADMIN');
+  const isPrincipalReadOnly = !isSchoolAdmin && effectiveRoles.includes('PRINCIPAL');
+  const isAccountant = !isSchoolAdmin && !isPrincipalReadOnly && effectiveRoles.includes('ACCOUNTANT');
 
   // Resolve Level 1 (Role Permissions from DB)
   const permSet = new Set<string>();
@@ -664,9 +659,18 @@ export async function resolveUserRbacContext(
         permSet.delete(code);
       }
     }
+
+    // Hard server-side invariant: PRINCIPAL is strictly VIEW-ONLY (strip any non-.view permission)
+    if (isPrincipalReadOnly) {
+      for (const p of Array.from(permSet)) {
+        if (!p.endsWith('.view') || p.startsWith('settings.') || p.startsWith('roles.') || p.startsWith('security.') || p.startsWith('imports.')) {
+          permSet.delete(p);
+        }
+      }
+    }
   }
 
-  // Resolve Level 3 (Data Scope)
+  // Resolve Level 3 (Data Scope — live DB query for faculty class/section/subject assignments)
   const dataScope = await resolveDataScope(user, schoolId, effectiveRoles);
   const isClassAdvisor =
     effectiveRoles.includes('CLASS_TEACHER') ||
@@ -675,12 +679,18 @@ export async function resolveUserRbacContext(
 
   const isTeacherLike =
     !isSchoolAdmin &&
-    !effectiveRoles.includes('PRINCIPAL') &&
+    !isPrincipalReadOnly &&
+    !isAccountant &&
     !effectiveRoles.includes('VICE_PRINCIPAL') &&
     effectiveRoles.some((r) => ['TEACHER', 'CLASS_TEACHER', 'CLASS_ADVISOR'].includes(r));
 
   const disabledModuleKeys = new Set(moduleConfigs.map((m) => m.moduleKey));
-  const navigation = filterNavigationForPermissions(permSet, disabledModuleKeys, isSuperAdmin);
+  const navigation = filterNavigationForPermissions(permSet, disabledModuleKeys, {
+    isSuperAdmin,
+    isPrincipalReadOnly,
+    isAccountant,
+    isTeacherLike,
+  });
 
   const ctx: UserRbacContext = {
     userId: user.id,
@@ -690,6 +700,8 @@ export async function resolveUserRbacContext(
     schoolId,
     isSuperAdmin,
     isSchoolAdmin,
+    isPrincipalReadOnly,
+    isAccountant,
     isTeacherLike,
     isClassAdvisor,
     permissions: Array.from(permSet).filter((p) => p !== '*').sort(),
@@ -703,7 +715,9 @@ export async function resolveUserRbacContext(
     resolvedAt: new Date().toISOString(),
   };
 
-  rbacCache.set(cacheKey, { ctx, expiresAt: Date.now() + RBAC_CACHE_TTL_MS });
+  if (!isFacultyRole) {
+    rbacCache.set(cacheKey, { ctx, expiresAt: Date.now() + RBAC_CACHE_TTL_MS });
+  }
   return ctx;
 }
 

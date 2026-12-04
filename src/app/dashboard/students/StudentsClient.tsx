@@ -111,9 +111,15 @@ export const StudentsClient: React.FC<{
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [isPromoteModalOpen, setIsPromoteModalOpen] = useState(false);
 
+  const isAdmin = userRole === 'SUPER_ADMIN' || userRole === 'SCHOOL_ADMIN';
+  const isAccountant = userRole === 'ACCOUNTANT';
+  const isPrincipal = userRole === 'PRINCIPAL';
+  const isFaculty = userRole === 'TEACHER' || userRole === 'CLASS_TEACHER';
+
   // Connect Module Hub Feature Cards with interactive client states
   useModuleAction({
     onAction: (action) => {
+      if (!isAdmin) return;
       if (action === 'new') {
         setAddStep(1);
         setIsAddDrawerOpen(true);
@@ -130,11 +136,11 @@ export const StudentsClient: React.FC<{
         setSelectedSection('');
         setSelectedStatus('ACTIVE');
       }
-      if (tab === 'parents') {
+      if (tab === 'parents' && isAdmin) {
         setAddStep(2);
         setIsAddDrawerOpen(true);
       }
-      if (tab === 'sections') {
+      if (tab === 'sections' && isAdmin) {
         if (students.length > 0) {
           setTransferTargetStudent(students[0]);
           setTransferSectionId(classes[0]?.sections[0]?.id || '');
@@ -219,8 +225,6 @@ export const StudentsClient: React.FC<{
   const [targetClassId, setTargetClassId] = useState(classes[0]?.id || '');
   const [targetSectionId, setTargetSectionId] = useState(classes[0]?.sections[0]?.id || '');
   const [promoteLoading, setPromoteLoading] = useState(false);
-
-  const isAdmin = userRole === 'SUPER_ADMIN' || userRole === 'SCHOOL_ADMIN';
 
   // Multi-attribute Filter Pipeline
   const filteredStudents = students.filter((s) => {
@@ -316,9 +320,16 @@ export const StudentsClient: React.FC<{
         <div className="flex items-center gap-1.5">
           <Link href={`/dashboard/students/${row.id}`}>
             <Button variant="outline" size="xs" leftIcon={<Eye className="w-3 h-3 text-[#F2545B]" />}>
-              Profile
+              {isAccountant ? 'Account' : 'Profile'}
             </Button>
           </Link>
+          {isAccountant && (
+            <Link href="/dashboard/fees">
+              <Button variant="primary" size="xs">
+                Fees
+              </Button>
+            </Link>
+          )}
           {isAdmin && !row.isArchived && row.lifecycleStage !== 'TC_ISSUED' && (
             <>
               <button
@@ -588,14 +599,28 @@ export const StudentsClient: React.FC<{
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-[#14142B] tracking-tight flex items-center gap-2">
               <GraduationCap className="w-6 h-6 text-[#F2545B]" />
-              <span>Student Information System (SIS)</span>
+              <span>
+                {isAccountant
+                  ? 'Student Accounts & Fee Directory'
+                  : isFaculty
+                    ? 'My Students (Assigned Classes)'
+                    : isPrincipal
+                      ? 'Student Directory (View Only)'
+                      : 'Student Information System (SIS)'}
+              </span>
             </h2>
             <Badge variant="rose" size="sm">
               {filteredStudents.length} Students Active
             </Badge>
           </div>
           <p className="text-xs text-[#6B7280] mt-1">
-            Centralized register for student enrollment, digital profiles, parent contacts, section allocation, and lifecycle events.
+            {isAccountant
+              ? 'View enrolled student accounts, admission numbers, guardian contacts, and jump directly to fee collection & receipts.'
+              : isFaculty
+                ? 'Scoped strictly to students actively enrolled in your assigned class sections.'
+                : isPrincipal
+                  ? 'Executive view-only student directory across all classes and sections.'
+                  : 'Centralized register for student enrollment, digital profiles, parent contacts, section allocation, and lifecycle events.'}
           </p>
         </div>
 

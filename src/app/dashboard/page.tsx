@@ -181,20 +181,30 @@ export default async function DashboardPage() {
       },
     });
 
-    // Real students with recent absences for teacher watchlist
-    const absentRecs = await prisma.attendanceRecord.findMany({
-      where: { status: 'ABSENT' },
-      include: {
-        student: {
-          include: {
-            user: true,
-            enrollments: { include: { class: true, section: true }, take: 1 },
-          },
-        },
-      },
-      orderBy: { date: 'desc' },
-      take: 12,
-    });
+    const uniqueSectionIds = Array.from(
+      new Set<string>([
+        ...(teacherProfile?.sections.map((s) => s.id) || []),
+        ...(teacherProfile?.teacherAllocations.map((a) => a.sectionId) || []),
+      ])
+    );
+
+    // Strictly scope absent watchlist & attendance to faculty's assigned sections ONLY
+    const absentRecs =
+      uniqueSectionIds.length > 0
+        ? await prisma.attendanceRecord.findMany({
+            where: { status: 'ABSENT', sectionId: { in: uniqueSectionIds } },
+            include: {
+              student: {
+                include: {
+                  user: true,
+                  enrollments: { include: { class: true, section: true }, take: 1 },
+                },
+              },
+            },
+            orderBy: { date: 'desc' },
+            take: 12,
+          })
+        : [];
 
     const absentByStudent = new Map<string, { name: string; roll: string; className: string; absences: number }>();
     for (const r of absentRecs) {
@@ -212,18 +222,20 @@ export default async function DashboardPage() {
       }
     }
 
-    const uniqueSectionIds = new Set<string>([
-      ...(teacherProfile?.sections.map((s) => s.id) || []),
-      ...(teacherProfile?.teacherAllocations.map((a) => a.sectionId) || []),
-    ]);
+    const scopedTodayAtt =
+      uniqueSectionIds.length > 0
+        ? todayAttendance.filter((a) => uniqueSectionIds.includes(a.sectionId))
+        : [];
+    const scopedPresent = scopedTodayAtt.filter((a) => a.status === 'PRESENT').length;
+    const scopedAbsent = scopedTodayAtt.filter((a) => a.status === 'ABSENT').length;
 
     teacherDashboardData = {
-      assignedClassesCount: uniqueSectionIds.size,
+      assignedClassesCount: uniqueSectionIds.length,
       lessonPlans: teacherProfile?.lessonPlans || [],
-      presentCount,
-      absentCount,
-      pendingSubmissions: Math.max(0, totalSubmissions - gradedSubmissions),
-      activeHomeworksCount: totalHomeworks,
+      presentCount: scopedPresent,
+      absentCount: scopedAbsent,
+      pendingSubmissions: uniqueSectionIds.length > 0 ? Math.max(0, totalSubmissions - gradedSubmissions) : 0,
+      activeHomeworksCount: uniqueSectionIds.length > 0 ? totalHomeworks : 0,
       watchlist: Array.from(absentByStudent.values())
         .sort((a, b) => b.absences - a.absences)
         .slice(0, 3),

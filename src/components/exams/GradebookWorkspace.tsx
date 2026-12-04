@@ -79,8 +79,10 @@ function statusBadgeVariant(status: string): 'success' | 'info' | 'amber' | 'dan
 }
 
 export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: number }> = ({
+  userRole,
   refreshSignal = 0,
 }) => {
+  const isPrincipalReadOnly = userRole === 'PRINCIPAL';
   const [view, setView] = useState<WorkspaceView>('entry');
   const [loadingMeta, setLoadingMeta] = useState(true);
   const [meta, setMeta] = useState<any>({
@@ -449,6 +451,8 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
   );
 
   const isSubjectLocked =
+    isPrincipalReadOnly ||
+    Boolean(meta.permissions?.isReadOnly) ||
     Boolean(entryData?.context?.examLocked) ||
     ['FINALIZED', 'PUBLISHED'].includes(entryData?.summary?.aggregateStatus || '') ||
     (meta.permissions?.isTeacher &&
@@ -1313,7 +1317,7 @@ export const GradebookWorkspace: React.FC<{ userRole: string; refreshSignal?: nu
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        {!isSubjectLocked && (
+                        {!isSubjectLocked && !isPrincipalReadOnly && !meta.permissions?.isReadOnly && (
                           <>
                             <Button
                               size="sm"

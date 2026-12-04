@@ -86,8 +86,7 @@ export const ROLE_MODULE_PERMISSIONS: Record<UserRole, AppModule[]> = {
     'EXAMINATIONS', 'COMMUNICATION', 'EVENTS', 'PTM_MANAGEMENT', 'APPROVALS',
   ],
   ACCOUNTANT: [
-    'DASHBOARD', 'STUDENTS', 'FEES_FINANCE', 'INVENTORY', 'REPORTS', 'COMMUNICATION',
-    'APPROVALS', 'IMPORT_WIZARD', 'DOCUMENT_TEMPLATES',
+    'DASHBOARD', 'STUDENTS', 'FEES_FINANCE',
   ],
   HR_MANAGER: [
     'DASHBOARD', 'HR_MANAGEMENT', 'ATTENDANCE', 'REPORTS', 'COMMUNICATION',
@@ -136,17 +135,23 @@ export function hasPermission(
 
   if (action === 'VIEW') return true;
 
+  // STRICT POLICY: PRINCIPAL is completely VIEW-ONLY across all modules
+  if (user.role === 'PRINCIPAL') return false;
+
   if (action === 'APPROVE') {
-    return ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'HR_MANAGER', 'ACCOUNTANT', 'CLASS_TEACHER'].includes(
+    return ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'HR_MANAGER', 'ACCOUNTANT'].includes(
       user.role
     );
   }
 
   if (action === 'DELETE') {
-    return ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role);
+    return ['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role);
   }
 
   if (action === 'CREATE' || action === 'EDIT') {
+    if (user.role === 'ACCOUNTANT' && module !== 'FEES_FINANCE') {
+      return false;
+    }
     if (['STUDENT', 'PARENT'].includes(user.role)) {
       return ['AI_LEARNING', 'PARENT_PORTAL', 'COMMUNICATION', 'EVENTS', 'APPROVALS'].includes(module);
     }

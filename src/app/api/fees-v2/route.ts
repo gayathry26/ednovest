@@ -1,17 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { getCurrentUser } from '@/lib/auth';
-import { hasPermission } from '@/lib/permissions';
 import { logAudit } from '@/lib/audit';
 import { paymentGateway, PaymentMethod, buildTallyAccountingRows } from '@/lib/payments/gatewayAdapter';
+import { requireRbacPermission } from '@/lib/rbac';
 
 export async function GET() {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    if (!hasPermission(user, 'FEES_FINANCE', 'VIEW')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission('fees.view', { resourceLabel: 'FEES_V2_VIEW' });
+    if (auth.error) return auth.error;
 
     const [
       mandates,
@@ -81,11 +77,12 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    if (!hasPermission(user, 'FEES_FINANCE', 'CREATE')) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const auth = await requireRbacPermission(['fees.create', 'fees.edit'], {
+      mode: 'any',
+      resourceLabel: 'FEES_V2_MUTATE',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const { action } = body;

@@ -102,7 +102,11 @@ export async function GET(req: NextRequest) {
       prisma.attendanceRecord.findMany({
         where: {
           ...(targetYear ? { academicYearId: targetYear.id } : {}),
-          sectionId: sectionId || undefined,
+          ...(sectionId
+            ? { sectionId }
+            : allowedSectionIds !== null
+              ? { sectionId: { in: allowedSectionIds.length ? allowedSectionIds : ['__NONE__'] } }
+              : {}),
           date: { gte: start, lte: end },
           ...(periodFilter !== undefined ? { periodIndex: periodFilter } : {}),
         },

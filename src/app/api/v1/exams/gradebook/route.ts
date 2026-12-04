@@ -124,12 +124,15 @@ export async function GET(req: NextRequest) {
             })
             .filter((c) => c.sections.length > 0 && c.subjects.length > 0);
 
+      const isPrincipalViewOnly = user.role === 'PRINCIPAL';
       return NextResponse.json({
         permissions: {
-          isAdmin,
-          canConfigure: isAdmin,
-          canApprove: isAdmin,
-          canPublish,
+          isAdmin: isAdmin && !isPrincipalViewOnly,
+          isReadOnly: isPrincipalViewOnly,
+          canConfigure: isAdmin && !isPrincipalViewOnly,
+          canApprove: isAdmin && !isPrincipalViewOnly,
+          canPublish: canPublish && !isPrincipalViewOnly,
+          canEnterMarks: !isPrincipalViewOnly,
           isTeacher: !isAdmin,
         },
         academicYears: academicYears.map((y) => ({
@@ -991,6 +994,12 @@ export async function POST(req: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role === 'PRINCIPAL') {
+      return NextResponse.json(
+        { error: 'Forbidden: Principal has view-only access and cannot modify examination marks or workflow status.' },
+        { status: 403 }
+      );
+    }
     if (!ALLOWED_ROLES.includes(user.role)) {
       return NextResponse.json(
         { error: 'Forbidden: Only authorized faculty and administrators can update gradebook marks.' },

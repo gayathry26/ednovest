@@ -73,9 +73,9 @@ export const DASHBOARD_ROUTE_RULES: RoutePermissionRule[] = [
   },
   {
     prefix: '/dashboard/students',
-    required: 'students.view',
+    required: ['students.view', 'my_classes.view'],
     title: 'Student Directory Restricted',
-    message: 'School-wide student management is restricted to Administrators, Principals, Accountants, and Class Advisors. Subject teachers can view their class rosters in My Classes.',
+    message: 'Student records are restricted based on your role and class assignments.',
   },
   {
     prefix: '/dashboard/admissions',

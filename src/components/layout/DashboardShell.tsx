@@ -50,7 +50,7 @@ const ShellContent: React.FC<{ user: SessionUser; children: React.ReactNode }> =
       const next = !prev;
       try {
         localStorage.setItem('edvonest_sidebar_collapsed', JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
   };
@@ -84,15 +84,29 @@ const ShellContent: React.FC<{ user: SessionUser; children: React.ReactNode }> =
 
       {/* Right Main Canvas sitting inside a large rounded cool-grey container */}
       <div
-        className={`flex-1 ml-0 transition-all duration-200 flex flex-col min-h-screen p-0 md:p-3.5 md:pl-0 ${
-          isSidebarCollapsed ? 'md:ml-[76px]' : 'md:ml-[230px]'
-        }`}
+        className={`flex-1 ml-0 transition-all duration-200 flex flex-col min-h-screen p-0 md:p-3.5 md:pl-0 ${isSidebarCollapsed ? 'md:ml-[76px]' : 'md:ml-[230px]'
+          }`}
       >
         <div className="flex-1 bg-[#F5F6FA] md:rounded-[28px] flex flex-col min-h-full overflow-x-clip">
           <Header user={user} onOpenDrawer={() => setIsDrawerOpen(true)} />
 
           <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-24 md:pb-8 pt-2 max-w-[1440px] w-full mx-auto space-y-6">
             {!isDashboardHome && <Breadcrumbs userRole={user.role} />}
+            {rbac?.isPrincipalReadOnly && !isRouteDenied && (
+              <div
+                data-testid="principal-readonly-banner"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white border border-[#ECEEF4] text-xs shadow-2xs"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFF0F1] text-[#F2545B] font-bold uppercase tracking-wider text-[10.5px]">
+                    View-Only Executive Mode
+                  </span>
+                  <span className="text-[#6B7280] font-medium">
+                    Principal oversight access across all school reports and records. Modifications are restricted to Administrators.
+                  </span>
+                </div>
+              </div>
+            )}
             {isRouteDenied && routeRule ? (
               <AccessDenied
                 title={routeRule.title}

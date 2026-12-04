@@ -9,5 +9,5 @@ export default async function FeesV2Page() {
   if (!user) redirect('/login');
   if (!canAccessModule(user.role, 'FEES_FINANCE')) redirect('/dashboard');
 
-  return <FeesV2Client />;
+  return <FeesV2Client userRole={user.role} />;
 }

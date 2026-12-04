@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { getCurrentUser } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
+import { requireRbacPermission } from '@/lib/rbac';
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const auth = await requireRbacPermission('inventory.view', {
+      resourceLabel: 'INVENTORY_VIEW',
+    });
+    if (auth.error) return auth.error;
 
     const [
       categories,
@@ -92,8 +94,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const auth = await requireRbacPermission(['inventory.create', 'inventory.edit'], {
+      mode: 'any',
+      resourceLabel: 'INVENTORY_MUTATE',
+    });
+    if (auth.error) return auth.error;
+    const user = auth.user;
 
     const body = await req.json();
     const { action } = body;

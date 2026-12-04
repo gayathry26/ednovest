@@ -56,10 +56,12 @@ export const ExamsClient: React.FC<{
   const [isCreatingExam, setIsCreatingExam] = useState(false);
   const [gradebookRefreshSignal, setGradebookRefreshSignal] = useState(0);
 
+  const canManageExams = userRole === 'SCHOOL_ADMIN' || userRole === 'SUPER_ADMIN';
+
   // Connect Module Hub Feature Cards with interactive client states
   useModuleAction({
     onAction: (action) => {
-      if (action === 'new') setIsCreateModalOpen(true);
+      if (action === 'new' && canManageExams) setIsCreateModalOpen(true);
     },
     onTab: (tab) => {
       if (tab === 'schedules' || tab === 'drafts') setActiveTab('drafts');
@@ -291,7 +293,7 @@ export const ExamsClient: React.FC<{
           </p>
         </div>
 
-        {(userRole === 'SCHOOL_ADMIN' || userRole === 'SUPER_ADMIN' || userRole === 'PRINCIPAL') && (
+        {canManageExams && (
           <Button
             variant="primary"
             size="md"
@@ -381,7 +383,7 @@ export const ExamsClient: React.FC<{
             </div>
 
             <div className="flex items-center gap-2">
-              {!selectedExam.isPublished && (userRole === 'SCHOOL_ADMIN' || userRole === 'SUPER_ADMIN' || userRole === 'PRINCIPAL') && (
+              {!selectedExam.isPublished && canManageExams && (
                 <Button
                   variant="primary"
                   size="xs"
@@ -399,7 +401,7 @@ export const ExamsClient: React.FC<{
                 </Badge>
               )}
 
-              {(userRole === 'SCHOOL_ADMIN' || userRole === 'SUPER_ADMIN' || userRole === 'PRINCIPAL') && (
+              {canManageExams && (
                 <Button
                   variant={selectedExam.isLocked ? 'outline' : 'danger'}
                   size="xs"

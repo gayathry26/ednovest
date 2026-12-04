@@ -87,9 +87,12 @@ export const FeesClient: React.FC<FeesClientProps> = ({
   const [isStructureModalOpen, setIsStructureModalOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
+  const isStaff = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'].includes(userRole);
+
   // Connect Module Hub Feature Cards with interactive client states
   useModuleAction({
     onAction: (action) => {
+      if (!isStaff) return;
       if (action === 'collect' || action === 'generate') setIsGenerateModalOpen(true);
       if (action === 'structure') setIsStructureModalOpen(true);
       if (action === 'concession') setIsConcessionModalOpen(true);
@@ -147,8 +150,6 @@ export const FeesClient: React.FC<FeesClientProps> = ({
     { categoryId: categories[0]?.id || '', amount: 12000 },
     { categoryId: categories[1]?.id || '', amount: 3000 },
   ]);
-
-  const isStaff = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'].includes(userRole);
 
   // Tabs Configuration
   const tabs: TabItem[] = [
@@ -564,7 +565,7 @@ export const FeesClient: React.FC<FeesClientProps> = ({
         const bal = row.totalAmount + (row.lateFeeAmount || 0) - row.paidAmount;
         return (
           <div className="flex items-center gap-1.5">
-            {bal > 0 && (
+            {bal > 0 && isStaff && (
               <Button size="sm" variant="primary" onClick={() => handleOpenPay(row)}>
                 <CreditCard className="w-3.5 h-3.5 mr-1" />
                 Pay

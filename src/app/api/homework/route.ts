@@ -3,11 +3,21 @@ import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
 import { verifySectionAccess } from '@/lib/classAdvisorGuard';
+import { assertTeacherScopeAccess, hasRbacPermission, resolveUserRbacContext } from '@/lib/rbac';
 
 export async function GET(req: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const rbac = await resolveUserRbacContext(user);
+    if (
+      !['STUDENT', 'PARENT'].includes(user.role) &&
+      !rbac.isSuperAdmin &&
+      !hasRbacPermission(rbac.permissions, ['assignments.view', 'academics.view'], 'any')
+    ) {
+      return NextResponse.json({ error: 'Forbidden: Assignments access required.' }, { status: 403 });
+    }
 
     const { searchParams } = new URL(req.url);
     let classId = searchParams.get('classId') || undefined;
@@ -16,6 +26,14 @@ export async function GET(req: NextRequest) {
 
     let scopedSectionIds: string[] | undefined;
     let scopedStudentIds: string[] | undefined;
+
+    if (rbac.dataScope.level === 'ASSIGNED_CLASSES') {
+      if (sectionId) {
+        const err = assertTeacherScopeAccess(rbac, { sectionId });
+        if (err) return err;
+      }
+      scopedSectionIds = rbac.dataScope.assignedSectionIds;
+    }
 
     if (user.role === 'STUDENT' && user.studentProfileId) {
       const enrollments = await prisma.studentEnrollment.findMany({
@@ -75,9 +93,10 @@ export async function POST(req: NextRequest) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const FACULTY_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'];
+    // STRICT POLICY: Principal is view-only; Accountant has no academic access
+    const FACULTY_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'];
     if (!FACULTY_ROLES.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Only faculty can assign homework.' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden: Only Admin or assigned Faculty can create assignments.' }, { status: 403 });
     }
 
     const { classId, sectionId, subjectId, title, description, attachmentUrl, dueDate, maxMarks } = await req.json();
@@ -100,7 +119,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Selected subject is not mapped to the chosen class.' }, { status: 400 });
     }
 
-    if (user.role === 'TEACHER') {
+    if (user.role === 'TEACHER' || user.role === 'CLASS_TEACHER') {
+      const rbac = await resolveUserRbacContext(user);
+      const scopeErr = assertTeacherScopeAccess(rbac, { classId, sectionId });
+      if (scopeErr) return scopeErr;
       const access = await verifySectionAccess(user, sectionId);
       if (!access.authorized) {
         return NextResponse.json(

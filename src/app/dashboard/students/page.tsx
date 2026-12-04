@@ -13,15 +13,31 @@ export default async function StudentsPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
   const rbac = await resolveUserRbacContext(user);
-  if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, 'students.view')) {
+  if (
+    !rbac.isSuperAdmin &&
+    !hasRbacPermission(rbac.permissions, ['students.view', 'my_classes.view'], 'any')
+  ) {
     return (
       <AccessDenied
         title="Student Directory Restricted"
-        message="School-wide student directory is restricted. Subject teachers can view their assigned students under My Classes."
+        message="You do not have permission to view student records."
         requiredPermission="students.view"
         currentRole={rbac.roleLabels.join(', ')}
       />
     );
+  }
+
+  const isFacultyScoped = rbac.dataScope.level === 'ASSIGNED_CLASSES';
+  const assignedSecIds = rbac.dataScope.assignedSectionIds;
+
+  const studentWhere: any = {};
+  if (isFacultyScoped) {
+    studentWhere.enrollments = {
+      some: {
+        status: 'ACTIVE',
+        sectionId: { in: assignedSecIds.length > 0 ? assignedSecIds : ['__NONE__'] },
+      },
+    };
   }
 
   const [
@@ -35,6 +51,7 @@ export default async function StudentsPage() {
     transfersCount,
   ] = await Promise.all([
     prisma.studentProfile.findMany({
+      where: studentWhere,
       include: {
         user: true,
         enrollments: {
@@ -49,10 +66,27 @@ export default async function StudentsPage() {
       orderBy: { createdAt: 'desc' },
     }),
     prisma.class.findMany({
-      where: { isActive: true },
+      where: {
+        isActive: true,
+        ...(isFacultyScoped
+          ? {
+              sections: {
+                some: {
+                  isActive: true,
+                  id: { in: assignedSecIds.length > 0 ? assignedSecIds : ['__NONE__'] },
+                },
+              },
+            }
+          : {}),
+      },
       include: {
         sections: {
-          where: { isActive: true },
+          where: {
+            isActive: true,
+            ...(isFacultyScoped
+              ? { id: { in: assignedSecIds.length > 0 ? assignedSecIds : ['__NONE__'] } }
+              : {}),
+          },
           include: {
             _count: {
               select: { enrollments: { where: { status: 'ACTIVE' } } },
@@ -66,15 +100,17 @@ export default async function StudentsPage() {
     prisma.academicYear.findMany({
       orderBy: { startDate: 'desc' },
     }),
-    prisma.studentProfile.count(),
+    prisma.studentProfile.count({ where: studentWhere }),
     prisma.studentProfile.count({
       where: {
+        ...studentWhere,
         isArchived: false,
         lifecycleStage: { in: ['ACTIVE_ENROLLMENT', 'ENQUIRY', 'APPLICATION', 'ADMISSION'] },
       },
     }),
     prisma.studentProfile.count({
       where: {
+        ...studentWhere,
         admissionDate: {
           gte: new Date(new Date().getFullYear(), 0, 1),
         },
@@ -82,6 +118,7 @@ export default async function StudentsPage() {
     }),
     prisma.studentProfile.count({
       where: {
+        ...studentWhere,
         OR: [
           { isArchived: true },
           { lifecycleStage: { in: ['WITHDRAWN', 'TC_ISSUED'] } },
@@ -93,11 +130,12 @@ export default async function StudentsPage() {
 
   // Role-based boundary enforcement
   let scopedStudents = studentsData;
-  if (user.role === 'TEACHER') {
+  if (isFacultyScoped) {
     const auth = await getTeacherAuthorizedSections(user.id);
+    const allowedSet = new Set([...auth.allSectionIds, ...assignedSecIds]);
     scopedStudents = studentsData.filter((s) => {
       const secId = s.enrollments[0]?.sectionId;
-      return secId && auth.allSectionIds.includes(secId);
+      return Boolean(secId && allowedSet.has(secId));
     });
   } else if (user.role === 'PARENT') {
     const parentProfile = await prisma.parentProfile.findUnique({

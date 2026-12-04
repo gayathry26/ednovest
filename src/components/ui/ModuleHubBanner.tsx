@@ -46,7 +46,7 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
         <FeatureGrid
           items={config.items}
           userRole={userRole}
-          columns={config.items.length === 3 ? 3 : config.items.length === 2 ? 2 : 4}
+          columns={4}
           className="animate-in fade-in duration-150"
         />
       )}

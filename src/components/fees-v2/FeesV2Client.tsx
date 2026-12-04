@@ -26,7 +26,8 @@ import { exportToCSV } from '@/lib/export';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { FORM_STYLES } from '@/lib/designSystem';
 
-export const FeesV2Client: React.FC = () => {
+export const FeesV2Client: React.FC<{ userRole?: string }> = ({ userRole = 'SCHOOL_ADMIN' }) => {
+  const canMutateFees = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'].includes(userRole);
   const [activeTab, setActiveTab] = useState('gateway');
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any>({
@@ -264,7 +265,7 @@ export const FeesV2Client: React.FC = () => {
       header: 'Gateway Pay',
       sortable: false,
       render: (r) =>
-        r.status !== 'PAID' ? (
+        r.status !== 'PAID' && canMutateFees ? (
           <Button
             size="xs"
             variant="primary"
@@ -277,7 +278,9 @@ export const FeesV2Client: React.FC = () => {
             UPI / QR / Card
           </Button>
         ) : (
-          <Badge variant="success" size="xs">Settled</Badge>
+          <Badge variant={r.status === 'PAID' ? 'success' : 'slate'} size="xs">
+            {r.status === 'PAID' ? 'Settled' : 'View Only'}
+          </Badge>
         ),
     },
   ];
@@ -324,7 +327,7 @@ export const FeesV2Client: React.FC = () => {
       header: 'Clearing',
       sortable: false,
       render: (r) =>
-        r.status !== 'CLEARED' ? (
+        r.status !== 'CLEARED' && canMutateFees ? (
           <div className="flex items-center gap-1.5">
             <Button size="xs" variant="soft" onClick={() => handleChequeStatus(r.id, 'CLEARED')}>
               Clear
@@ -336,7 +339,7 @@ export const FeesV2Client: React.FC = () => {
             )}
           </div>
         ) : (
-          <span className="text-xs text-[#A0A4B0]">Done</span>
+          <span className="text-xs text-[#A0A4B0]">{r.status === 'CLEARED' ? 'Done' : 'View Only'}</span>
         ),
     },
   ];
@@ -366,9 +369,11 @@ export const FeesV2Client: React.FC = () => {
           <Button variant="outline" size="sm" leftIcon={<Download className="w-4 h-4 text-[#F2545B]" />} onClick={exportTallyCsv}>
             Tally Accounting CSV
           </Button>
-          <Button variant="primary" size="sm" leftIcon={<Plus className="w-4 h-4" />} onClick={() => setInstantModal(true)}>
-            Instant Fee
-          </Button>
+          {canMutateFees && (
+            <Button variant="primary" size="sm" leftIcon={<Plus className="w-4 h-4" />} onClick={() => setInstantModal(true)}>
+              Instant Fee
+            </Button>
+          )}
         </div>
       </div>
 
@@ -411,9 +416,11 @@ export const FeesV2Client: React.FC = () => {
           searchPlaceholder="Search mandates..."
           exportFilename="autopay_mandates"
           actions={
-            <Button size="sm" onClick={() => setMandateModal(true)} leftIcon={<Plus className="w-3.5 h-3.5" />}>
-              New Mandate
-            </Button>
+            canMutateFees ? (
+              <Button size="sm" onClick={() => setMandateModal(true)} leftIcon={<Plus className="w-3.5 h-3.5" />}>
+                New Mandate
+              </Button>
+            ) : undefined
           }
         />
       ) : activeTab === 'cheques' ? (
@@ -423,9 +430,11 @@ export const FeesV2Client: React.FC = () => {
           searchPlaceholder="Search cheque/DD #, bank, student..."
           exportFilename="cheque_dd_register"
           actions={
-            <Button size="sm" onClick={() => setChequeModal(true)} leftIcon={<Plus className="w-3.5 h-3.5" />}>
-              Record Cheque / DD
-            </Button>
+            canMutateFees ? (
+              <Button size="sm" onClick={() => setChequeModal(true)} leftIcon={<Plus className="w-3.5 h-3.5" />}>
+                Record Cheque / DD
+              </Button>
+            ) : undefined
           }
         />
       ) : activeTab === 'instant' ? (
@@ -433,7 +442,9 @@ export const FeesV2Client: React.FC = () => {
           <Card className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-[#14142B]">Instant / One-Time Fees</h3>
-              <Button size="xs" onClick={() => setInstantModal(true)}>+ Add Charge</Button>
+              {canMutateFees && (
+                <Button size="xs" onClick={() => setInstantModal(true)}>+ Add Charge</Button>
+              )}
             </div>
             <div className="space-y-2.5">
               {data.instantCharges.map((ch: any) => (
@@ -454,7 +465,9 @@ export const FeesV2Client: React.FC = () => {
           <Card className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-[#14142B]">Advance Payments &amp; Campus Series</h3>
-              <Button size="xs" variant="soft" onClick={() => setAdvanceModal(true)}>+ Record Advance</Button>
+              {canMutateFees && (
+                <Button size="xs" variant="soft" onClick={() => setAdvanceModal(true)}>+ Record Advance</Button>
+              )}
             </div>
             <div className="space-y-2.5">
               {data.advances.map((adv: any) => (

@@ -44,6 +44,7 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
   teachers,
   userRole,
 }) => {
+  const canEditAcademics = ['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(userRole);
   const [classes, setClasses] = useState<any[]>(initialClasses);
   const [selectedYearId, setSelectedYearId] = useState<string>(
     academicYears.find((y) => y.isCurrent)?.id || academicYears[0]?.id || ''
@@ -586,14 +587,16 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
           >
             Advisor Assignment History
           </button>
-          <button
-            onClick={() => {
-              setIsPromotionModalOpen(true);
-            }}
-            className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F5F6FA] text-[#6B7280] hover:text-[#14142B] transition-all cursor-pointer shrink-0"
-          >
-            Student Promotion Workflow
-          </button>
+          {canEditAcademics && (
+            <button
+              onClick={() => {
+                setIsPromotionModalOpen(true);
+              }}
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F5F6FA] text-[#6B7280] hover:text-[#14142B] transition-all cursor-pointer shrink-0"
+            >
+              Student Promotion Workflow
+            </button>
+          )}
         </div>
 
         {/* Action Buttons */}
@@ -609,15 +612,17 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
             />
           </div>
 
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={openCreateClassModal}
-            className="bg-[#F2545B] hover:bg-[#E0434A] text-white font-bold text-xs shrink-0"
-            leftIcon={<Plus className="w-3.5 h-3.5" />}
-          >
-            New Class
-          </Button>
+          {canEditAcademics && (
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={openCreateClassModal}
+              className="bg-[#F2545B] hover:bg-[#E0434A] text-white font-bold text-xs shrink-0"
+              leftIcon={<Plus className="w-3.5 h-3.5" />}
+            >
+              New Class
+            </Button>
+          )}
         </div>
       </div>
 
@@ -678,33 +683,35 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 self-end sm:self-center">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => openCreateSectionModal(cls)}
-                        className="text-xs font-semibold text-[#F2545B] border-emerald-200 hover:bg-[#FFF0F1]"
-                        leftIcon={<Plus className="w-3.5 h-3.5" />}
-                      >
-                        Add Section
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => openEditClassModal(cls)}
-                        className="text-xs text-slate-500 hover:text-slate-800"
-                      >
-                        <Edit2 className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDeleteClass(cls.id, cls.name)}
-                        className="text-xs text-rose-600 hover:bg-rose-50"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
-                    </div>
+                    {canEditAcademics && (
+                      <div className="flex items-center gap-2 self-end sm:self-center">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openCreateSectionModal(cls)}
+                          className="text-xs font-semibold text-[#F2545B] border-emerald-200 hover:bg-[#FFF0F1]"
+                          leftIcon={<Plus className="w-3.5 h-3.5" />}
+                        >
+                          Add Section
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => openEditClassModal(cls)}
+                          className="text-xs text-slate-500 hover:text-slate-800"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDeleteClass(cls.id, cls.name)}
+                          className="text-xs text-rose-600 hover:bg-rose-50"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
+                    )}
                   </div>
 
                   {/* Sections List in this Class */}
@@ -763,12 +770,14 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                                           {sec.classTeacher.user.firstName} {sec.classTeacher.user.lastName}
                                         </span>
                                       </div>
-                                      <button
-                                        onClick={() => openAdvisorAssignmentModal(sec)}
-                                        className="text-xs font-semibold text-[#F2545B] hover:underline cursor-pointer"
-                                      >
-                                        Change
-                                      </button>
+                                      {canEditAcademics && (
+                                        <button
+                                          onClick={() => openAdvisorAssignmentModal(sec)}
+                                          className="text-xs font-semibold text-[#F2545B] hover:underline cursor-pointer"
+                                        >
+                                          Change
+                                        </button>
+                                      )}
                                     </div>
                                   ) : (
                                     <div className="flex items-center justify-between">
@@ -776,12 +785,14 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                                         <AlertTriangle className="w-3.5 h-3.5" />
                                         <span>Not Assigned</span>
                                       </span>
-                                      <button
-                                        onClick={() => openAdvisorAssignmentModal(sec)}
-                                        className="text-xs font-semibold text-[#F2545B] hover:underline cursor-pointer"
-                                      >
-                                        Assign Now
-                                      </button>
+                                      {canEditAcademics && (
+                                        <button
+                                          onClick={() => openAdvisorAssignmentModal(sec)}
+                                          className="text-xs font-semibold text-[#F2545B] hover:underline cursor-pointer"
+                                        >
+                                          Assign Now
+                                        </button>
+                                      )}
                                     </div>
                                   )}
                                 </div>
@@ -810,23 +821,25 @@ export const ClassSectionManagementStudio: React.FC<ClassSectionStudioProps> = (
                               </div>
 
                               {/* Section Actions */}
-                              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-                                <button
-                                  onClick={() => openEditSectionModal(cls, sec)}
-                                  className="text-slate-500 hover:text-slate-800 font-semibold flex items-center gap-1"
-                                >
-                                  <Edit2 className="w-3 h-3" />
-                                  <span>Edit</span>
-                                </button>
+                              {canEditAcademics && (
+                                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+                                  <button
+                                    onClick={() => openEditSectionModal(cls, sec)}
+                                    className="text-slate-500 hover:text-slate-800 font-semibold flex items-center gap-1"
+                                  >
+                                    <Edit2 className="w-3 h-3" />
+                                    <span>Edit</span>
+                                  </button>
 
-                                <button
-                                  onClick={() => handleDeleteSection(sec.id, `${cls.name} - ${sec.name}`)}
-                                  className="text-rose-600 hover:underline font-semibold flex items-center gap-1"
-                                >
-                                  <Trash2 className="w-3 h-3" />
-                                  <span>Delete</span>
-                                </button>
-                              </div>
+                                  <button
+                                    onClick={() => handleDeleteSection(sec.id, `${cls.name} - ${sec.name}`)}
+                                    className="text-rose-600 hover:underline font-semibold flex items-center gap-1"
+                                  >
+                                    <Trash2 className="w-3 h-3" />
+                                    <span>Delete</span>
+                                  </button>
+                                </div>
+                              )}
                             </div>
                           );
                         })}

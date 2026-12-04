@@ -72,8 +72,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invoice not found.' }, { status: 404 });
     }
 
-    // Role-based permission check
-    const STAFF_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'];
+    // Role-based permission check (PRINCIPAL is strictly view-only; FACULTY has no finance access)
+    const STAFF_ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'];
     const isStaff = STAFF_ROLES.includes(user.role);
     const isOwnerStudent = user.role === 'STUDENT' && invoice.student.userId === user.id;
     const isOwnerParent =

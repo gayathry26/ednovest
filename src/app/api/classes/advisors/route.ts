@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
+import { hasRbacPermission, invalidateRbacCache, resolveUserRbacContext } from '@/lib/rbac';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,10 @@ export async function GET(req: NextRequest) {
     const user = await getCurrentUser();
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    const rbac = await resolveUserRbacContext(user);
+    if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, ['academics.view', 'my_classes.view'], 'any')) {
+      return NextResponse.json({ error: 'Forbidden: Academics view permission required.' }, { status: 403 });
     }
 
     const { searchParams } = new URL(req.url);
@@ -113,8 +118,8 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const user = await getCurrentUser();
-    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role)) {
+      return NextResponse.json({ error: 'Forbidden: Only School Administrators can assign class advisors.' }, { status: 403 });
     }
 
     const body = await req.json();
@@ -233,6 +238,8 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    invalidateRbacCache();
+
     return NextResponse.json({
       message: `Successfully assigned ${teacher.user.firstName} ${teacher.user.lastName} as Class Advisor for ${section.class.name} - Section ${section.name}.`,
     });
@@ -249,8 +256,8 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   try {
     const user = await getCurrentUser();
-    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role)) {
+      return NextResponse.json({ error: 'Forbidden: Only School Administrators can relieve class advisors.' }, { status: 403 });
     }
 
     const { searchParams } = new URL(req.url);
@@ -295,6 +302,8 @@ export async function DELETE(req: NextRequest) {
       where: { id: sectionId },
       data: { classTeacherId: null },
     });
+
+    invalidateRbacCache();
 
     return NextResponse.json({
       message: `Class Advisor ${teacherName} successfully relieved from ${section.class.name} - Section ${section.name}.`,

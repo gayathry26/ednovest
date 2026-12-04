@@ -213,11 +213,15 @@ export const AttendanceClient: React.FC<{
   const [recordStatus, setRecordStatus] = useState<'NOT_MARKED' | 'DRAFT' | 'SAVED'>('NOT_MARKED');
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
 
+  const canEditAttendance = [
+    'SUPER_ADMIN',
+    'SCHOOL_ADMIN',
+    'TEACHER',
+    'CLASS_TEACHER',
+  ].includes(userRole);
   const canManageBiometric = [
     'SUPER_ADMIN',
     'SCHOOL_ADMIN',
-    'PRINCIPAL',
-    'VICE_PRINCIPAL',
     'HR_MANAGER',
   ].includes(userRole);
   const canViewEnterprise = !['STUDENT', 'PARENT'].includes(userRole);
@@ -710,23 +714,29 @@ export const AttendanceClient: React.FC<{
             </div>
 
             <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto justify-end">
-              {pendingSyncCount > 0 && (
+              {canEditAttendance && pendingSyncCount > 0 && (
                 <Button size="sm" variant="outline" onClick={handleManualSync}>
                   <RefreshCw className="w-4 h-4 mr-1.5" />
                   Sync ({pendingSyncCount})
                 </Button>
               )}
 
-              <Button
-                variant="primary"
-                size="md"
-                isLoading={isSaving}
-                onClick={handleSave}
-                disabled={enrolledStudents.length === 0}
-                leftIcon={<Save className="w-4 h-4" />}
-              >
-                {recordStatus === 'SAVED' ? 'Update Attendance' : 'Save Attendance'}
-              </Button>
+              {canEditAttendance ? (
+                <Button
+                  variant="primary"
+                  size="md"
+                  isLoading={isSaving}
+                  onClick={handleSave}
+                  disabled={enrolledStudents.length === 0}
+                  leftIcon={<Save className="w-4 h-4" />}
+                >
+                  {recordStatus === 'SAVED' ? 'Update Attendance' : 'Save Attendance'}
+                </Button>
+              ) : (
+                <Badge variant="slate" size="sm">
+                  View-Only Attendance Report
+                </Badge>
+              )}
             </div>
           </div>
 
@@ -839,44 +849,46 @@ export const AttendanceClient: React.FC<{
               </div>
             </div>
 
-            {/* Bottom Controls Row: Notify Toggle + Quick Actions */}
-            <div className="pt-2.5 border-t border-[#F0F2F7] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#14142B] bg-[#FAFBFD] border border-[#ECEEF4] px-3 py-1.5 rounded-xl cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={notifyParents}
-                    onChange={(e) => setNotifyParents(e.target.checked)}
-                    className="accent-[#F2545B] rounded"
-                  />
-                  <Bell className="w-3.5 h-3.5 text-[#F2545B]" />
-                  Notify Absent Parents
-                </label>
-                {loadingSaved && (
-                  <span className="text-xs text-[#6B7280] font-medium">Loading register...</span>
-                )}
-              </div>
+            {/* Bottom Controls Row: Notify Toggle + Quick Actions (Hidden in View-Only Mode) */}
+            {canEditAttendance && (
+              <div className="pt-2.5 border-t border-[#F0F2F7] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#14142B] bg-[#FAFBFD] border border-[#ECEEF4] px-3 py-1.5 rounded-xl cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={notifyParents}
+                      onChange={(e) => setNotifyParents(e.target.checked)}
+                      className="accent-[#F2545B] rounded"
+                    />
+                    <Bell className="w-3.5 h-3.5 text-[#F2545B]" />
+                    Notify Absent Parents
+                  </label>
+                  {loadingSaved && (
+                    <span className="text-xs text-[#6B7280] font-medium">Loading register...</span>
+                  )}
+                </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-[#6B7280] font-semibold">Quick Actions:</span>
-                <button
-                  type="button"
-                  onClick={() => handleMarkAll('PRESENT')}
-                  disabled={enrolledStudents.length === 0}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#F5F6FA] hover:bg-[#ECEEF4] text-[#14142B] border border-[#ECEEF4] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40"
-                >
-                  All Present
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleMarkAll('ABSENT')}
-                  disabled={enrolledStudents.length === 0}
-                  className="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#DC2626] border border-red-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40"
-                >
-                  All Absent
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs text-[#6B7280] font-semibold">Quick Actions:</span>
+                  <button
+                    type="button"
+                    onClick={() => handleMarkAll('PRESENT')}
+                    disabled={enrolledStudents.length === 0}
+                    className="px-3.5 py-1.5 rounded-xl bg-[#F5F6FA] hover:bg-[#ECEEF4] text-[#14142B] border border-[#ECEEF4] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40"
+                  >
+                    All Present
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleMarkAll('ABSENT')}
+                    disabled={enrolledStudents.length === 0}
+                    className="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#DC2626] border border-red-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40"
+                  >
+                    All Absent
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Real-Time KPI Summary */}
@@ -1058,59 +1070,39 @@ export const AttendanceClient: React.FC<{
                               </td>
                               <td className="py-3.5 px-4">
                                 <div className="flex items-center justify-center gap-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => handleStatusChange(s.id, 'PRESENT')}
-                                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                                      currentStatus === 'PRESENT'
-                                        ? 'bg-[#F2545B] text-white shadow-2xs'
-                                        : 'bg-[#F5F6FA] text-[#6B7280] hover:bg-red-50 hover:text-[#F2545B]'
-                                    }`}
-                                  >
-                                    Present
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleStatusChange(s.id, 'ABSENT')}
-                                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                                      currentStatus === 'ABSENT'
-                                        ? 'bg-[#DC2626] text-white shadow-2xs'
-                                        : 'bg-[#F5F6FA] text-[#6B7280] hover:bg-red-50 hover:text-[#DC2626]'
-                                    }`}
-                                  >
-                                    Absent
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleStatusChange(s.id, 'LEAVE')}
-                                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                                      currentStatus === 'LEAVE'
-                                        ? 'bg-[#D97706] text-white shadow-2xs'
-                                        : 'bg-[#F5F6FA] text-[#6B7280] hover:bg-amber-50 hover:text-[#D97706]'
-                                    }`}
-                                  >
-                                    Leave
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleStatusChange(s.id, 'LATE')}
-                                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                                      currentStatus === 'LATE'
-                                        ? 'bg-[#14142B] text-white shadow-2xs'
-                                        : 'bg-[#F5F6FA] text-[#6B7280] hover:bg-slate-200 hover:text-[#14142B]'
-                                    }`}
-                                  >
-                                    Late
-                                  </button>
+                                  {(['PRESENT', 'ABSENT', 'LEAVE', 'LATE'] as const).map((st) => (
+                                    <button
+                                      key={st}
+                                      type="button"
+                                      disabled={!canEditAttendance}
+                                      onClick={() => canEditAttendance && handleStatusChange(s.id, st)}
+                                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                        canEditAttendance ? 'cursor-pointer' : 'cursor-default opacity-80'
+                                      } ${
+                                        currentStatus === st
+                                          ? st === 'PRESENT'
+                                            ? 'bg-[#F2545B] text-white shadow-2xs'
+                                            : st === 'ABSENT'
+                                            ? 'bg-[#DC2626] text-white shadow-2xs'
+                                            : st === 'LEAVE'
+                                            ? 'bg-[#D97706] text-white shadow-2xs'
+                                            : 'bg-[#14142B] text-white shadow-2xs'
+                                          : 'bg-[#F5F6FA] text-[#6B7280]'
+                                      }`}
+                                    >
+                                      {st.charAt(0) + st.slice(1).toLowerCase()}
+                                    </button>
+                                  ))}
                                 </div>
                               </td>
                               <td className="py-3.5 px-4">
                                 <input
                                   type="text"
+                                  disabled={!canEditAttendance}
                                   value={attendanceState[s.id]?.remarks || ''}
-                                  onChange={(e) => handleRemarksChange(s.id, e.target.value)}
-                                  placeholder="Optional remarks..."
-                                  className="w-full px-3 py-1.5 bg-[#F5F6FA] border border-[#ECEEF4] rounded-lg text-xs text-[#14142B] focus:outline-none focus:border-[#F2545B]"
+                                  onChange={(e) => canEditAttendance && handleRemarksChange(s.id, e.target.value)}
+                                  placeholder={canEditAttendance ? 'Optional remarks...' : '—'}
+                                  className="w-full px-3 py-1.5 bg-[#F5F6FA] border border-[#ECEEF4] rounded-lg text-xs text-[#14142B] focus:outline-none focus:border-[#F2545B] disabled:opacity-70"
                                 />
                               </td>
                             </tr>

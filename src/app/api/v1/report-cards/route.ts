@@ -279,11 +279,11 @@ export async function GET(req: NextRequest) {
         configurations: configs,
         recentBatches: batches,
         capabilities: {
-          canGenerate: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'].includes(user.role),
-          canVerify: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'].includes(user.role),
-          canPrincipalApprove: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'].includes(user.role),
-          canPublish: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role),
-          canManageTemplates: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role),
+          canGenerate: !rbac.isPrincipalReadOnly && ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'].includes(user.role),
+          canVerify: !rbac.isPrincipalReadOnly && ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'].includes(user.role),
+          canPrincipalApprove: !rbac.isPrincipalReadOnly && ['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role),
+          canPublish: !rbac.isPrincipalReadOnly && ['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role),
+          canManageTemplates: !rbac.isPrincipalReadOnly && ['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role),
         },
       });
     }
@@ -357,6 +357,14 @@ export async function POST(req: NextRequest) {
         data: { downloadCount: { increment: 1 }, lastDownloadedAt: new Date() },
       });
       return NextResponse.json({ success: true });
+    }
+
+    // STRICT POLICY: PRINCIPAL is view-only and cannot mutate/generate/publish report cards
+    if (rbac.isPrincipalReadOnly) {
+      return NextResponse.json(
+        { error: 'Forbidden: Principal role has view-only access and cannot modify report cards.' },
+        { status: 403 }
+      );
     }
 
     if (!rbac.isSuperAdmin && !hasRbacPermission(rbac.permissions, ['exams.create', 'exams.edit', 'marks.enter', 'marks.approve'], 'any')) {

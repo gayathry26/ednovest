@@ -51,12 +51,10 @@ export const AcademicsClient: React.FC<{
   const [subjectClassFilter, setSubjectClassFilter] = useState('');
   const [materialClassFilter, setMaterialClassFilter] = useState('');
 
-  const isAdmin = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'].includes(userRole);
+  const isAdmin = ['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(userRole);
   const canUploadMaterials = [
     'SUPER_ADMIN',
     'SCHOOL_ADMIN',
-    'PRINCIPAL',
-    'VICE_PRINCIPAL',
     'CLASS_TEACHER',
     'TEACHER',
   ].includes(userRole);

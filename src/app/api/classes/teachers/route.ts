@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
+import { logAudit } from '@/lib/audit';
+import { invalidateRbacCache } from '@/lib/rbac';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,8 +56,8 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const user = await getCurrentUser();
-    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role)) {
+      return NextResponse.json({ error: 'Forbidden: Only School Administrators can modify faculty assignments.' }, { status: 403 });
     }
 
     const body = await req.json();
@@ -137,6 +139,16 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    invalidateRbacCache(user.schoolId || undefined);
+    await logAudit({
+      schoolId: user.schoolId,
+      userId: user.id,
+      action: 'ASSIGN_FACULTY_ALLOCATION',
+      module: 'ACADEMICS',
+      recordId: allocation.id,
+      newValue: JSON.stringify({ teacherId, sectionId, subjectId }),
+    });
+
     return NextResponse.json({
       message: `Assigned ${allocation.teacher.user.firstName} ${allocation.teacher.user.lastName} as Subject Teacher for ${allocation.subject?.name}.`,
       allocation,
@@ -154,8 +166,8 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   try {
     const user = await getCurrentUser();
-    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'].includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    if (!user || !['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(user.role)) {
+      return NextResponse.json({ error: 'Forbidden: Only School Administrators can remove faculty assignments.' }, { status: 403 });
     }
 
     const { searchParams } = new URL(req.url);
@@ -167,6 +179,15 @@ export async function DELETE(req: NextRequest) {
 
     await prisma.teacherAllocation.delete({
       where: { id },
+    });
+
+    invalidateRbacCache(user.schoolId || undefined);
+    await logAudit({
+      schoolId: user.schoolId,
+      userId: user.id,
+      action: 'REMOVE_FACULTY_ALLOCATION',
+      module: 'ACADEMICS',
+      recordId: id,
     });
 
     return NextResponse.json({ message: 'Subject teacher allocation removed.' });

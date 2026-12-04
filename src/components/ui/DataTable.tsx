@@ -187,9 +187,8 @@ export function DataTable<T extends Record<string, any>>({
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-5 py-3.5 ${
-                    col.sortable !== false ? 'cursor-pointer hover:text-[#14142B] select-none transition-colors' : ''
-                  }`}
+                  className={`px-5 py-3.5 ${col.sortable !== false ? 'cursor-pointer hover:text-[#14142B] select-none transition-colors' : ''
+                    }`}
                   onClick={() => col.sortable !== false && handleSort(col.key)}
                 >
                   <div className="flex items-center gap-1.5">
@@ -219,9 +218,8 @@ export function DataTable<T extends Record<string, any>>({
                 return (
                   <tr
                     key={rowId}
-                    className={`hover:bg-[#F8F9FC] transition-colors ${
-                      isSelected ? 'bg-[#FFF0F1]/50' : ''
-                    }`}
+                    className={`hover:bg-[#F8F9FC] transition-colors ${isSelected ? 'bg-[#FFF0F1]/50' : ''
+                      }`}
                   >
                     {selectable && (
                       <td className="px-5 py-3.5">
