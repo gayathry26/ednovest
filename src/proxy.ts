@@ -44,7 +44,7 @@ export function proxy(request: NextRequest) {
         prefixes.some((p) => pathname === p || pathname.startsWith(p + '/'));
 
       if (role === 'ACCOUNTANT') {
-        const ACCOUNTANT_ALLOWED = ['/dashboard/students', '/dashboard/fees', '/dashboard/fees-v2'];
+        const ACCOUNTANT_ALLOWED = ['/dashboard/student-accounts', '/dashboard/fees', '/dashboard/fees-v2'];
         if (!matchesPrefix(ACCOUNTANT_ALLOWED)) {
           return NextResponse.redirect(new URL('/dashboard/unauthorized', request.url));
         }

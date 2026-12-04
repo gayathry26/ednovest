@@ -8,9 +8,9 @@ export async function POST(req: NextRequest) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const ALLOWED = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL'];
+    const ALLOWED = ['SUPER_ADMIN', 'SCHOOL_ADMIN'];
     if (!ALLOWED.includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden: Only administrators can bulk import students.' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden: Only School Administrators can bulk import students.' }, { status: 403 });
     }
 
     const { rows } = await req.json();

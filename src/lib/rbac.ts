@@ -26,6 +26,8 @@ interface PermissionDef {
 
 const GRANULAR_PERMISSIONS: PermissionDef[] = [
   { code: 'dashboard.view', moduleName: 'dashboard', action: 'view', description: 'Access primary role dashboard' },
+  { code: 'student_accounts.view', moduleName: 'fees', action: 'view', description: 'View fee-only student accounts, balances, concessions and receipts' },
+  { code: 'student_accounts.edit', moduleName: 'fees', action: 'edit', description: 'Update permitted financial fields and fee communications on student accounts' },
   { code: 'my_classes.view', moduleName: 'my_classes', action: 'view', description: 'View assigned classes, sections & enrolled students' },
   { code: 'my_subjects.view', moduleName: 'my_subjects', action: 'view', description: 'View assigned teaching subjects & syllabus' },
   { code: 'my_timetable.view', moduleName: 'my_timetable', action: 'view', description: 'View personal auto-synced teaching timetable' },
@@ -209,10 +211,11 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
     'lms.view', 'lms.create', 'lms.edit',
   ],
 
-  // STRICT POLICY: ACCOUNTANT = STUDENT ACCOUNTS & FINANCE ONLY
+  // STRICT POLICY: ACCOUNTANT = STUDENT FEE ACCOUNTS & FINANCE ONLY (ZERO SIS / STUDENT DIRECTORY ACCESS)
   ACCOUNTANT: [
     'dashboard.view',
-    'students.view', // Strictly restricted to student account/fee lookup
+    'student_accounts.view',
+    'student_accounts.edit',
     ...expandModuleActions(['fees'], ['view', 'create', 'edit', 'approve', 'export']),
   ],
 

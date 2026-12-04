@@ -63,6 +63,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentRole, o
       case 'ACCOUNTANT':
         return [
           { label: 'Home', href: '/dashboard', icon: LayoutGrid },
+          { label: 'Accounts', href: '/dashboard/student-accounts', icon: GraduationCap },
           { label: 'Fees', href: '/dashboard/fees', icon: DollarSign },
           { label: 'Fees 2.0', href: '/dashboard/fees-v2', icon: DollarSign },
           { label: 'Menu', href: '#menu', icon: Menu, isAction: true },

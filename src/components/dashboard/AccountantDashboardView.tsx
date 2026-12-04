@@ -78,24 +78,24 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
           <p className="text-[12px] text-[#6B7280]">Quick links for fee desk, vouchers &amp; Tally exports</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <Link href="/dashboard/fees-v2">
-            <Button variant="primary" size="sm" leftIcon={<DollarSign className="w-3.5 h-3.5" />}>
-              Collect Fee (Fees 2.0)
+          <Link href="/dashboard/student-accounts">
+            <Button variant="primary" size="sm" leftIcon={<Receipt className="w-3.5 h-3.5" />}>
+              Student Accounts
             </Button>
           </Link>
-          <Link href="/dashboard/finance">
-            <Button variant="secondary" size="sm" leftIcon={<Receipt className="w-3.5 h-3.5" />}>
-              Expense Voucher
+          <Link href="/dashboard/fees-v2">
+            <Button variant="secondary" size="sm" leftIcon={<DollarSign className="w-3.5 h-3.5" />}>
+              Collect Fee (Fees 2.0)
             </Button>
           </Link>
           <Link href="/dashboard/fees">
             <Button variant="secondary" size="sm" leftIcon={<PlusCircle className="w-3.5 h-3.5" />}>
-              Fee Invoices
+              Finance &amp; Fees
             </Button>
           </Link>
-          <Link href="/dashboard/reports">
+          <Link href="/dashboard/fees?tab=analytics">
             <Button variant="outline" size="sm" leftIcon={<Download className="w-3.5 h-3.5" />}>
-              Statements
+              Fee Reports
             </Button>
           </Link>
         </div>
@@ -170,9 +170,12 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
                 return (
                   <div key={inv.id} className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[13.5px] font-semibold text-[#14142B] truncate">
+                      <Link
+                        href={`/dashboard/student-accounts?studentId=${inv.studentId}`}
+                        className="text-[13.5px] font-semibold text-[#14142B] hover:text-[#F2545B] truncate block"
+                      >
                         {inv.student?.user?.firstName} {inv.student?.user?.lastName}
-                      </p>
+                      </Link>
                       <p className="text-[11px] text-[#6B7280] mt-0.5">
                         {classLabel} · Due {formatDate(inv.dueDate, 'dd MMM yyyy')}
                       </p>
@@ -181,7 +184,7 @@ export const AccountantDashboardView: React.FC<AccountantDashboardProps> = ({
                       <span className="font-bold text-[#F2545B] text-[14px] tabular-nums">
                         {formatCurrency(balance)}
                       </span>
-                      <Link href="/dashboard/fees-v2">
+                      <Link href={`/dashboard/student-accounts?studentId=${inv.studentId}`}>
                         <Button variant="outline" size="sm">Collect</Button>
                       </Link>
                     </div>

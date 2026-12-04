@@ -132,11 +132,12 @@ export const PRINCIPAL_NAVIGATION: RbacNavItem[] = [
 ];
 
 /**
- * Accountant Sidebar — exclusively Student Accounts & Finance modules (zero unrelated modules).
+ * Accountant Sidebar — exclusively Student Accounts (Fee Ledger) & Finance modules.
+ * ZERO access to Student Information System (SIS) / Student Directory / Admin modules.
  */
 export const ACCOUNTANT_NAVIGATION: RbacNavItem[] = [
   { id: 'dashboard', labelKey: 'nav.dashboard', label: 'Dashboard', href: '/dashboard', iconName: 'LayoutGrid', requiredPermission: 'dashboard.view', description: 'Financial & fee collection overview', section: 'CORE', sortOrder: 10 },
-  { id: 'student-accounts', labelKey: 'nav.studentAccounts', label: 'Student Accounts', href: '/dashboard/students', iconName: 'Users', requiredPermission: 'students.view', description: 'Restricted student fee status & balances', subRoutes: ['/dashboard/students'], section: 'CORE', sortOrder: 20 },
+  { id: 'student-accounts', labelKey: 'nav.studentAccounts', label: 'Student Accounts', href: '/dashboard/student-accounts', iconName: 'Users', requiredPermission: 'student_accounts.view', description: 'Fee-only student accounts, balances, concessions & receipts', subRoutes: ['/dashboard/student-accounts'], section: 'CORE', sortOrder: 20 },
   { id: 'fees', labelKey: 'nav.fees', label: 'Finance & Fees', href: '/dashboard/fees', iconName: 'Wallet', requiredPermission: 'fees.view', description: 'Fee structures, collection & balances', subRoutes: ['/dashboard/fees'], section: 'OPERATIONS', sortOrder: 30 },
   { id: 'fees-v2', labelKey: 'nav.feesV2', label: 'Fees 2.0', href: '/dashboard/fees-v2', iconName: 'CreditCard', requiredPermission: 'fees.view', description: 'UPI/QR, mandates, cheques & day-book', subRoutes: ['/dashboard/fees-v2'], section: 'OPERATIONS', sortOrder: 40 },
   { id: 'payment-history', labelKey: 'nav.paymentHistory', label: 'Payment History', href: '/dashboard/fees?tab=receipts', iconName: 'FileText', requiredPermission: 'fees.view', description: 'Student payment transactions ledger', section: 'OPERATIONS', sortOrder: 50 },
@@ -178,6 +179,7 @@ export const CENTRAL_NAVIGATION: RbacNavItem[] = [
   { id: 'lms', labelKey: 'nav.lms', label: 'LMS & Live Classes', href: '/dashboard/lms', iconName: 'MonitorPlay', requiredPermission: 'lms.view', description: 'Online courses, CBT exams & live virtual classes', subRoutes: ['/dashboard/lms'], section: 'ACADEMICS', sortOrder: 95 },
 
   // OPERATIONS
+  { id: 'student-accounts', labelKey: 'nav.studentAccounts', label: 'Student Accounts', href: '/dashboard/student-accounts', iconName: 'Wallet', requiredPermission: 'student_accounts.view', description: 'Student fee accounts, balances, concessions & receipts', subRoutes: ['/dashboard/student-accounts'], section: 'OPERATIONS', sortOrder: 98 },
   { id: 'fees', labelKey: 'nav.fees', label: 'Finance & Fees', href: '/dashboard/fees', iconName: 'Wallet', requiredPermission: 'fees.view', description: 'Fee collection, receipts, dues ledger & accounting', subRoutes: ['/dashboard/fees', '/dashboard/finance'], section: 'OPERATIONS', sortOrder: 100 },
   { id: 'fees-v2', labelKey: 'nav.feesV2', label: 'Fees 2.0', href: '/dashboard/fees-v2', iconName: 'CreditCard', requiredPermission: 'fees.view', description: 'UPI/QR gateway, AutoPay mandates, cheques & day-book', subRoutes: ['/dashboard/fees-v2'], section: 'OPERATIONS', sortOrder: 110 },
   { id: 'transport', labelKey: 'nav.transport', label: 'Transport', href: '/dashboard/transport', iconName: 'Bus', requiredPermission: 'transport.view', description: 'Bus routes, stops, vehicle tracking & passes', subRoutes: ['/dashboard/transport'], section: 'OPERATIONS', sortOrder: 120 },

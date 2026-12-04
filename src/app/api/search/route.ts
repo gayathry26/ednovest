@@ -34,6 +34,15 @@ const ERP_MODULES: ModuleSearchItem[] = [
     keywords: ['homework', 'assignments', 'tasks', 'submissions', 'grading'],
   },
   {
+    id: 'mod-student-accounts',
+    title: 'Student Accounts & Fee Ledger',
+    subtitle: 'Fee-only student accounts, pending dues, concessions & receipts',
+    category: 'ERP Modules',
+    url: '/dashboard/student-accounts',
+    module: 'FEES_FINANCE',
+    keywords: ['student accounts', 'fee accounts', 'dues', 'pending', 'balance', 'concession'],
+  },
+  {
     id: 'mod-fees',
     title: 'Fees 2.0 & Receipts',
     subtitle: 'UPI/QR fee collection, offline/online receipts, cheques, day-book & Tally CSV',
@@ -44,12 +53,12 @@ const ERP_MODULES: ModuleSearchItem[] = [
   },
   {
     id: 'mod-finance',
-    title: 'Financial Accounting & Ledger',
-    subtitle: 'Institutional income, expenses, vendor vouchers, bank ledgers',
+    title: 'Finance & Fees Ledger',
+    subtitle: 'Fee structures, payment counter, invoices, concessions & fee reports',
     category: 'ERP Modules',
-    url: '/dashboard/finance',
+    url: '/dashboard/fees',
     module: 'FEES_FINANCE',
-    keywords: ['finance', 'accounting', 'ledger', 'expenses', 'income', 'balance sheet'],
+    keywords: ['finance', 'accounting', 'ledger', 'fees', 'income', 'reports'],
   },
   {
     id: 'mod-students',
@@ -201,8 +210,46 @@ export async function GET(req: NextRequest) {
         });
       });
 
-    // 2. Students (institution-isolated)
-    if (canAccessModule(user.role, 'STUDENTS') && !['STUDENT', 'PARENT'].includes(user.role)) {
+    // 2. Students (Accountant searches Student Fee Accounts ONLY -> links to /dashboard/student-accounts)
+    if (user.role === 'ACCOUNTANT') {
+      const accounts = await prisma.studentProfile.findMany({
+        where: {
+          isArchived: false,
+          ...userSchoolFilter,
+          OR: [
+            { admissionNumber: { contains: query } },
+            { user: { firstName: { contains: query } } },
+            { user: { lastName: { contains: query } } },
+          ],
+        },
+        select: {
+          id: true,
+          admissionNumber: true,
+          user: { select: { firstName: true, lastName: true } },
+          enrollments: {
+            where: { status: 'ACTIVE' },
+            take: 1,
+            select: {
+              class: { select: { name: true } },
+              section: { select: { name: true } },
+            },
+          },
+        },
+        take: 4,
+      });
+
+      accounts.forEach((s) => {
+        const cls = s.enrollments[0]?.class?.name || '';
+        const sec = s.enrollments[0]?.section?.name || '';
+        results.push({
+          id: s.id,
+          title: `${s.user.firstName} ${s.user.lastName}`,
+          subtitle: `Fee Account · Adm #${s.admissionNumber}${cls ? ` • ${cls}-${sec}` : ''}`,
+          category: 'Student Accounts',
+          url: `/dashboard/student-accounts?studentId=${s.id}`,
+        });
+      });
+    } else if (canAccessModule(user.role, 'STUDENTS') && !['STUDENT', 'PARENT'].includes(user.role)) {
       const students = await prisma.studentProfile.findMany({
         where: {
           isArchived: false,

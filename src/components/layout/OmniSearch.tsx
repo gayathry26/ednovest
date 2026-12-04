@@ -60,96 +60,113 @@ const DEFAULT_ACTIONS: Array<{
   quickActionKey?: QuickActionKey;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  {
-    id: 'act-attendance',
-    title: 'Mark Class Attendance',
-    subtitle: 'Daily classroom register & roll call',
-    url: '/dashboard/attendance',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
-    quickActionKey: 'MARK_ATTENDANCE',
-    icon: CalendarCheck,
-  },
-  {
-    id: 'act-fees',
-    title: 'Collect Student Fee',
-    subtitle: 'Fee counter instant payment receipt',
-    url: '/dashboard/fees',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'],
-    quickActionKey: 'RECORD_PAYMENT',
-    icon: DollarSign,
-  },
-  {
-    id: 'act-student',
-    title: 'Register New Student',
-    subtitle: 'Admission enrollment form',
-    url: '/dashboard/students',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'],
-    quickActionKey: 'ADD_STUDENT',
-    icon: UserPlus,
-  },
-  {
-    id: 'act-homework',
-    title: 'Assign Homework',
-    subtitle: 'Publish class section assignment',
-    url: '/dashboard/homework',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
-    quickActionKey: 'CREATE_HOMEWORK',
-    icon: ClipboardList,
-  },
-  {
-    id: 'act-exam',
-    title: 'Schedule Examination',
-    subtitle: 'Create test paper or term exam',
-    url: '/dashboard/exams',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
-    quickActionKey: 'CREATE_EXAM',
-    icon: FileCheck2,
-  },
-  {
-    id: 'act-announcement',
-    title: 'Publish Announcement',
-    subtitle: 'Dispatch circular to parents & staff',
-    url: '/dashboard/communication',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
-    quickActionKey: 'SEND_ANNOUNCEMENT',
-    icon: MessageSquare,
-  },
-  {
-    id: 'act-report',
-    title: 'Generate School Report',
-    subtitle: 'Fees, exams & attendance summary',
-    url: '/dashboard/reports',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT', 'HR_MANAGER'],
-    quickActionKey: 'GENERATE_REPORT',
-    icon: FileDown,
-  },
-  {
-    id: 'act-teacher',
-    title: 'Add Faculty Member',
-    subtitle: 'Onboard teaching faculty or staff',
-    url: '/dashboard/hr',
-    category: 'Quick Action',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'HR_MANAGER'],
-    quickActionKey: 'ADD_TEACHER',
-    icon: Users,
-  },
-  {
-    id: 'act-transport',
-    title: 'School Bus Routes',
-    subtitle: 'Vehicle routes and stops',
-    url: '/dashboard/transport',
-    category: 'Campus',
-    roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TRANSPORT_MANAGER', 'PARENT', 'STUDENT'],
-    icon: Bus,
-  },
-];
+    {
+      id: 'act-student-accounts',
+      title: 'Student Accounts',
+      subtitle: 'Student fee balances, due dates, concessions & receipts',
+      url: '/dashboard/student-accounts',
+      category: 'Finance',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'],
+      icon: Users,
+    },
+    {
+      id: 'act-attendance',
+      title: 'Mark Class Attendance',
+      subtitle: 'Daily classroom register & roll call',
+      url: '/dashboard/attendance',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'],
+      quickActionKey: 'MARK_ATTENDANCE',
+      icon: CalendarCheck,
+    },
+    {
+      id: 'act-fees',
+      title: 'Collect Student Fee',
+      subtitle: 'Fee counter instant payment receipt',
+      url: '/dashboard/fees',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'],
+      quickActionKey: 'RECORD_PAYMENT',
+      icon: DollarSign,
+    },
+    {
+      id: 'act-fee-reports',
+      title: 'Fee Reports & Analytics',
+      subtitle: 'Collections, pending dues & reconciliation reports',
+      url: '/dashboard/fees?tab=analytics',
+      category: 'Finance',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'],
+      icon: FileDown,
+    },
+    {
+      id: 'act-student',
+      title: 'Register New Student',
+      subtitle: 'Admission enrollment form',
+      url: '/dashboard/students',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'RECEPTIONIST'],
+      quickActionKey: 'ADD_STUDENT',
+      icon: UserPlus,
+    },
+    {
+      id: 'act-homework',
+      title: 'Assign Homework',
+      subtitle: 'Publish class section assignment',
+      url: '/dashboard/homework',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'],
+      quickActionKey: 'CREATE_HOMEWORK',
+      icon: ClipboardList,
+    },
+    {
+      id: 'act-exam',
+      title: 'Schedule Examination',
+      subtitle: 'Create test paper or term exam',
+      url: '/dashboard/exams',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'],
+      quickActionKey: 'CREATE_EXAM',
+      icon: FileCheck2,
+    },
+    {
+      id: 'act-announcement',
+      title: 'Publish Announcement',
+      subtitle: 'Dispatch circular to parents & staff',
+      url: '/dashboard/communication',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN'],
+      quickActionKey: 'SEND_ANNOUNCEMENT',
+      icon: MessageSquare,
+    },
+    {
+      id: 'act-report',
+      title: 'Generate School Report',
+      subtitle: 'Fees, exams & attendance summary',
+      url: '/dashboard/reports',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'HR_MANAGER'],
+      icon: FileDown,
+    },
+    {
+      id: 'act-teacher',
+      title: 'Add Faculty Member',
+      subtitle: 'Onboard teaching faculty or staff',
+      url: '/dashboard/hr',
+      category: 'Quick Action',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'HR_MANAGER'],
+      quickActionKey: 'ADD_TEACHER',
+      icon: Users,
+    },
+    {
+      id: 'act-transport',
+      title: 'School Bus Routes',
+      subtitle: 'Vehicle routes and stops',
+      url: '/dashboard/transport',
+      category: 'Campus',
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TRANSPORT_MANAGER', 'PARENT', 'STUDENT'],
+      icon: Bus,
+    },
+  ];
 
 export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN', compact = false }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -171,7 +188,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
       if (storedRecent) setRecentPages(JSON.parse(storedRecent));
       const storedPinned = localStorage.getItem('edvonest_pinned_nav');
       if (storedPinned) setPinnedHrefs(JSON.parse(storedPinned));
-    } catch {}
+    } catch { }
   }, [isOpen]);
 
   useEffect(() => {
@@ -210,7 +227,7 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
 
       localStorage.setItem('edvonest_recent_pages', JSON.stringify(currentList));
       setRecentPages(currentList);
-    } catch {}
+    } catch { }
   }, [pathname]);
 
   useEffect(() => {
@@ -429,11 +446,10 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                     setActiveTab(tab);
                     setSelectedIndex(0);
                   }}
-                  className={`px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer text-xs ${
-                    activeTab === tab
-                      ? 'bg-[#F2545B] text-white'
-                      : 'text-[#6B7280] hover:bg-white hover:text-[#14142B]'
-                  }`}
+                  className={`px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer text-xs ${activeTab === tab
+                    ? 'bg-[#F2545B] text-white'
+                    : 'text-[#6B7280] hover:bg-white hover:text-[#14142B]'
+                    }`}
                 >
                   {tab === 'ALL' && 'All Results'}
                   {tab === 'ACTIONS' && 'Quick Actions'}
@@ -462,15 +478,13 @@ export const OmniSearch: React.FC<OmniSearchProps> = ({ userRole = 'SCHOOL_ADMIN
                     key={`${('id' in item && item.id) ? item.id : item.url}-${idx}`}
                     onClick={() => handleSelect(item)}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between transition-all group cursor-pointer ${
-                      isSelected ? 'bg-[#FFF0F1] text-[#F2545B]' : 'hover:bg-[#F5F6FA]'
-                    }`}
+                    className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between transition-all group cursor-pointer ${isSelected ? 'bg-[#FFF0F1] text-[#F2545B]' : 'hover:bg-[#F5F6FA]'
+                      }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`p-2 rounded-xl shrink-0 ${
-                          isSelected ? 'bg-white text-[#F2545B] shadow-2xs' : 'bg-[#F5F6FA] text-[#6B7280]'
-                        }`}
+                        className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-white text-[#F2545B] shadow-2xs' : 'bg-[#F5F6FA] text-[#6B7280]'
+                          }`}
                       >
                         {CustomIcon ? <CustomIcon className="w-4 h-4" /> : getCategoryIcon(item.category)}
                       </div>

@@ -13,6 +13,9 @@ export default async function StudentsPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
   const rbac = await resolveUserRbacContext(user);
+  if (rbac.isAccountant) {
+    redirect('/dashboard/unauthorized');
+  }
   if (
     !rbac.isSuperAdmin &&
     !hasRbacPermission(rbac.permissions, ['students.view', 'my_classes.view'], 'any')
@@ -70,13 +73,13 @@ export default async function StudentsPage() {
         isActive: true,
         ...(isFacultyScoped
           ? {
-              sections: {
-                some: {
-                  isActive: true,
-                  id: { in: assignedSecIds.length > 0 ? assignedSecIds : ['__NONE__'] },
-                },
+            sections: {
+              some: {
+                isActive: true,
+                id: { in: assignedSecIds.length > 0 ? assignedSecIds : ['__NONE__'] },
               },
-            }
+            },
+          }
           : {}),
       },
       include: {

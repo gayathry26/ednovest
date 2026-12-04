@@ -20,8 +20,11 @@ export default async function StudentProfilePage({
   if (user.role === 'STUDENT' && user.studentProfileId !== id) {
     redirect('/dashboard');
   }
+  if (user.role === 'ACCOUNTANT') {
+    redirect('/dashboard/unauthorized');
+  }
   if (!canAccessModule(user.role, 'STUDENTS') && user.role !== 'STUDENT') {
-    redirect('/dashboard');
+    redirect('/dashboard/unauthorized');
   }
 
   // Enforce role-scoped access: Teacher (assigned class only), Parent (linked children only), Institution isolation

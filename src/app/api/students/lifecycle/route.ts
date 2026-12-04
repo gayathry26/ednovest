@@ -18,10 +18,10 @@ export async function POST(req: NextRequest) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const ALLOWED = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'];
+    const ALLOWED = ['SUPER_ADMIN', 'SCHOOL_ADMIN'];
     if (!ALLOWED.includes(user.role)) {
       return NextResponse.json(
-        { error: 'Forbidden: Only School Administrators and Principals can perform lifecycle operations.' },
+        { error: 'Forbidden: Only School Administrators can perform student lifecycle operations.' },
         { status: 403 }
       );
     }

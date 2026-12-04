@@ -59,6 +59,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
   >([]);
 
   useEffect(() => {
+    if (currentRole === 'ACCOUNTANT' || currentRole === 'PRINCIPAL') return;
     fetch('/api/classes?lookup=true')
       .then((res) => res.json())
       .then((data) => {
@@ -67,7 +68,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
         }
       })
       .catch((err) => console.warn('Could not fetch classes for quick actions:', err));
-  }, []);
+  }, [currentRole]);
 
   // Form states
   const [studentForm, setStudentForm] = useState({
@@ -295,18 +296,18 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
     setTimeout(() => {
       setIsSubmitting(false);
       handleClose();
-      router.push('/dashboard/reports');
+      router.push(currentRole === 'ACCOUNTANT' ? '/dashboard/fees?tab=analytics' : '/dashboard/reports');
     }, 1500);
   };
 
-  // Quick Action Launcher Gallery items with permission gating
+  // Quick Action Launcher Gallery items with strict 4-role permission gating
   const availableActions = [
     {
       key: 'ADD_STUDENT' as QuickActionKey,
       title: 'Add Student',
       subtitle: 'Fast admission enrollment',
       icon: UserPlus,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'RECEPTIONIST'],
       badge: 'Admissions',
       color: 'text-indigo-600',
     },
@@ -315,7 +316,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       title: 'Mark Attendance',
       subtitle: 'Classroom daily roll call',
       icon: CalendarCheck,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'],
       badge: 'Daily',
       color: 'text-teal-600',
     },
@@ -324,7 +325,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       title: 'Create Homework',
       subtitle: 'Assign task to class section',
       icon: ClipboardList,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'],
       badge: 'Academic',
       color: 'text-amber-600',
     },
@@ -333,7 +334,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       title: 'Create Examination',
       subtitle: 'Schedule test or term paper',
       icon: FileCheck2,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'],
       badge: 'Assessment',
       color: 'text-violet-600',
     },
@@ -342,7 +343,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       title: 'Record Payment',
       subtitle: 'Fee counter instant collection',
       icon: DollarSign,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'],
       badge: 'Finance',
       color: 'text-emerald-600',
     },
@@ -351,16 +352,16 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       title: 'Send Announcement',
       subtitle: 'Broadcast circular to parents/staff',
       icon: MessageSquare,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN'],
       badge: 'Broadcast',
       color: 'text-sky-600',
     },
     {
       key: 'GENERATE_REPORT' as QuickActionKey,
-      title: 'Generate Report',
-      subtitle: 'CBSE, financial & attendance logs',
+      title: currentRole === 'ACCOUNTANT' ? 'Fee Reports' : 'Generate Report',
+      subtitle: currentRole === 'ACCOUNTANT' ? 'Fee collections & pending dues summary' : 'CBSE, financial & attendance logs',
       icon: FileDown,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT', 'HR_MANAGER'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'HR_MANAGER'],
       badge: 'Analytics',
       color: 'text-indigo-600',
     },
@@ -369,7 +370,7 @@ export const QuickActionLauncher: React.FC<QuickActionLauncherProps> = ({ curren
       title: 'Add Teacher',
       subtitle: 'Fast faculty onboarding',
       icon: Users,
-      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'HR_MANAGER'],
+      roles: ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'HR_MANAGER'],
       badge: 'HR Staff',
       color: 'text-teal-600',
     },

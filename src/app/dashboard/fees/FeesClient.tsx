@@ -232,10 +232,10 @@ export const FeesClient: React.FC<FeesClientProps> = ({
           prev.map((inv) =>
             inv.id === selectedInvoice.id
               ? {
-                  ...inv,
-                  paidAmount: inv.paidAmount + payAmount,
-                  status: data.newStatus,
-                }
+                ...inv,
+                paidAmount: inv.paidAmount + payAmount,
+                status: data.newStatus,
+              }
               : inv
           )
         );
@@ -289,10 +289,10 @@ export const FeesClient: React.FC<FeesClientProps> = ({
           prev.map((r) =>
             r.id === refundReceipt.id
               ? {
-                  ...r,
-                  refundedAmount: (r.refundedAmount || 0) + refundAmount,
-                  status: data.receiptStatus,
-                }
+                ...r,
+                refundedAmount: (r.refundedAmount || 0) + refundAmount,
+                status: data.receiptStatus,
+              }
               : r
           )
         );
@@ -548,10 +548,10 @@ export const FeesClient: React.FC<FeesClientProps> = ({
             row.status === 'PAID'
               ? 'green'
               : row.status === 'PARTIALLY_PAID'
-              ? 'blue'
-              : row.status === 'OVERDUE'
-              ? 'rose'
-              : 'amber'
+                ? 'blue'
+                : row.status === 'OVERDUE'
+                  ? 'rose'
+                  : 'amber'
           }
         >
           {row.status}
@@ -647,8 +647,8 @@ export const FeesClient: React.FC<FeesClientProps> = ({
             row.status === 'SUCCESS'
               ? 'green'
               : row.status === 'PARTIALLY_REFUNDED'
-              ? 'amber'
-              : 'rose'
+                ? 'amber'
+                : 'rose'
           }
         >
           {row.status}

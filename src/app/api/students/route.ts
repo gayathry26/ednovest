@@ -22,6 +22,15 @@ export async function GET(req: NextRequest) {
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const rbac = await resolveUserRbacContext(user);
+    if (rbac.isAccountant) {
+      return NextResponse.json(
+        {
+          error:
+            'Forbidden: Student Information System (SIS) directory is restricted for Accountants. Use /api/student-accounts for fee account details.',
+        },
+        { status: 403 }
+      );
+    }
     const isSelfOrParent = user.role === 'STUDENT' || user.role === 'PARENT';
     const canViewStudents =
       isSelfOrParent ||

@@ -13,6 +13,107 @@ export default async function DashboardPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
 
+  // STRICT DATABASE SCOPING: Accountant queries ONLY financial & fee tables (zero academic/attendance/HR queries)
+  if (user.role === 'ACCOUNTANT') {
+    const [
+      recentInvoices,
+      overdueInvoices,
+      paymentModeGroups,
+      pendingFeesAggregate,
+      collectedFeesAggregate,
+      expensesAggregate,
+    ] = await Promise.all([
+      prisma.studentFeeInvoice.findMany({
+        take: 6,
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          studentId: true,
+          invoiceNumber: true,
+          totalAmount: true,
+          paidAmount: true,
+          status: true,
+          dueDate: true,
+          createdAt: true,
+          student: {
+            select: {
+              id: true,
+              admissionNumber: true,
+              user: { select: { firstName: true, lastName: true } },
+            },
+          },
+        },
+      }),
+      prisma.studentFeeInvoice.findMany({
+        where: { status: { in: ['OVERDUE', 'PENDING', 'PARTIALLY_PAID'] } },
+        orderBy: { dueDate: 'asc' },
+        take: 5,
+        select: {
+          id: true,
+          studentId: true,
+          totalAmount: true,
+          paidAmount: true,
+          dueDate: true,
+          status: true,
+          student: {
+            select: {
+              id: true,
+              user: { select: { firstName: true, lastName: true } },
+              enrollments: {
+                where: { status: 'ACTIVE' },
+                take: 1,
+                select: {
+                  class: { select: { name: true } },
+                  section: { select: { name: true } },
+                },
+              },
+            },
+          },
+        },
+      }),
+      prisma.feePaymentReceipt.groupBy({
+        by: ['paymentMode'],
+        _sum: { amountPaid: true },
+        _count: true,
+      }),
+      prisma.studentFeeInvoice.aggregate({
+        _sum: { totalAmount: true, paidAmount: true },
+        where: { status: { in: ['PENDING', 'PARTIALLY_PAID', 'OVERDUE'] } },
+      }),
+      prisma.feePaymentReceipt.aggregate({ _sum: { amountPaid: true } }),
+      prisma.expenseVoucher.aggregate({ _sum: { amount: true } }),
+    ]);
+
+    const totalCollected = collectedFeesAggregate._sum.amountPaid ?? 0;
+    const totalPending = Math.max(
+      0,
+      (pendingFeesAggregate._sum.totalAmount ?? 0) - (pendingFeesAggregate._sum.paidAmount ?? 0)
+    );
+    const totalExpenses = expensesAggregate._sum.amount ?? 0;
+    const totalReceiptsAmt = paymentModeGroups.reduce((sum, g) => sum + (g._sum.amountPaid || 0), 0);
+    const paymentModeBreakdown = paymentModeGroups
+      .map((g) => ({
+        mode: g.paymentMode || 'OTHER',
+        amount: g._sum.amountPaid || 0,
+        count: g._count,
+        share: totalReceiptsAmt > 0 ? Math.round(((g._sum.amountPaid || 0) / totalReceiptsAmt) * 100) : 0,
+      }))
+      .sort((a, b) => b.amount - a.amount);
+
+    return (
+      <div className="space-y-6">
+        <AccountantDashboardView
+          totalCollected={totalCollected}
+          totalPending={totalPending}
+          totalExpenses={totalExpenses}
+          recentInvoices={recentInvoices}
+          overdueInvoices={overdueInvoices}
+          paymentModeBreakdown={paymentModeBreakdown}
+        />
+      </div>
+    );
+  }
+
   const todayStart = new Date();
   todayStart.setHours(0, 0, 0, 0);
 
@@ -192,18 +293,18 @@ export default async function DashboardPage() {
     const absentRecs =
       uniqueSectionIds.length > 0
         ? await prisma.attendanceRecord.findMany({
-            where: { status: 'ABSENT', sectionId: { in: uniqueSectionIds } },
-            include: {
-              student: {
-                include: {
-                  user: true,
-                  enrollments: { include: { class: true, section: true }, take: 1 },
-                },
+          where: { status: 'ABSENT', sectionId: { in: uniqueSectionIds } },
+          include: {
+            student: {
+              include: {
+                user: true,
+                enrollments: { include: { class: true, section: true }, take: 1 },
               },
             },
-            orderBy: { date: 'desc' },
-            take: 12,
-          })
+          },
+          orderBy: { date: 'desc' },
+          take: 12,
+        })
         : [];
 
     const absentByStudent = new Map<string, { name: string; roll: string; className: string; absences: number }>();
@@ -279,15 +380,6 @@ export default async function DashboardPage() {
           announcements={announcements}
           recentHomeworks={recentHomeworks}
           assignmentStats={assignmentStats}
-        />
-      ) : user.role === 'ACCOUNTANT' ? (
-        <AccountantDashboardView
-          totalCollected={totalCollected}
-          totalPending={totalPending}
-          totalExpenses={totalExpenses}
-          recentInvoices={recentInvoices}
-          overdueInvoices={overdueInvoices}
-          paymentModeBreakdown={paymentModeBreakdown}
         />
       ) : (
         <AdminDashboardView

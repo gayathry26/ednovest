@@ -72,10 +72,16 @@ export const DASHBOARD_ROUTE_RULES: RoutePermissionRule[] = [
     message: 'Assigned subjects view is restricted to teaching faculty and administrators.',
   },
   {
+    prefix: '/dashboard/student-accounts',
+    required: ['student_accounts.view', 'fees.view'],
+    title: 'Student Accounts Restricted',
+    message: 'Student fee accounts and financial ledgers are restricted to School Administrators and Accountants.',
+  },
+  {
     prefix: '/dashboard/students',
     required: ['students.view', 'my_classes.view'],
-    title: 'Student Directory Restricted',
-    message: 'Student records are restricted based on your role and class assignments.',
+    title: 'Student Information System Restricted',
+    message: 'The Student Information System (SIS) and Student Directory are restricted. Accountants should use Student Accounts for fee and billing inquiries.',
   },
   {
     prefix: '/dashboard/admissions',

@@ -16,6 +16,15 @@ export async function GET(
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const rbac = await resolveUserRbacContext(user);
+    if (rbac.isAccountant) {
+      return NextResponse.json(
+        {
+          error:
+            'Forbidden: Full Student Profile (SIS) is restricted for Accountants. Use /api/student-accounts/[id] for fee account details.',
+        },
+        { status: 403 }
+      );
+    }
     const { id } = await params;
 
     // RBAC: Check access to this specific student
