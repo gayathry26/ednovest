@@ -28,6 +28,13 @@ const ROUTE_LABELS: Record<string, string> = {
   attendance: 'Attendance',
   exams: 'Examinations & Marks',
   students: 'Student Directory',
+  'student-accounts': 'Student Accounts',
+  'report-cards': 'Report Cards',
+  'my-classes': 'My Classes',
+  'my-subjects': 'My Subjects',
+  'my-timetable': 'My Timetable',
+  'study-materials': 'Study Materials',
+  unauthorized: 'Access Denied',
   admissions: 'Admissions CRM',
   portfolio: 'Student Portfolio',
   lifecycle: 'School Lifecycle & Sessions',
@@ -105,51 +112,54 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   };
 
   const getContextualAction = () => {
+    // STRICT POLICY: Principal is completely view-only (zero contextual write buttons)
+    if (userRole === 'PRINCIPAL') return null;
+
     if (
       pathname.startsWith('/dashboard/students') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'RECEPTIONIST'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'RECEPTIONIST'].includes(userRole)
     ) {
       return { label: 'Add Student', icon: Plus, onClick: () => triggerQuickAction('ADD_STUDENT') };
     }
     if (
       pathname.startsWith('/dashboard/attendance') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'].includes(userRole)
     ) {
       return { label: 'Quick Register', icon: CalendarCheck, onClick: () => triggerQuickAction('MARK_ATTENDANCE') };
     }
     if (
       pathname.startsWith('/dashboard/fees') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'PRINCIPAL'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT'].includes(userRole)
     ) {
       return { label: 'Record Payment', icon: DollarSign, onClick: () => triggerQuickAction('RECORD_PAYMENT') };
     }
     if (
       pathname.startsWith('/dashboard/homework') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'CLASS_TEACHER'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'].includes(userRole)
     ) {
       return { label: 'Create Homework', icon: Plus, onClick: () => triggerQuickAction('CREATE_HOMEWORK') };
     }
     if (
       pathname.startsWith('/dashboard/exams') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHER', 'CLASS_TEACHER'].includes(userRole)
     ) {
       return { label: 'Schedule Exam', icon: Plus, onClick: () => triggerQuickAction('CREATE_EXAM') };
     }
     if (
       pathname.startsWith('/dashboard/communication') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'TEACHER'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(userRole)
     ) {
       return { label: 'New Notice', icon: MessageSquare, onClick: () => triggerQuickAction('SEND_ANNOUNCEMENT') };
     }
     if (
       pathname.startsWith('/dashboard/reports') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT', 'HR_MANAGER'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'HR_MANAGER'].includes(userRole)
     ) {
       return { label: 'Generate Report', icon: FileDown, onClick: () => triggerQuickAction('GENERATE_REPORT') };
     }
     if (
       pathname.startsWith('/dashboard/hr') &&
-      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'HR_MANAGER'].includes(userRole)
+      ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'HR_MANAGER'].includes(userRole)
     ) {
       return { label: 'Add Teacher', icon: Plus, onClick: () => triggerQuickAction('ADD_TEACHER') };
     }

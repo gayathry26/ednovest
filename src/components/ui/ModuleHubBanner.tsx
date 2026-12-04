@@ -5,6 +5,7 @@ import { MODULE_HUBS } from '@/lib/moduleHubs';
 import { ModuleHubHeader } from './ModuleHubHeader';
 import { FeatureGrid } from './FeatureGrid';
 import { ChevronDown, ChevronUp, LayoutGrid } from 'lucide-react';
+import { useRbac } from '@/components/rbac/RbacProvider';
 
 export interface ModuleHubBannerProps {
   moduleId: keyof typeof MODULE_HUBS;
@@ -17,7 +18,15 @@ export const ModuleHubBanner: React.FC<ModuleHubBannerProps> = ({
   userRole,
   defaultOpen = true,
 }) => {
+  const { rbac } = useRbac();
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const effectiveRole = rbac?.primaryRole || userRole;
+
+  // Hide Admin Module Hub feature card grids for Principal, Faculty, Accountant, Parent & Student
+  if (effectiveRole && !['SUPER_ADMIN', 'SCHOOL_ADMIN'].includes(effectiveRole)) {
+    return null;
+  }
+
   const config = MODULE_HUBS[moduleId];
 
   if (!config) return null;
