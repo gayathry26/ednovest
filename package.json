@@ -1,47 +1,16 @@
 {
   "name": "edvonest",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
+  "description": "EdvoNest School ERP - React (JSX) + Express.js + mysql2 + XAMPP MySQL (schoolerp)",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build --webpack",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "@prisma/client": "^5.22.0",
-    "bcryptjs": "^3.0.3",
-    "clsx": "^2.1.1",
-    "date-fns": "^4.4.0",
-    "jsonwebtoken": "^9.0.3",
-    "jspdf": "^4.2.1",
-    "lucide-react": "^1.47.0",
-    "motion": "^14.14.0",
-    "next": "16.3.5",
-    "papaparse": "^5.7.0",
-    "qrcode": "^1.5.4",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "recharts": "^3.10.1",
-    "tailwind-merge": "^3.7.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/jsonwebtoken": "^9.0.8",
-    "@types/node": "^20",
-    "@types/papaparse": "^5.3.15",
-    "@types/qrcode": "^1.5.5",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.5",
-    "prisma": "^5.22.0",
-    "tailwindcss": "^4",
-    "tsx": "^4.23.15",
-    "typescript": "^5"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "dev": "node start.js --build",
+    "start": "node start.js",
+    "backend": "node backend/server.js",
+    "frontend": "npm run dev --prefix frontend",
+    "db:schema": "mysql -u root < database/schema.sql",
+    "test:e2e": "node backend/tests/e2e.js"
   }
 }
